@@ -415,7 +415,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.64.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.65.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Hardware-architectuur</span>
@@ -438,7 +438,7 @@
 
     <div class="cover-footer">
       <span>GEMS Energiebeheersysteem (GRID-EMS)</span>
-      <span>Vertrouwelijke Technische Veldreferentie • Documentatie v9.64.0</span>
+      <span>Vertrouwelijke Technische Veldreferentie • Documentatie v9.65.0</span>
     </div>
   </div>
 
@@ -620,7 +620,7 @@
     TAG=$(curl -fsSL https://api.github.com/repos/webdotpulse/GRID-EMS-RELEASE/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)<br>
     curl -fLO "https://github.com/webdotpulse/GRID-EMS-RELEASE/releases/download/${TAG}/gems_${TAG#v}_arm64.deb"<br>
     <br>
-    # 2. Installeer pakket en afhankelijkheden (bijv. sudo dpkg -i gems_9.64.0_arm64.deb)<br>
+    # 2. Installeer pakket en afhankelijkheden (bijv. sudo dpkg -i gems_9.65.0_arm64.deb)<br>
     sudo dpkg -i "gems_${TAG#v}_arm64.deb"<br>
     sudo apt-get install -f -y<br>
     <br>
@@ -1663,6 +1663,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>4-Standen SG-Ready &amp; Lokale Alleen-lezen Bus</strong></td>
         <td>Indien van toepassing: Dubbel-relais 4-standen SG-Ready koppeling (600s compressorbescherming) en optionele uitgaande MQTT / LAN alleen-lezen Modbus TCP (poort 1502) gecontroleerd.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>CT-Klem Polariteit &amp; Fase-Toewijzing (Stap 6)</strong></td>
+        <td>Geautomatiseerde Stap 6 staprespons-controle uitgevoerd op batterij/laadpaal (bijv. Solis / Raedian) ter verificatie van netmeter CT-polariteit en L1/L2/L3 fase-indeling.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Netkwaliteit (EN 50160), PV/BESS-Gezondheid &amp; Deadline-Relais</strong></td>
+        <td>EN 50160 overspanningsbewaking (&gt;253 V), 7-daagse PV-gezondheid / 30-daagse BESS-efficiëntie, optionele Goedkoopste Uren vóór Deadline relaisregels, Strategie-adviseur Wat-Als Replay en automatische OTA-terugrolbeveiliging gecontroleerd.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

@@ -14,6 +14,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.65.0] - 2026-11-29
+
+### Added
+- **Historical What-If Replay Simulator (`Strategy Advisor` -> `Wizard | What-If Replay`):**
+  - Added a **What-If Replay** mode directly alongside the **Strategy Advisor** wizard across English, Dutch, and French—allowing homeowners and installers to replay 30 or 90 days of local energy history against **Fixed**, **Dual (Peak/Off-Peak)**, and **Dynamic (EPEX)** contracts, compare capacity tariff peak ceilings, and simulate hypothetical battery storage sizes with estimated annual savings and payback years.
+- **Deadline-Driven Smart Relay Scheduling (`Settings -> Smart Relays`):**
+  - Added the **Cheapest Hours by Deadline** automation rule (`Target Runtime` in minutes + `Daily Deadline` time) so boilers, pool pumps, and thermal loads automatically run during the cheapest upcoming dynamic tariff slots before the daily deadline while strictly honoring minimum run/off and heat-pump compressor protection timers.
+- **EN 50160 Grid Voltage Quality Diagnostics, PV/Battery Health & Operational Observability (`/api/diagnostics/grid-quality`, `/healthz`, `/metrics`):**
+  - Added automatic per-phase **EN 50160 (>253 V)** grid overvoltage tracking with >255 V solar inverter trip correlation, lost-yield estimation, webhook alerting, and one-click DSO-ready CSV export, alongside 7-day solar PV yield health ratios, 30-day battery round-trip efficiency (%), cumulative battery Equivalent Full Cycles (EFC), cloud telemetry reporting, and lightweight operational health/metrics endpoints.
+- **Commissioning Step 6 — Automated CT-Clamp Polarity & Phase-Mapping Verification (`Installer Verification Suite`):**
+  - Added an automated Step 6 cross-check for **Battery** and **EV Charger** commissioning runs that verifies grid meter polarity and single-phase wiring alignment using a brief, safe load step and includes results directly in the Commissioning PDF certificate.
+- **Edge OTA Auto-Rollback & Resilient Cloud Sync v2:**
+  - Enhanced on-device package upgrades with automatic pre-upgrade package preservation, atomic database backups, 60-second post-upgrade health checks, and automatic rollback recovery if a new release fails to start cleanly.
+  - Upgraded cloud synchronization with durable remote command idempotency and retryable acknowledgments across restarts, batched offline telemetry replay (up to 50 snapshots per sync with seamless legacy fallback), opt-in payload compression, faster responsive frontend loading via lazy-loaded Settings tabs, and adaptive WebSocket reconnection with reduced background polling.
+
+---
+
 ## [v9.64.0] - 2026-11-29
 
 ### Added

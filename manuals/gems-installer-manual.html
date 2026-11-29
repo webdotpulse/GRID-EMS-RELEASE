@@ -415,7 +415,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val">v9.64.0-release (Official Tag)</span>
+          <span class="cover-meta-val">v9.65.0-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Hardware Architecture</span>
@@ -1664,6 +1664,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>4-State SG-Ready &amp; Local Read-Only Bus</strong></td>
         <td>If applicable: Verified dual-relay 4-state SG-Ready binding (600s compressor guard) and optional outbound MQTT / LAN Read-Only Modbus TCP (port 1502).</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>CT-Clamp Polarity &amp; Phase Mapping (Step 6)</strong></td>
+        <td>Ran the automated Commissioning Suite Step 6 step-response check on battery/EV equipment (e.g. Solis / Raedian) to confirm grid meter CT polarity and L1/L2/L3 phase mapping.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Grid Quality (EN 50160), PV/BESS Health &amp; Deadline Relays</strong></td>
+        <td>Reviewed EN 50160 overvoltage (&gt;253 V) diagnostics, 7-day PV health / 30-day BESS RTE metrics, optional Cheapest Hours Before Deadline relay rules, Strategy Advisor What-If Replay, and automatic OTA rollback protection.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>
