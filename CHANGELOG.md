@@ -14,10 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v9.63.2] - 2026-11-28
+## [v9.64.0] - 2026-11-29
 
-### Changed
-- **Maintenance & Documentation Synchronization (`v9.63.2`):** Synchronized updated trilingual (`EN` / `NL` / `FR`) field manuals, hardware compatibility documentation, and signed appliance packages for release `v9.63.2`.
+### Added
+- **Full EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0`) Smart Grid & Local Device Control (`Settings -> Strategy`, `Devices` & `GRID-EMS-SERVER` Lockstep):**
+  - **DSO / Smart Meter Gateway Control (`CS-LPC` & `CS-LPP`):** **GEMS** now operates as a compliant Customer Energy Manager (CEM) with persistent ECDSA X.509 certificate identity and Subject Key Identifier (SKI) pairing across all European regions (with dedicated Germany **§14a EnWG** guidance). Incoming grid-operator **Limitation of Power Consumption (`LPC`)** signals, heartbeat-loss failsafe ceilings (default `4.2 kW`, configurable `2h–24h` minimum duration), and **Limitation of Power Production (`LPP`)** feed-in curtailment commands are automatically enforced across EV chargers, battery grid charging, heat pumps, PV inverters, and VPP flexibility envelopes.
+  - **Local EEBUS Device Templates (`eebus_evse`, `eebus_heatpump`, `eebus_meter`):** Added three verified native EEBUS templates supporting **EEBUS EV Chargers** (`OPEV` overload protection, `OSCEV` solar-surplus self-consumption optimization, `EVCC` / `EVCEM` / `EVSECC` telemetry), **EEBUS Heat Pumps & Controllable Loads** (`EG-LPC` curtailment mapped to SG-Ready states + `MA-MPC` power monitoring), and **EEBUS Smart Meters / SMGWs** (`MA-MGCP` / `MA-MPC` grid connection point measurements).
+  - **mDNS Peer Discovery, SKI Trust Management & Commissioning Simulator (`EN` / `NL` / `FR`):** Added a dedicated **EEBUS Smart Grid & Device Control** panel in **Settings → Strategy** featuring one-click local SKI copy, live mDNS LAN discovery, explicit SKI pair/unpair controls, an optional commissioning auto-accept switch, and an installer **LPC / LPP / Failsafe Commissioning Simulator**, paired with an SKI quick-picker in **Settings → Devices**.
 
 ---
 

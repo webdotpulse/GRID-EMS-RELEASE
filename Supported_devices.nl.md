@@ -3447,7 +3447,15 @@ Proportionele 7-traps en traploze zonthermische sturing voor Askoma ASKOHEAT+ do
 ### 4. Lokale REST- & JSON-RPC API's
 - Toestellen zoals HomeWizard (`/api/v1/data`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`), go-e Charger (`/api/status`), APsystems EZ1 (`:8050/getOutputData`) en Enphase Envoy (`/ivp/livedata/status`) worden rechtstreeks via het lokale LAN uitgelezen en aangestuurd zonder afhankelijkheid van fabrikantclouds.
 
-### 5. Overzicht van Netwerkpoorten
+### 5. Ingebouwde EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0`) Smart Grid & Apparaatsturing
+- **Persistente X.509 / SKI-identiteit & mDNS-detectie**: GEMS draait als EEBUS Customer Energy Manager (CEM) op instelbare TLS-poort `4712` met een automatisch bewaard ECDSA-certificaat en 40-tekens hexadecimale Subject Key Identifier (SKI).
+- **Netbeheerder / Smart Meter Gateway Sturing (`CS-LPC` & `CS-LPP`)**: Koppelt rechtstreeks met Smart Meter Gateways / FNN Steuerboxen (inclusief Duitsland **§14a EnWG** SteuVE-dimmen) voor afdwinging van verbruikslimieten (`LPC`), heartbeat-failsafeplafonds (`4,2 kW` standaard, `2u–24u` minimumduur) en terugleverbeperkingen (`LPP`).
+- **Ingebouwde EEBUS-toesteltemplates**:
+  - `eebus_evse`: **EEBUS EV-Laadpaal** (`CEM OPEV` overbelastingsbeveiliging, `OSCEV` zonnezelfverbruik, `EVCC` / `EVCEM` / `EVSECC` telemetrie).
+  - `eebus_heatpump`: **EEBUS Warmtepomp / Stuurbare Belasting** (`EG-LPC` begrenzing gekoppeld aan SG-Ready + `MA-MPC` vermogensmeting).
+  - `eebus_meter`: **EEBUS Slimme Meter / SMGW** (`MA-MGCP` / `MA-MPC` netaansluitpuntmetingen).
+
+### 6. Overzicht van Netwerkpoorten
 
 | Poort | Protocol | Standaard Gekoppelde Toestellen |
 | :--- | :--- | :--- |
@@ -3455,6 +3463,7 @@ Proportionele 7-traps en traploze zonthermische sturing voor Askoma ASKOHEAT+ do
 | `1502` | Modbus TCP (SunSpec) | SolarEdge Omvormers & Laadpalen, KOSTAL Plenticore, openWB 2.0 |
 | `8899` | Modbus TCP | Solis, SofarSolar, GoodWe Wi-Fi-/LAN-dongles |
 | `8502` | Modbus TCP | Alpha ESS Storion-serie |
+| `4712` | EEBUS (`SHIP 1.0.1` / TLS) | Smart Meter Gateways (Steuerbox), EEBUS Laadpalen (`eebus_evse`), Warmtepompen (`eebus_heatpump`), EEBUS Meters (`eebus_meter`) |
 | `8887` / `8080` | WebSocket (OCPP 1.6-J) | GEMS Ingebouwde OCPP-server (`:8887/<ID>` of `:8080/api/ocpp/<ID>`) |
 | `80` / `443` | Lokale HTTP REST / JSON | HomeWizard P1, Shelly 3EM / Pro 3EM, go-e Charger, Enphase Envoy, SmartEVSE, sonnenBatterie, Sessy |
 | `8884` | Lokale JSON-API | Niko Home Control II Connected Controller |

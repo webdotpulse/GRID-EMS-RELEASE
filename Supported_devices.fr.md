@@ -3447,7 +3447,15 @@ Dérivation électrothermique solaire proportionnelle à 7 étages et continue p
 ### 4. API Locales REST & JSON-RPC
 - Les équipements tels que HomeWizard (`/api/v1/data`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`), go-e Charger (`/api/status`), APsystems EZ1 (`:8050/getOutputData`) et Enphase Envoy (`/ivp/livedata/status`) sont interrogés et pilotés directement sur le LAN en HTTP GET/POST sans aucune dépendance aux serveurs cloud des fabricants.
 
-### 5. Récapitulatif des Ports Réseau
+### 5. Pilotage Réseau & Équipements Natif EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0`)
+- **Identité X.509 / SKI Persistante & Découverte mDNS** : GEMS opère en tant que Customer Energy Manager (CEM) EEBUS sur le port TLS configurable `4712` avec un certificat ECDSA persistant et une clé Subject Key Identifier (SKI) hexadécimale de 40 caractères.
+- **Téléconduite GRD / Smart Meter Gateway (`CS-LPC` & `CS-LPP`)** : Se connecte aux passerelles Smart Meter Gateway / boîtiers FNN Steuerbox (incluant l'écrêtage Allemagne **§14a EnWG**) pour appliquer automatiquement les limites de consommation (`LPC`), les plafonds de repli sur perte de heartbeat (`4,2 kW` par défaut, durée minimale `2h–24h`) et le bridage d'injection (`LPP`).
+- **Modèles Natifs EEBUS** :
+  - `eebus_evse` : **Borne de Recharge VE EEBUS** (`CEM OPEV` protection surcharge, `OSCEV` autoconsommation solaire, télémétrie `EVCC` / `EVCEM` / `EVSECC`).
+  - `eebus_heatpump` : **Pompe à Chaleur / Charge Pilotable EEBUS** (`EG-LPC` relié aux états SG-Ready + mesure `MA-MPC`).
+  - `eebus_meter` : **Compteur Intelligent / SMGW EEBUS** (mesures du point de raccordement réseau `MA-MGCP` / `MA-MPC`).
+
+### 6. Récapitulatif des Ports Réseau
 
 | Port | Protocole | Équipements Associés par Défaut |
 | :--- | :--- | :--- |
@@ -3455,6 +3463,7 @@ Dérivation électrothermique solaire proportionnelle à 7 étages et continue p
 | `1502` | Modbus TCP (SunSpec) | Onduleurs & Bornes SolarEdge, KOSTAL Plenticore, openWB 2.0 |
 | `8899` | Modbus TCP | Clés Wi-Fi/LAN Solis, SofarSolar, GoodWe |
 | `8502` | Modbus TCP | Gamme Alpha ESS Storion |
+| `4712` | EEBUS (`SHIP 1.0.1` / TLS) | Smart Meter Gateways (Steuerbox), Bornes VE EEBUS (`eebus_evse`), Pompes à chaleur (`eebus_heatpump`), Compteurs EEBUS (`eebus_meter`) |
 | `8887` / `8080` | WebSocket (OCPP 1.6-J) | Serveur OCPP embarqué GEMS (`:8887/<ID>` ou `:8080/api/ocpp/<ID>`) |
 | `80` / `443` | HTTP REST / JSON Local | HomeWizard P1, Shelly 3EM / Pro 3EM, go-e Charger, Enphase Envoy, SmartEVSE, sonnenBatterie, Sessy |
 | `8884` | API JSON Locale | Contrôleur connecté Niko Home Control II |

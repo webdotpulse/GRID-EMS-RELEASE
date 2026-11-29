@@ -3445,7 +3445,15 @@ Proportional 7-step and stepless solar thermal diversion for Askoma ASKOHEAT+ im
 ### 4. Local REST & JSON RPC APIs
 - Devices like HomeWizard (`/api/v1/data`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`), go-e Charger (`/api/status`), and Enphase Envoy (`/ivp/livedata/status`) are polled directly over local LAN via HTTP GET/POST with zero reliance on manufacturer cloud servers.
 
-### 5. Port Reference Summary
+### 5. Native EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0`) Smart Grid & Device Control
+- **Persistent X.509 / SKI Identity & mDNS Discovery**: GEMS operates as an EEBUS Customer Energy Manager (CEM) on configurable TLS port `4712` with an automatically persisted ECDSA certificate and 40-character hexadecimal Subject Key Identifier (SKI).
+- **DSO / Smart Meter Gateway Control (`CS-LPC` & `CS-LPP`)**: Connects directly to Smart Meter Gateways / FNN Steuerboxes (including Germany **§14a EnWG** SteuVE dimming) to enforce grid-operator consumption limits (`LPC`), heartbeat-loss failsafe ceilings (`4.2 kW` default, `2h–24h` minimum duration), and feed-in production limits (`LPP`).
+- **Native EEBUS Device Templates**:
+  - `eebus_evse`: **EEBUS EV Charger** (`CEM OPEV` overload protection, `OSCEV` solar self-consumption optimization, `EVCC` / `EVCEM` / `EVSECC` telemetry).
+  - `eebus_heatpump`: **EEBUS Heat Pump / Controllable Load** (`EG-LPC` curtailment mapped to SG-Ready states + `MA-MPC` power monitoring).
+  - `eebus_meter`: **EEBUS Smart Meter / SMGW** (`MA-MGCP` / `MA-MPC` grid connection point telemetry).
+
+### 6. Port Reference Summary
 
 | Port | Protocol | Default Associated Devices |
 | :--- | :--- | :--- |
@@ -3453,6 +3461,7 @@ Proportional 7-step and stepless solar thermal diversion for Askoma ASKOHEAT+ im
 | `1502` | Modbus TCP (SunSpec) | SolarEdge Inverters & Chargers |
 | `8899` | Modbus TCP | Solis, SofarSolar, GoodWe Wi-Fi/LAN Dongles |
 | `8502` | Modbus TCP | Alpha ESS Storion Series |
+| `4712` | EEBUS (`SHIP 1.0.1` / TLS) | Smart Meter Gateways (Steuerbox), EEBUS EV Chargers (`eebus_evse`), Heat Pumps (`eebus_heatpump`), EEBUS Meters (`eebus_meter`) |
 | `8887` / `8080` | WebSocket (OCPP 1.6-J) | GEMS Embedded OCPP Server (`:8887/<ID>` or `:8080/api/ocpp/<ID>`) |
 | `80` / `443` | Local HTTP REST / JSON | HomeWizard P1, Shelly 3EM / Pro 3EM, go-e Charger, Enphase Envoy, SmartEVSE, sonnenBatterie |
 | `8884` | Local JSON API | Niko Home Control II Energy Controller |
