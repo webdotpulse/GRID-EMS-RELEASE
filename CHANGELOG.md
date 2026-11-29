@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.65.1] - 2026-11-29
+
+### Changed
+- **Immediate Post-Release Public Changelog Notification:** Official **GEMS** firmware releases now notify the **New Energy Grid** public release notes immediately after version tagging completes so newly published versions appear promptly alongside **GRID-EMS-SERVER** updates.
+
+---
+
 ## [v9.65.0] - 2026-11-29
 
 ### Added
