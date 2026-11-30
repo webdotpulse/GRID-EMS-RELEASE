@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.66.0] - 2026-11-30
+
+### Added
+- **Local Configuration Change Detection & Cloud 1-Click Rollback Lockstep (`GRID-EMS-SERVER` Lockstep):**
+  - Local GEMS controllers now distinguish manual on-site configuration edits (site settings, tariffs, battery/relay rules, fleet limits, backup/profile restores, and hardware edits) from routine cloud synchronizations and everyday EV charging mode toggles, enabling **GRID-EMS-SERVER** to alert certified installers/administrators with exact parameter diffs and restore previous configurations or Known-Good Baselines in one click.
+
+---
+
 ## [v9.65.3] - 2026-11-30
 
 ### Added

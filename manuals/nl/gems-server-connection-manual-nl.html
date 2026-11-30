@@ -330,7 +330,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.66.0-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Centrale Cloudservice</span>
@@ -357,7 +357,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.65.3</span>
+        <span>Documentatie v9.66.0</span>
       </div>
     </div>
 
@@ -689,6 +689,7 @@ Content-Type: application/json
       <li><strong>Subtoestel- &amp; Meter-noodloopbewaking:</strong> Telemetrieframes bevatten <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> en <code>faulted_hardware_names</code> zodat <strong>GRID-EMS-SERVER</strong> gericht storingen en herstelmeldingen (inclusief versleutelde mobiele Web Push-berichten) verstuurt wanneer een individuele omvormer, laadpaal of P1-meter uitvalt terwijl de GEMS Controller online blijft.</li>
       <li><strong>Weersafhankelijk SG-Ready Thermisch Voorverwarmen:</strong> Bidirectionele <code>SiteSettings</code>-synchronisatie omvat <code>thermal_weather_aware_enabled</code> en <code>thermal_cold_snap_threshold_c</code> (<code>-15&deg;C</code> tot <code>+15&deg;C</code>), waarmee 4-standen SG-Ready warmtepompen (<code>Stand 3</code>) proactief thermische energie bufferen bij zonne-overschot of lage dynamische spotprijzen voorafgaand aan een voorspelde Open-Meteo <code>temperature_2m</code>-koudegolf.</li>
       <li><strong>Cloud Multi-Site Fysiek Energiedelen:</strong> Telemetrieresponsen leveren optioneel <code>cluster_id</code>, <code>cluster_name</code> en <code>cluster_participating</code> terug wanneer een installatie deelneemt aan een fysiek energiedeelcluster binnen dezelfde organisatie en biedzone (uitsluitend fysieke <code>Wh</code>-afstemming, zonder facturatie).</li>
+      <li><strong>Lokale Wijzigingsdetectie &amp; 1-Klik Cloudherstel:</strong> Wanneer technische installatie-, tarief-, batterij-, relais-, vloot- of hardware-instellingen (zoals <strong>Solis</strong>-omvormers/batterijen of <strong>Raedian</strong>-laadpalen) handmatig via de lokale GEMS-webinterface worden aangepast, markeert de controller de gesynchroniseerde configuratiesnapshot als lokale wijziging zodat <strong>GRID-EMS-SERVER</strong> automatisch de exacte verschillen vastlegt, installateurs waarschuwt en 1-klik herstel naar een eerdere revisie of Goedgekeurde Basisconfiguratie mogelijk maakt (dagelijkse EV-laadmoduswissels worden uitgesloten).</li>
     </ul>
 
     <!-- ==================== SECTION 6: UI COMMISSIONING GUIDE ==================== -->
@@ -784,7 +785,7 @@ Content-Type: application/json
     </ul>
 
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.65.3
+      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.66.0
     </div>
 
   </div>
