@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.67.0] - 2026-11-30
+
+### Added
+- **Smart Per-Protocol Polling Profiles, Connection Tier Badges & Live Communication Health Advisor (`Settings -> Devices`, Debug Modal, Commissioning Suite & `GRID-EMS-SERVER` Lockstep):**
+  - **Connection Tier Ranking & Smart Defaults:** Every supported hardware template now displays a clear **Connection Tier Badge** (**Tier 1 · Real-Time Push** for P1 USB, OCPP WebSocket & EEBUS; **Tier 2 · Wired Local** for RS-485 & Ethernet Modbus/REST on **Solis**, **Raedian**, and DIN meters; **Tier 3 · Wi-Fi / Dongle**; **Tier 4 · Cloud API**) and automatically pre-fills the optimal polling interval (`1–2 s` for wired grid meters, `2–5 s` for wired inverters/batteries/chargers, `8–10 s` for single-socket Wi-Fi dongles, and `≥ 15 s` for Cloud APIs).
+  - **Inline Polling Guardrails:** Adding or editing a device now displays the recommended interval with a one-click reset button and warns immediately if a main grid meter is configured slower than `5 s` (reducing overload protection and peak shaving accuracy) or if a device is set below its safe minimum (preventing socket timeouts and backoff dropouts).
+  - **Live Communication Health & Latency Advisor:** Device cards, the Device Debug probe, and the Commissioning Test Suite now continuously track rolling response latency (`ms`), success rate, and timeout counts in memory (with zero extra SD-card writes), surfacing **Optimal / Degraded / Unstable** status pills and actionable interval or wired-connection advice synchronized with **GRID-EMS-SERVER**.
+  - **Trilingual Field Documentation (`EN` / `NL` / `FR`):** Updated Installer, User, Hardware Reference, and Web Hub manuals and recompiled all trilingual PDFs with a dedicated **Connection Protocol Ranking & Recommended Polling Intervals** guide and refreshed UI screenshots.
+
+---
+
 ## [v9.66.0] - 2026-11-30
 
 ### Added

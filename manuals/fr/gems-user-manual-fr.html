@@ -785,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version du Système</span>
-          <span class="cover-meta-val">GEMS v9.66.0</span>
+          <span class="cover-meta-val">GEMS v9.67.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">À Qui S'adresse Ce Guide</span>
@@ -1241,6 +1241,12 @@
       <div class="setting-name"><span>Rôle de Mesure du Compteur (Solaire Non Communicant)</span> <span class="setting-default-pill">Eastron SDM72D-M</span></div>
       <div class="setting-meta-row"><span class="badge-what">Fonction</span> Permet d'affecter tout sous-compteur DIN Modbus ou intelligent (tel qu'un <strong>Eastron SDM72D-M</strong>) comme <strong>Compteur de Production Solaire / PV</strong> sur le départ AC d'un onduleur photovoltaïque existant dépourvu de port Modbus ou LAN.</div>
       <div class="setting-meta-row"><span class="badge-when">Pourquoi Essentiel</span> Alimente en direct le nœud Solaire PV du tableau de bord, les courants par phase et le rendement kWh sans interférer avec votre compteur principal P1.</div>
+    </div>
+
+    <div class="setting-card blue">
+      <div class="setting-name"><span>Niveau de Connexion, Intervalle de Polling &amp; Santé Comm.</span> <span class="setting-default-pill">Auto-Recommandé (1s–20s)</span></div>
+      <div class="setting-meta-row"><span class="badge-what">Fonction</span> Affiche le niveau de connexion de chaque appareil (<strong>Niveau 1 Push Temps Réel</strong> : P1 USB, OCPP Ethernet, EEBUS ; <strong>Niveau 2 Filaire Local</strong> : RS-485 &amp; Ethernet Modbus/REST pour <strong>Solis</strong> &amp; <strong>Raedian</strong> ; <strong>Niveau 3 Wi-Fi / Dongle</strong> ; <strong>Niveau 4 API Cloud</strong>) et pré-remplit automatiquement l'intervalle optimal.</div>
+      <div class="setting-meta-row"><span class="badge-when">Pourquoi Essentiel</span> Gardez le compteur réseau principal rapide (<code>1–2 s</code>) pour la protection disjoncteur et le lissage de pointe, tout en respectant le minimum sûr sur les dongles Wi-Fi (<code>5–10 s</code>) et API Cloud (<code>&ge; 15 s</code>) afin d'éviter les délais dépassés. Les cartes affichent en direct la latence moyenne (ms) et les conseils de stabilité.</div>
     </div>
   </div>
 

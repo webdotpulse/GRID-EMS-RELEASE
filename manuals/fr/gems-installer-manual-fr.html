@@ -415,7 +415,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Micrologiciel / Version</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.66.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.67.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Plateforme Produit</span>
@@ -662,6 +662,74 @@
     <div class="callout-title">Tests &amp; Simulation : Kit d'Appareils de Démonstration en 1 Clic</div>
     <div class="callout-body">
       Pour tester la boucle de régulation EMS, vérifier l'équilibrage dynamique de charge ou présenter le schéma animé des flux énergétiques avant le raccordement physique des équipements, cliquez sur <strong>« 🧪 Quick Add Demo Kit »</strong> dans l'onglet Appareils. Cette action déploie une suite coordonnée de 4 appareils virtuels (Compteur Intelligent, Onduleur Solaire, Batterie et Borne VE) simulant des courbes physiques réalistes. Les modèles individuels (<code>demo_meter</code>, <code>demo_solar</code>, <code>demo_battery</code>, <code>demo_charger</code>, <code>demo_relay</code>) sont également sélectionnables dans chaque catégorie.
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Choisir le Meilleur Protocole de Connexion &amp; Intervalles de Polling Recommandés</h2>
+  <p style="margin-bottom: 10px;">
+    <strong>Réduire le temps d'interrogation (polling) améliore la réactivité uniquement si la liaison physique et l'équipement peuvent suivre.</strong> GEMS évalue ses consignes énergétiques toutes les <strong>2 secondes</strong> : une lecture rapide à <strong>1–2 s</strong> du <strong>compteur réseau principal</strong> améliore directement la protection du disjoncteur, le contrôle zéro-injection et le lissage de pointe quart-horaire. En revanche, interroger un dongle Wi-Fi ou un bus RS-485 chargé plus vite qu'il ne peut répondre provoque des files d'attente et des délais dépassés (<em>timeouts</em>), déclenchant des pauses progressives qui rendent la liaison <em>plus lente</em> qu'un rythme stable de 5–10 s. Privilégiez toujours la liaison filaire ou push locale la mieux classée, puis conservez l'intervalle recommandé.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">Niveau</th>
+        <th style="width:28%;">Protocole / Liaison Physique</th>
+        <th style="width:18%;">Polling Recommandé</th>
+        <th style="width:12%;">Min. Sûr</th>
+        <th style="width:28%;">Conseils Terrain &amp; Exemples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Niveau 1 &bull; Idéal</strong><br><span style="font-size:8pt;color:#059669;">Push Temps Réel</span></td>
+        <td><strong>P1 Série (USB&ndash;RJ12)</strong><br>DSMR 5.0 / Fluvius e-MUCS</td>
+        <td><strong>1 s</strong> (automatique)</td>
+        <td>1 s</td>
+        <td>Référence absolue pour le compteur réseau principal. Télégrammes poussés à 1 Hz sans latence ni gigue Wi-Fi.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 1 &bull; Idéal</strong><br><span style="font-size:8pt;color:#059669;">Push Temps Réel</span></td>
+        <td><strong>OCPP 1.6-J / 2.0.1 WebSocket</strong><br>(Ethernet LAN Filaire)</td>
+        <td><strong>5 s</strong> statut<br>(ordres immédiats)</td>
+        <td>2 s</td>
+        <td>Connexion bidirectionnelle persistante (ex. bornes <strong>Raedian</strong> sur Ethernet). Les limites de courant s'appliquent instantanément sans attendre un cycle de lecture.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 1 &bull; Idéal</strong><br><span style="font-size:8pt;color:#059669;">Push Temps Réel</span></td>
+        <td><strong>EEBUS (SHIP / SPINE)</strong><br>TLS Local sur LAN</td>
+        <td><strong>2 s</strong> (compteur) / <strong>5 s</strong> (actifs)</td>
+        <td>1 s</td>
+        <td>Liaison événementielle locale pour pompes à chaleur, bornes VE et passerelles compteurs intelligents.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 2 &bull; Excellent</strong><br><span style="font-size:8pt;color:#0284c7;">Filaire Local</span></td>
+        <td><strong>Modbus RTU (RS-485)</strong> &amp; <strong>Modbus TCP / REST Local (Ethernet RJ45)</strong></td>
+        <td><strong>1–2 s</strong> (compteur)<br><strong>2–5 s</strong> (actifs)</td>
+        <td>1 s (compteur)<br>2 s (actifs)</td>
+        <td>Liaison locale déterministe et 100 % hors ligne. Idéale pour onduleurs/batteries hybrides <strong>Solis</strong>, bornes <strong>Raedian</strong> Modbus et compteurs rail DIN. Utilisez 3–5 s si plusieurs appareils partagent un même bus RS-485.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 3 &bull; Prudence</strong><br><span style="font-size:8pt;color:#d97706;">Wi-Fi / Dongle</span></td>
+        <td><strong>P1 Wi-Fi / REST Wi-Fi Local</strong> &amp; <strong>Dongles Modbus Wi-Fi</strong></td>
+        <td><strong>2–3 s</strong> (P1 Wi-Fi)<br><strong>5–10 s</strong> (dongles)</td>
+        <td>2–3 s (REST)<br>8–10 s (dongle mono-socket)</td>
+        <td>Solution pratique en rénovation, mais sensible aux coupures Wi-Fi et limites matérielles. Ne descendez jamais sous 8–10 s sur un dongle Wi-Fi mono-socket ; privilégiez RS-485 ou Ethernet dès que possible.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 4 &bull; Dernier Recours</strong><br><span style="font-size:8pt;color:#dc2626;">API Cloud</span></td>
+        <td><strong>API Cloud REST Fabricant</strong></td>
+        <td><strong>20–60 s</strong></td>
+        <td>15 s (imposé)</td>
+        <td>Latence internet élevée, quotas fabricant et arrêt en cas de coupure internet. Ne jamais utiliser une API Cloud comme compteur réseau principal pour la protection disjoncteur.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info" style="margin: 10px 0 18px 0;">
+    <div class="callout-title">Valeurs Intelligentes, Garde-Fous &amp; Diagnostic de Santé Communication</div>
+    <div class="callout-body">
+      Lors de la sélection d'un modèle sous <strong>Paramètres &rarr; Appareils</strong> (ou à distance sur <strong>GRID-EMS-SERVER</strong>), GEMS affiche automatiquement son <strong>Badge de Niveau de Connexion</strong>, pré-remplit l'intervalle optimal et signale immédiatement un compteur réseau réglé au-delà de <code>5 s</code> ou un appareil sous son minimum sûr. En fonctionnement, chaque carte appareil et les écrans <strong>Debug / Test de Mise en Service</strong> suivent en continu la latence moyenne (ms), le taux de succès et les délais dépassés afin de recommander un réglage ou un passage en filaire.
     </div>
   </div>
 

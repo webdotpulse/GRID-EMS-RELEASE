@@ -300,6 +300,55 @@
           </div>
         </div>
 
+        <!-- Protocol Ranking & Recommended Polling Intervals -->
+        <h2 id="protocol-polling">Rangschikking Verbindingsprotocollen &amp; Aanbevolen Uitleesintervallen</h2>
+        <p>
+          Sneller uitlezen verbetert de energiesturing <strong>enkel wanneer de fysieke verbinding en hardware dit aankunnen</strong>. GEMS stuurt elke <strong>2 seconden</strong> bij, waardoor een snelle <strong>1–2 s</strong> hoofdnetmeter de hoofdzekeringbeveiliging en kwartierpiekbewaking rechtstreeks verbetert—terwijl te snel pollen van een Wi-Fi-dongle juist time-outs en automatische pauzevertragingen veroorzaakt. GEMS vult automatisch veilige standaardwaarden in, toont <strong>Verbindingsniveau-badges</strong> en bewaakt live de responstijd (ms) en stabiliteit per toestel.
+        </p>
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Niveau</th>
+                <th>Protocol / Verbinding</th>
+                <th>Aanbevolen Interval</th>
+                <th>Veilig Min.</th>
+                <th>Beste Toepassing &amp; Referentiehardware</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Niveau 1 &bull; Beste</strong></td>
+                <td>P1 Serieel (USB&ndash;RJ12), OCPP WebSocket (Ethernet), EEBUS (LAN)</td>
+                <td><strong>1 s</strong> (P1) &bull; <strong>5 s</strong> status (OCPP push) &bull; <strong>2–5 s</strong> (EEBUS)</td>
+                <td>1–2 s</td>
+                <td>Hoofdnetmeter (P1 USB), <strong>Raedian</strong>-laadpalen (OCPP Ethernet), EEBUS warmtepompen/gateways.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 2 &bull; Uitstekend</strong></td>
+                <td>Modbus RTU (RS-485 bekabeld), Modbus TCP / Lokale REST (Ethernet RJ45)</td>
+                <td><strong>1–2 s</strong> (netmeter) &bull; <strong>2–5 s</strong> (toestellen)</td>
+                <td>1 s (meter) &bull; 2 s (toestel)</td>
+                <td>Stabiele, offline-bestendige verbinding voor <strong>Solis</strong>-hybride omvormers/batterijen, <strong>Raedian</strong> Modbus-laadpalen en DIN-rail meters.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 3 &bull; Opgelet</strong></td>
+                <td>Wi-Fi P1, Lokale Wi-Fi REST &amp; Wi-Fi Modbus-dongles</td>
+                <td><strong>2–3 s</strong> (Wi-Fi P1) &bull; <strong>5–10 s</strong> (dongles)</td>
+                <td>2–3 s (REST) &bull; 8–10 s (single-socket dongle)</td>
+                <td>Handig bij renovatie zonder bekabeling; respecteer dongle-minima om onderbrekingen te vermijden.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 4 &bull; Laatste Keuze</strong></td>
+                <td>Externe Cloud REST-API</td>
+                <td><strong>20–60 s</strong></td>
+                <td>15 s (afgedwongen)</td>
+                <td>Internetafhankelijk en met leverancierslimieten. Vermijd als hoofdnetmeter of voor zekeringbeveiliging.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <!-- 1. Solar & Hybrid Inverters -->
         <h2 id="inverters">1. Zonne- &amp; Hybride Omvormers (24 Templates)</h2>
         <p>

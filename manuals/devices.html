@@ -305,6 +305,55 @@
           </div>
         </div>
 
+        <!-- Protocol Ranking & Recommended Polling Intervals -->
+        <h2 id="protocol-polling">Connection Protocol Ranking &amp; Recommended Polling Intervals</h2>
+        <p>
+          Faster polling improves energy steering <strong>only when the physical link and device hardware can keep up</strong>. GEMS runs its control loop every <strong>2 seconds</strong>, so a fast <strong>1–2 s</strong> main grid meter reading directly improves overload protection and 15-minute peak shaving—whereas polling a Wi-Fi dongle too aggressively causes socket timeouts and automatic backoff delays. GEMS automatically applies safe defaults, displays <strong>Connection Tier Badges</strong>, and tracks live latency (ms) and timeout advisories per device.
+        </p>
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Protocol / Link</th>
+                <th>Recommended Poll</th>
+                <th>Safe Min</th>
+                <th>Best Use &amp; Reference Hardware</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1 &bull; Best</strong></td>
+                <td>P1 Serial (USB&ndash;RJ12), OCPP WebSocket (Ethernet), EEBUS (LAN)</td>
+                <td><strong>1 s</strong> (P1) &bull; <strong>5 s</strong> status (OCPP push) &bull; <strong>2–5 s</strong> (EEBUS)</td>
+                <td>1–2 s</td>
+                <td>Main grid meter (P1 USB), <strong>Raedian</strong> EV chargers (OCPP Ethernet), EEBUS heat pumps/gateways.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2 &bull; Excellent</strong></td>
+                <td>Modbus RTU (RS-485 wired), Modbus TCP / Local REST (Ethernet RJ45)</td>
+                <td><strong>1–2 s</strong> (grid meter) &bull; <strong>2–5 s</strong> (assets)</td>
+                <td>1 s (meter) &bull; 2 s (assets)</td>
+                <td>Deterministic offline-safe link for <strong>Solis</strong> hybrid inverters/batteries, <strong>Raedian</strong> Modbus wallboxes, and DIN-rail meters.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3 &bull; Caution</strong></td>
+                <td>Wi-Fi P1, Local Wi-Fi REST &amp; Wi-Fi Modbus Dongles</td>
+                <td><strong>2–3 s</strong> (Wi-Fi P1) &bull; <strong>5–10 s</strong> (dongles)</td>
+                <td>2–3 s (REST) &bull; 8–10 s (single-socket dongle)</td>
+                <td>Good retrofit option when cabling is impossible; respect dongle minimums to prevent circuit-breaker dropouts.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4 &bull; Last Resort</strong></td>
+                <td>Vendor Cloud REST API</td>
+                <td><strong>20–60 s</strong></td>
+                <td>15 s (enforced)</td>
+                <td>Internet-dependent and rate-limited. Avoid for primary grid metering or active overload protection.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <!-- 1. Solar & Hybrid Inverters -->
         <h2 id="inverters">1. Solar & Hybrid Inverters (24 Templates)</h2>
         <p>

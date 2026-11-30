@@ -300,6 +300,55 @@
           </div>
         </div>
 
+        <!-- Protocol Ranking & Recommended Polling Intervals -->
+        <h2 id="protocol-polling">Classement des Protocoles &amp; Intervalles de Polling Recommandés</h2>
+        <p>
+          Un polling plus rapide améliore le pilotage énergétique <strong>uniquement si la liaison physique et le matériel peuvent suivre</strong>. GEMS ajuste ses consignes toutes les <strong>2 secondes</strong> : un compteur réseau principal à <strong>1–2 s</strong> renforce directement la protection du disjoncteur et le lissage de pointe 15 min, tandis qu'un polling trop agressif sur un dongle Wi-Fi provoque des délais dépassés et des pauses automatiques. GEMS applique des valeurs sûres par défaut, affiche des <strong>Badges de Niveau de Connexion</strong> et suit en direct la latence (ms) et la stabilité de chaque appareil.
+        </p>
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Niveau</th>
+                <th>Protocole / Liaison</th>
+                <th>Polling Recommandé</th>
+                <th>Min. Sûr</th>
+                <th>Usage Optimal &amp; Matériel de Référence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Niveau 1 &bull; Idéal</strong></td>
+                <td>P1 Série (USB&ndash;RJ12), OCPP WebSocket (Ethernet), EEBUS (LAN)</td>
+                <td><strong>1 s</strong> (P1) &bull; <strong>5 s</strong> statut (push OCPP) &bull; <strong>2–5 s</strong> (EEBUS)</td>
+                <td>1–2 s</td>
+                <td>Compteur réseau principal (P1 USB), bornes <strong>Raedian</strong> (OCPP Ethernet), pompes à chaleur/passerelles EEBUS.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 2 &bull; Excellent</strong></td>
+                <td>Modbus RTU (RS-485 filaire), Modbus TCP / REST Local (Ethernet RJ45)</td>
+                <td><strong>1–2 s</strong> (compteur) &bull; <strong>2–5 s</strong> (actifs)</td>
+                <td>1 s (compteur) &bull; 2 s (actifs)</td>
+                <td>Liaison déterministe 100 % hors ligne pour onduleurs/batteries <strong>Solis</strong>, bornes <strong>Raedian</strong> Modbus et compteurs rail DIN.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 3 &bull; Prudence</strong></td>
+                <td>P1 Wi-Fi, REST Wi-Fi Local &amp; Dongles Modbus Wi-Fi</td>
+                <td><strong>2–3 s</strong> (P1 Wi-Fi) &bull; <strong>5–10 s</strong> (dongles)</td>
+                <td>2–3 s (REST) &bull; 8–10 s (dongle mono-socket)</td>
+                <td>Option pratique sans tirage de câble ; respectez les minimums des dongles pour éviter les coupures.</td>
+              </tr>
+              <tr>
+                <td><strong>Niveau 4 &bull; Dernier Recours</strong></td>
+                <td>API Cloud REST Fabricant</td>
+                <td><strong>20–60 s</strong></td>
+                <td>15 s (imposé)</td>
+                <td>Dépendante d'internet et limitée par quotas. À éviter comme compteur réseau principal ou protection disjoncteur.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <!-- 1. Solar & Hybrid Inverters -->
         <h2 id="inverters">1. Onduleurs Solaires &amp; Hybrides (24 Modèles)</h2>
         <p>

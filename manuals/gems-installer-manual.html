@@ -415,7 +415,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.66.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.67.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -662,6 +662,74 @@
     <div class="callout-title">Testing & Simulation: 1-Click Demo Devices</div>
     <div class="callout-body">
       To test the EMS control loop, verify dynamic load balancing, or demonstrate the hero energy flow diagram before physical hardware is connected, click <strong>"🧪 Quick Add Demo Kit"</strong> in the Devices tab. This provisions a coordinated 4-device test suite (Smart Meter, Solar Inverter, Battery Storage, and EV Wallbox) running realistic physics simulations with variable real-life values. Individual demo templates (<code>demo_meter</code>, <code>demo_solar</code>, <code>demo_battery</code>, <code>demo_charger</code>, <code>demo_relay</code>) can also be selected directly from each category picker.
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Choosing the Best Connection Protocol &amp; Recommended Polling Intervals</h2>
+  <p style="margin-bottom: 10px;">
+    <strong>Lower polling time improves responsiveness only when the physical link and device hardware can keep up.</strong> GEMS evaluates energy steering decisions every <strong>2 seconds</strong>, so fast <strong>1–2 s</strong> updates from the <strong>main grid meter</strong> directly improve main-breaker overload protection, zero-export control, and 15-minute capacity peak shaving. However, polling a single-socket Wi-Fi dongle or congested RS-485 bus faster than it can reply causes queued requests and timeouts, triggering automatic backoff pauses that make communication <em>slower</em> than a steady 5–10 s cadence. Always choose the highest-ranked wired or local-push connection first, then keep the recommended polling interval.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">Tier</th>
+        <th style="width:28%;">Protocol / Physical Link</th>
+        <th style="width:18%;">Recommended Poll</th>
+        <th style="width:12%;">Safe Min</th>
+        <th style="width:28%;">Field Guidance &amp; Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tier 1 &bull; Best</strong><br><span style="font-size:8pt;color:#059669;">Real-Time Push</span></td>
+        <td><strong>P1 Serial (USB&ndash;RJ12)</strong><br>DSMR 5.0 / Fluvius e-MUCS</td>
+        <td><strong>1 s</strong> (auto-locked)</td>
+        <td>1 s</td>
+        <td>Gold standard for the main grid meter. Meter pushes 1 Hz telegrams directly with zero Wi-Fi jitter.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 1 &bull; Best</strong><br><span style="font-size:8pt;color:#059669;">Real-Time Push</span></td>
+        <td><strong>OCPP 1.6-J / 2.0.1 WebSocket</strong><br>(Wired Ethernet LAN)</td>
+        <td><strong>5 s</strong> status<br>(instant commands)</td>
+        <td>2 s</td>
+        <td>Persistent bidirectional socket (e.g., <strong>Raedian</strong> wallboxes on Ethernet). Charging limits execute immediately with no poll wait.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 1 &bull; Best</strong><br><span style="font-size:8pt;color:#059669;">Real-Time Push</span></td>
+        <td><strong>EEBUS (SHIP / SPINE)</strong><br>Local TLS over LAN</td>
+        <td><strong>2 s</strong> (meter) / <strong>5 s</strong> (assets)</td>
+        <td>1 s</td>
+        <td>Event-driven local smart-grid push for heat pumps, EVSE, and Smart Meter Gateways.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 2 &bull; Excellent</strong><br><span style="font-size:8pt;color:#0284c7;">Wired Local</span></td>
+        <td><strong>Modbus RTU (RS-485)</strong> &amp; <strong>Modbus TCP / Local REST (Ethernet RJ45)</strong></td>
+        <td><strong>1–2 s</strong> (grid meter)<br><strong>2–5 s</strong> (assets)</td>
+        <td>1 s (meter)<br>2 s (assets)</td>
+        <td>Deterministic, offline-safe local link. Ideal for <strong>Solis</strong> hybrid inverters/batteries, <strong>Raedian</strong> Modbus chargers, and DIN-rail grid meters. Use 3–5 s when sharing one RS-485 bus across multiple devices.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 3 &bull; Caution</strong><br><span style="font-size:8pt;color:#d97706;">Wi-Fi / Dongle</span></td>
+        <td><strong>Wi-Fi P1 / Local Wi-Fi REST</strong> &amp; <strong>Wi-Fi Modbus Dongles</strong></td>
+        <td><strong>2–3 s</strong> (Wi-Fi P1)<br><strong>5–10 s</strong> (dongles)</td>
+        <td>2–3 s (REST)<br>8–10 s (single-socket dongle)</td>
+        <td>Convenient retrofit option, but vulnerable to Wi-Fi jitter and dongle socket limits. Never poll single-socket inverter Wi-Fi dongles faster than 8–10 s; prefer wired RS-485 or Ethernet whenever a cable can be pulled.</td>
+      </tr>
+      <tr>
+        <td><strong>Tier 4 &bull; Last Resort</strong><br><span style="font-size:8pt;color:#dc2626;">Cloud API</span></td>
+        <td><strong>Vendor Cloud REST API</strong></td>
+        <td><strong>20–60 s</strong></td>
+        <td>15 s (enforced)</td>
+        <td>Adds internet latency, risks vendor rate limits, and pauses during WAN outages. Never use a Cloud API as the primary grid meter for breaker protection.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info" style="margin: 10px 0 18px 0;">
+    <div class="callout-title">Built-In Smart Defaults, Guardrails &amp; Live Communication Health Advisor</div>
+    <div class="callout-body">
+      When selecting a template in <strong>Settings &rarr; Devices</strong> (or remotely in <strong>GRID-EMS-SERVER</strong>), GEMS automatically displays its <strong>Connection Tier Badge</strong>, pre-fills the optimal polling interval, and displays inline warnings if a grid meter is set slower than <code>5 s</code> or a device is set below its safe minimum. Once online, every device card and the <strong>Debug / Commissioning Test</strong> screens continuously track rolling response latency (ms), success rate, and timeouts—flagging degraded or unstable links with concrete interval or wiring advice.
     </div>
   </div>
 

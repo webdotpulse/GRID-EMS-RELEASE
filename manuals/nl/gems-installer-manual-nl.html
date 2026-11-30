@@ -415,7 +415,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.66.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.67.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Productplatform</span>
@@ -662,6 +662,74 @@
     <div class="callout-title">Testen &amp; Simulatie: 1-Klik Demotoestellen</div>
     <div class="callout-body">
       Om de EMS-regellus te testen, Dynamic Load Balancing te verifiëren of het geanimeerde energiestroomschema te demonstreren voordat de fysieke hardware onder spanning staat, klikt u in het tabblad Toestellen op <strong>"🧪 Quick Add Demo Kit"</strong>. Dit configureert met één klik een gecoördineerde set van 4 testtoestellen (Slimme Meter, Zonne-omvormer, Thuisbatterij en EV-laadpaal) met realistische fysische simulaties en dynamisch variërende meetwaarden. Individuele demotemplates (<code>demo_meter</code>, <code>demo_solar</code>, <code>demo_battery</code>, <code>demo_charger</code>, <code>demo_relay</code>) kunnen ook afzonderlijk per categorie worden geselecteerd.
+    </div>
+  </div>
+
+  <h2 class="subsection-title">De Beste Verbindingsmethode Kiezen &amp; Aanbevolen Uitleesintervallen (Polling)</h2>
+  <p style="margin-bottom: 10px;">
+    <strong>Een korter uitleesinterval verbetert de sturing enkel wanneer de fysieke verbinding en hardware dit aankunnen.</strong> GEMS evalueert energiesturing elke <strong>2 seconden</strong>, waardoor snelle <strong>1–2 s</strong> metingen van de <strong>hoofdnetmeter</strong> rechtstreeks zorgen voor een betere hoofdzekeringbeveiliging, nul-exportregeling en Vlaamse kwartierpiekbewaking. Een Wi-Fi-dongle of drukke RS-485-bus echter sneller bevragen dan het toestel kan antwoorden leidt tot time-outs en automatische pauzevertragingen, waardoor de communicatie juist <em>trager</em> wordt dan bij een stabiele 5–10 s cadans. Kies altijd eerst de hoogst gerangschikte bekabelde of lokale push-verbinding en behoud het aanbevolen uitleesinterval.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">Niveau</th>
+        <th style="width:28%;">Protocol / Fysieke Koppeling</th>
+        <th style="width:18%;">Aanbevolen Interval</th>
+        <th style="width:12%;">Veilig Min.</th>
+        <th style="width:28%;">Praktijkadvies &amp; Voorbeelden</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Niveau 1 &bull; Beste</strong><br><span style="font-size:8pt;color:#059669;">Realtime Push</span></td>
+        <td><strong>P1 Serieel (USB&ndash;RJ12)</strong><br>DSMR 5.0 / Fluvius e-MUCS</td>
+        <td><strong>1 s</strong> (automatisch)</td>
+        <td>1 s</td>
+        <td>Gouden standaard voor de hoofdnetmeter. De digitale meter stuurt elke seconde rechtstreeks een telegram zonder Wi-Fi-vertraging.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 1 &bull; Beste</strong><br><span style="font-size:8pt;color:#059669;">Realtime Push</span></td>
+        <td><strong>OCPP 1.6-J / 2.0.1 WebSocket</strong><br>(Bekabeld Ethernet LAN)</td>
+        <td><strong>5 s</strong> status<br>(directe commando's)</td>
+        <td>2 s</td>
+        <td>Permanente bidirectionele verbinding (bijv. <strong>Raedian</strong>-laadpalen op Ethernet). Laadlimieten worden onmiddellijk uitgevoerd zonder poll-wachttijd.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 1 &bull; Beste</strong><br><span style="font-size:8pt;color:#059669;">Realtime Push</span></td>
+        <td><strong>EEBUS (SHIP / SPINE)</strong><br>Lokale TLS over LAN</td>
+        <td><strong>2 s</strong> (meter) / <strong>5 s</strong> (toestellen)</td>
+        <td>1 s</td>
+        <td>Event-gedreven lokale koppeling voor warmtepompen, EV-laders en Smart Meter Gateways.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 2 &bull; Uitstekend</strong><br><span style="font-size:8pt;color:#0284c7;">Bekabeld Lokaal</span></td>
+        <td><strong>Modbus RTU (RS-485)</strong> &amp; <strong>Modbus TCP / Lokale REST (Ethernet RJ45)</strong></td>
+        <td><strong>1–2 s</strong> (netmeter)<br><strong>2–5 s</strong> (toestellen)</td>
+        <td>1 s (meter)<br>2 s (toestel)</td>
+        <td>Deterministische, offline-bestendige lokale verbinding. Ideaal voor <strong>Solis</strong>-hybride omvormers/batterijen, <strong>Raedian</strong> Modbus-laadpalen en DIN-rail meters. Gebruik 3–5 s bij meerdere toestellen op één RS-485-bus.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 3 &bull; Opgelet</strong><br><span style="font-size:8pt;color:#d97706;">Wi-Fi / Dongle</span></td>
+        <td><strong>Wi-Fi P1 / Lokale Wi-Fi REST</strong> &amp; <strong>Wi-Fi Modbus-dongles</strong></td>
+        <td><strong>2–3 s</strong> (Wi-Fi P1)<br><strong>5–10 s</strong> (dongles)</td>
+        <td>2–3 s (REST)<br>8–10 s (single-socket dongle)</td>
+        <td>Handige retrofit-optie, maar gevoelig voor Wi-Fi-storingen en socketlimieten. Bevraag single-socket omvormer-dongles nooit sneller dan 8–10 s; trek waar mogelijk RS-485 of Ethernet.</td>
+      </tr>
+      <tr>
+        <td><strong>Niveau 4 &bull; Laatste Keuze</strong><br><span style="font-size:8pt;color:#dc2626;">Cloud-API</span></td>
+        <td><strong>Externe Cloud REST-API</strong></td>
+        <td><strong>20–60 s</strong></td>
+        <td>15 s (afgedwongen)</td>
+        <td>Hogere internetvertraging, risico op leverancierslimieten en valt stil bij internetuitval. Gebruik nooit een Cloud-API als hoofdnetmeter voor zekeringbeveiliging.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info" style="margin: 10px 0 18px 0;">
+    <div class="callout-title">Ingebouwde Slimme Standaarden, Waarschuwingen &amp; Live Verbindingskwaliteit</div>
+    <div class="callout-body">
+      Zodra u een template kiest onder <strong>Instellingen &rarr; Toestellen</strong> (of op afstand via <strong>GRID-EMS-SERVER</strong>), toont GEMS automatisch het <strong>Verbindingsniveau-label</strong>, vult het aanbevolen uitleesinterval in en waarschuwt direct wanneer een hoofdnetmeter trager dan <code>5 s</code> of een toestel onder het veilige minimum staat. Zodra het toestel online is, volgen elke toestelkaart en het <strong>Debug- / Inbedrijfstellingstest</strong>-scherm doorlopend de gemiddelde responstijd (ms), het slagingspercentage en time-outs met concreet bekabelings- of intervaladvies.
     </div>
   </div>
 

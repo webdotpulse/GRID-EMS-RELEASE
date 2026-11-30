@@ -784,7 +784,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Release</span>
-          <span class="cover-meta-val">GEMS v9.66.0</span>
+          <span class="cover-meta-val">GEMS v9.67.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Who This Guide Is For</span>
@@ -1240,6 +1240,12 @@
       <div class="setting-name"><span>Meter Measurement Role (Non-Communicating Solar)</span> <span class="setting-default-pill">Eastron SDM72D-M</span></div>
       <div class="setting-meta-row"><span class="badge-what">What It Does</span> Lets any standalone Modbus or smart DIN submeter (such as an <strong>Eastron SDM72D-M</strong>) operate as a <strong>Solar / PV Production Meter</strong> on the AC output feeder of an older solar inverter that has no Modbus or LAN port.</div>
       <div class="setting-meta-row"><span class="badge-when">Why Important</span> Feeds live solar wattage (W), per-phase currents, and cumulative kWh yield directly into the Dashboard Solar PV node and Kirchhoff household load calculation without affecting your main P1/Grid meter.</div>
+    </div>
+
+    <div class="setting-card blue">
+      <div class="setting-name"><span>Connection Tier, Poll Interval &amp; Communication Health</span> <span class="setting-default-pill">Auto-Recommended (1s–20s)</span></div>
+      <div class="setting-meta-row"><span class="badge-what">What It Does</span> Shows each device's connection quality tier (<strong>Tier 1 Real-Time Push</strong>: P1 USB, OCPP Ethernet, EEBUS; <strong>Tier 2 Wired Local</strong>: RS-485 &amp; Ethernet Modbus/REST for <strong>Solis</strong> &amp; <strong>Raedian</strong>; <strong>Tier 3 Wi-Fi / Dongle</strong>; <strong>Tier 4 Cloud API</strong>) and auto-fills the optimal polling interval.</div>
+      <div class="setting-meta-row"><span class="badge-when">Why Important</span> Keep your main grid meter fast (<code>1–2 s</code>) for overload protection and peak shaving, while respecting the safe minimum on Wi-Fi dongles (<code>5–10 s</code>) and Cloud APIs (<code>&ge; 15 s</code>) so timeouts do not slow down communication. Device cards display live average response time (ms) and stability advisories automatically.</div>
     </div>
   </div>
 
