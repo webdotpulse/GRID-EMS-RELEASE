@@ -20,7 +20,7 @@ De strategie-engine evalueert continu de energiestromen van uw woning of bedrijf
 
 De centrale regellus wordt elke seconde uitgevoerd:
 1. **Leest Live Telemetrie**: Haalt het actieve vermogen op uit slimme meters (P1/Modbus), zonne-omvormers, batterijopslag (BESS) en EV-laadpalen.
-2. **Berekent het Voortschrijdend Kwartiergemiddelde**: Werkt het actuele 15-minuten gemiddelde van de netafname bij en registreert maandelijkse piekwaarden in SQLite.
+2. **Berekent het Voortschrijdend Kwartiergemiddelde**: Werkt het actuele 15-minuten gemiddelde van de netafname bij en registreert maandelijkse piekwaarden in lokale opslag.
 3. **Past Regionale & Locatieregels toe**: Evalueert de actieve strategiemodus (Eco, Vlaanderen, Nederland), drempelwaarden voor batterij-arbitrage en geplande tijdvensters.
 4. **Verstuurt Dynamische Stuurcommando's**: Stuurt niet-blokkerende Modbus-, OCPP- of REST-setpoints naar omvormers, EV-laadpalen en slimme relais.
 

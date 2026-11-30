@@ -28,7 +28,7 @@ Welcome to the **GEMS Advanced Operational Manual**. This document provides an e
 
 ## 1. Architecture & System Overview
 
-GEMS (Grid Energy Management System by New Energy Grid & The Charge Grid) is engineered for minimal memory consumption and high responsiveness on Raspberry Pi hardware (Debian/Linux ARM64).
+GEMS (Grid Energy Management System by New Energy Grid & The Charge Grid) is engineered for minimal memory consumption and high responsiveness on the GEMS Controller.
 
 ```mermaid
 graph TD
@@ -54,8 +54,6 @@ graph TD
 ```
 
 > [!NOTE]
-> **Raspberry Pi Optimization & NVMe Storage:** GEMS is officially verified on Raspberry Pi 5 with an M.2 NVMe PCIe Base and high-endurance 128GB+ M.2 NVMe SSD. Database writes are buffered in memory and written in 1-minute transaction batches. SQLite Write-Ahead Logging (`WAL`) and periodic non-blocking downsampling prevent SD card wear and ensure sub-millisecond query latency on NVMe storage.
-
 ---
 
 ## 2. Dashboard & Hero Energy Flow Monitor
@@ -274,11 +272,8 @@ sequenceDiagram
 
 ![Diagnostics Logger](../screenshots/logger.png)
 
-### 8.2 Cockpit Web Terminal Shortcut
-* Access web-based Linux terminal and system administration in **Certified Installer Mode** by clicking the **Terminal** link in the navigation header (directs to `https://<pi-ip>:9090`).
-
-### 8.3 Signed Over-The-Air & Offline System Updates
-* Navigate to **Settings &rarr; System Info** to check for official signed release tags or upload an offline `.deb` update package.
+### 8.2 Signed Over-The-Air & Offline System Updates
+* Navigate to **Settings &rarr; System Info** to check for official signed release tags or upload an offline signed firmware update file.
 * Click **Install Update** to verify the cryptographic Ed25519 signature and SHA-256 package digest before updating seamlessly without losing local database settings.
 
 ---

@@ -700,7 +700,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Software Version</span>
-          <span class="cover-meta-val" data-version-release>v9.65.2-release (Official Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.65.3-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Templates</span>
@@ -715,8 +715,8 @@
           <span class="cover-meta-val">1 Hz Sub-Second Closed-Loop</span>
         </div>
         <div class="cover-meta-item">
-          <span class="cover-meta-label">Target Architecture</span>
-          <span class="cover-meta-val">Raspberry Pi (Debian/Linux)</span>
+          <span class="cover-meta-label">Product Platform</span>
+          <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Execution Model</span>
@@ -771,7 +771,7 @@
 
   <!-- Section 1: Architecture & Unified Capability Profiles -->
   <h1 id="sec-overview" class="section-title">1. Executive Overview &amp; Standardized Hardware Capability Profiles</h1>
-  <p>GEMS (Grid Energy Management System) is an edge Energy Management System engineered specifically to execute on local Raspberry Pi hardware without reliance on external cloud servers. The entire system is <strong>local-first</strong>: all automated power balancing, solar surplus tracking, Flanders peak shaving, and main fuse protection run directly on the edge controller, polling connected hardware and recalculating setpoints every second through the web UI (<strong>Settings &rarr; Devices</strong>).</p>
+  <p>GEMS (Grid Energy Management System) is a dedicated commercial Energy Management System engineered to run locally on the GEMS Controller without reliance on external cloud servers. The entire system is <strong>local-first</strong>: all automated power balancing, solar surplus tracking, Flanders peak shaving, and main fuse protection run directly on the controller, polling connected hardware and recalculating setpoints every second through the web UI (<strong>Settings &rarr; Devices</strong>).</p>
 
   <h2 class="subsection-title">Commercial Support Tiers &amp; Standardized Capability Profiles</h2>
   <p>Every hardware integration in GEMS is classified into a commercial support tier (<strong>Verified</strong> for field-validated Tier-1 platforms displayed by default, <strong>Experimental</strong> accessible via the <strong>Installer Mode</strong> toggle, and <strong>Monitor Only</strong> for read-only telemetry) and exposes standardized operational capabilities:</p>
@@ -1406,7 +1406,7 @@
               <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Default Port: 502</span>
             </td>
             <td>Aggregated &amp; Per-Port Solar PV Active Power (W), Cumulative Solar Yield (kWh).</td>
-            <td>Active Power Output Limit (<code>0xC006</code> % on DTU-Pro Modbus; volatile RAM <code>limit_type=1</code> % on OpenDTU without EEPROM wear).</td>
+            <td>Active Power Output Limit (<code>0xC006</code> % on DTU-Pro Modbus; volatile RAM <code>limit_type=1</code> % on OpenDTU without flash memory wear).</td>
             <td>Zero-cloud microinverter monitoring and dynamic PV curtailment during negative spot market hours.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
@@ -2820,7 +2820,7 @@
             </td>
             <td>Real-time grid power (W), Total import/export energy (kWh), 3-Phase currents (L1, L2, L3 in Amps), 3-Phase voltages (L1, L2, L3 in Volts), Gas consumption (m³).</td>
             <td>Read-only REST telemetry.</td>
-            <td>Integrates DIY open-hardware P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.</td>
+            <td>Integrates ESPHome Wi-Fi P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
@@ -4784,7 +4784,7 @@
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Controlled Setpoints</div>
-          <p>Active Power Output Limit (<code>0xC006</code> % on DTU-Pro Modbus; volatile RAM <code>limit_type=1</code> % on OpenDTU without EEPROM wear).</p>
+          <p>Active Power Output Limit (<code>0xC006</code> % on DTU-Pro Modbus; volatile RAM <code>limit_type=1</code> % on OpenDTU without flash memory wear).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
@@ -7965,7 +7965,7 @@
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
-          <p>Integrates DIY open-hardware P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.</p>
+          <p>Integrates ESPHome Wi-Fi P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.</p>
         </div>
       </div>
     </div>
@@ -8406,7 +8406,7 @@
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> Generic</div>
         <div><strong>Communication Interface:</strong> Direct Serial TTY (/dev/ttyUSB0 or /dev/ttyAMA0, Baud: 115200 for DSMR 4/5, 9600 for DSMR 2/3)</div>
-        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> P1 Smart Meter Direct Serial Cable (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> P1 Smart Meter Direct Serial Cable (Official Active USB-to-RJ12 P1 Cable)</div>
       </div>
 
       <div class="capability-grid">
@@ -9628,7 +9628,7 @@
   <!-- Section 5: Communication Protocols & Wiring Guide -->
   <div class="page-break"></div>
   <h1 id="sec-protocols" class="section-title">5. Communication Protocols &amp; Field Wiring Reference</h1>
-  <p>Connecting physical energy devices to the GEMS Raspberry Pi requires standard industrial interfaces. Below is the reference wiring and protocol architecture:</p>
+  <p>Connecting physical energy devices to the GEMS Controller requires standard industrial interfaces. Below is the reference wiring and protocol overview:</p>
 
   <h2 class="subsection-title">1. Modbus TCP &amp; Modbus RTU (RS485)</h2>
   <div class="strategy-card-grid">
@@ -9653,7 +9653,7 @@
   <p>When configured, the EV charger sends real-time MeterValues (W, Wh, Amps, Volts) and receives dynamic <code>SetChargingProfile</code> setpoints calculated every second by the GEMS control loop. Optional OCPP proxy forwarding supports external CPO billing platforms and employer reimbursement services.</p>
 
   <h2 class="subsection-title">3. P1 Port DSMR Smart Meters (Fluvius, Dutch Smart Meter)</h2>
-  <p>Direct connection from the digital meter RJ12 P1 port into the GEMS Raspberry Pi via USB-to-RJ12 cable:</p>
+  <p>Direct connection from the digital meter RJ12 P1 port into the GEMS Controller via the active USB-to-RJ12 P1 cable:</p>
   <div class="table-container">
     <table class="matrix-table" style="font-size: 8.2pt;">
       <thead>
@@ -9661,7 +9661,7 @@
           <th>Pin</th>
           <th>Signal Name</th>
           <th>Description</th>
-          <th>Connection on Raspberry Pi USB Adapter</th>
+          <th>Connection on Active P1 USB Cable</th>
         </tr>
       </thead>
       <tbody>
@@ -9670,19 +9670,19 @@
           <td><strong>Pin 1</strong></td>
           <td>+5V Power</td>
           <td>Meter Power Supply (+5V DC, max 250mA on DSMR 5.0)</td>
-          <td>Connected to USB VCC (Optional, powers external dongle)</td>
+          <td>Optional meter supply line</td>
         </tr>
         <tr>
           <td><strong>Pin 2</strong></td>
           <td>Data Request</td>
           <td>Active-High Request Line</td>
-          <td>Tied to +5V (pull-up) to continuously enable telemetry output</td>
+          <td>Driven HIGH (+5V) by the active P1 cable to enable continuous telemetry output</td>
         </tr>
         <tr>
           <td><strong>Pin 3</strong></td>
           <td>Data GND</td>
           <td>Ground Reference</td>
-          <td>Connected to USB GND (Ground)</td>
+          <td>Signal ground reference</td>
         </tr>
         <tr>
           <td><strong>Pin 4</strong></td>
@@ -9694,13 +9694,13 @@
           <td><strong>Pin 5</strong></td>
           <td>Data Line (TxD)</td>
           <td>Inverted Serial Telemetry (115200 baud, 8N1)</td>
-          <td>Connected to USB RxD (via hardware transistor or FTDI inverted RX)</td>
+          <td>Connected via active P1 USB cable with built-in signal inversion</td>
         </tr>
         <tr>
           <td><strong>Pin 6</strong></td>
           <td>Power GND</td>
           <td>Ground Reference for +5V</td>
-          <td>Connected to USB GND</td>
+          <td>Power ground reference</td>
         </tr>
       </tbody>
     </table>

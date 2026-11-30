@@ -28,7 +28,7 @@
 
 ## Executive Overview & System Architecture
 
-GEMS is a lightweight, low-latency, fully UI-driven Energy Management System optimized to run on a Raspberry Pi (Debian/Linux). The entire system operates **locally first**, executing a high-speed closed-loop regulation cycle every second. Zero YAML or configuration files are required: all hardware discovery, configuration, and control are managed entirely through the web interface.
+GEMS is a lightweight, low-latency, fully UI-driven Energy Management System optimized to run locally on the GEMS Controller. The entire system operates **locally first**, executing a high-speed closed-loop regulation cycle every second. Zero YAML or configuration files are required: all hardware discovery, configuration, and control are managed entirely through the web interface.
 
 ### Commercial Support Tiers & Capability Badges
 Every native hardware driver in GEMS is classified into an explicit commercial support tier and capability profile:
@@ -146,7 +146,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **Victron Inverter/GX** | `victron_inverter` | Victron | `MODBUS` | Default Port: 502, Unit ID: 100 | Solar PV Active Generation Power (W), Battery Charge / Discharge Power (W), Grid Import / Export Power (W) (+2 more) | ESS Grid Setpoint Regulation & Solar Feed-In Curtailment | Closed-loop Venus OS / MultiPlus-II ESS battery arbitrage, peak shaving, and zero-export control. |
 | **APsystems EZ1-M / EZ1-D Local Microinverter** | `apsystems_ez1` | APsystems | `REST` | Default Port: 8050, Local HTTP API | Channel 1 & Channel 2 PV Active Power (W), Lifetime Cumulative Generation Energy (kWh). | Direct Local Max AC Output Power Setpoint (`/setMaxPower?p=30..800` W). | 100% cloud-free local microinverter telemetry and stepless active power curtailment during negative EPEX spot prices or zero-export operation. |
 | **FENECON Home / OpenEMS Edge (FEMS)** | `fenecon_fems` | FENECON | `REST` | Default Port: 8084, Local OpenEMS REST | Solar PV Production Power (W), Cumulative PV Energy (kWh), Battery Charge/Discharge Power (W), Battery SOC (%), Grid Active Power (W). | Exact ESS Charge / Discharge Active Power Setpoint (`ess0/SetActivePowerEquals` W) and PV Active Power Curtailment (`pvInverter0/SetActivePowerLimit` W). | Full closed-loop local integration for FENECON Home & OpenEMS systems: coordinates EPEX Day-Ahead battery arbitrage, Flemish capacity ceiling peak shaving, and negative-price curtailment. |
-| **Hoymiles DTU-Pro / OpenDTU Microinverter** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Default Port: 502 (DTU-Pro) or 80 (OpenDTU) | Aggregated & Per-Port Solar PV Active Power (W), Cumulative Solar Yield (kWh). | Active Power Output Limit (`0xC006` % on DTU-Pro Modbus; volatile RAM `limit_type=1` % on OpenDTU without EEPROM wear). | Zero-cloud microinverter monitoring and dynamic PV curtailment during negative spot market hours. |
+| **Hoymiles DTU-Pro / OpenDTU Microinverter** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Default Port: 502 (DTU-Pro) or 80 (OpenDTU) | Aggregated & Per-Port Solar PV Active Power (W), Cumulative Solar Yield (kWh). | Active Power Output Limit (`0xC006` % on DTU-Pro Modbus; volatile RAM `limit_type=1` % on OpenDTU without flash memory wear). | Zero-cloud microinverter monitoring and dynamic PV curtailment during negative spot market hours. |
 | **KOSTAL Plenticore Plus / G2 / G3 Hybrid** | `kostal_plenticore` | KOSTAL | `MODBUS` | Default Port: 1502, Unit ID: 71 | Total DC PV Power (W), Cumulative Yield (kWh), Battery Charge/Discharge Power (W), Battery SOC (%), Grid Sensor Power (W), 3-Phase Voltages & Currents. | External Battery Management Signed Power Setpoint (Holding `1034` Float32 W) and SunSpec Model 123 Active Power Curtailment (`WMaxLimPct`). | Full closed-loop control for KOSTAL Plenticore hybrid installations: executes battery peak shaving, Day-Ahead spot arbitrage, and negative-price solar curtailment. |
 
 ### Summary Table: Dedicated Battery Energy Storage Systems (BESS) (18 Devices)
@@ -250,7 +250,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **Carlo Gavazzi EM112 / EM340 / EM540** | `carlogavazzi_em340` | Carlo Gavazzi | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Fast sub-second boundary meter (especially... |
 | **Carlo Gavazzi EM24 (RS485/Ethernet)** | `carlogavazzi_em24` | Carlo Gavazzi | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Industry-standard utility meter used in pr... |
 | **Chint DTSU666 / DTSU666-H 3-Phase Meter** | `chint_dtsu666` | Chint | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-Time Net Grid Power (W), Total Import & Export Energy (kWh), Phase Currents (L1, L2, L3 in Amps), Voltages (V) | Autonomous / Read-Only | Standard 3-phase bidirectional grid meter for solar systems and submetering. |
-| **ESPHome DSMR / DLMS Smart Meter** | `esphome_meter` | ESPHome | `HTTP` | Default Port: 80, Endpoint: /sen... | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Integrates DIY open-hardware P1 readers in... |
+| **ESPHome DSMR / DLMS Smart Meter** | `esphome_meter` | ESPHome | `HTTP` | Default Port: 80, Endpoint: /sen... | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Integrates ESPHome Wi-Fi P1 readers in... |
 | **Eastron SDM120 / SDM220 / SDM230 (1-Phase Meter)** | `eastron_sdm120_230` | Eastron | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Monitors single-phase grid connections, de... |
 | **Eastron SDM630 3-Phase Meter** | `eastron_sdm630` | Eastron | `MODBUS` | Default Port: 502, Slave ID: 1, ... | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | Widely deployed 3-phase meter; provides fo... |
 | **Eastron SDM72D / SMART X96 3-Phase Meter** | `eastron_sdm72_x96` | Eastron | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-Time Net Grid Import / Export Power (W), Total Import & Export Energy Registers (kWh), Individual Phase Currents (L1, L2, L3 in Amps) (+2 more) | Autonomous / Read-Only | High-density DIN-rail energy monitoring; f... |
@@ -931,7 +931,7 @@ Full closed-loop local integration for FENECON Home & OpenEMS systems: coordinat
 Aggregated & Per-Port Solar PV Active Power (W), Cumulative Solar Yield (kWh).
 
 #### Controllable Setpoints & Data Written by GEMS
-Active Power Output Limit (`0xC006` % on DTU-Pro Modbus; volatile RAM `limit_type=1` % on OpenDTU without EEPROM wear).
+Active Power Output Limit (`0xC006` % on DTU-Pro Modbus; volatile RAM `limit_type=1` % on OpenDTU without flash memory wear).
 
 #### What GEMS Actually Does With This Device
 Zero-cloud microinverter monitoring and dynamic PV curtailment during negative spot market hours.
@@ -2566,7 +2566,7 @@ Real-time grid power (W), Total import/export energy (kWh), 3-Phase currents (L1
 Read-only REST telemetry.
 
 #### What GEMS Actually Does With This Device
-Integrates DIY open-hardware P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.
+Integrates ESPHome Wi-Fi P1 readers into GEMS; delivers full digital telegram data over Wi-Fi with zero cloud dependencies.
 
 ---
 
@@ -2790,7 +2790,7 @@ Primary grid interface for remote P1 meters over LAN: decodes official Fluvius (
 
 - **Template Identifier**: `p1_serial`
 - **Manufacturer / Vendor**: Generic
-- **Supported Hardware Models**: P1 Smart Meter Direct Serial Cable (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)
+- **Supported Hardware Models**: P1 Smart Meter Direct Serial Cable (Official Active USB-to-RJ12 P1 Cable)
 - **Communication Interface**: Direct Serial TTY (/dev/ttyUSB0 or /dev/ttyAMA0, Baud: 115200 for DSMR 4/5, 9600 for DSMR 2/3)
 
 #### Telemetry Data Read by GEMS
@@ -3425,7 +3425,7 @@ Proportional 7-step and stepless solar thermal diversion for Askoma ASKOHEAT+ im
 ### 1. Modbus TCP & RTU Gateway Guidelines (Preferred for Chargers & Inverters)
 - **Sub-Second Latency**: Modbus TCP allows GEMS to poll registers and dispatch current setpoints within 200–500 milliseconds. This high speed is required to shave sudden domestic peaks (e.g. electric oven or induction cooktop activation).
 - **Shared Multi-Drop RS485 & Single-Socket Gateways**: Multiple Modbus RTU slaves on the same USB-RS485 adapter (or behind a single-socket Ethernet-to-RS485 bridge) automatically share a serialized, thread-safe bus lock with configurable baud rate and parity (`8N1` / `8E1` / `8O1`).
-- **Persistent `/dev/serial/by-id/*` USB Binding**: When connecting multiple USB-RS485 and USB-P1 adapters to the Raspberry Pi, GEMS discovers and displays persistent hardware symlinks (`/dev/serial/by-id/usb-FTDI_...`) as one-click pills so serial interfaces never swap port numbers across power cycles.
+- **Persistent `/dev/serial/by-id/*` USB Binding**: When connecting multiple USB-RS485 and USB-P1 adapters to the GEMS Controller, GEMS discovers and displays persistent hardware symlinks (`/dev/serial/by-id/usb-FTDI_...`) as one-click pills so serial interfaces never swap port numbers across power cycles.
 - **Coexistence with CPO Billing**: For EV chargers connected to third-party billing backends over OCPP, GEMS controls the charge current locally via Modbus TCP. The billing connection remains intact and uninterrupted.
 - **Port Configuration**: Standard Modbus TCP uses port `502`. SolarEdge uses port `1502`. SofarSolar/GoodWe/Solis Wi-Fi sticks often use port `8899`.
 
@@ -3433,13 +3433,13 @@ Proportional 7-step and stepless solar thermal diversion for Askoma ASKOHEAT+ im
 - **Embedded CSMS Server**: GEMS includes a native OCPP 1.6-J WebSocket server listening on dedicated port `8887` and on port `8080` (`/api/ocpp/<ChargePointID>`).
 - **Zero-Cloud Residential & Fleet Operation**: Wallboxes without Modbus TCP (e.g. Huawei FusionCharge, EVBox, VW ID. Charger, Schneider EVlink) point their WebSocket URL to either:
   ```text
-  ws://<GEMS-Raspberry-Pi-IP>:8887/<ChargePointID>
-  ws://<GEMS-Raspberry-Pi-IP>:8080/api/ocpp/<ChargePointID>
+  ws://<GEMS-Controller-IP>:8887/<ChargePointID>
+  ws://<GEMS-Controller-IP>:8080/api/ocpp/<ChargePointID>
   ```
 - **Control Mechanism**: GEMS issues `SetChargingProfile` commands with 0.1-Amp / 1-Amp resolution (including `0.0 A` pause) to regulate charging speeds.
 
 ### 3. Smart Meter Interfaces (P1 DSMR & RS485)
-- **P1 Serial Cable**: Direct USB RJ12 cable plugged into Raspberry Pi USB port (`/dev/ttyUSB0`). Standard baud rate is `115200` for DSMR 4.x/5.x and Fluvius Belgium; `9600` for legacy DSMR 2.x/3.x. The P1 customer port must be activated via *Mijn Fluvius* (Belgium).
+- **P1 Serial Cable**: Direct USB RJ12 cable plugged into a GEMS Controller USB port (`/dev/ttyUSB0`). Standard baud rate is `115200` for DSMR 4.x/5.x and Fluvius Belgium; `9600` for legacy DSMR 2.x/3.x. The P1 customer port must be activated via *Mijn Fluvius* (Belgium).
 - **P1 Network Bridge**: Remote P1 readers (e.g., HomeWizard Wi-Fi P1, TCP bridges on ports `23`, `8088`, or `8234`) transmit DSMR telegrams over the local network with zero cabling required.
 
 ### 4. Local REST & JSON RPC APIs

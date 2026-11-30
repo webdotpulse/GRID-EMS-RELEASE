@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEMS Installateurs- &amp; Inbedrijfstellingshandleiding</title>
-  <meta name="description" content="Uitgebreide Technische Veldhandleiding &amp; Inbedrijfstellingsreferentie voor GEMS (Grid Energy Management System) op Raspberry Pi.">
+  <meta name="description" content="Officiële Veldinstallatie- &amp; Inbedrijfstellingshandleiding voor de GEMS (Grid Energy Management System) Controller.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
   <style>
@@ -410,24 +410,24 @@
         <div class="cover-badge" style="margin-bottom: 0;">⚡ VELDINSTALLATIE- &amp; INBEDRIJFSTELLINGSHANDLEIDING</div>
       </div>
       <h1 class="cover-title">GEMS Installateurshandleiding</h1>
-      <div class="cover-subtitle">Volledige Technische Veldgids: Hardware-assemblage, Lokale Subnet- &amp; Seriële Detectie, 170 Toesteltemplates, Meerfasige Netlimieten, Dynamische Contractwizards en Optimalisatiestrategie</div>
+      <div class="cover-subtitle">Volledige Veldgids voor Inbedrijfstelling: Plug-and-Play Controlleropstart, Lokale Netwerk- &amp; Seriële Detectie, 184 Ondersteunde Toesteltemplates, Meerfasige Netlimieten, Dynamische Contractwizards en Optimalisatiestrategie</div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.65.2-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.65.3-release</span>
         </div>
         <div class="cover-meta-item">
-          <span class="cover-meta-label">Hardware-architectuur</span>
-          <span class="cover-meta-val">Raspberry Pi 5 (ARM64) + M.2 NVMe HAT</span>
+          <span class="cover-meta-label">Productplatform</span>
+          <span class="cover-meta-val">GEMS Edge Controller / GEMS Pro Fleet Controller</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Doelgroep</span>
-          <span class="cover-meta-val">Gecertificeerde Elektriciens, PV- &amp; Batterij-installateurs</span>
+          <span class="cover-meta-val">Gecertificeerde Elektriciens, PV-, Batterij- &amp; Laadpaalinstallateurs</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Documentatierevisie</span>
-          <span class="cover-meta-val">November 2026 • Editie met 170 Templates</span>
+          <span class="cover-meta-val">November 2026 • Editie met 184 Templates</span>
         </div>
       </div>
 
@@ -438,7 +438,7 @@
 
     <div class="cover-footer">
       <span>GEMS Energiebeheersysteem (GRID-EMS)</span>
-      <span>Vertrouwelijke Technische Veldreferentie • Documentatie v9.65.2</span>
+      <span>Officiële Veldreferentie • New Energy Grid</span>
     </div>
   </div>
 
@@ -446,317 +446,167 @@
   <div class="toc-box">
     <div class="toc-title">Inhoudsopgave</div>
     <ul class="toc-list">
-      <li><strong>1.</strong> <a href="#sec-overview">Hardware-architectuur &amp; Stuklijst (BOM)</a></li>
-      <li><strong>2.</strong> <a href="#sec-nvme">NVMe-bootloaderconfiguratie &amp; EEPROM Flashen</a></li>
-      <li><strong>3.</strong> <a href="#sec-deployment">OS-implementatie &amp; Systeemservicebeheer</a></li>
-      <li><strong>4.</strong> <a href="#sec-remote">Toegang op afstand (Cockpit, Kiosk, VNC, Nginx)</a></li>
-      <li><strong>5.</strong> <a href="#sec-scanner">Subnet- &amp; Seriële Hardwaredetectie (De Scanner)</a></li>
-      <li><strong>6.</strong> <a href="#sec-devices">Toestellen Koppelen &amp; De 170 Templates</a></li>
-      <li><strong>7.</strong> <a href="#sec-grid">Netaansluiting, Faselimieten &amp; Netstelsels</a></li>
-      <li><strong>8.</strong> <a href="#sec-contracts">Energiecontracten &amp; De 5 Tariefwizards</a></li>
-      <li><strong>9.</strong> <a href="#sec-strategy">Optimalisatiestrategie &amp; Vlaamse Piekbewaking</a></li>
-      <li><strong>10.</strong> <a href="#sec-gsc">Vlaamse Groenestroomcertificaten (GSC) Bescherming</a></li>
-      <li><strong>11.</strong> <a href="#sec-iec104">Fluvius Telecontrole (IEC 60870-5-104)</a></li>
-      <li><strong>12.</strong> <a href="#sec-battery-rules">Batterij-arbitrage &amp; Prioriteitsregels</a></li>
-      <li><strong>13.</strong> <a href="#sec-ev">EV-laden: Modbus TCP vs. Native OCPP</a></li>
-      <li><strong>14.</strong> <a href="#sec-relays">Slimme Relais &amp; Warmtepomp SG-Ready Sturing</a></li>
-      <li><strong>15.</strong> <a href="#sec-alerts">Meldingen, Webhooks &amp; Geautomatiseerde PDF-rapporten</a></li>
-      <li><strong>16.</strong> <a href="#sec-maint">Diagnose, Opleveringstest, Updates &amp; Aftekening</a></li>
+      <li><strong>1.</strong> <a href="#sec-overview">Controlleroverzicht &amp; Plaatsing op Locatie</a></li>
+      <li><strong>2.</strong> <a href="#sec-access">Lokale Webinterface &amp; Cloudportaal</a></li>
+      <li><strong>3.</strong> <a href="#sec-scanner">Subnet- &amp; Seriële Hardwaredetectie (De Scanner)</a></li>
+      <li><strong>4.</strong> <a href="#sec-devices">Toestellen Koppelen &amp; De 184 Templates</a></li>
+      <li><strong>5.</strong> <a href="#sec-grid">Netaansluiting, Faselimieten &amp; Netstelsels</a></li>
+      <li><strong>6.</strong> <a href="#sec-contracts">Energiecontracten &amp; De 5 Tariefwizards</a></li>
+      <li><strong>7.</strong> <a href="#sec-strategy">Optimalisatiestrategie &amp; Vlaamse Piekbewaking</a></li>
+      <li><strong>8.</strong> <a href="#sec-gsc">Vlaamse Groenestroomcertificaten (GSC) Bescherming</a></li>
+      <li><strong>9.</strong> <a href="#sec-iec104">Fluvius Telecontrole (IEC 60870-5-104)</a></li>
+      <li><strong>10.</strong> <a href="#sec-battery-rules">Batterij-arbitrage &amp; Prioriteitsregels</a></li>
+      <li><strong>11.</strong> <a href="#sec-ev">EV-laden: Modbus TCP vs. Native OCPP</a></li>
+      <li><strong>12.</strong> <a href="#sec-relays">Slimme Relais &amp; Warmtepomp SG-Ready Sturing</a></li>
+      <li><strong>13.</strong> <a href="#sec-alerts">Meldingen, Webhooks &amp; Geautomatiseerde PDF-rapporten</a></li>
+      <li><strong>14.</strong> <a href="#sec-maint">Inbedrijfstellingswizard, Updates &amp; Aftekening</a></li>
     </ul>
   </div>
 
-  <!-- ==================== 1. HARDWARE ARCHITECTURE & BOM ==================== -->
-  <h1 class="section-title" id="sec-overview">1. Hardware-architectuur &amp; Stuklijst (BOM)</h1>
+  <!-- ==================== 1. CONTROLLEROVERZICHT & PLAATSING OP LOCATIE ==================== -->
+  <h1 class="section-title" id="sec-overview">1. Controlleroverzicht &amp; Plaatsing op Locatie</h1>
   <p>
-    GEMS is een autonome, lichtgewicht edge-controller ontwikkeld in Go (Golang) en Vue 3. Het systeem draait volledig op het lokale netwerk van de eindklant zonder enige verplichte cloud- of abonnementsafhankelijkheid. Om het klassieke faalpunt van slijtage aan MicroSD-kaarten in verdeelborden definitief uit te sluiten, draait GEMS uitsluitend vanaf een industriële <strong>M.2 NVMe SSD</strong> met SQLite geconfigureerd in Write-Ahead Logging (WAL)-modus.
+    De <strong>GEMS Controller</strong> is een voorgeconfigureerd, lokaal energiebeheertoestel van <strong>New Energy Grid</strong>. De controller wordt volledig gebruiksklaar geleverd voor directe inbedrijfstelling via elke moderne webbrowser—er is geen software-installatie, voorbereiding of commandoregel vereist. Alle realtime energiestromen, hoofdzekeringsbewaking, batterij-optimalisatie en EV-laadsturing draaien 100% lokaal op locatie zonder cloudafhankelijkheid.
   </p>
 
-  <h2 class="subsection-title">Referentie-hardware Stuklijst (Bill of Materials)</h2>
+  <h2 class="subsection-title">Inhoud van het Pakket &amp; Vereiste Aansluitingen</h2>
   <table class="data-table">
     <thead>
       <tr>
-        <th style="width: 22%;">Onderdeel</th>
-        <th style="width: 38%;">Specificatie &amp; Onderdeelreferentie</th>
-        <th style="width: 40%;">Praktijkadvies &amp; Afwegingen bij Installatie</th>
+        <th style="width: 24%;">Onderdeel</th>
+        <th style="width: 38%;">Beschrijving</th>
+        <th style="width: 38%;">Installatierichtlijnen op Locatie</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Host Single Board Computer</strong></td>
-        <td>Raspberry Pi 5 (4GB of 8GB RAM, Broadcom BCM2712 Quad-core Cortex-A76)</td>
-        <td>
-          <strong>Waarom Pi 5:</strong> Beschikt over een rechtstreekse 16-pins PCIe 2.0-interface. Het geheugengebruik blijft &lt; 150 MB RAM bij 100 gelijktijdige Modbus-polls. 4GB is optimaal; 8GB biedt extra marge voor langdurige lokale meetreeksen.
-        </td>
+        <td><strong>GEMS Controller</strong></td>
+        <td>Voorgeconfigureerde GEMS Edge Controller (Residentieel/KMO) of GEMS Pro Fleet Controller (Commerciële EV-laadpleinen)</td>
+        <td>Plaats of monteer stevig op een droge, geventileerde plek nabij de verdeelkast met voldoende luchtcirculatie rondom de behuizing.</td>
       </tr>
       <tr>
-        <td><strong>Interne Solid State Drive</strong></td>
-        <td>128GB tot 512GB M.2 2280 of 2230/2242 PCIe NVMe SSD (TLC / 3D NAND)</td>
-        <td>
-          <strong>Waarom NVMe:</strong> Levert 450+ MB/s sequentiële schrijfsnelheid en 50.000+ IOPS. Elimineert flash-slijtage bij hoogfrequente timeseries-databaseregistratie. <em>Gebruik nooit MicroSD-kaarten voor productie-installaties.</em>
-        </td>
+        <td><strong>Voedingsadapter</strong></td>
+        <td>Meegeleverde officiële GEMS-voedingsadapter</td>
+        <td><strong>Belangrijk:</strong> Gebruik uitsluitend de meegeleverde voedingsadapter op een vast stopcontact. Gebruik geen standaard telefoonladers.</td>
       </tr>
       <tr>
-        <td><strong>M.2 PCIe HAT-adapter</strong></td>
-        <td>Officiële Raspberry Pi M.2 HAT+ of Pimoroni NVMe Base</td>
-        <td>
-          Wordt rechtstreeks bovenop de 40-pins GPIO-header of onder de Pi gemonteerd. Controleer dat de 16-pins FPC-lintkabel recht is geplaatst met de vergulde contacten gericht naar de printplaatcontacten.
-        </td>
+        <td><strong>Bekabeld Ethernet (LAN)</strong></td>
+        <td>Standaard Cat5e/Cat6 RJ45 Ethernet-patchkabel</td>
+        <td>Verbind rechtstreeks met de router of netwerkswitch op locatie zodat GEMS hetzelfde lokale netwerk deelt met omvormers, laadpalen en slimme relais.</td>
       </tr>
       <tr>
-        <td><strong>Voedingseenheid (PSU)</strong></td>
-        <td>Officiële Raspberry Pi 27W USB-C PD (5,1V / 5,0A Power Delivery)</td>
-        <td>
-          <strong>Cruciaal:</strong> Standaard 15W-telefoonladers veroorzaken onderspanningsuitval (brownouts) zodra de NVMe-schijf piekstroom trekt tijdens schrijfacties.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Behuizing &amp; DIN-railmontage</strong></td>
-        <td>Aluminium Armor-behuizing met Active Cooler-ventilator + DIN-rail montageclip</td>
-        <td>
-          Houdt de kerntemperatuur onder 48°C in gesloten elektrische verdeelkasten (conform AREI / NEN 1010). De Active Cooler-ventilatorsnelheid wordt dynamisch via PWM door de Linux-kernel aangestuurd.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Seriële Veldbusadapter</strong></td>
-        <td>FTDI FT232R / FT232RL USB-naar-RS485 met 2,5 kV galvanische scheiding of P1-kabel</td>
-        <td>
-          Vereist voor Modbus RTU (Eastron, Carlo Gavazzi, Solis, RAEDIAN) of rechtstreekse RJ12 P1-poortuitlezing. Galvanische scheiding voorkomt aardlussen tussen de omvormer en de Raspberry Pi.
-        </td>
+        <td><strong>Veldbus-interfaces</strong> <em>(Optioneel)</em></td>
+        <td>Actieve P1 Slimme Meterkabel (USB-naar-RJ12) en/of geïsoleerde USB-naar-RS485 adapter</td>
+        <td>Sluit aan op de USB-poorten van de controller voor directe 1-seconde uitlezing van de digitale meter of Modbus RTU-communicatie met omvormers, submeters en laadpalen.</td>
       </tr>
     </tbody>
   </table>
 
-  <!-- ==================== 2. NVME BOOTLOADER SETUP ==================== -->
-  <div class="page-break"></div>
-  <h1 class="section-title" id="sec-nvme">2. NVMe-bootloaderconfiguratie &amp; EEPROM Flashen</h1>
-  <p>
-    Standaard worden Raspberry Pi 5-eenheden af fabriek geleverd met een opstartvolgorde die enkel vanaf MicroSD start (boot order <code>0xf41</code>). Om rechtstreeks vanaf een M.2 NVMe SSD op te starten zonder geplaatste MicroSD-kaart, moet de Raspberry Pi EEPROM eenmalig worden bijgewerkt.
-  </p>
-
-  <div class="decision-box">
-    <div class="decision-title">📋 Keuzegids: Hoe bereidt u de hardware voor?</div>
-    <div class="decision-grid">
-      <div class="decision-item">
-        <div class="decision-item-title">Optie 1: In het Atelier / Magazijn (Snelst)</div>
-        <div class="decision-item-desc">Gebruik een USB M.2 NVMe-adapterbehuizing aan uw laptop. Flash de voorgeconfigureerde GEMS OS-image rechtstreeks naar de SSD met BalenaEtcher of Raspberry Pi Imager. Duurt circa 2 minuten.</div>
-      </div>
-      <div class="decision-item">
-        <div class="decision-item-title">Optie 2: Op Locatie bij de Klant</div>
-        <div class="decision-item-desc">Bewaar een vaste service-MicroSD-kaart met de Raspberry Pi EEPROM-bootutility in uw gereedschapskoffer. Start de Pi eenmalig op met deze kaart om PCIe NVMe-opstarten permanent te activeren.</div>
-      </div>
-    </div>
-  </div>
-
   <div class="callout callout-tip">
-    <div class="callout-title">🌟 EEPROM-instelprocedure in 3 Minuten</div>
-    <ol style="margin: 6px 0 0 16px; padding: 0;">
-      <li>Plaats een tijdelijke MicroSD-kaart in uw laptop.</li>
-      <li>Open <strong>Raspberry Pi Imager</strong> &rarr; Kies toestel (<em>Choose Device</em>): <strong>Raspberry Pi 5</strong>.</li>
-      <li>Kies besturingssysteem (<em>Choose OS</em>): <strong>Misc utility images &rarr; Bootloader &rarr; NVMe/PCIe Boot</strong>.</li>
-      <li>Selecteer de MicroSD-kaart, klik op <strong>Write</strong> en plaats het kaartje in de Raspberry Pi 5.</li>
-      <li>Schakel de spanning in met de officiële 27W-voeding. Binnen 5 seconden knippert de groene ACT-LED snel en kleurt het aangesloten HDMI-scherm <strong>effen groen</strong>.</li>
-      <li>Koppel de voeding los en verwijder de MicroSD-kaart. De Pi 5 staat nu permanent ingesteld op <code>BOOT_ORDER=0xf461</code> en start voortaan automatisch op vanaf de NVMe SSD!</li>
+    <div class="callout-title">⚡ Aansluitvolgorde in 4 Stappen</div>
+    <ol style="margin: 6px 0 0 18px; padding: 0;">
+      <li><strong>Plaats de Controller:</strong> Positioneer of monteer de GEMS Controller in een droge, geventileerde ruimte nabij de meterkast.</li>
+      <li><strong>Sluit Meter- &amp; RS-485-kabels aan (Spanning Uit):</strong> Steek de P1-kabel in de digitale meter en in een USB-poort van GEMS. Sluit bij RS-485 Modbus RTU eerst <code>A+</code>, <code>B-</code> en <code>GND</code> correct aan.</li>
+      <li><strong>Verbind Bekabeld Ethernet:</strong> Sluit een Cat5e/Cat6 Ethernetkabel aan tussen de RJ45-poort van de controller en de router of switch.</li>
+      <li><strong>Sluit Voeding als Laatste aan:</strong> Steek de meegeleverde voedingsadapter in het stopcontact. De controller start automatisch binnen enkele seconden op en opent direct de lokale webinterface.</li>
     </ol>
   </div>
 
-  <h2 class="subsection-title">PCIe Gen 3.0 Snelheden Inschakelen (Optionele Atelieroptimalisatie)</h2>
-  <p>
-    Standaard werkt de PCIe-bus van de Pi 5 op Gen 2.0-snelheid (500 MB/s). Om PCIe Gen 3.0 te activeren (tot 850 MB/s), bewerkt u <code>/boot/firmware/config.txt</code> en voegt u het volgende toe:
-  </p>
-  <div class="terminal-box">
-    # Schakel PCIe Gen 3.0 snelheden in<br>
-    dtparam=pciex1<br>
-    dtparam=pciex1_gen=3
-  </div>
-
-  <!-- ==================== 3. OS DEPLOYMENT & SERVICES ==================== -->
+  <!-- ==================== 2. LOKALE WEBINTERFACE & CLOUDPORTAAL ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-deployment">3. OS-implementatie &amp; Systeemservicebeheer</h1>
+  <h1 class="section-title" id="sec-access">2. Lokale Webinterface &amp; Cloudportaal</h1>
   <p>
-    Installateurs kunnen GEMS uitrollen via twee goedgekeurde installatiemethoden:
-  </p>
-
-  <h2 class="subsection-title">Vergelijking van Implementatiemethoden</h2>
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Kenmerk</th>
-        <th>Methode A: Voorgebouwde GEMS OS-image (.img.xz)</th>
-        <th>Methode B: Debian-pakket (.deb) op Standaard OS</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Aanbevolen voor</strong></td>
-        <td>Nieuwe sleutel-op-de-deur hardware-installaties</td>
-        <td>Bestaande Debian- / Raspberry Pi OS-installaties</td>
-      </tr>
-      <tr>
-        <td><strong>Kiosk-touchscreen</strong></td>
-        <td>Voorgeconfigureerde Wayfire Wayland-browser op volledig scherm</td>
-        <td>Handmatige browserconfiguratie vereist</td>
-      </tr>
-      <tr>
-        <td><strong>Reverse Proxy</strong></td>
-        <td>Voorgeïnstalleerde Nginx (Poort 80/443 &rarr; 8080) met WebSockets</td>
-        <td>Standaard directe backend op poort 8080</td>
-      </tr>
-      <tr>
-        <td><strong>Webbeheer op afstand</strong></td>
-        <td>Voorgeïnstalleerde Cockpit op poort 9090</td>
-        <td>Optioneel te installeren via <code>apt install cockpit</code></td>
-      </tr>
-      <tr>
-        <td><strong>Installatieduur</strong></td>
-        <td>~3 minuten (directe SSD-flash)</td>
-        <td>~5 minuten (pakketdownload en dpkg-installatie)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2 class="subsection-title">Methode B: Installatiecommando's voor het Debian-pakket</h2>
-  <div class="terminal-box">
-    # 1. Download het nieuwste officiële ARM64-releasepakket<br>
-    TAG=$(curl -fsSL https://api.github.com/repos/webdotpulse/GRID-EMS-RELEASE/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)<br>
-    curl -fLO "https://github.com/webdotpulse/GRID-EMS-RELEASE/releases/download/${TAG}/gems_${TAG#v}_arm64.deb"<br>
-    <br>
-    # 2. Installeer pakket en afhankelijkheden (bijv. sudo dpkg -i gems_9.65.2_arm64.deb)<br>
-    sudo dpkg -i "gems_${TAG#v}_arm64.deb"<br>
-    sudo apt-get install -f -y<br>
-    <br>
-    # 3. Controleer de actieve systemd-achtergrondservices<br>
-    sudo systemctl status gems.service gems-updater.path
-  </div>
-
-  <div class="callout callout-info">
-    <div class="callout-title">📂 Systeembestandslocaties</div>
-    <ul style="margin: 4px 0 0 16px; padding: 0;">
-      <li><strong>Executable &amp; Webbundel:</strong> <code>/opt/gems/gems-server</code> &amp; <code>/opt/gems/dist/</code></li>
-      <li><strong>Configuratieopslag:</strong> 100% UI-gestuurd in SQLite (geen handmatige tekstbestanden nodig)</li>
-      <li><strong>SQLite WAL-database:</strong> <code>/opt/gems/gems.db</code> (met bijbehorend <code>gems.db-wal</code>)</li>
-      <li><strong>Systeemgebruiker:</strong> Draait onder niet-geprivilegieerde gebruiker <code>gems</code> met toegang tot de <code>dialout</code>-groep voor seriële poorten.</li>
-    </ul>
-  </div>
-
-  <!-- ==================== 4. REMOTE ACCESS & COCKPIT ==================== -->
-  <h1 class="section-title" id="sec-remote">4. Toegang op afstand, Cockpit &amp; Kiosk-scherm</h1>
-  <p>
-    Zodra de controller in het verdeelbord is gemonteerd, zijn een fysiek toetsenbord of beeldscherm volledig overbodig. De technicus heeft via het netwerk toegang tot alle diagnostische en operationele hulpmiddelen:
+    GEMS wordt volledig via de browser bediend. Zodra de controller van spanning en bekabeld Ethernet is voorzien, opent u een webbrowser op een laptop, tablet of smartphone op hetzelfde lokale netwerk om de begeleide opstartwizard en alle instellingen visueel te doorlopen.
   </p>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="../assets/screenshots/dashboard.png" alt="GEMS Dashboard Desktop">
-      <div class="manual-screenshot-caption">Figuur 4.1: Primaire Webinterface (Poort 80 / 8080).</div>
+      <div class="manual-screenshot-caption">Figuur 2.1: Primaire Lokale Webinterface (Live Energieoverzicht).</div>
     </div>
     <div class="manual-screenshot">
-      <img src="../assets/screenshots/settings_system_info.png" alt="Systeeminformatie Console">
-      <div class="manual-screenshot-caption">Figuur 4.2: Systeemidentiteit, Netwerkconfiguratie &amp; Buildversie.</div>
+      <img src="../assets/screenshots/settings_system_info.png" alt="Systeeminformatie">
+      <div class="manual-screenshot-caption">Figuur 2.2: Systeemidentiteit, Netwerkconfiguratie &amp; Firmwareversie.</div>
     </div>
   </div>
 
   <table class="data-table">
     <thead>
       <tr>
-        <th>Toegangsinterface</th>
-        <th>URL / Eindpunt</th>
-        <th>Standaard Aanmeldgegevens</th>
-        <th>Primair Gebruiksdoel</th>
+        <th style="width: 24%;">Toegangsmethode</th>
+        <th style="width: 28%;">Adres</th>
+        <th style="width: 22%;">Toegangsbeveiliging</th>
+        <th style="width: 26%;">Hoofddoel</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>GEMS Web-UI</strong></td>
-        <td><code>https://ems.local</code> (LAN) of <code>http://ems.local</code> (Kiosk)</td>
-        <td>Geen login voor Dashboard &amp; EV-modus; <strong>Installateurs-PIN</strong> voor Instellingen</td>
-        <td>Dagelijks energiedashboard, toestelconfiguratie, energiecontracten en strategieregels.</td>
+        <td><strong>Lokale Webinterface</strong></td>
+        <td><code>https://ems.local</code> of <code>http://ems.local</code> (of lokaal IP)</td>
+        <td>Direct zicht op Dashboard &amp; EV-modus; <strong>Installateurs-PIN</strong> voor Instellingen</td>
+        <td>Inbedrijfstelling op locatie, toesteldetectie, netlimieten, tarieven, strategieregels en live diagnose.</td>
       </tr>
       <tr>
-        <td><strong>GRID-EMS-SERVER (Cloud)</strong></td>
+        <td><strong>GEMS Cloudportaal</strong> <em>(Optioneel)</em></td>
         <td><code>https://ems.newenergygrid.com</code></td>
-        <td>Koppelingstoken (Instellingen &rarr; Cloudserver)</td>
-        <td>Optioneel centraal vlootbeheer over meerdere locaties, diagnose op afstand en mobiele weergave.</td>
-      </tr>
-      <tr>
-        <td><strong>Cockpit Webconsole</strong></td>
-        <td><code>https://&lt;IP-ADRES&gt;:9090</code></td>
-        <td>Geprovisioneerd Linux-beheerdersaccount</td>
-        <td>Browserterminal, NVMe SMART-gezondheidsstatus, OS-diagnose en herstart (wijzig het initiële wachtwoord bij oplevering).</td>
-      </tr>
-      <tr>
-        <td><strong>Raspberry Pi Connect</strong></td>
-        <td><code>https://connect.raspberrypi.com</code></td>
-        <td>Raspberry Pi ID van de installateur</td>
-        <td>Beveiligde supportverbinding op afstand zonder port-forwarding (onbeheerd schermdelen standaard uitgeschakeld).</td>
+        <td>Accountlogin + QR / Koppelingstoken</td>
+        <td>Monitoring op afstand voor de bewoner, multi-site installateursbeheer, remote diagnose en PDF-keuringsrapporten.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">4.1 Optionele Cloudsynchronisatie (GRID-EMS-SERVER)</h2>
+  <h2 class="subsection-title">2.1 Optionele Cloudsynchronisatie (GRID-EMS-SERVER)</h2>
   <p>
-    Installateurs kunnen klantcontrollers koppelen aan het centrale cloudplatform <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>).
+    Installateurs kunnen klantcontrollers optioneel koppelen aan het centrale cloudplatform <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) of een eigen white-label partnerportaal.
   </p>
   <div class="callout callout-info">
-    <div class="callout-title">💡 Lokale Edge-autonomie &amp; 100% Optionele Cloudkoppeling</div>
+    <div class="callout-title">💡 Lokale Autonomie &amp; 100% Optionele Cloudkoppeling</div>
     <p>
-      GEMS is ontworpen volgens een <strong>local-first architectuurgarantie</strong>. Cloudconnectiviteit is <strong>100% optioneel</strong>: de eenheid werkt volledig autonoom en voert sub-seconde Dynamic Load Balancing (DLB), omvormer-terugregeling, batterij-arbitrage en relaissturing lokaal uit zonder enige cloudafhankelijkheid. Wanneer gekoppeld, biedt het versleuteld vloottoezicht en stuurcommando's op afstand zonder open routerpoorten.
+      GEMS werkt met een <strong>local-first garantie</strong>. Cloudconnectiviteit is <strong>100% optioneel</strong>: de controller draait volledig zelfstandig op locatie en voert sub-seconde Dynamic Load Balancing (DLB), omvormer-terugregeling, batterij-optimalisatie en relaissturing lokaal uit—ook wanneer internet wegvalt. Wanneer gekoppeld, voegt het versleuteld vlootbeheer en ondersteuning op afstand toe zonder open routerpoorten.
     </p>
   </div>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Snelle Koppeling:</strong> Ga naar <strong>Instellingen &rarr; Cloudserver</strong>, voer het 16-cijferige koppelingstoken in en klik op <em>Nu koppelen &amp; verbinden</em>. De registratie is binnen 15 seconden voltooid.</li>
-    <li><strong>Uitsluitend Uitgaande TLS 1.3:</strong> Edge-controllers bouwen zelf uitgaande HTTPS-verbindingen op. Inkomende port-forwarding op de klantrouter, vaste publieke IP-adressen of DDNS zijn nooit vereist.</li>
-    <li><strong>Vlootsturing op Afstand:</strong> Beheerders kunnen op afstand strategiemodi aanpassen, batterijstatussen bijsturen, EV-laadstromen begrenzen en diagnostische controles starten.</li>
+    <li><strong>Snelle QR- of Tokenkoppeling:</strong> Scan de QR-sticker op de controller met uw smartphone of ga naar <strong>Instellingen &rarr; Cloudserver</strong>, voer het 16-cijferige koppelingstoken in en klik op <em>Nu koppelen &amp; verbinden</em>. De registratie is binnen 15 seconden voltooid.</li>
+    <li><strong>Uitsluitend Uitgaande HTTPS (TLS 1.3):</strong> De controller initieert enkel beveiligde uitgaande verbindingen. Inkomende port-forwarding op de klantrouter, vaste publieke IP-adressen of DDNS zijn nooit vereist.</li>
+    <li><strong>Installateursbeheer op Afstand:</strong> Geautoriseerde installateurs kunnen 3-fasige metingen opvolgen, toestelgezondheid controleren, strategie-instellingen bijsturen en keuringstests op afstand uitvoeren vanuit één portaal.</li>
   </ul>
 
-  <h2 class="subsection-title">4.2 Lokale CA-certificering &amp; Waarschuwingsvrij HTTPS (localhost, ems.local &amp; Eigen Domeinen)</h2>
+  <h2 class="subsection-title">2.2 Lokaal HTTPS &amp; Vertrouwd Browsercertificaat</h2>
   <p>
-    Moderne browsers blokkeren standaard zelfondertekende certificaten met beveiligingswaarschuwingen (zoals <code>NET::ERR_CERT_AUTHORITY_INVALID</code>). Voor een naadloze, veilige gebruikers- en installateurservaring met groen slotje bevat GEMS een ingebouwde <strong>Lokale Certificate Authority (CA)-engine</strong>.
+    Voor versleutelde lokale toegang via <code>https://ems.local</code> of een eigen lokaal domein (zoals <code>myems.lan</code>) zonder browserwaarschuwingen bevat GEMS een ingebouwde <strong>Lokale Certificate Authority (CA)</strong> die volledig vanuit de webinterface wordt beheerd.
   </p>
-
-  <div class="callout callout-info">
-    <div class="callout-title">🔒 Automatische SAN-dekking &amp; Dynamisch Herladen Zonder Onderbreking</div>
-    <p>
-      GEMS vult automatisch alle Subject Alternative Names (SAN's) in voor loopback-adressen (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>), standaard mDNS-hostnamen (<code>ems.local</code>, <code>gems.local</code>, <code>*.ems.local</code>, <code>*.gems.local</code>), actieve lokale netwerk-IP's én elk geconfigureerd lokaal domein (bijv. <code>myems.lan</code>). Bij toevoeging van eigen domeinen genereert GEMS het certificaat direct opnieuw en herlaadt dit live zonder onderbreking van de energiesturing.
-    </p>
-  </div>
-
   <table class="data-table" style="margin-top: 12px;">
     <thead>
       <tr>
-        <th style="width: 25%;">Taak</th>
-        <th style="width: 40%;">Methode / Eindpunt</th>
-        <th style="width: 35%;">Uitvoering &amp; Toelichting</th>
+        <th style="width: 28%;">Taak</th>
+        <th style="width: 36%;">Locatie in GEMS UI</th>
+        <th style="width: 36%;">Toelichting</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Root-CA Downloaden</strong></td>
-        <td><code>http://&lt;ip&gt;:8080/api/ca.crt</code> (of <code>/ca.crt</code>)</td>
-        <td>Download het publieke Root-CA-certificaat rechtstreeks naar smartphone, tablet of laptop.</td>
+        <td><strong>Lokaal Root-certificaat Downloaden</strong></td>
+        <td><strong>Instellingen &rarr; Systeeminformatie &rarr; Lokale CA &amp; SSL-certificaat</strong></td>
+        <td>Download het publieke certificaat rechtstreeks naar laptop, tablet of smartphone voor een groen slotje op <code>https://ems.local</code>.</td>
       </tr>
       <tr>
-        <td><strong>Geautomatiseerde Linux / NSS-setup</strong></td>
-        <td><code>./scripts/setup-local-ca.sh [eigen domeinen...]</code></td>
-        <td>Automatiseert certificaataanmaak en registreert de CA in Chrome NSS (<code>~/.pki/nssdb</code>) en Firefox.</td>
-      </tr>
-      <tr>
-        <td><strong>Eigen Domeinen via Web-UI</strong></td>
+        <td><strong>Eigen Lokale Domeinen Toevoegen</strong></td>
         <td><strong>Instellingen &rarr; Systeeminformatie &rarr; Lokale CA &amp; SSL-certificaat</strong> <em>(Installateursmodus)</em></td>
-        <td>Ontgrendel de Gecertificeerde Installateursmodus, voer kommagescheiden domeinen in en klik op <em>Opslaan &amp; Certificaat Vernieuwen</em>.</td>
+        <td>Ontgrendel de Gecertificeerde Installateursmodus, voer optionele lokale domeinnamen in en klik op <em>Opslaan &amp; Certificaat Vernieuwen</em>. Wijzigingen worden direct zonder onderbreking actief.</td>
       </tr>
     </tbody>
   </table>
 
   <!-- ==================== 5. SUBNET & SERIAL HARDWARE DISCOVERY ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-scanner">5. Subnet- &amp; Seriële Poort Hardwaredetectie (De Scanner)</h1>
+  <h1 class="section-title" id="sec-scanner">3. Subnet- &amp; Seriële Poort Hardwaredetectie (De Scanner)</h1>
   <p>
     In plaats van handmatig router-IP-adressen, USB-seriële paden, RS-485 baudrates of Modbus Slave ID's te moeten opzoeken, gebruikt u de ingebouwde <strong>Scanner</strong> in de hoofdnavigatiebalk (beschikbaar zodra de <strong>Gecertificeerde Installateursmodus</strong> is ontgrendeld).
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/scanner.png" alt="Seriële Bus en Subnet Hardwarescanner">
-    <div class="manual-screenshot-caption">Figuur 5.1: Hardwarescanner die automatisch RS-485 Modbus RTU-toestellen (Solis Hybride Omvormer, RAEDIAN Wallbox), DSMR P1-slimme meters en lokale /24 LAN-toestellen identificeert.</div>
+    <div class="manual-screenshot-caption">Figuur 3.1: Hardwarescanner die automatisch RS-485 Modbus RTU-toestellen (Solis Hybride Omvormer, RAEDIAN Wallbox), DSMR P1-slimme meters en lokale /24 LAN-toestellen identificeert.</div>
   </div>
 
   <h2 class="subsection-title">Seriële Poort &amp; RS-485 Busscanner</h2>
@@ -782,19 +632,19 @@
 
   <!-- ==================== 6. ADDING & CONFIGURING DEVICES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-devices">6. Toestellen Koppelen &amp; De 170 Hardwaretemplates</h1>
+  <h1 class="section-title" id="sec-devices">4. Toestellen Koppelen &amp; De 184 Hardwaretemplates</h1>
   <p>
-    GEMS beschikt over een ingebouwde bibliotheek van <strong>170 native hardwaretemplates</strong> voor alle gangbare Europese zonne-omvormers, thuisbatterijen, slimme meters, EV-laadpalen, lineaire zonneboilers/diverters, SG-Ready warmtepompen en slimme relais. Alle configuratie gebeurt 100% via de grafische webinterface zonder handmatige tekstbestanden.
+    GEMS beschikt over een ingebouwde bibliotheek van <strong>184 native hardwaretemplates</strong> voor alle gangbare Europese zonne-omvormers, thuisbatterijen, slimme meters, EV-laadpalen, lineaire zonneboilers/diverters, SG-Ready warmtepompen en slimme relais. Alle configuratie gebeurt 100% via de grafische webinterface zonder handmatige tekstbestanden.
   </p>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_devices.png" alt="Geconfigureerde Toestellenlijst">
-      <div class="manual-screenshot-caption">Figuur 6.1: Overzicht van gekoppelde energietoestellen met live verbindings- en uitleesstatus.</div>
+      <div class="manual-screenshot-caption">Figuur 4.1: Overzicht van gekoppelde energietoestellen met live verbindings- en uitleesstatus.</div>
     </div>
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_devices_add_modal.png" alt="Categorie-keuzevenster">
-      <div class="manual-screenshot-caption">Figuur 6.2: Keuzewizard voor toestelcategorieën.</div>
+      <div class="manual-screenshot-caption">Figuur 4.2: Keuzewizard voor toestelcategorieën.</div>
     </div>
   </div>
 
@@ -819,7 +669,7 @@
   <h2 class="subsection-title">Categorie A: Zonne- &amp; Hybride Omvormers (Modbus TCP / RTU)</h2>
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="Configuratieformulier Zonne-omvormer">
-    <div class="manual-screenshot-caption">Figuur 6.3: Configuratievenster voor omvormers met Modbus TCP/RTU, Slave ID, nominaal vermogen en batterijopties.</div>
+    <div class="manual-screenshot-caption">Figuur 4.3: Configuratievenster voor omvormers met Modbus TCP/RTU, Slave ID, nominaal vermogen en batterijopties.</div>
   </div>
   <table class="data-table">
     <thead>
@@ -907,7 +757,7 @@
   <h2 class="subsection-title">Categorie B: Slimme Netmeters (P1 Serieel, Wi-Fi Bridges &amp; Modbus)</h2>
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_devices_meter_form.png" alt="Configuratievenster Slimme Meter">
-    <div class="manual-screenshot-caption">Figuur 6.4: Configuratievenster voor slimme meters met ondersteuning voor P1-seriële kabels, Wi-Fi-dongles en Modbus DIN-railmeters.</div>
+    <div class="manual-screenshot-caption">Figuur 4.4: Configuratievenster voor slimme meters met ondersteuning voor P1-seriële kabels, Wi-Fi-dongles en Modbus DIN-railmeters.</div>
   </div>
 
   <table class="data-table">
@@ -930,7 +780,7 @@
         <td><strong>P1 Wi-Fi-dongle (REST/TCP)</strong></td>
         <td>HomeWizard P1 Meter, ESP8266/ESP32 P1 Bridge</td>
         <td>
-          Voer het lokale IP-adres van de dongle in (bijv. <code>192.168.1.121</code>). Poort <code>80</code> (REST API) of poort <code>8234</code> (raw TCP seriële stream). Geen fysieke bekabeling naar de Raspberry Pi vereist!
+          Voer het lokale IP-adres van de dongle in (bijv. <code>192.168.1.121</code>). Poort <code>80</code> (REST API) of poort <code>8234</code> (raw TCP seriële stream). Geen fysieke bekabeling naar de GEMS Controller vereist!
         </td>
       </tr>
       <tr>
@@ -954,7 +804,7 @@
   <h2 class="subsection-title">Categorie C: EV-laadpalen (Modbus TCP vs. Native OCPP)</h2>
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_devices_charger_form.png" alt="Configuratievenster EV-laadpaal">
-    <div class="manual-screenshot-caption">Figuur 6.5: Configuratievenster voor EV-laadpalen met voorkeursoptie Modbus TCP/RTU en native OCPP 1.6-J.</div>
+    <div class="manual-screenshot-caption">Figuur 4.5: Configuratievenster voor EV-laadpalen met voorkeursoptie Modbus TCP/RTU en native OCPP 1.6-J.</div>
   </div>
 
   <div class="decision-box">
@@ -999,7 +849,7 @@
       <tr>
         <td><code>Vloot-DLB Actief &amp; Zero-Touch Auto Onboard</code></td>
         <td>Schakelaars (Onderaan tabblad Toestellen)</td>
-        <td>Activeert Dynamic Load Balancing over meerdere laadpalen (tot <strong>256 OCPP 1.6-J laadstations</strong> of 64 Modbus TCP laadstations op Raspberry Pi 5) en registreert binnenkomende OCPP 1.6-J laadpalen automatisch bij hun eerste <code>BootNotification</code>.</td>
+        <td>Activeert Dynamic Load Balancing over meerdere laadpalen (tot <strong>256 OCPP 1.6-J laadstations</strong> of 64 Modbus TCP laadstations op een GEMS Pro Fleet Controller) en registreert binnenkomende OCPP 1.6-J laadpalen automatisch bij hun eerste <code>BootNotification</code>.</td>
       </tr>
       <tr>
         <td><code>Cluster Max. Stroom (A) &amp; Verdelingsmodus</code></td>
@@ -1016,14 +866,14 @@
 
   <!-- ==================== 7. GRID CONNECTION & LIMITS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-grid">7. Netaansluiting, Meerfasige Configuratie &amp; Netstelsels</h1>
+  <h1 class="section-title" id="sec-grid">5. Netaansluiting, Meerfasige Configuratie &amp; Netstelsels</h1>
   <p>
     Ga naar <strong>Instellingen &rarr; Strategie &rarr; Elektrische Netaansluiting &amp; Limieten</strong>. Een correcte instelling van de fysieke hoofdzekering (conform AREI in België of NEN 1010 in Nederland) voorkomt het uitvallen van de hoofdautomaat en vormt de basis voor Dynamic Load Balancing.
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_strategy.png" alt="Instellingen Netaansluiting">
-    <div class="manual-screenshot-caption">Figuur 7.1: Fysieke limieten van de elektrische installatie en drempelwaarden voor dynamische stroombewaking.</div>
+    <div class="manual-screenshot-caption">Figuur 5.1: Fysieke limieten van de elektrische installatie en drempelwaarden voor dynamische stroombewaking.</div>
   </div>
 
   <table class="data-table">
@@ -1091,7 +941,7 @@
 
   <!-- ==================== 8. ENERGY CONTRACTS & THE 5 WIZARDS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-contracts">8. Energiecontracten &amp; De 5 Tariefwizards</h1>
+  <h1 class="section-title" id="sec-contracts">6. Energiecontracten &amp; De 5 Tariefwizards</h1>
   <p>
     Onder <strong>Instellingen &rarr; Energiecontract</strong> modelleert GEMS het stroomcontract van de klant om netto afnamekosten, injectievergoedingen en optimale laadvensters voor de thuisbatterij te berekenen. GEMS haalt dagelijks om 13:00 CET de uurlijkse EPEX Spot Day-Ahead marktprijzen op.
   </p>
@@ -1099,11 +949,11 @@
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_contract.png" alt="Tabblad Energiecontract">
-      <div class="manual-screenshot-caption">Figuur 8.1: Selectie van de Contractwizard en regionale netbeheerdersparameters.</div>
+      <div class="manual-screenshot-caption">Figuur 6.1: Selectie van de Contractwizard en regionale netbeheerdersparameters.</div>
     </div>
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_contract_tariffs.png" alt="Tariefvisualisatie">
-      <div class="manual-screenshot-caption">Figuur 8.2: 24-uurs curve met volledige all-in tariefopbouw en injectievergoeding.</div>
+      <div class="manual-screenshot-caption">Figuur 6.2: 24-uurs curve met volledige all-in tariefopbouw en injectievergoeding.</div>
     </div>
   </div>
 
@@ -1182,14 +1032,14 @@
 
   <!-- ==================== 9. OPTIMIZATION STRATEGY & PEAK SHAVING ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-strategy">9. Optimalisatiestrategie &amp; Vlaamse Piekbewaking (Capaciteitstarief)</h1>
+  <h1 class="section-title" id="sec-strategy">7. Optimalisatiestrategie &amp; Vlaamse Piekbewaking (Capaciteitstarief)</h1>
   <p>
     Ga naar <strong>Instellingen &rarr; Strategie</strong> om de centrale optimalisatie-engine in te stellen.
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_strategy_modes.png" alt="Modi voor Optimalisatiestrategie">
-    <div class="manual-screenshot-caption">Figuur 9.1: Optimalisatiemodus, Vlaamse Capaciteitstarief Piekbewaking en Slim Adaptief Piekplafond.</div>
+    <div class="manual-screenshot-caption">Figuur 7.1: Optimalisatiemodus, Vlaamse Capaciteitstarief Piekbewaking en Slim Adaptief Piekplafond.</div>
   </div>
 
   <h2 class="subsection-title">De Drie Kernstrategiemodi</h2>
@@ -1270,7 +1120,7 @@
 
   <!-- ==================== 10. FLEMISH GSC VALUE PROTECTION ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-gsc">10. Actieve Omvormer-terugregeling &amp; Vlaamse GSC-bescherming</h1>
+  <h1 class="section-title" id="sec-gsc">8. Actieve Omvormer-terugregeling &amp; Vlaamse GSC-bescherming</h1>
   <p>
     Bij dynamische energiecontracten duiken Europese groothandelsprijzen op zonnige weekendmiddagen regelmatig onder nul. Stroom injecteren tijdens negatieve prijsuren kost dan geld. Bestaande Vlaamse PV-installaties ontvangen echter vaak nog gegarandeerde <strong>Groenestroomcertificaten (GSC)</strong> per geproduceerde MWh.
   </p>
@@ -1335,7 +1185,7 @@
 
   <!-- ==================== 11. BELGISCHE DNB TELECONTROLE (IEC 60870-5-104) ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-iec104">11. Belgische DNB Telecontrole (Fluvius / ORES / RESA — IEC 60870-5-104)</h1>
+  <h1 class="section-title" id="sec-iec104">9. Belgische DNB Telecontrole (Fluvius / ORES / RESA — IEC 60870-5-104)</h1>
   <p>
     Voor commerciële, industriële en grotere decentrale productie-installaties die moeten voldoen aan de technische netvoorschriften (Synergrid C10/11 bij Fluvius, ORES en RESA), bevat GEMS een ingebouwde <strong>IEC 60870-5-104 slave-server</strong> met ondersteuning voor zowel ongetimede als <code>CP56Time2a</code>-tijdgelabelde commando's (<code>ASDU 45/48/49/50</code> &amp; <code>58/61/62/63</code>), Select-Before-Execute, deactivatie (<code>COT 8</code>), proportionele multi-omvormer actief-vermogenscurtailment, gesloten-lus reactief-vermogenssturing (<code>Q</code>) (inclusief automatische <strong>SunSpec 700-Serie Modellen 701 &amp; 704</strong> DER-meting, terugregeling en blindvermogen wanneer Modellen 101–103 / 123 ontbreken), cyclische/spontane <code>P/Q/U</code>-telemetrie met <code>QDS</code>-kwaliteitsvlaggen en verliesvrije live herconfiguratie. Voor residentiële P1-gestuurde Belgische Plug &amp; Play-batterijen activeert u de toesteloptie <strong>Synergrid C10/11 800 W AC-limiet (<code>plug_in_800w_cap</code>)</strong> op <code>BE</code>-sites om bidirectionele laad- en ontlaadsetpoints strikt te begrenzen op <code>800 W</code> (<code>800 VA</code>; C10/26-homologatie en verplichte 30-dagen DNB-melding boven <code>800 VA</code>).
   </p>
@@ -1402,14 +1252,14 @@
 
   <!-- ==================== 12. BATTERY ARBITRAGE & RULES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-battery-rules">12. Batterij-arbitrage &amp; Regelgebaseerde Kostenoptimalisatie</h1>
+  <h1 class="section-title" id="sec-battery-rules">10. Batterij-arbitrage &amp; Regelgebaseerde Kostenoptimalisatie</h1>
   <p>
     GEMS ondersteunt automatische spotprijs-arbitrage én deterministische prioriteitsregels onder <strong>Instellingen &rarr; Strategie &rarr; Regelgebaseerde Batterij-kostenoptimalisatie</strong>.
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_strategy_rules.png" alt="Regels voor Batterij-kostenoptimalisatie">
-    <div class="manual-screenshot-caption">Figuur 12.1: Prioriteitslijst met regels voor geautomatiseerd laden, ontladen en vasthouden van de thuisbatterij.</div>
+    <div class="manual-screenshot-caption">Figuur 10.1: Prioriteitslijst met regels voor geautomatiseerd laden, ontladen en vasthouden van de thuisbatterij.</div>
   </div>
 
   <h2 class="subsection-title">Arbitrageparameters &amp; Slijtagebescherming van Batterijcellen</h2>
@@ -1471,7 +1321,7 @@
 
   <!-- ==================== 13. EV CHARGING CONTROLS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-ev">13. EV-laadsturing &amp; Belgische Elia Groene Stroom Boost</h1>
+  <h1 class="section-title" id="sec-ev">11. EV-laadsturing &amp; Belgische Elia Groene Stroom Boost</h1>
   <p>
     GEMS stuurt gekoppelde EV-laadpalen rechtstreeks aan om de laadstroom elke seconde dynamisch te optimaliseren:
   </p>
@@ -1509,7 +1359,7 @@
   </p>
 
   <!-- ==================== 14. SMART RELAYS & HEAT PUMPS ==================== -->
-  <h1 class="section-title" id="sec-relays">14. Slimme Relais &amp; Warmtepomp SG-Ready Automatisering</h1>
+  <h1 class="section-title" id="sec-relays">12. Slimme Relais &amp; Warmtepomp SG-Ready Automatisering</h1>
   <p>
     GEMS integreert slimme relais (zoals Shelly Pro 2 of Shelly Plus 1PM) om sanitaire warmwaterboilers, zwembadpompen en SG-Ready warmtepompen automatisch aan te sturen.
   </p>
@@ -1517,11 +1367,11 @@
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_relays.png" alt="Tabblad Relais &amp; Schakelaars">
-      <div class="manual-screenshot-caption">Figuur 14.1: Geconfigureerde slimme relais en actuele schakelstatus.</div>
+      <div class="manual-screenshot-caption">Figuur 12.1: Geconfigureerde slimme relais en actuele schakelstatus.</div>
     </div>
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_relays_rules.png" alt="Relais-automatiseringsregels">
-      <div class="manual-screenshot-caption">Figuur 14.2: Automatiseringsregels op basis van zonne-overschot en dynamische tarieven.</div>
+      <div class="manual-screenshot-caption">Figuur 12.2: Automatiseringsregels op basis van zonne-overschot en dynamische tarieven.</div>
     </div>
   </div>
 
@@ -1565,14 +1415,14 @@
 
   <!-- ==================== 15. ALERTS & REPORTS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-alerts">15. Meldingen, Webhooks &amp; Geautomatiseerde PDF-rapporten</h1>
+  <h1 class="section-title" id="sec-alerts">13. Meldingen, Webhooks &amp; Geautomatiseerde PDF-rapporten</h1>
   <p>
     Configureer proactieve externe meldingen onder <strong>Instellingen &rarr; Meldingen</strong>:
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_notifications.png" alt="Tabblad Meldingen">
-    <div class="manual-screenshot-caption">Figuur 15.1: Discord-/Slack-webhook-URL's, SMTP-servergegevens en ontvanger voor het wekelijkse energierapport.</div>
+    <div class="manual-screenshot-caption">Figuur 13.1: Discord-/Slack-webhook-URL's, SMTP-servergegevens en ontvanger voor het wekelijkse energierapport.</div>
   </div>
 
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
@@ -1581,26 +1431,26 @@
   </ul>
 
   <!-- ==================== 16. DIAGNOSTICS & SIGN-OFF ==================== -->
-  <h1 class="section-title" id="sec-maint">16. Inbedrijfstellingswizard, Installateurs-PIN, Netwerk-terugvalbeveiliging, Ondertekende Updates &amp; Oplevering</h1>
+  <h1 class="section-title" id="sec-maint">14. Inbedrijfstellingswizard, Installateurs-PIN, Netwerk-terugvalbeveiliging, Ondertekende Updates &amp; Oplevering</h1>
   <p>
     Commerciële GEMS-controllers beschikken over uitgebreide opleverings- en veiligheidsfuncties onder de <strong>Installateursmodus</strong> (te ontgrendelen via het hangsloticoon rechtsboven in Instellingen):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Begeleide Inbedrijfstellingswizard &amp; Scheiding Bewonersmodus vs. Gecertificeerde Installateursmodus:</strong> Start automatisch bij de eerste opstart en doorloopt taalkeuze/locatie (<code>NL</code>, <code>FR</code>, <code>EN</code>), aanmaak van de lokale <strong>Installateurs-PIN/wachtwoord</strong>, hoofdzekering &amp; netstelsel (AREI / NEN 1010), slimme meterdetectie, koppeling van referentiehardware (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>) en energiecontractselectie. In de dagelijkse <strong>Normale Bewonersmodus</strong> (vergrendeld) ziet de klant een overzichtelijke, veilige interface—live Dashboard-energiestromen, dagelijkse EV-laadkeuze, <strong>Toestellen</strong> (met live <strong>Debug</strong>-diagnose en 1-klik rapportverzending naar <strong>GRID-EMS-SERVER</strong>), <strong>Systeeminformatie</strong> (met <strong>Software-update</strong> en bevestigde <strong>Systeem herstarten</strong>) en het live <strong>Logboek</strong>—terwijl de Netwerkscanner, Cockpit-terminal (<code>:9090</code>), de tabbladen Strategie/Energiecontract/Relais/Netwerk/Meldingen/Cloudserver, het toevoegen/bewerken/verwijderen van toestellen, <strong>Lokale CA &amp; SSL-certificaat</strong>-beheer, back-ups en fabrieksreset netjes verborgen blijven totdat de <strong>Gecertificeerde Installateursmodus</strong> wordt ontgrendeld via het hangsloticoon (met blokkering na 5 foutieve pogingen en PIN-rotatie onder <strong>Instellingen &rarr; Systeeminformatie</strong>).</li>
+    <li><strong>Begeleide Inbedrijfstellingswizard &amp; Scheiding Bewonersmodus vs. Gecertificeerde Installateursmodus:</strong> Start automatisch bij de eerste opstart en doorloopt taalkeuze/locatie (<code>NL</code>, <code>FR</code>, <code>EN</code>), aanmaak van de lokale <strong>Installateurs-PIN/wachtwoord</strong>, hoofdzekering &amp; netstelsel (AREI / NEN 1010), slimme meterdetectie, koppeling van referentiehardware (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>) en energiecontractselectie. In de dagelijkse <strong>Normale Bewonersmodus</strong> (vergrendeld) ziet de klant een overzichtelijke, veilige interface—live Dashboard-energiestromen, dagelijkse EV-laadkeuze, <strong>Toestellen</strong> (met live <strong>Debug</strong>-diagnose en 1-klik rapportverzending naar <strong>GRID-EMS-SERVER</strong>), <strong>Systeeminformatie</strong> (met <strong>Software-update</strong> en bevestigde <strong>Systeem herstarten</strong>) en het live <strong>Logboek</strong>—terwijl de Netwerkscanner, de tabbladen Strategie/Energiecontract/Relais/Netwerk/Meldingen/Cloudserver, het toevoegen/bewerken/verwijderen van toestellen, <strong>Lokale CA &amp; SSL-certificaat</strong>-beheer, back-ups en fabrieksreset netjes verborgen blijven totdat de <strong>Gecertificeerde Installateursmodus</strong> wordt ontgrendeld via het hangsloticoon (met blokkering na 5 foutieve pogingen en PIN-rotatie onder <strong>Instellingen &rarr; Systeeminformatie</strong>).</li>
     <li><strong>Vaste USB-seriële Poortkoppeling (<code>/dev/serial/by-id/*</code>) &amp; Overzichtelijke Toestellenpagina:</strong> Door te binden op vaste hardware-symlinks wisselen USB-P1- en USB-RS485-adapters nooit van poortnummer na een spanningsonderbreking. Op <strong>Instellingen &rarr; Toestellen</strong> staat de optionele kaart <strong>EV-Laadcluster &amp; Dynamic Load Balancing (DLB)</strong> overzichtelijk onderaan onder de individuele toestelkaarten.</li>
-    <li><strong>Ethernet Netwerkconfiguratie met 60-Seconden Terugvalbeveiliging &amp; Automatisch DHCP-IP Zelfherstel:</strong> Wijs DHCP of een statisch IPv4-adres uitsluitend toe op bekabelde Ethernet-interfaces (<code>eth0</code>) onder <strong>Instellingen &rarr; Netwerk</strong> (draadloze interfaces zijn bewust weggelaten voor maximale industriële betrouwbaarheid in metalen verdeelkasten). Wordt het nieuwe IP-adres niet binnen 60 seconden bevestigd, dan herstelt GEMS automatisch het vorige werkende NetworkManager-profiel. Daarnaast registreert GEMS automatisch het MAC-adres en serienummer van verbonden LAN-toestellen (omvormers, slimme meters, relais en EV-laadpalen) zodat een gewijzigd DHCP IP-adres na een routerherstart veilig en automatisch wordt bijgewerkt, en ververst GEMS zijn eigen lokale IP-adres direct in <strong>GRID-EMS-SERVER</strong>.</li>
+    <li><strong>Ethernet Netwerkconfiguratie met 60-Seconden Terugvalbeveiliging &amp; Automatisch DHCP-IP Zelfherstel:</strong> Wijs DHCP of een statisch IPv4-adres uitsluitend toe op bekabelde Ethernet-interfaces (<code>eth0</code>) onder <strong>Instellingen &rarr; Netwerk</strong> (draadloze interfaces zijn bewust weggelaten voor maximale industriële betrouwbaarheid in metalen verdeelkasten). Wordt het nieuwe IP-adres niet binnen 60 seconden bevestigd, dan herstelt GEMS automatisch het vorige werkende werkende netwerkconfiguratie. Daarnaast registreert GEMS automatisch het MAC-adres en serienummer van verbonden LAN-toestellen (omvormers, slimme meters, relais en EV-laadpalen) zodat een gewijzigd DHCP IP-adres na een routerherstart veilig en automatisch wordt bijgewerkt, en ververst GEMS zijn eigen lokale IP-adres direct in <strong>GRID-EMS-SERVER</strong>.</li>
     <li><strong>Interactieve Opleverings- &amp; Aansturingstest (Lokaal &amp; Cloud):</strong> Onder <strong>Instellingen &rarr; Opleveringstest</strong> (én op afstand via <strong>GRID-EMS-SERVER</strong> Toesteldiagnose) voeren installateurs een geautomatiseerde 5-stappenverificatie uit over <strong>Omvormer</strong> (bijv. <strong>Solis</strong> live telemetrie + 80% actieve terugregeling schrijven/teruglezen), <strong>Thuisbatterij</strong> (BMS State-of-Charge + aangehouden <strong>2 minuten actief laden</strong> en <strong>2 minuten actief ontladen</strong> met live BMS-vermogensterugmelding) en <strong>EV-laadpaal</strong> (bijv. <strong>RAEDIAN</strong> live telemetrie + 6,0 A dynamische stroomsturing), waarbij de autonome strategie tijdelijk wordt gepauzeerd en na afloop automatisch veilig wordt hervat. Gedetecteerde verbindings- of configuratiepunten bieden directe <strong>Herstellen &amp; Opnieuw Testen</strong>-acties én een downloadbaar A4 <strong>PDF-Opleveringscertificaat</strong>.</li>
-    <li><strong>Cryptografisch Ondertekende Software-updates, Back-up &amp; Hardware Watchdog:</strong> Zowel online OTA-updates als handmatig geüploade <code>.deb</code>-pakketten worden vóór installatie geverifieerd tegen de ingebouwde Ed25519-releasehandtekening van New Energy Grid en SHA-256-controlesom. Exporteer draagbare JSON-back-ups vóór een hardwarewissel, voer beveiligde fabrieksresets uit en vertrouw op <code>systemd</code> <code>WatchdogSec=30</code> in combinatie met de Raspberry Pi hardware-watchdog voor volledig onbeheerd herstel.</li>
+    <li><strong>Cryptografisch Ondertekende Software-updates, Back-up &amp; Hardware Watchdog:</strong> Zowel online OTA-updates als handmatig via de webinterface geüploade firmware-updates worden vóór installatie cryptografisch geverifieerd tegen de Ed25519-releasehandtekening van New Energy Grid en SHA-256-controlesom. Exporteer draagbare JSON-back-ups vóór een controllerwissel, voer beveiligde fabrieksresets uit en vertrouw op de ingebouwde automatische watchdog-bewaking voor volledig onbeheerd herstel.</li>
   </ul>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_commissioning_test.png" alt="Opleverings- en Hardware-aansturingstest">
-      <div class="manual-screenshot-caption">Figuur 16.1: Interactieve 5-stappen Opleverings- &amp; Aansturingstest voor verificatie van Solis Omvormer/Batterij en RAEDIAN EV-laadpaal.</div>
+      <div class="manual-screenshot-caption">Figuur 14.1: Interactieve 5-stappen Opleverings- &amp; Aansturingstest voor verificatie van Solis Omvormer/Batterij en RAEDIAN EV-laadpaal.</div>
     </div>
     <div class="manual-screenshot">
       <img src="../assets/screenshots/settings_network.png" alt="Ethernet Netwerkconfiguratie">
-      <div class="manual-screenshot-caption">Figuur 16.2: Bekabelde Ethernet IPv4-configuratie met automatische 60-seconden terugvalbeveiliging tegen buitensluiting.</div>
+      <div class="manual-screenshot-caption">Figuur 14.2: Bekabelde Ethernet IPv4-configuratie met automatische 60-seconden terugvalbeveiliging tegen buitensluiting.</div>
     </div>
   </div>
 
@@ -1617,7 +1467,7 @@
       <tr>
         <td>[ &nbsp; ]</td>
         <td><strong>Hardware &amp; Koeling</strong></td>
-        <td>Raspberry Pi 5 Active Cooler draait vrij, NVMe-boot bevestigd, kerntemperatuur &lt; 50°C in Cockpit.</td>
+        <td>GEMS Controller stevig geplaatst met vrije ventilatie, bekabeld Ethernet aangesloten en webinterface vlot bereikbaar.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

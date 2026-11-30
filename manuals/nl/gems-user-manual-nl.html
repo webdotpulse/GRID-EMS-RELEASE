@@ -785,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemversie</span>
-          <span class="cover-meta-val">GEMS v9.65.2</span>
+          <span class="cover-meta-val">GEMS v9.65.3</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Voor Wie Is Deze Gids</span>
@@ -843,7 +843,7 @@
   <!-- ==================== 1. WELCOME TO GEMS (BROCHURE TOUR) ==================== -->
   <h1 class="section-title" id="sec-intro">1. Welkom bij GEMS: Waarom Uw Woning een Energiebrein Verdient</h1>
   <p>
-    Welkom bij <strong>GEMS (Grid Energy Management System)</strong> van <strong>New Energy Grid</strong> en <strong>The Charge Grid</strong>! Rechtstreeks gemonteerd in uw elektrische verdeelkast op een industriële Raspberry Pi 5 edge-computer met slijtagevrije NVMe SSD-opslag, vormt GEMS de autonome dirigent van uw volledige elektrische installatie.
+    Welkom bij <strong>GEMS (Grid Energy Management System)</strong> van <strong>New Energy Grid</strong> en <strong>The Charge Grid</strong>! Rechtstreeks gemonteerd in uw elektrische verdeelkast op een toegewijde industriële GEMS Controller, vormt GEMS de autonome dirigent van uw volledige elektrische installatie.
   </p>
 
   <div class="brochure-grid-3">
@@ -1047,7 +1047,7 @@
       <tr>
         <td><strong>Zijbalk-hulpmiddelen</strong></td>
         <td><code>Dashboard</code>, <code>Logboek</code> (live systeemlogs &amp; export) en <code>Instellingen</code>.</td>
-        <td>Voegt <code>Scanner</code> (LAN/Modbus-detectie) en <code>Cockpit Terminal (:9090)</code> toe.</td>
+        <td>Voegt <code>Scanner</code> (LAN/Modbus-detectie) toe.</td>
       </tr>
     </tbody>
   </table>
@@ -1271,7 +1271,7 @@
       <tr>
         <td><strong>Vloot-DLB Actief &amp; Zero-Touch Auto Onboard</strong></td>
         <td>Schakelaars in Clusterkaart</td>
-        <td>Activeert Dynamic Load Balancing tot <strong>256 OCPP 1.6-J laadstations</strong> (of 64 Modbus TCP laadstations op Raspberry Pi 5). Met <strong>Zero-Touch Auto Onboard</strong> wordt elke nieuwe OCPP-laadpaal gericht op <code>ws://&lt;gems-ip&gt;:8887/{id}</code> of <code>ws://ems.local/ocpp/{id}</code> automatisch toegevoegd bij de eerste <code>BootNotification</code>!</td>
+        <td>Activeert Dynamic Load Balancing tot <strong>256 OCPP 1.6-J laadstations</strong> (of 64 Modbus TCP laadstations op GEMS Pro Fleet Controller). Met <strong>Zero-Touch Auto Onboard</strong> wordt elke nieuwe OCPP-laadpaal gericht op <code>ws://&lt;gems-ip&gt;:8887/{id}</code> of <code>ws://ems.local/ocpp/{id}</code> automatisch toegevoegd bij de eerste <code>BootNotification</code>!</td>
       </tr>
       <tr>
         <td><strong>Cluster Max. Stroom (A) &amp; DLB-verdeling</strong></td>
@@ -1667,7 +1667,7 @@
   <div class="page-break"></div>
   <h1 class="section-title" id="sec-tab-network">11. Instellingentabblad 5: Bekabeld Ethernet-netwerk &amp; 60s Terugvalbeveiliging</h1>
   <p>
-    <strong>Instellingen &rarr; Netwerk</strong> (zichtbaar in de Gecertificeerde Installateursmodus) beheert de primaire bekabelde Ethernet-aansluiting (<code>eth0</code>) van uw Raspberry Pi. Voor maximale bedrijfszekerheid in metalen verdeelkasten zijn draadloze Wi-Fi-interfaces bewust weggelaten ten gunste van vaste netwerkbekabeling.
+    <strong>Instellingen &rarr; Netwerk</strong> (zichtbaar in de Gecertificeerde Installateursmodus) beheert de primaire bekabelde Ethernet-aansluiting (<code>eth0</code>) van uw GEMS Controller. Voor maximale bedrijfszekerheid in metalen verdeelkasten zijn draadloze Wi-Fi-interfaces bewust weggelaten ten gunste van vaste netwerkbekabeling.
   </p>
 
   <div class="manual-screenshot">
@@ -1706,7 +1706,7 @@
       <div class="setting-name"><span>Systeemidentiteit, Herstarten &amp; Fabrieksreset</span> <span class="setting-default-pill">Altijd Zichtbaar</span></div>
       <div class="setting-meta-row">
         Toont <strong>Hostnaam</strong>, <strong>IP-adres</strong>, <strong>Netmasker</strong>, <strong>Gateway</strong>, <strong>Systeemversie</strong> (<code>v9.37.2</code>) en unieke <strong>Asset Tag</strong>.<br>
-        • <strong>Systeem herstarten:</strong> Schrijft de SQLite WAL-database veilig weg en herstart de controller.<br>
+        • <strong>Systeem herstarten:</strong> Schrijft de lokale opslag-database veilig weg en herstart de controller.<br>
         • <strong>Fabrieksinstellingen (Installateursmodus):</strong> Wist configuratie &amp; meetgeschiedenis en herstart de 4-stappen Inbedrijfstellingswizard.
       </div>
     </div>

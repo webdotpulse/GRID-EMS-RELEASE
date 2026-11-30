@@ -330,7 +330,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version Applicable</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Service Cloud Central</span>
@@ -346,7 +346,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Plateforme Cible Edge</span>
-            <span class="cover-meta-val">Raspberry Pi 5 / 4 (ARM64 Linux)</span>
+            <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
           </div>
         </div>
 
@@ -357,7 +357,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Référence Terrain Confidentielle</span>
-        <span>Documentation v9.65.2</span>
+        <span>Documentation v9.65.3</span>
       </div>
     </div>
 
@@ -447,12 +447,12 @@
                │                            │ (Intervalle 2-5s)          │ Commandes en Attente
                ▼                            ▼                            ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        MATÉRIEL EDGE GEMS (Raspberry Pi 5 / ARM64)                     │
+│                        CONTRÔLEUR EDGE GEMS (LOCAL)                                    │
 │                                                                                        │
 │   ┌────────────────────────────────────────────────────────────────────────────────┐   │
-│   │ Moteur Principal Golang (gems/cloud.go)                                        │   │
+│   │ Moteur Local de Contrôle & Sync GEMS                                           │   │
 │   │ • Worker Singleton CloudManager           • Cache Machine d'État               │   │
-│   │ • Secret Appareil dans SQLite (WAL)       • Journal d'Audit des Commandes      │   │
+│   │ • Secret Local Chiffré de l'Unité         • Journal d'Audit des Commandes      │   │
 │   └──────▲───────────────────────────▲───────────────────────────────▲─────────────┘   │
 │          │                           │                               │                 │
 │   ┌──────▼──────────┐         ┌──────▼──────────┐             ┌──────▼──────────┐      │
@@ -513,7 +513,7 @@
         <span>⚠️ Directives pour Pare-feu d'Entreprise &amp; VLAN Invité Stricts</span>
       </div>
       <div>
-        En cas d'installation de GEMS derrière un pare-feu d'entreprise strict, assurez-vous que le trafic HTTPS sortant vers <code>ems.newenergygrid.com</code> n'est pas soumis à une inspection SSL profonde (proxy MITM), sauf si le certificat racine CA de l'entreprise est installé dans le magasin de confiance système Debian (<code>/usr/local/share/ca-certificates/</code>).
+        En cas d'installation de GEMS derrière un pare-feu d'entreprise strict, assurez-vous que le trafic HTTPS sortant vers <code>ems.newenergygrid.com</code> n'est pas soumis à une inspection SSL profonde (proxy MITM), ou ajoutez une exception SSL pour <code>ems.newenergygrid.com</code>.
       </div>
     </div>
 
@@ -525,7 +525,7 @@
     <h2 class="subsection-title">3.1 Étapes d'Appairage Pas à Pas</h2>
     <ol>
       <li><strong>Obtenir le Jeton d'Appairage :</strong> Connectez-vous au portail central de gestion de flotte sur <code>https://ems.newenergygrid.com</code>. Accédez à <strong>Sites &rarr; Add New EMS Node</strong> et copiez le jeton matériel généré à 16 caractères (ex. <code>PAIR-8821-X9K2</code>).</li>
-      <li><strong>Détecter ou Vérifier le Numéro de Série :</strong> GEMS extrait automatiquement le numéro de série matériel permanent du SoC Raspberry Pi via <code>/proc/cpuinfo</code> et le préfixe par <code>TCG-EMS-</code> (ex. <code>TCG-EMS-83daf13d05f1adad</code> pour l'identifiant matériel <code>83daf13d05f1adad</code>). Ce numéro de série est définitivement lié au processeur edge afin de garantir une identité matérielle infalsifiable.</li>
+      <li><strong>Détecter ou Vérifier le Numéro de Série :</strong> GEMS extrait automatiquement le numéro de série matériel permanent de l'identité matérielle du Contrôleur GEMS<code>/proc/cpuinfo</code> et le préfixe par <code>TCG-EMS-</code> (ex. <code>TCG-EMS-83daf13d05f1adad</code> pour l'identifiant matériel <code>83daf13d05f1adad</code>). Ce numéro de série est définitivement lié au processeur edge afin de garantir une identité matérielle infalsifiable.</li>
       <li><strong>Saisir les Identifiants dans l'Interface GEMS :</strong> Ouvrez GEMS <strong>Paramètres</strong> &rarr; onglet <strong>Serveur Cloud</strong> (<em>Cloud Server</em>). Collez le jeton d'appairage dans le champ correspondant.</li>
       <li><strong>Lancer le Handshake :</strong> Cliquez sur <strong>Pair &amp; Connect Now</strong>. Le moteur expédie immédiatement la charge utile d'enregistrement :</li>
     </ol>
@@ -534,7 +534,7 @@
 POST /api/v1/device/register HTTP/1.1
 Host: ems.newenergygrid.com
 Content-Type: application/json
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "serial_number": "TCG-EMS-83daf13d05f1adad",
@@ -559,11 +559,11 @@ Content-Type: application/json
 }
     </pre>
 
-    <p>Le moteur GEMS enregistre de manière sécurisée les valeurs <code>device_id</code> et <code>device_secret</code> dans la base SQLite locale (table <code>site_settings</code>). Dès cet instant, le jeton d'appairage initial est invalidé et toutes les communications ultérieures utilisent exclusivement le secret cryptographique de l'appareil.</p>
+    <p>Le moteur GEMS enregistre de manière sécurisée les valeurs <code>device_id</code> et <code>device_secret</code> dans le stockage local sécurisé du contrôleur. Dès cet instant, le jeton d'appairage initial est invalidé et toutes les communications ultérieures utilisent exclusivement le secret cryptographique de l'appareil.</p>
 
     <!-- ==================== SECTION 4: TELEMETRY SCHEMA ==================== -->
     <h1 class="section-title">4. Ingestion Télémétrique en Direct &amp; Tampon Hors Ligne Store-and-Forward</h1>
-    <p>Une fois appairé, le service de synchronisation cloud diffuse la télémétrie en temps réel selon l'intervalle configuré (par défaut <code>2s</code>). En cas de coupure temporaire de la liaison Internet (WAN), GEMS stocke localement les trames dans une file SQLite bornée de type store-and-forward (jusqu'à 10 000 instantanés espacés de 60 secondes) et les retransmet automatiquement dès le rétablissement de la connexion. Chaque paquet respecte le schéma JSON normalisé de GRID-EMS-SERVER :</p>
+    <p>Une fois appairé, le service de synchronisation cloud diffuse la télémétrie en temps réel selon l'intervalle configuré (par défaut <code>2s</code>). En cas de coupure temporaire de la liaison Internet (WAN), GEMS stocke localement les trames dans une mémoire tampon locale store-and-forward (jusqu'à 10 000 instantanés espacés de 60 secondes) et les retransmet automatiquement dès le rétablissement de la connexion. Chaque paquet respecte le schéma JSON normalisé de GRID-EMS-SERVER :</p>
 
     <pre class="code-block">
 POST /api/v1/device/telemetry HTTP/1.1
@@ -571,7 +571,7 @@ Host: ems.newenergygrid.com
 Content-Type: application/json
 X-Device-Secret: &lt;YOUR_DEVICE_SECRET&gt;
 X-Device-Serial: TCG-EMS-83daf13d05f1adad
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "solar_power_watts": 4800,
@@ -671,17 +671,12 @@ Content-Type: application/json
         <tr>
           <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
           <td><code>id</code> : int (modification/suppression), <code>template</code> : string, <code>host</code> : string, <code>port</code> / <code>modbus_id</code> / paramètres pilote</td>
-          <td>Ajoute, modifie ou supprime à distance des équipements terrain (tels que les onduleurs hybrides/retrofit <strong>Solis</strong>, les bornes <strong>Raedian</strong>, les compteurs intelligents et les relais) dans la base SQLite locale, recharge immédiatement les pollers actifs tout en préservant les mots de passe locaux masqués et renvoie un instantané matériel mis à jour au cloud.</td>
+          <td>Ajoute, modifie ou supprime à distance des équipements terrain (tels que les onduleurs hybrides/retrofit <strong>Solis</strong>, les bornes <strong>Raedian</strong>, les compteurs intelligents et les relais) dans le stockage local du contrôleur, recharge immédiatement les pollers actifs tout en préservant les mots de passe locaux masqués et renvoie un instantané matériel mis à jour au cloud.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> / <code>REBOOT</code></td>
           <td><code>target_tag</code> : string (optionnel, dernière version)<br><code>delay_sec</code> : int (défaut 5)</td>
-          <td>Lance une mise à jour logicielle OTA vérifiée cryptographiquement et relayée via <strong>GRID-EMS-SERVER</strong> (compatible avec un dépôt de releases privé sans jeton GitHub sur site, diffusant sa progression sous <code>updater</code> avant redémarrage) ou exécute un redémarrage propre après acquittement ACK.</td>
-        </tr>
-        <tr>
-          <td><code>OPEN_SSH_TUNNEL</code> / <code>CLOSE_SSH_TUNNEL</code></td>
-          <td><code>remote_port</code> : int (42000–45999)<br><code>duration_minutes</code> : int (5–120)</td>
-          <td>Ouvre ou ferme à la demande une session de support SSH inverse sortante liée exclusivement à <code>127.0.0.1</code> sur <strong>GRID-EMS-SERVER</strong> avec clé Ed25519 à usage unique et vérification de clé d'hôte, supprimant automatiquement la clé temporaire à expiration ou fermeture.</td>
+          <td>Lance une mise à jour micrologicielle OTA signée cryptographiquement via <strong>GRID-EMS-SERVER</strong>, ou exécute un redémarrage propre du contrôleur après confirmation.</td>
         </tr>
       </tbody>
     </table>
@@ -691,7 +686,7 @@ Content-Type: application/json
 
     <h2 class="subsection-title">5.3 Surveillance des Sous-Équipements, Préchauffage Météo &amp; Partage d'Énergie Multi-Sites</h2>
     <ul>
-      <li><strong>Surveillance des Défauts Sous-Équipements &amp; Repli Compteur :</strong> Les trames télémétriques incluent <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> et <code>faulted_hardware_names</code> afin que <strong>GRID-EMS-SERVER</strong> émette et clôture automatiquement des alertes ciblées (y compris par notifications Web Push mobiles chiffrées) même lorsque le contrôleur Raspberry Pi demeure en ligne.</li>
+      <li><strong>Surveillance des Défauts Sous-Équipements &amp; Repli Compteur :</strong> Les trames télémétriques incluent <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> et <code>faulted_hardware_names</code> afin que <strong>GRID-EMS-SERVER</strong> émette et clôture automatiquement des alertes ciblées (y compris par notifications Web Push mobiles chiffrées) même lorsque le contrôleur GEMS Controller demeure en ligne.</li>
       <li><strong>Préchauffage Thermique SG-Ready Guidé par la Météo :</strong> La synchronisation bidirectionnelle <code>SiteSettings</code> inclut <code>thermal_weather_aware_enabled</code> et <code>thermal_cold_snap_threshold_c</code> (<code>-15&deg;C</code> à <code>+15&deg;C</code>), permettant de préchauffer les pompes à chaleur SG-Ready 4 états (<code>État 3</code>) lors d'un surplus solaire ou d'heures spot creuses avant une vague de froid prévue par Open-Meteo (<code>temperature_2m</code>).</li>
       <li><strong>Partage Physique d'Énergie Multi-Sites Cloud :</strong> Les réponses télémétriques renvoient en option <code>cluster_id</code>, <code>cluster_name</code> et <code>cluster_participating</code> lorsqu'un site participe à un cluster de partage physique d'énergie au sein de la même organisation et zone de prix (coordination purement physique en <code>Wh</code>, sans facturation financière).</li>
     </ul>
@@ -706,7 +701,7 @@ Content-Type: application/json
     </div>
 
     <h3 class="step-title">Étape 1 : Ouvrir Paramètres &rarr; Serveur Cloud</h3>
-    <p>Ouvrez le tableau de bord GEMS dans votre navigateur (<code>http://&lt;ip-raspberry-pi&gt;</code>) et cliquez sur <strong>Paramètres</strong> (<em>Settings</em>) dans le menu latéral. Déverrouillez le mode installateur si nécessaire puis sélectionnez l'onglet <strong>Serveur Cloud</strong> (<em>Cloud Server</em>) dans la barre d'onglets horizontale.</p>
+    <p>Ouvrez le tableau de bord GEMS dans votre navigateur (<code>http://&lt;ip-locale-controleur&gt;</code>) et cliquez sur <strong>Paramètres</strong> (<em>Settings</em>) dans le menu latéral. Déverrouillez le mode installateur si nécessaire puis sélectionnez l'onglet <strong>Serveur Cloud</strong> (<em>Cloud Server</em>) dans la barre d'onglets horizontale.</p>
 
     <h3 class="step-title">Étape 2 : Saisir les Identifiants d'Appairage</h3>
     <p>Vérifiez que le champ <strong>Central Cloud Server URL</strong> indique <code>https://ems.newenergygrid.com</code> (ou saisissez votre propre serveur auto-hébergé). Collez votre jeton d'appairage à 16 caractères dans le champ <strong>Pairing Token</strong>.</p>
@@ -752,8 +747,8 @@ Content-Type: application/json
         </tr>
         <tr>
           <td><code>Handshake failed: dial tcp: lookup...</code></td>
-          <td>Échec de résolution DNS sur l'interface réseau locale du Raspberry Pi.</td>
-          <td>Vérifiez les serveurs DNS de la passerelle. Testez via <code>ping ems.newenergygrid.com</code> dans le terminal Cockpit (port 9090).</td>
+          <td>Échec de résolution DNS sur la connexion réseau locale du contrôleur.</td>
+          <td>Vérifiez la passerelle et le DNS sous <strong>Paramètres &rarr; Réseau</strong> ainsi que l'accès Internet du routeur.</td>
         </tr>
         <tr>
           <td><code>HTTP 401 Unauthorized</code></td>
@@ -768,31 +763,20 @@ Content-Type: application/json
         <tr>
           <td>Latence Élevée (&gt; 500 ms)</td>
           <td>Signal Wi-Fi faible ou routeur cellulaire 4G/5G de secours saturé.</td>
-          <td>Raccordez le Raspberry Pi par câble Ethernet Cat6 dédié plutôt qu'en Wi-Fi.</td>
+          <td>Raccordez le Contrôleur GEMS par câble Ethernet filaire Cat5e/Cat6 au routeur.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> acquitté sans changement de version</td>
-          <td>L'unité exécute déjà une version identique ou plus récente, le téléchargement HTTPS sortant a été interrompu, ou l'unité tourne sur une ancienne version <code>v9.35.1</code>–<code>v9.36.2</code> nécessitant une mise à niveau locale unique.</td>
-          <td>Consultez les entrées <code>updater</code> dans l'onglet Remote Logs du portail (ou via <code>sudo journalctl -u gems | grep updater</code>), vérifiez l'accès TCP 443 sortant et, si l'unité est en <code>v9.35.1</code>–<code>v9.36.2</code>, installez une fois le dernier paquet <code>.deb</code> via SSH ou le terminal Cockpit (<code>:9090</code>).</td>
+          <td>L'unité exécute déjà la dernière version ou le téléchargement HTTPS sortant a été brièvement interrompu.</td>
+          <td>Consultez les entrées <code>updater</code> dans l'onglet Remote Logs du portail, vérifiez l'accès TCP 443 sortant ou appliquez une mise à jour signée depuis <strong>Paramètres &rarr; Infos Système</strong>.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2 class="subsection-title">8.1 Commandes de Diagnostic Système en Direct</h2>
-    <p>Les installateurs peuvent inspecter en direct les journaux de synchronisation cloud via SSH ou via le terminal web Cockpit intégré (port 9090) :</p>
+    <h2 class="subsection-title">8.1 Diagnostics de Synchronisation Cloud en Direct</h2>
+  <p>Les installateurs peuvent consulter l'état d'appairage, les envois de télémétrie et l'historique des commandes distantes directement dans l'interface web GEMS sous <strong>Paramètres &rarr; Serveur Cloud</strong> et dans l'onglet <strong>Journal</strong>—sans aucune ligne de commande.</p>
 
-    <pre class="code-block">
-# Inspecter en direct les journaux de synchronisation cloud
-sudo journalctl -u gems -f | grep -i cloud
-
-# Tester la résolution DNS et la connectivité HTTPS sortante depuis l'unité edge
-curl -Iv https://ems.newenergygrid.com/api/status
-
-# Vérifier les paramètres du site et l'identifiant cloud enregistré en base locale
-sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_device_id, cloud_serial_number FROM site_settings WHERE id = 1;"
-    </pre>
-
-    <h2 class="subsection-title">8.2 Signalement Matériel Avant Appairage &amp; Verrouillage d'Autorisation</h2>
+  <h2 class="subsection-title">8.2 Signalement Matériel Avant Appairage &amp; Verrouillage d'Autorisation</h2>
     <p>Dès qu'un contrôleur <strong>GEMS</strong> dispose d'une connexion Internet—avant même l'appairage cloud—il envoie périodiquement un signal matériel léger et respectueux de la vie privée à <strong>GRID-EMS-SERVER</strong> incluant son numéro de série matériel, sa version firmware et un résumé anonymisé des catégories d'équipements configurés (tels que les onduleurs/batteries <strong>Solis</strong> et bornes <strong>Raedian</strong>). Aucune donnée personnelle du client ni aucun identifiant local n'est transmis avant l'appairage cloud.</p>
     <ul>
       <li><strong>Statut &amp; Vérification Immédiate :</strong> Dans <strong>Paramètres → Serveur Cloud</strong>, les installateurs peuvent consulter le statut de <strong>Signalement matériel avant appairage</strong> (<em>Autorisé</em> ou <em>Optimisation verrouillée</em>) et cliquer sur <strong>Vérifier maintenant</strong>.</li>
@@ -800,7 +784,7 @@ sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_dev
     </ul>
 
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • Manuel Officiel de Connexion Terrain GRID-EMS-SERVER • Version v9.65.2
+      GEMS (New Energy Grid) • Manuel Officiel de Connexion Terrain GRID-EMS-SERVER • Version v9.65.3
     </div>
 
   </div>

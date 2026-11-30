@@ -5,25 +5,11 @@
 window.DOCS_SEARCH_INDEX = [
   // --- Overzicht & Documentatiehub ---
   {
-    title: "Documentatieoverzicht & Systeemarchitectuur",
-    category: "Overzicht",
-    url: "index.html",
-    snippet: "Hoogover-architectuur van GEMS (New Energy Grid), monolithische Go-backend, Vue 3 SPA, SQLite WAL-opslag en systeemoverzicht.",
-    keywords: ["overzicht", "architectuur", "monoliet", "golang", "vue3", "sqlite", "wal", "raspberry pi", "introductie", "handleiding"]
-  },
-  {
-    title: "Systeem- en Hardwarevereisten",
-    category: "Overzicht",
-    url: "index.html#requirements",
-    snippet: "Hardwarecompatibiliteitsmatrix voor Raspberry Pi 3B+, 4B, 5 en Zero 2W, slijtage-optimalisatie voor SD-kaart en geheugengebruik.",
-    keywords: ["hardware", "systeemvereisten", "raspberry pi", "sd-kaart", "ram", "arm64", "debian", "bookworm", "specificaties"]
-  },
-  {
-    title: "Snelstartgids in 5 Minuten",
+    title: "Snelstartgids & Controlleropstart",
     category: "Overzicht",
     url: "index.html#quickstart",
-    snippet: "Snelle installatiegids om het OS-image te flashen, de Raspberry Pi op te starten en de webinterface te openen via ems.local.",
-    keywords: ["snelstart", "quickstart", "aan de slag", "eerste opstart", "ems.local", "snelle installatie"]
+    snippet: "Plug-and-play opstart: sluit P1/RS485 en Ethernet aan, sluit de meegeleverde voeding aan en open http://ems.local.",
+    keywords: ["snelstart", "aan de slag", "eerste toegang", "ems.local", "installatie"]
   },
   {
     title: "Rendement & Terugverdientijd (ROI-brochure PDF)",
@@ -41,48 +27,6 @@ window.DOCS_SEARCH_INDEX = [
   },
 
   // --- Installatiehandleiding ---
-  {
-    title: "Officiële Geteste Referentiehardware (BOM)",
-    category: "Installatie",
-    url: "installation.html#hardware-reference",
-    snippet: "Stuklijst (BOM) voor Raspberry Pi 5 4GB NVMe-referentiehardware, M.2 NVMe SSD, officiële 27W USB-C PD-voeding en RS485/P1-pinbezetting.",
-    keywords: ["hardware", "raspberry pi 5", "nvme ssd", "27w voeding", "bom", "stuklijst", "referentiekit", "m.2 2280", "rpi 5 kit"]
-  },
-  {
-    title: "NVMe M.2 SSD-installatie & EEPROM-bootloaderconfiguratie",
-    category: "Installatie",
-    url: "installation.html#nvme-setup",
-    snippet: "Oplossen van NVMe SSD-detectie op Raspberry Pi 5, BOOT_ORDER=0xf461, PCIE_PROBE=1, dtparam=pciex1, Raspberry Pi Imager EEPROM-hulpprogramma en flashen met dd.",
-    keywords: ["nvme installatie", "nvme ssd", "eeprom", "boot order", "opstartvolgorde", "pcie_probe", "dtparam=pciex1", "pciex1_gen", "imager bootloader", "ssd niet herkend", "m.2 boot"]
-  },
-  {
-    title: "Aangepast Raspberry Pi OS-image (Aanbevolen)",
-    category: "Installatie",
-    url: "installation.html#custom-os-image",
-    snippet: "Het vooraf geconfigureerde Bookworm ARM64 OS-image flashen met BalenaEtcher of Raspberry Pi Imager. Direct gebruiksklare kioskmodus en Cockpit.",
-    keywords: ["os image", "aangepast image", "balenaetcher", "raspberry pi imager", "sd-kaart flashen", "bookworm", "img.xz"]
-  },
-  {
-    title: "Debian-pakket (.deb) Installatie",
-    category: "Installatie",
-    url: "installation.html#deb-package",
-    snippet: "GEMS installeren op bestaande Debian- of Ubuntu ARM64-systemen via dpkg -i gems_*_arm64.deb en het beheren van gems.service.",
-    keywords: ["deb", "debian", "dpkg", "apt", "pakket", "systemd", "gems.service", "ubuntu", "installeren"]
-  },
-  {
-    title: "Cockpit Webterminal & Systeembeheer",
-    category: "Installatie",
-    url: "installation.html#cockpit",
-    snippet: "Toegang tot de Cockpit-webinterface op poort 9090 met de ingestelde Linux-beheerdersgegevens voor terminaltoegang en servicediagnose.",
-    keywords: ["cockpit", "poort 9090", "terminal", "inloggegevens", "ssh", "systemctl", "logboek"]
-  },
-  {
-    title: "Raspberry Pi Connect Toegang op Afstand",
-    category: "Installatie",
-    url: "installation.html#rpi-connect",
-    snippet: "Raspberry Pi Connect koppelen (rpi-connect signin) voor versleutelde externe terminaltoegang en ondersteuning op afstand zonder VPN of port forwarding.",
-    keywords: ["raspberry pi connect", "rpi-connect", "toegang op afstand", "remote access", "vnc", "scherm delen", "wayvnc", "wayfire"]
-  },
   {
     title: "RS485 & Modbus Fysieke Bekabelingsgids",
     category: "Installatie",
@@ -210,15 +154,15 @@ window.DOCS_SEARCH_INDEX = [
     title: "Ingebouwde OCPP 1.6-J Laadpaalserver",
     category: "Gebruikersgids",
     url: "user-manual.html#ev-charging",
-    snippet: "Geïntegreerde OCPP 1.6-J WebSocket-server op ws://<pi-ip>:8887/<ID> en ws://<pi-ip>:8080/api/ocpp/<ID>, laadpaalconfiguratie en lokale aansturing zonder cloudafhankelijkheid.",
+    snippet: "Geïntegreerde OCPP 1.6-J WebSocket-server op ws://<controller-ip>:8887/<ID> en ws://<controller-ip>:8080/api/ocpp/<ID>, laadpaalconfiguratie en lokale aansturing zonder cloudafhankelijkheid.",
     keywords: ["ocpp", "ocpp 1.6", "ocpp 1.6-j", "websocket", "laadpaal verbinden", "csms", "charge point id", "lokale sturing", "8887", "raedian"]
   },
   {
     title: "Systeemlogboek & Over-The-Air (OTA) Updates met Één Klik",
     category: "Gebruikersgids",
     url: "user-manual.html#logs-updates",
-    snippet: "Realtime logboeken bekijken, journalctl exporteren en naadloze .deb-systeemupdates uitvoeren via Systeeminformatie.",
-    keywords: ["logboek", "logger", "journalctl", "ota updates", "systeemupdate", "systeeminformatie", "versie"]
+    snippet: "Realtime logboeken bekijken, ",
+    keywords: ["logboek", "logger", "", "ota updates", "systeemupdate", "systeeminformatie", "versie"]
   },
 
   // --- GRID-EMS-SERVER Cloudkoppeling ---
@@ -253,7 +197,7 @@ window.DOCS_SEARCH_INDEX = [
 
   // --- P1 Slimme Meter Handleiding ---
   {
-    title: "P1-poort Slimme Meter & Zelfbouwkabel Handleiding",
+    title: "P1 Slimme Meter & Kabelhandleiding",
     category: "P1-meter",
     url: "p1-meter.html#p1-overview",
     snippet: "Volledige gids voor het aansluiten van digitale elektriciteitsmeters (Fluvius e-MUCS / DSMR) via de P1-poort, signaalinversie en RJ11/RJ12-bekabeling.",
@@ -334,25 +278,11 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["ocpp fout", "websocket fout", "chargepoint id", "laadpaal offline", "handshake geweigerd", "poort 8080", "poort 8887"]
   },
   {
-    title: "NVMe SSD Niet Herkend & Bootloaderdiagnose",
-    category: "Probleemoplossing",
-    url: "troubleshooting.html#nvme-troubleshooting",
-    snippet: "Probleemoplossing voor NVMe SSD-detectie op Raspberry Pi 5, PCIe-flatkabelmontage, 27W voedingsspanning, lspci en EEPROM-instellingen.",
-    keywords: ["nvme fout", "ssd niet gedetecteerd", "pcieport link down", "nvme ssd", "pi 5 nvme", "zwart scherm", "bootloader", "lspci", "lsblk", "rpi-eeprom-config"]
-  },
-  {
-    title: "SQLite & Opslaggezondheid Diagnose",
-    category: "Probleemoplossing",
-    url: "troubleshooting.html#sd-card-sqlite",
-    snippet: "Controleren van SQLite WAL-modus, schrijfbelasting op SD-kaart en NVMe, gebatchte schrijfbewerkingen en database-integriteit.",
-    keywords: ["sqlite wal", "sd-kaart slijtage", "database beschadigd", "batch write", "schijfruimte", "retentie", "nvme gezondheid"]
-  },
-  {
     title: "Veelgestelde Vragen (FAQ)",
     category: "Probleemoplossing",
     url: "troubleshooting.html#faq",
-    snippet: "Antwoorden op veelgestelde vragen over het bewust weglaten van wagen-API's, reactietijd bij zero-export, prijsupdates en Cockpit-toegang.",
-    keywords: ["faq", "veelgestelde vragen", "waarom geen auto api", "offline modus", "cockpit wachtwoord", "update mislukt"]
+    snippet: "Antwoorden op veelgestelde vragen over het bewust weglaten van wagen-API's, reactietijd bij zero-export, prijsupdates en Installateurs-PIN.",
+    keywords: ["faq", "veelgestelde vragen", "waarom geen auto api", "offline modus", "installateurs-pin", "update mislukt"]
   },
 
   // --- Huawei SUN2000, LUNA2000 & FusionSolar Handleiding ---

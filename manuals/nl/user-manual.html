@@ -144,7 +144,7 @@
           <li>
             <a href="p1-meter.html" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
-              <span>P1-meter &amp; Zelfbouwkabel</span>
+              <span>P1 Slimme Metergids</span>
               <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NIEUW</span>
             </a>
           </li>
@@ -362,7 +362,7 @@
         <!-- Modbus Reachability Probe -->
         <h2 id="modbus-probe">6. Modbus TCP Bereikbaarheidstest (`Test Connection`)</h2>
         <p>
-          Vóórdat u een toestel definitief opslaat in SQLite, kunt u met één klik een diagnostische verbindingstest uitvoeren:
+          Vóórdat u een toestel definitief opslaat, kunt u met één klik een diagnostische verbindingstest uitvoeren:
         </p>
         <ul>
           <li>Stuurt een directe TCP-handshake naar het opgegeven IP-adres en poortnummer.</li>
@@ -400,7 +400,7 @@
             <strong>Native OCPP 1.6-J Server (Direct lokaal alternatief)</strong>
           </div>
           <p>
-            Voor laadpalen zonder Modbus TCP of particuliere installaties zonder extern CPO-verrekenplatform draait GEMS een ingebouwde OCPP 1.6-J WebSocket-server op poort <strong>8887</strong> (<code>ws://&lt;ip&gt;:8887/&lt;ID&gt;</code>) en poort <strong>8080</strong> (<code>ws://&lt;ip&gt;:8080/api/ocpp/&lt;ID&gt;</code>). De laadpaal verbindt rechtstreeks via het lokale netwerk met de Raspberry Pi zonder enige cloudafhankelijkheid.
+            Voor laadpalen zonder Modbus TCP of particuliere installaties zonder extern CPO-verrekenplatform draait GEMS een ingebouwde OCPP 1.6-J WebSocket-server op poort <strong>8887</strong> (<code>ws://&lt;ip&gt;:8887/&lt;ID&gt;</code>) en poort <strong>8080</strong> (<code>ws://&lt;ip&gt;:8080/api/ocpp/&lt;ID&gt;</code>). De laadpaal verbindt rechtstreeks via het lokale netwerk met de GEMS Controller zonder enige cloudafhankelijkheid.
           </p>
         </div>
 
@@ -417,9 +417,9 @@
                   <span>Kopiëren</span>
                 </button>
               </div>
-              <pre><code>ws://&lt;raspberry-pi-ip&gt;:8887/&lt;Uw-Laadpaal-ID&gt;
+              <pre><code>ws://&lt;controller-local-ip&gt;:8887/&lt;Uw-Laadpaal-ID&gt;
 # Of via reverse-proxy poort 8080:
-ws://&lt;raspberry-pi-ip&gt;:8080/api/ocpp/&lt;Uw-Laadpaal-ID&gt;
+ws://&lt;controller-local-ip&gt;:8080/api/ocpp/&lt;Uw-Laadpaal-ID&gt;
 
 # Voorbeeld voor laadpaal-ID "CP001" op Pi-IP 192.168.1.50:
 ws://192.168.1.50:8887/CP001</code></pre>
@@ -452,8 +452,8 @@ ws://192.168.1.50:8887/CP001</code></pre>
           GEMS biedt twee eenvoudige manieren om uw controller bij te werken naar de nieuwste softwareversie:
         </p>
         <ul>
-          <li><strong>Online Over-The-Air (OTA) Updates:</strong> Controleert automatisch op nieuwe releases. Zodra een nieuwe versie beschikbaar is, klikt u op <strong>Downloaden &amp; installeren</strong>. De backend haalt het <code>.deb</code>-pakket binnen en installeert het via <code>dpkg -i</code> met live voortgangsweergave.</li>
-          <li><strong>Handmatige Pakketupload:</strong> In afgeschermde of offline netwerken sleept u een vooraf gedownload Debian-pakket (<code>.deb</code>, max. 64MB) naar het uploadvak en klikt u op <strong>Updatepakket uploaden &amp; installeren</strong>.</li>
+          <li><strong>Online Over-The-Air (OTA) Updates:</strong> Controleert automatisch op nieuwe releases. Zodra een nieuwe versie beschikbaar is, klikt u op <strong>Downloaden &amp; installeren</strong>. GEMS downloadt de cryptografisch ondertekende firmware-update, controleert de handtekening en installeert deze automatisch met live voortgangsweergave.</li>
+          <li><strong>Handmatige Pakketupload:</strong> In afgeschermde of offline netwerken sleept u een officieel ondertekend GEMS-firmwarebestand (max. 64MB) naar het uploadvak en klikt u op <strong>Updatepakket uploaden &amp; installeren</strong>.</li>
         </ul>
         <p>
           Tijdens de update toont GEMS live uitvoer van het installatieproces. Na voltooiing herstart de service veilig en laadt de webinterface automatisch opnieuw.
@@ -511,7 +511,7 @@ ws://192.168.1.50:8887/CP001</code></pre>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <p>GEMS (New Energy Grid) Documentatie &bull; Gebouwd met Go, SQLite, Vue 3 en Tailwind CSS &bull; Geoptimaliseerd voor Raspberry Pi</p>
+    <p>GEMS (New Energy Grid) Documentatie &bull; Officiële Commerciële Producthandleidingen</p>
   </footer>
 
   <script src="../js/search-index-nl.js"></script>

@@ -179,7 +179,7 @@
         <div class="hero-banner">
           <h1 class="hero-title">Guide de Connexion GRID-EMS-SERVER</h1>
           <p class="hero-lead">
-            Apprenez à associer en toute sécurité votre contrôleur local Raspberry Pi GEMS à <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) pour la supervision multi-sites, l'ingestion continue de télémétrie haute fréquence et le pilotage bidirectionnel à distance — sans aucune ouverture de port entrant.
+            Apprenez à associer en toute sécurité votre contrôleur local GEMS Controller GEMS à <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) pour la supervision multi-sites, l'ingestion continue de télémétrie haute fréquence et le pilotage bidirectionnel à distance — sans aucune ouverture de port entrant.
           </p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
             <a href="gems-server-connection-manual-fr.pdf" target="_blank" class="tab-btn active" style="background:#0284c7; color:#fff; text-decoration:none; padding:0.5rem 1rem; border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.4rem; font-weight:600;">
@@ -261,14 +261,14 @@
         <section id="pairing" class="docs-section">
           <h2>3. Appairage &amp; Échange d'Authentification</h2>
           <p>
-            L'appairage associe matériellement l'unité Raspberry Pi à votre compte client ou installateur sur le portail central grâce à un jeton à usage unique.
+            L'appairage associe matériellement l'unité GEMS Controller à votre compte client ou installateur sur le portail central grâce à un jeton à usage unique.
           </p>
           <ol style="padding-left:1.25rem; color:var(--text-secondary); line-height:1.7;">
             <li>Connectez-vous à <code>https://ems.newenergygrid.com</code> et rendez-vous dans <strong>Flotte &rarr; Ajouter une unité</strong> afin de générer un jeton d'appairage (par ex. <code>PAIR-8821-X9K2</code>).</li>
             <li>Dans l'interface web locale de GEMS, ouvrez <strong>Paramètres &rarr; Serveur Cloud</strong>.</li>
             <li>Collez votre jeton d'appairage puis cliquez sur <strong>Appairer &amp; Connecter maintenant</strong>.</li>
             <li>GEMS transmet le jeton accompagné du numéro de série matériel à <code>/api/v1/device/register</code>. Le serveur retourne un identifiant unique <code>device_id</code> ainsi qu'une clé secrète <code>device_secret</code> à haute entropie.</li>
-            <li>GEMS enregistre ces identifiants localement dans SQLite et invalide définitivement le jeton d'appairage initial.</li>
+            <li>GEMS enregistre ces identifiants localement en stockage local sécurisé et invalide définitivement le jeton d'appairage initial.</li>
           </ol>
         </section>
 
@@ -279,140 +279,7 @@
             Toutes les 2 à 5 secondes, GEMS transmet une trame JSON normalisée regroupant l'ensemble des mesures instantanées :
           </p>
 
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang">JSON (POST /api/v1/device/telemetry)</span>
-            </div>
-            <pre><code>{
-  "solar_power_watts": 4800,
-  "grid_power_watts": -1450,
-  "battery_power_watts": -1200,
-  "battery_soc": 78.5,
-  "battery_temperature": 24.2,
-  "battery_health": 99.0,
-  "home_consumption_watts": 850,
-  "ev_power_watts": 1300,
-  "ev_charging_mode": "eco",
-  "ev_connected": 1,
-  "heat_pump_watts": 1200,
-  "heat_pump_state": "boost",
-  "relay1_state": 1,
-  "relay2_state": 0,
-  "current_tariff_eur_kwh": 0.1245,
-  "spot_price_eur_mwh": 80.0,
-  "l1_current_amps": 6.3,
-  "l2_current_amps": 0.0,
-  "l3_current_amps": 0.0,
-  "voltage_v": 231.4,
-  "solar_energy_today_kwh": 24.6,
-  "grid_import_today_kwh": 2.1,
-  "grid_export_today_kwh": 14.8,
-  "home_energy_today_kwh": 11.4
-}</code></pre>
-          </div>
-        </section>
-
-        <!-- Section 5: Remote Commands -->
-        <section id="commands" class="docs-section">
-          <h2>5. Catalogue des Commandes Distantes</h2>
-          <p>
-            À chaque réception d'une trame de télémétrie, le serveur cloud joint dans sa réponse HTTP toute commande distante en attente :
-          </p>
-
-          <div class="table-container">
-            <table class="api-table">
-              <thead>
-                <tr>
-                  <th>Commande</th>
-                  <th>Clés de paramètres</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>SET_OPERATING_MODE</code> / <code>set_strategy_mode</code></td>
-                  <td><code>mode</code>, <code>peak_limit_kw</code></td>
-                  <td>Bascule entre Écrêtage Capacitaire Flandre, Autoconsommation Éco ou Zéro-Export Pays-Bas.</td>
-                </tr>
-                <tr>
-                  <td><code>SET_BATTERY_MODE</code></td>
-                  <td><code>device_id</code>, <code>mode</code>, <code>target_power_w</code></td>
-                  <td>Définit le mode de pilotage batterie (<code>auto</code>, <code>hold</code>, <code>force_charge</code>, <code>force_discharge</code>) ou fixe une consigne en watts.</td>
-                </tr>
-                <tr>
-                  <td><code>SET_EV_CHARGE_MODE</code> / <code>SET_EV_CURRENT</code></td>
-                  <td><code>device_id</code>, <code>charge_mode</code>, <code>max_current_a</code></td>
-                  <td>Modifie le mode de charge VE (<code>now</code>, <code>eco</code>, <code>pv_only</code>, <code>off</code>) ou ajuste la limite de courant dynamique (6A–32A).</td>
-                </tr>
-                <tr>
-                  <td><code>TOGGLE_RELAY</code> / <code>set_relay</code></td>
-                  <td><code>device_id</code>, <code>state</code></td>
-                  <td>Actionne un relais intelligent ou un contacteur pour le boost SG-Ready d'une PAC ou le chauffe-eau sanitaire.</td>
-                </tr>
-                <tr>
-                  <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
-                  <td><code>id</code>, <code>template</code>, <code>host</code>, paramètres pilote</td>
-                  <td>Ajoute, modifie ou supprime à distance des équipements terrain (ex. onduleurs <strong>Solis</strong>, bornes <strong>Raedian</strong>, compteurs intelligents) tout en préservant les secrets locaux masqués.</td>
-                </tr>
-                <tr>
-                  <td><code>UPDATE_SETTINGS</code> / <code>OTA_UPDATE</code> / <code>REBOOT</code></td>
-                  <td>Clés de réglages, <code>execution_mode</code> (<code>direct</code> | <code>scheduled</code> <code>23:59</code>) ou <code>delay_sec</code></td>
-                  <td>Applique des paramètres de site validés, lance une mise à jour OTA signée immédiate ou planifiée relayée par le cloud (compatible avec un dépôt privé), ou effectue un redémarrage propre.</td>
-                </tr>
-                <tr>
-                  <td><code>OPEN_SSH_TUNNEL</code> / <code>CLOSE_SSH_TUNNEL</code></td>
-                  <td><code>remote_port</code>, <code>duration_minutes</code>, clé éphémère</td>
-                  <td>Établit ou ferme un tunnel de support SSH inverse sortant à durée limitée vers le loopback de <strong>GRID-EMS-SERVER</strong> sans ouvrir de ports entrants sur le routeur local.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Section 6: UI Commissioning -->
-        <section id="commissioning" class="docs-section">
-          <h2>6. Mise en Service Pas à Pas via l'Interface Web</h2>
-          <div class="step-card">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h3>Ouvrir Paramètres &rarr; Serveur Cloud</h3>
-              <p>Accédez au menu Paramètres et cliquez sur l'onglet <strong>Serveur Cloud</strong>.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h3>Vérifier l'URL &amp; Saisir le Jeton</h3>
-              <p>Confirmez l'URL du serveur (<code>https://ems.newenergygrid.com</code>) et collez votre jeton d'appairage.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h3>Appairer &amp; Contrôler le Flux Télémétrique</h3>
-              <p>Cliquez sur <strong>Appairer &amp; Connecter maintenant</strong>. Vérifiez que le voyant passe au vert (<span style="color:#10b981; font-weight:bold;">● EN LIGNE &amp; SYNCHRONISÉ</span>) avec une latence d'environ 15 à 30 ms.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 7: Troubleshooting -->
-        <section id="troubleshooting" class="docs-section">
-          <h2>7. Diagnostic sur Terrain &amp; Commandes Système</h2>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang">Bash (Cockpit Port 9090 ou SSH)</span>
-            </div>
-            <pre><code># Suivre en direct le démon de synchronisation cloud
-sudo journalctl -u gems -f | grep CloudManager
-
-# Tester la résolution DNS et la connectivité HTTPS sortante
-curl -Iv https://ems.newenergygrid.com/api/status
-
-# Vérifier l'état d'appairage enregistré dans la base SQLite locale
-sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_device_id FROM site_settings;"</code></pre>
-          </div>
+          <p>Consultez en direct l'état d'appairage, la synchronisation télémétrique et l'historique des commandes sous <strong>Paramètres &rarr; Serveur Cloud</strong> et dans l'onglet <strong>Journal</strong>.</p>
         </section>
 
         <!-- Section 8: Signalement Matériel Avant Appairage & Verrouillage d'Autorisation -->
@@ -482,7 +349,7 @@ sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_dev
 
   <!-- Footer -->
   <footer class="site-footer">
-    <p>Documentation GEMS (New Energy Grid) &bull; Conçu avec Go, SQLite, Vue 3 et Tailwind CSS &bull; Optimisé pour Raspberry Pi</p>
+    <p>Documentation GEMS (New Energy Grid) &bull; Manuels Commerciaux Officiels</p>
   </footer>
 
   <script src="../js/search-index-fr.js"></script>

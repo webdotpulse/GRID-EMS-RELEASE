@@ -784,7 +784,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Release</span>
-          <span class="cover-meta-val">GEMS v9.65.2</span>
+          <span class="cover-meta-val">GEMS v9.65.3</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Who This Guide Is For</span>
@@ -842,7 +842,7 @@
   <!-- ==================== 1. WELCOME TO GEMS (BROCHURE TOUR) ==================== -->
   <h1 class="section-title" id="sec-intro">1. Welcome to GEMS: Why Your Home Needs an Energy Brain</h1>
   <p>
-    Welcome to <strong>GEMS (Grid Energy Management System)</strong> by <strong>New Energy Grid</strong> and <strong>The Charge Grid</strong>! Installed directly inside your electrical cabinet on an industrial Raspberry Pi 5 edge computer with ultra-durable NVMe solid-state storage, GEMS is the autonomous conductor of your entire electrical ecosystem.
+    Welcome to <strong>GEMS (Grid Energy Management System)</strong> by <strong>New Energy Grid</strong> and <strong>The Charge Grid</strong>! Installed directly inside your electrical cabinet on a dedicated industrial GEMS Controller, GEMS is the autonomous conductor of your entire electrical ecosystem.
   </p>
 
   <div class="brochure-grid-3">
@@ -1046,7 +1046,7 @@
       <tr>
         <td><strong>Sidebar Engineering Tools</strong></td>
         <td><code>Dashboard</code>, <code>Logger</code> (live system logs &amp; export), and <code>Settings</code>.</td>
-        <td>Adds <code>Scanner</code> (LAN/Modbus discovery) and <code>Cockpit Terminal (:9090)</code>.</td>
+        <td>Adds <code>Scanner</code> (LAN/Modbus discovery).</td>
       </tr>
     </tbody>
   </table>
@@ -1270,7 +1270,7 @@
       <tr>
         <td><strong>Fleet DLB Active &amp; Zero-Touch Auto Onboard</strong></td>
         <td>Toggles in Fleet Card</td>
-        <td>Activates multi-charger Dynamic Load Balancing across up to <strong>256 OCPP 1.6-J stations</strong> (or 64 Modbus TCP stations on Raspberry Pi 5). When <strong>Zero-Touch Auto Onboard</strong> is enabled, any new OCPP charger pointed at <code>ws://&lt;gems-ip&gt;:8887/{id}</code> or <code>ws://ems.local/ocpp/{id}</code> is added automatically upon <code>BootNotification</code>!</td>
+        <td>Activates multi-charger Dynamic Load Balancing across up to <strong>256 OCPP 1.6-J stations</strong> (or 64 Modbus TCP stations on GEMS Pro Fleet Controller). When <strong>Zero-Touch Auto Onboard</strong> is enabled, any new OCPP charger pointed at <code>ws://&lt;gems-ip&gt;:8887/{id}</code> or <code>ws://ems.local/ocpp/{id}</code> is added automatically upon <code>BootNotification</code>!</td>
       </tr>
       <tr>
         <td><strong>Cluster Max Current (A) &amp; DLB Arbitration Mode</strong></td>
@@ -1667,7 +1667,7 @@
   <div class="page-break"></div>
   <h1 class="section-title" id="sec-tab-network">11. Settings Tab 5: Wired Ethernet Network &amp; 60s Safety Rollback</h1>
   <p>
-    <strong>Settings &rarr; Network</strong> (visible in Certified Installer Mode) manages your Raspberry Pi's primary wired Ethernet interface (<code>eth0</code>). For maximum industrial reliability inside metal electrical cabinets, wireless Wi-Fi interfaces are intentionally omitted in favor of hardwired Ethernet.
+    <strong>Settings &rarr; Network</strong> (visible in Certified Installer Mode) manages your GEMS Controller's wired Ethernet interface (<code>eth0</code>). For maximum industrial reliability inside metal electrical cabinets, wireless Wi-Fi interfaces are intentionally omitted in favor of hardwired Ethernet.
   </p>
 
   <div class="manual-screenshot">
@@ -1706,7 +1706,7 @@
       <div class="setting-name"><span>System Identity, Reboot &amp; Factory Reset</span> <span class="setting-default-pill">Always Visible</span></div>
       <div class="setting-meta-row">
         Displays <strong>Hostname</strong>, <strong>IP Address</strong>, <strong>Netmask</strong>, <strong>Gateway</strong>, <strong>Build Version</strong> (<code>v9.32.3</code>), and unique <strong>Asset Tag</strong>.<br>
-        • <strong>Reboot System:</strong> Safely flushes the SQLite WAL database and restarts the controller.<br>
+        • <strong>Reboot System:</strong> Safely saves all energy data and restarts the GEMS Controller.<br>
         • <strong>Factory Reset (Installer Mode):</strong> Wipes configuration &amp; device history and re-launches the 4-Step Commissioning Wizard.
       </div>
     </div>
@@ -1752,7 +1752,7 @@
 
     <div class="setting-card amber" style="grid-column: span 2;">
       <div class="setting-name"><span>Debug Mode (Verbose System Logging)</span> <span class="setting-default-pill">Default: Off (INFO)</span></div>
-      <div class="setting-meta-row"><span class="badge-what">What It Does</span> Switches the system logger from standard <code>INFO</code> level to verbose <code>DEBUG</code> level (recording individual Modbus register payloads, OCPP frames, and strategy math). Keep <strong>Off</strong> during normal operation to minimize SD/NVMe wear; enable temporarily when diagnosing a new device.</div>
+      <div class="setting-meta-row"><span class="badge-what">What It Does</span> Switches the system logger from standard <code>INFO</code> level to verbose <code>DEBUG</code> level (recording individual Modbus register payloads, OCPP frames, and strategy math). Keep <strong>Off</strong> during normal operation for cleaner log output; enable temporarily when diagnosing a new device.</div>
     </div>
   </div>
 

@@ -5,25 +5,25 @@
 window.DOCS_SEARCH_INDEX = [
   // --- Overview & Hub ---
   {
-    title: "Documentation Overview & Architecture",
+    title: "Documentation Overview & Platform Highlights",
     category: "Overview",
     url: "index.html",
-    snippet: "High-level architecture of GEMS (New Energy Grid), monolith Go backend, Vue 3 SPA, SQLite WAL storage, and system overview.",
-    keywords: ["overview", "architecture", "monolith", "golang", "vue3", "sqlite", "wal", "raspberry pi", "introduction"]
+    snippet: "Overview of GEMS (New Energy Grid): local-first 1-second energy control, 184 hardware templates, browser-driven UI, and optional cloud portal.",
+    keywords: ["overview", "platform", "local-first", "gems", "new energy grid", "introduction"]
   },
   {
-    title: "System Hardware Requirements",
+    title: "GEMS Controller Lineup",
     category: "Overview",
     url: "index.html#requirements",
-    snippet: "Hardware compatibility matrix for Raspberry Pi 3B+, 4B, 5, Zero 2W, SD card wear optimization, and memory footprint.",
-    keywords: ["hardware", "raspberry pi", "sd card", "ram", "arm64", "debian", "bookworm", "specifications"]
+    snippet: "Commercial GEMS Edge Controller (Residential & SME) and GEMS Pro Fleet Controller (up to 256 OCPP / 64 Modbus EV charging stations).",
+    keywords: ["controller", "gems edge", "gems pro fleet", "commercial", "residential", "ev fleet"]
   },
   {
-    title: "5-Minute Quickstart",
+    title: "5-Minute Quickstart & Controller Setup",
     category: "Overview",
     url: "index.html#quickstart",
-    snippet: "Fast setup guide to flash the OS image, boot the Raspberry Pi, and access the web UI at ems.local.",
-    keywords: ["quickstart", "getting started", "first boot", "ems.local", "fast setup"]
+    snippet: "Plug-and-play setup: connect P1/RS485 and Ethernet, plug in the supplied power adapter, and open http://ems.local.",
+    keywords: ["quickstart", "getting started", "first access", "ems.local", "fast setup", "installation"]
   },
   {
     title: "Optimal Strategy Guide Per Country & Installation (PDF)",
@@ -34,48 +34,6 @@ window.DOCS_SEARCH_INDEX = [
   },
 
   // --- Installation Manual ---
-  {
-    title: "Official Tested Reference Hardware BOM",
-    category: "Installation",
-    url: "installation.html#hardware-reference",
-    snippet: "BOM for Raspberry Pi 5 4GB NVMe hardware reference, M.2 NVMe SSD, official 27W USB-C PD power supply, and RS485/P1 pinouts.",
-    keywords: ["hardware", "raspberry pi 5", "nvme ssd", "27w power supply", "bom", "reference kit", "m.2 2280", "rpi 5 kit"]
-  },
-  {
-    title: "NVMe M.2 SSD Setup & EEPROM Bootloader Configuration",
-    category: "Installation",
-    url: "installation.html#nvme-setup",
-    snippet: "Fixing Raspberry Pi 5 NVMe SSD detection, BOOT_ORDER=0xf461, PCIE_PROBE=1, dtparam=pciex1, Raspberry Pi Imager EEPROM utility, and dd flashing.",
-    keywords: ["nvme setup", "nvme ssd", "eeprom", "boot order", "pcie_probe", "dtparam=pciex1", "pciex1_gen", "imager bootloader", "ssd not detected", "m.2 boot"]
-  },
-  {
-    title: "Custom Raspberry Pi OS Image (Recommended)",
-    category: "Installation",
-    url: "installation.html#custom-os-image",
-    snippet: "Flashing the pre-configured Bookworm ARM64 OS image with BalenaEtcher or Raspberry Pi Imager. Out-of-the-box kiosk mode and Cockpit.",
-    keywords: ["custom image", "os image", "balenaetcher", "raspberry pi imager", "flash sd card", "bookworm", "img.xz"]
-  },
-  {
-    title: "Debian Package (.deb) Installation",
-    category: "Installation",
-    url: "installation.html#deb-package",
-    snippet: "Installing GEMS on existing Debian or Ubuntu ARM64 distributions via dpkg -i gems_*_arm64.deb and managing gems.service.",
-    keywords: ["deb", "debian", "dpkg", "apt", "package", "systemd", "gems.service", "ubuntu"]
-  },
-  {
-    title: "Cockpit Web Terminal & System Management",
-    category: "Installation",
-    url: "installation.html#cockpit",
-    snippet: "Accessing Cockpit web interface on port 9090 using provisioned Linux administrator credentials for terminal access and service diagnostics.",
-    keywords: ["cockpit", "port 9090", "terminal", "credentials", "ssh", "systemctl", "logs"]
-  },
-  {
-    title: "Raspberry Pi Connect Remote Access",
-    category: "Installation",
-    url: "installation.html#rpi-connect",
-    snippet: "Pairing Raspberry Pi Connect (rpi-connect signin) for encrypted remote terminal and supervised support access without VPN or port forwarding.",
-    keywords: ["raspberry pi connect", "rpi-connect", "remote access", "vnc", "screen sharing", "wayvnc", "wayfire"]
-  },
   {
     title: "RS485 & Modbus Physical Wiring Guide",
     category: "Installation",
@@ -203,15 +161,15 @@ window.DOCS_SEARCH_INDEX = [
     title: "Native OCPP 1.6-J EV Charging Server",
     category: "User Guide",
     url: "user-manual.html#ev-charging",
-    snippet: "Embedded OCPP 1.6-J WebSocket server at ws://<pi-ip>:8887/<ID> and ws://<pi-ip>:8080/api/ocpp/<ID>, charger configuration, and cloudless local control.",
+    snippet: "Embedded OCPP 1.6-J WebSocket server at ws://<controller-ip>:8887/<ID> and ws://<controller-ip>:8080/api/ocpp/<ID>, charger configuration, and cloudless local control.",
     keywords: ["ocpp", "ocpp 1.6", "ocpp 1.6-j", "websocket", "charger connection", "csms", "charge point id", "local control", "8887"]
   },
   {
     title: "System Logs & One-Click Over-The-Air Updates",
     category: "User Guide",
     url: "user-manual.html#logs-updates",
-    snippet: "Viewing real-time logs, journalctl export, and executing transparent .deb updates via the UI.",
-    keywords: ["logger", "journalctl", "ota updates", "github token", "install update", "system info", "release tag"]
+    snippet: "Viewing real-time logs, diagnostic export, and applying cryptographically signed OTA firmware updates via the UI.",
+    keywords: ["logger", "ota updates", "github token", "install update", "system info", "release tag"]
   },
 
   // --- Devices Reference ---
@@ -281,25 +239,11 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["ocpp error", "websocket error", "chargepoint id", "offline charger", "handshake rejected", "port 8080"]
   },
   {
-    title: "NVMe SSD Not Detected & Bootloader Diagnostics",
-    category: "Troubleshooting",
-    url: "troubleshooting.html#nvme-troubleshooting",
-    snippet: "Troubleshooting NVMe SSD detection on Raspberry Pi 5, PCIe ribbon cable seating, 27W PSU brownouts, lspci, and EEPROM settings.",
-    keywords: ["nvme error", "ssd not detected", "pcieport link down", "nvme ssd", "pi 5 nvme", "blank screen", "bootloader", "lspci", "lsblk", "rpi-eeprom-config"]
-  },
-  {
-    title: "SQLite & Storage Health Diagnostics",
-    category: "Troubleshooting",
-    url: "troubleshooting.html#sd-card-sqlite",
-    snippet: "Verifying SQLite WAL mode, checking SD card and NVMe write endurance, batch write health, and database integrity.",
-    keywords: ["sqlite wal", "sd card wear", "database corrupted", "batch write", "disk space", "retention worker", "nvme health"]
-  },
-  {
     title: "Frequently Asked Questions (FAQ)",
     category: "Troubleshooting",
     url: "troubleshooting.html#faq",
-    snippet: "Answers to common questions regarding car API omission, zero-export response time, pricing update intervals, and Cockpit access.",
-    keywords: ["faq", "frequently asked questions", "why no car api", "offline mode", "cockpit password", "update failed"]
+    snippet: "Answers to common questions regarding car API omission, zero-export response time, pricing update intervals, offline operation, and Installer PIN.",
+    keywords: ["faq", "frequently asked questions", "why no car api", "offline mode", "installer pin", "update failed"]
   },
 
   // --- Huawei SUN2000, LUNA2000 & FusionSolar Manual ---

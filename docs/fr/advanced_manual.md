@@ -27,7 +27,7 @@ Bienvenue dans le **Manuel Opérationnel Avancé de GEMS**. Ce document fournit 
 
 ## 1. Architecture & Vue d'Ensemble du Système
 
-GEMS (Grid Energy Management System par New Energy Grid & The Charge Grid) est conçu pour une empreinte mémoire minimale et une réactivité instantanée sur matériel Raspberry Pi (Debian/Linux ARM64).
+GEMS (Grid Energy Management System par New Energy Grid & The Charge Grid) est conçu pour une empreinte mémoire minimale et une réactivité instantanée sur le Contrôleur GEMS.
 
 ```mermaid
 graph TD
@@ -53,8 +53,6 @@ graph TD
 ```
 
 > [!NOTE]
-> **Optimisation Raspberry Pi & Stockage NVMe :** GEMS est officiellement certifié sur Raspberry Pi 5 équipé d'une base PCIe M.2 NVMe et d'un SSD M.2 NVMe haute endurance de 128 Go+. Les écritures en base de données sont mises en mémoire tampon et validées par lots transactionnels d'une minute. Le mode Write-Ahead Logging (`WAL`) de SQLite et le sous-échantillonnage périodique non bloquant préservent les supports de stockage et assurent des requêtes inférieures à la milliseconde sur NVMe.
-
 ---
 
 ## 2. Tableau de Bord & Synoptique des Flux Énergétiques
@@ -273,11 +271,8 @@ sequenceDiagram
 
 ![Journal de Diagnostic](../../screenshots/logger.png)
 
-### 8.2 Raccourci vers le Terminal Web Cockpit
-* En **Mode installateur certifié**, accédez directement au terminal Linux web et à l'administration système en cliquant sur le lien **Terminal** dans l'en-tête de navigation (`https://<pi-ip>:9090`).
-
-### 8.3 Mises à Jour Système Signées OTA & Hors Ligne
-* Rendez-vous dans **Paramètres &rarr; Infos système** pour rechercher les versions officielles signées ou téléverser manuellement un paquet de mise à jour `.deb` hors ligne.
+### 8.2 Mises à Jour Système Signées OTA & Hors Ligne
+* Rendez-vous dans **Paramètres &rarr; Infos système** pour rechercher les versions officielles signées ou téléverser manuellement un fichier de mise à jour signé hors ligne.
 * Cliquez sur **Télécharger et installer** (ou **Téléverser et installer**) pour vérifier la signature cryptographique Ed25519 et l'empreinte SHA-256 avant une mise à niveau transparente préservant intégralement vos paramètres et données locales.
 
 ---

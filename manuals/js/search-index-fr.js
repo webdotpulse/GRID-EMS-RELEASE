@@ -5,25 +5,11 @@
 window.DOCS_SEARCH_INDEX = [
   // --- Aperçu & Portail Documentaire ---
   {
-    title: "Aperçu de la Documentation & Architecture Système",
-    category: "Aperçu",
-    url: "index.html",
-    snippet: "Architecture globale de GEMS (New Energy Grid), backend monolithique en Go, interface Vue 3 SPA, stockage SQLite WAL et présentation du système.",
-    keywords: ["aperçu", "architecture", "monolithe", "golang", "vue3", "sqlite", "wal", "raspberry pi", "introduction", "manuel"]
-  },
-  {
-    title: "Configuration Matérielle & Système Requise",
-    category: "Aperçu",
-    url: "index.html#requirements",
-    snippet: "Matrice de compatibilité matérielle pour Raspberry Pi 3B+, 4B, 5 et Zero 2W, protection contre l'usure de la carte SD et empreinte mémoire.",
-    keywords: ["matériel", "hardware", "prérequis", "raspberry pi", "carte sd", "ram", "arm64", "debian", "bookworm", "spécifications"]
-  },
-  {
-    title: "Démarrage Rapide en 5 Minutes",
-    category: "Aperçu",
+    title: "Guide de Démarrage Rapide (5 Minutes)",
+    category: "Vue d'Ensemble",
     url: "index.html#quickstart",
-    snippet: "Guide de mise en route rapide pour flasher l'image OS, démarrer le Raspberry Pi et accéder à l'interface web sur ems.local.",
-    keywords: ["démarrage rapide", "quickstart", "premiers pas", "premier démarrage", "ems.local", "installation rapide"]
+    snippet: "Installation plug-and-play : raccordez P1/RS485 et Ethernet, branchez l'adaptateur fourni et ouvrez http://ems.local.",
+    keywords: ["démarrage rapide", "installation", "premier accès", "ems.local"]
   },
   {
     title: "Rentabilité & Retour sur Investissement (Brochure ROI PDF)",
@@ -41,48 +27,6 @@ window.DOCS_SEARCH_INDEX = [
   },
 
   // --- Manuel d'Installation ---
-  {
-    title: "Nomenclature Matérielle de Référence Testée (BOM)",
-    category: "Installation",
-    url: "installation.html#hardware-reference",
-    snippet: "Liste du matériel (BOM) de référence Raspberry Pi 5 4 Go NVMe, SSD M.2 NVMe, alimentation officielle USB-C PD 27 W et brochage RS485/P1.",
-    keywords: ["matériel", "hardware", "raspberry pi 5", "nvme ssd", "alimentation 27w", "bom", "nomenclature", "kit de référence", "m.2 2280"]
-  },
-  {
-    title: "Installation SSD M.2 NVMe & Configuration du Bootloader EEPROM",
-    category: "Installation",
-    url: "installation.html#nvme-setup",
-    snippet: "Résolution de la détection SSD NVMe sur Raspberry Pi 5, BOOT_ORDER=0xf461, PCIE_PROBE=1, dtparam=pciex1, utilitaire EEPROM Raspberry Pi Imager et flashage dd.",
-    keywords: ["installation nvme", "nvme ssd", "eeprom", "boot order", "ordre de démarrage", "pcie_probe", "dtparam=pciex1", "pciex1_gen", "ssd non détecté", "m.2 boot"]
-  },
-  {
-    title: "Image Raspberry Pi OS Préconfigurée (Recommandé)",
-    category: "Installation",
-    url: "installation.html#custom-os-image",
-    snippet: "Flashage de l'image OS Bookworm ARM64 préconfigurée avec BalenaEtcher ou Raspberry Pi Imager. Mode kiosque et Cockpit prêts à l'emploi.",
-    keywords: ["image os", "image personnalisée", "balenaetcher", "raspberry pi imager", "flasher carte sd", "bookworm", "img.xz"]
-  },
-  {
-    title: "Installation par Paquet Debian (.deb)",
-    category: "Installation",
-    url: "installation.html#deb-package",
-    snippet: "Installation de GEMS sur une distribution Debian ou Ubuntu ARM64 existante via dpkg -i gems_*_arm64.deb et gestion du service gems.service.",
-    keywords: ["deb", "debian", "dpkg", "apt", "paquet", "systemd", "gems.service", "ubuntu", "installer"]
-  },
-  {
-    title: "Terminal Web Cockpit & Administration Système",
-    category: "Installation",
-    url: "installation.html#cockpit",
-    snippet: "Accès à l'interface web Cockpit sur le port 9090 avec les identifiants administrateur Linux provisionnés pour le terminal et le diagnostic système.",
-    keywords: ["cockpit", "port 9090", "terminal", "identifiants", "ssh", "systemctl", "journaux"]
-  },
-  {
-    title: "Accès à Distance via Raspberry Pi Connect",
-    category: "Installation",
-    url: "installation.html#rpi-connect",
-    snippet: "Association de Raspberry Pi Connect (rpi-connect signin) pour un accès terminal chiffré et un support supervisé à distance sans VPN ni redirection de port.",
-    keywords: ["raspberry pi connect", "rpi-connect", "accès à distance", "télémaintenance", "vnc", "partage d'écran", "wayvnc", "wayfire"]
-  },
   {
     title: "Guide de Câblage Physique RS485 & Modbus",
     category: "Installation",
@@ -210,15 +154,15 @@ window.DOCS_SEARCH_INDEX = [
     title: "Serveur de Recharge VE OCPP 1.6-J Natif",
     category: "Guide Utilisateur",
     url: "user-manual.html#ev-charging",
-    snippet: "Serveur WebSocket OCPP 1.6-J embarqué sur ws://<pi-ip>:8887/<ID> et ws://<pi-ip>:8080/api/ocpp/<ID>, configuration de la borne et pilotage local autonome.",
+    snippet: "Serveur WebSocket OCPP 1.6-J embarqué sur ws://<controller-ip>:8887/<ID> et ws://<controller-ip>:8080/api/ocpp/<ID>, configuration de la borne et pilotage local autonome.",
     keywords: ["ocpp", "ocpp 1.6", "ocpp 1.6-j", "websocket", "connexion borne", "csms", "charge point id", "pilotage local", "8887", "raedian"]
   },
   {
     title: "Journal Système & Mises à Jour OTA en Un Clic",
     category: "Guide Utilisateur",
     url: "user-manual.html#logs-updates",
-    snippet: "Consultation des journaux en direct, exportation journalctl et exécution transparente des mises à jour système .deb via Infos système.",
-    keywords: ["journal", "logger", "journalctl", "mises à jour ota", "mise à jour système", "infos système", "version"]
+    snippet: "Consultation des journaux en direct, exportation ",
+    keywords: ["journal", "logger", "", "mises à jour ota", "mise à jour système", "infos système", "version"]
   },
 
   // --- Serveur Cloud GRID-EMS-SERVER ---
@@ -334,25 +278,11 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["erreur ocpp", "erreur websocket", "chargepoint id", "borne hors ligne", "handshake rejeté", "port 8080", "port 8887"]
   },
   {
-    title: "SSD NVMe Non Détecté & Diagnostic Bootloader",
-    category: "Dépannage",
-    url: "troubleshooting.html#nvme-troubleshooting",
-    snippet: "Dépannage de la détection SSD NVMe sur Raspberry Pi 5, nappe PCIe, sous-tension d'alimentation 27 W, lspci et configuration EEPROM.",
-    keywords: ["erreur nvme", "ssd non détecté", "pcieport link down", "nvme ssd", "pi 5 nvme", "écran noir", "bootloader", "lspci", "lsblk", "rpi-eeprom-config"]
-  },
-  {
-    title: "Diagnostic SQLite & Santé du Stockage",
-    category: "Dépannage",
-    url: "troubleshooting.html#sd-card-sqlite",
-    snippet: "Vérification du mode SQLite WAL, endurance d'écriture sur carte SD et NVMe, écritures groupées et intégrité de la base de données.",
-    keywords: ["sqlite wal", "usure carte sd", "base corrompue", "batch write", "espace disque", "rétention", "santé nvme"]
-  },
-  {
     title: "Foire Aux Questions (FAQ)",
     category: "Dépannage",
     url: "troubleshooting.html#faq",
-    snippet: "Réponses aux questions fréquentes sur l'absence volontaire d'API véhicule, le temps de réaction zéro injection, l'actualisation des prix et l'accès Cockpit.",
-    keywords: ["faq", "questions fréquentes", "pourquoi pas d'api voiture", "mode hors ligne", "mot de passe cockpit", "échec mise à jour"]
+    snippet: "Réponses aux questions fréquentes sur l'absence volontaire d'API véhicule, le temps de réaction zéro injection, l'actualisation des prix et l'accès Code PIN Installateur.",
+    keywords: ["faq", "questions fréquentes", "pourquoi pas d'api voiture", "mode hors ligne", "code pin installateur", "échec mise à jour"]
   },
 
   // --- Manuel Huawei SUN2000, LUNA2000 & FusionSolar ---

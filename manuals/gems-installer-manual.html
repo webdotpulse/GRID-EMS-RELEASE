@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEMS Installer & Commissioning Manual</title>
-  <meta name="description" content="Comprehensive Field Commissioning & Technical Reference Manual for GEMS (Grid Energy Management System) on Raspberry Pi.">
+  <meta name="description" content="Official Field Installation & Commissioning Manual for the GEMS (Grid Energy Management System) Controller.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
   <style>
@@ -407,27 +407,27 @@
     <div>
       <div class="cover-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px;">
         <img src="assets/new_energy_grid_logo.png" alt="New Energy Grid" style="height: 42px; width: auto; object-fit: contain;">
-        <div class="cover-badge" style="margin-bottom: 0;">⚡ FIELD INSTALLATION & COMMISSIONING MANUAL</div>
+        <div class="cover-badge" style="margin-bottom: 0;">⚡ FIELD INSTALLATION &amp; COMMISSIONING MANUAL</div>
       </div>
       <h1 class="cover-title">GEMS Installer Manual</h1>
-      <div class="cover-subtitle">Complete Field Engineering Guide: Hardware Assembly, Local Subnet Discovery, 170 Device Templates, Multi-Phase Grid Limits, Dynamic Contract Wizards, and Optimization Strategy</div>
+      <div class="cover-subtitle">Complete Field Commissioning Guide: Plug-and-Play Controller Setup, Local Network &amp; Serial Discovery, 184 Supported Hardware Templates, Multi-Phase Grid Limits, Dynamic Contract Wizards, and Optimization Strategy</div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val">v9.65.2-release (Official Tag)</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.65.3-release</span>
         </div>
         <div class="cover-meta-item">
-          <span class="cover-meta-label">Hardware Architecture</span>
-          <span class="cover-meta-val">Raspberry Pi 5 (ARM64) + M.2 NVMe HAT</span>
+          <span class="cover-meta-label">Product Platform</span>
+          <span class="cover-meta-val">GEMS Edge Controller / GEMS Pro Fleet Controller</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Target Audience</span>
-          <span class="cover-meta-val">Certified Electricians, Solar & Battery Installers</span>
+          <span class="cover-meta-val">Certified Electricians, Solar, Battery &amp; EV Installers</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Documentation Revision</span>
-          <span class="cover-meta-val">November 2026 • 170 Templates Edition</span>
+          <span class="cover-meta-val">November 2026 • 184 Templates Edition</span>
         </div>
       </div>
 
@@ -438,7 +438,7 @@
 
     <div class="cover-footer">
       <span>GEMS Energy Management System (GRID-EMS)</span>
-      <span>Confidential Field Engineering Reference • v9.13.2</span>
+      <span>Official Field Commissioning Reference • New Energy Grid</span>
     </div>
   </div>
 
@@ -446,317 +446,167 @@
   <div class="toc-box">
     <div class="toc-title">Table of Contents</div>
     <ul class="toc-list">
-      <li><strong>1.</strong> <a href="#sec-overview">Hardware Architecture & Bill of Materials</a></li>
-      <li><strong>2.</strong> <a href="#sec-nvme">NVMe Bootloader Setup & EEPROM Flashing</a></li>
-      <li><strong>3.</strong> <a href="#sec-deployment">OS Deployment & System Service Management</a></li>
-      <li><strong>4.</strong> <a href="#sec-remote">Remote Access (Cockpit, Kiosk, VNC, Nginx)</a></li>
-      <li><strong>5.</strong> <a href="#sec-scanner">Subnet Hardware Discovery (The Scanner)</a></li>
-      <li><strong>6.</strong> <a href="#sec-devices">Device Onboarding & The 170 Templates</a></li>
-      <li><strong>7.</strong> <a href="#sec-grid">Grid Connection, Phase Limits & Earthing</a></li>
-      <li><strong>8.</strong> <a href="#sec-contracts">Energy Contracts & The 5 Tariff Wizards</a></li>
-      <li><strong>9.</strong> <a href="#sec-strategy">Optimization Strategy & Flanders Peak Shaving</a></li>
-      <li><strong>10.</strong> <a href="#sec-gsc">Flemish GSC Subsidy Value Protection</a></li>
-      <li><strong>11.</strong> <a href="#sec-iec104">Fluvius Telecontrol (IEC 60870-5-104)</a></li>
-      <li><strong>12.</strong> <a href="#sec-battery-rules">Battery Arbitrage & Custom Priority Rules</a></li>
-      <li><strong>13.</strong> <a href="#sec-ev">EV Charging: Modbus TCP vs Native OCPP</a></li>
-      <li><strong>14.</strong> <a href="#sec-relays">Smart Relays & Heat Pump SG-Ready Automation</a></li>
-      <li><strong>15.</strong> <a href="#sec-alerts">Alerts, Webhooks & Automated PDF Reports</a></li>
-      <li><strong>16.</strong> <a href="#sec-maint">Diagnostics, SQLite Maintenance & Sign-Off</a></li>
+      <li><strong>1.</strong> <a href="#sec-overview">Controller Overview &amp; On-Site Setup</a></li>
+      <li><strong>2.</strong> <a href="#sec-access">Local Web Interface &amp; Cloud Portal Access</a></li>
+      <li><strong>3.</strong> <a href="#sec-scanner">Subnet &amp; Serial Hardware Discovery (The Scanner)</a></li>
+      <li><strong>4.</strong> <a href="#sec-devices">Device Onboarding &amp; The 184 Templates</a></li>
+      <li><strong>5.</strong> <a href="#sec-grid">Grid Connection, Phase Limits &amp; Earthing</a></li>
+      <li><strong>6.</strong> <a href="#sec-contracts">Energy Contracts &amp; The 5 Tariff Wizards</a></li>
+      <li><strong>7.</strong> <a href="#sec-strategy">Optimization Strategy &amp; Flanders Peak Shaving</a></li>
+      <li><strong>8.</strong> <a href="#sec-gsc">Flemish GSC Subsidy Value Protection</a></li>
+      <li><strong>9.</strong> <a href="#sec-iec104">Fluvius Telecontrol (IEC 60870-5-104)</a></li>
+      <li><strong>10.</strong> <a href="#sec-battery-rules">Battery Arbitrage &amp; Custom Priority Rules</a></li>
+      <li><strong>11.</strong> <a href="#sec-ev">EV Charging: Modbus TCP vs Native OCPP</a></li>
+      <li><strong>12.</strong> <a href="#sec-relays">Smart Relays &amp; Heat Pump SG-Ready Automation</a></li>
+      <li><strong>13.</strong> <a href="#sec-alerts">Alerts, Webhooks &amp; Automated PDF Reports</a></li>
+      <li><strong>14.</strong> <a href="#sec-maint">Commissioning Wizard, Signed Updates &amp; Sign-Off</a></li>
     </ul>
   </div>
 
-  <!-- ==================== 1. HARDWARE ARCHITECTURE & BOM ==================== -->
-  <h1 class="section-title" id="sec-overview">1. Hardware Architecture & Bill of Materials (BOM)</h1>
+  <!-- ==================== 1. CONTROLLER OVERVIEW & ON-SITE SETUP ==================== -->
+  <h1 class="section-title" id="sec-overview">1. Controller Overview &amp; On-Site Setup</h1>
   <p>
-    GEMS is an autonomous, lightweight edge controller engineered in Go (Golang) and Vue 3. It runs entirely on the customer's local network without requiring cloud subscription dependencies. To eliminate the historical failure point of MicroSD card wear in electrical cabinets, GEMS operates exclusively from an <strong>M.2 NVMe SSD</strong> utilizing SQLite configured in Write-Ahead Logging (WAL) mode.
+    The <strong>GEMS Controller</strong> is a dedicated, pre-configured local energy management appliance supplied by <strong>New Energy Grid</strong>. It arrives ready to power on and commission through any modern web browser—no software installation, disk flashing, or command-line setup is required. All real-time energy flows, phase protection, battery optimization, and EV load balancing run locally on site with zero cloud dependency.
   </p>
 
-  <h2 class="subsection-title">Reference Hardware Bill of Materials</h2>
+  <h2 class="subsection-title">Package Contents &amp; Required Site Connections</h2>
   <table class="data-table">
     <thead>
       <tr>
-        <th style="width: 22%;">Component</th>
-        <th style="width: 38%;">Specification & Part Reference</th>
-        <th style="width: 40%;">Field Selection Guidance & Trade-offs</th>
+        <th style="width: 24%;">Item</th>
+        <th style="width: 38%;">Description</th>
+        <th style="width: 38%;">On-Site Installation Notes</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Host Single Board Computer</strong></td>
-        <td>Raspberry Pi 5 (4GB or 8GB RAM, Broadcom BCM2712 Quad-core Cortex-A76)</td>
-        <td>
-          <strong>Why Pi 5:</strong> Features an exposed 16-pin PCIe 2.0 interface. Memory footprint remains &lt; 150MB RAM during 100 concurrent Modbus polls. 4GB is ideal; 8GB provides extra headroom for local telemetry history.
-        </td>
+        <td><strong>GEMS Controller</strong></td>
+        <td>Pre-configured GEMS Edge Controller (Residential/SME) or GEMS Pro Fleet Controller (Commercial EV clusters)</td>
+        <td>Mount securely in a dry, ventilated location near the electrical distribution panel. Allow clear airflow around the enclosure.</td>
       </tr>
       <tr>
-        <td><strong>Internal Solid State Drive</strong></td>
-        <td>128GB to 512GB M.2 2280 or 2230/2242 PCIe NVMe SSD (TLC / 3D NAND)</td>
-        <td>
-          <strong>Why NVMe:</strong> Delivers 450+ MB/s sequential write speed and 50,000+ IOPS. Eliminates flash wear from high-frequency time-series database logging. <em>Do not use MicroSD cards for production installations.</em>
-        </td>
+        <td><strong>Power Supply Adapter</strong></td>
+        <td>Supplied official GEMS power adapter</td>
+        <td><strong>Important:</strong> Always use the supplied power adapter connected to a dedicated wall socket or panel service outlet. Do not substitute third-party phone chargers.</td>
       </tr>
       <tr>
-        <td><strong>M.2 PCIe HAT Adapter</strong></td>
-        <td>Official Raspberry Pi M.2 HAT+ or Pimoroni NVMe Base</td>
-        <td>
-          Mounts directly atop the 40-pin GPIO header or beneath the Pi. Ensure the 16-pin FPC ribbon cable is seated with gold pins oriented toward the board contacts.
-        </td>
+        <td><strong>Wired Ethernet (LAN)</strong></td>
+        <td>Standard Cat5e/Cat6 RJ45 Ethernet patch cable</td>
+        <td>Connect directly to the site router or network switch so GEMS shares the local network with inverters, EV chargers, and smart relays.</td>
       </tr>
       <tr>
-        <td><strong>Power Supply Unit (PSU)</strong></td>
-        <td>Official Raspberry Pi 27W USB-C PD (5.1V / 5.0A Power Delivery)</td>
-        <td>
-          <strong>Critical:</strong> Standard 15W phone chargers will cause under-voltage brownouts when the NVMe drive draws peak write current.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Enclosure & DIN Mounting</strong></td>
-        <td>Aluminium Armor Enclosure with Active Cooler fan + DIN-Rail adapter clip</td>
-        <td>
-          Sustains core temperature below 48°C inside closed distribution panels. Active Cooler fan speed is managed dynamically via PWM by the Linux kernel.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Serial Fieldbus Adapter</strong></td>
-        <td>FTDI FT232R / FT232RL USB-to-RS485 with 2.5 kV Galvanic Isolation or DIY P1 cable</td>
-        <td>
-          Required for Modbus RTU (Eastron, Carlo Gavazzi) or direct RJ12 P1 port reading. Galvanic isolation prevents ground loops between the inverter and the Pi.
-        </td>
+        <td><strong>Fieldbus Interfaces</strong> <em>(Optional)</em></td>
+        <td>Active P1 Smart Meter cable (USB-to-RJ12) and/or isolated USB-to-RS485 adapter</td>
+        <td>Connect to the controller USB ports for direct 1-second digital meter reading or Modbus RTU communication with inverters, sub-meters, and wallboxes.</td>
       </tr>
     </tbody>
   </table>
 
-  <!-- ==================== 2. NVME BOOTLOADER SETUP ==================== -->
-  <div class="page-break"></div>
-  <h1 class="section-title" id="sec-nvme">2. NVMe Bootloader Setup & EEPROM Flashing</h1>
-  <p>
-    Factory Raspberry Pi 5 units ship configured to boot solely from MicroSD (boot order <code>0xf41</code>). When booting directly from an M.2 NVMe SSD without a MicroSD card inserted, the Raspberry Pi EEPROM must be updated.
-  </p>
-
-  <div class="decision-box">
-    <div class="decision-title">📋 Decision Guide: How Should You Prepare the Hardware?</div>
-    <div class="decision-grid">
-      <div class="decision-item">
-        <div class="decision-item-title">Option 1: In the Workshop (Fastest)</div>
-        <div class="decision-item-desc">Use a USB M.2 NVMe enclosure connected to your laptop. Flash the pre-configured OS image directly to the SSD using BalenaEtcher or Raspberry Pi Imager. Takes 2 minutes.</div>
-      </div>
-      <div class="decision-item">
-        <div class="decision-item-title">Option 2: On-Site in the Field</div>
-        <div class="decision-item-desc">Keep a spare MicroSD card containing the Raspberry Pi EEPROM boot utility in your toolbag. Boot the Pi once with this SD card to permanently enable PCIe NVMe booting.</div>
-      </div>
-    </div>
-  </div>
-
   <div class="callout callout-tip">
-    <div class="callout-title">🌟 3-Minute EEPROM Setup Procedure</div>
-    <ol style="margin: 6px 0 0 16px; padding: 0;">
-      <li>Insert any temporary MicroSD card into your laptop.</li>
-      <li>Open <strong>Raspberry Pi Imager</strong> &rarr; Choose Device: <strong>Raspberry Pi 5</strong>.</li>
-      <li>Choose OS: <strong>Misc utility images &rarr; Bootloader &rarr; NVMe/PCIe Boot</strong>.</li>
-      <li>Select the MicroSD card, click <strong>Write</strong>, and insert into the Pi 5.</li>
-      <li>Power on with the official 27W power supply. Within 5 seconds, the green ACT LED will flash rapidly and the HDMI screen will turn <strong>solid green</strong>.</li>
-      <li>Disconnect power and remove the MicroSD card. The Pi 5 is now permanently set to <code>BOOT_ORDER=0xf461</code> and will automatically boot from the NVMe SSD!</li>
+    <div class="callout-title">⚡ 4-Step Physical Connection Sequence</div>
+    <ol style="margin: 6px 0 0 18px; padding: 0;">
+      <li><strong>Position the Controller:</strong> Place or mount the GEMS Controller near the electrical panel in a dry, ventilated space.</li>
+      <li><strong>Connect Meter &amp; RS-485 Cables (Power Off):</strong> Plug the P1 smart meter cable into the digital meter P1 port and a GEMS USB port. If using RS-485 Modbus RTU, wire <code>A+</code>, <code>B-</code>, and <code>GND</code> securely before powering on.</li>
+      <li><strong>Connect Wired Ethernet:</strong> Plug a Cat5e/Cat6 Ethernet cable between the controller's RJ45 port and the site router or switch.</li>
+      <li><strong>Connect Power Last:</strong> Plug in the supplied power adapter. The controller starts automatically in a few seconds and makes its local web interface available on the network.</li>
     </ol>
   </div>
 
-  <h2 class="subsection-title">Enabling PCIe Gen 3.0 Speeds (Optional Workshop Optimization)</h2>
-  <p>
-    By default, the Pi 5 operates PCIe at Gen 2.0 speeds (500 MB/s). To unlock PCIe Gen 3.0 (up to 850 MB/s), edit <code>/boot/firmware/config.txt</code> and add:
-  </p>
-  <div class="terminal-box">
-    # Enable PCIe Gen 3.0 speeds<br>
-    dtparam=pciex1<br>
-    dtparam=pciex1_gen=3
-  </div>
-
-  <!-- ==================== 3. OS DEPLOYMENT & SERVICES ==================== -->
+  <!-- ==================== 2. LOCAL WEB INTERFACE & CLOUD PORTAL ACCESS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-deployment">3. OS Deployment & System Service Management</h1>
+  <h1 class="section-title" id="sec-access">2. Local Web Interface &amp; Cloud Portal Access</h1>
   <p>
-    Installers can deploy GEMS using two approved methods:
-  </p>
-
-  <h2 class="subsection-title">Deployment Method Comparison</h2>
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Feature</th>
-        <th>Method A: Pre-built GEMS OS Image (.img.xz)</th>
-        <th>Method B: Debian Package (.deb) on Stock OS</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Recommended For</strong></td>
-        <td>New turnkey hardware installations</td>
-        <td>Existing Debian / Raspberry Pi OS installations</td>
-      </tr>
-      <tr>
-        <td><strong>Kiosk Touchscreen</strong></td>
-        <td>Pre-configured Wayfire Wayland fullscreen browser</td>
-        <td>Manual browser configuration required</td>
-      </tr>
-      <tr>
-        <td><strong>Reverse Proxy</strong></td>
-        <td>Pre-installed Nginx (Port 80/443 &rarr; 8080) with WebSockets</td>
-        <td>Standard direct backend on Port 8080</td>
-      </tr>
-      <tr>
-        <td><strong>Remote Web Console</strong></td>
-        <td>Pre-installed Cockpit on Port 9090</td>
-        <td>Can be installed via <code>apt install cockpit</code></td>
-      </tr>
-      <tr>
-        <td><strong>Installation Time</strong></td>
-        <td>~3 minutes (direct disk flash)</td>
-        <td>~5 minutes (package download and dpkg install)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2 class="subsection-title">Method B: Debian Package Installation Commands</h2>
-  <div class="terminal-box">
-    # 1. Download latest official ARM64 release package<br>
-    TAG=$(curl -fsSL https://api.github.com/repos/webdotpulse/GRID-EMS-RELEASE/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)<br>
-    curl -fLO "https://github.com/webdotpulse/GRID-EMS-RELEASE/releases/download/${TAG}/gems_${TAG#v}_arm64.deb"<br>
-    <br>
-    # 2. Install package and dependencies<br>
-    sudo dpkg -i "gems_${TAG#v}_arm64.deb"<br>
-    sudo apt-get install -f -y<br>
-    <br>
-    # 3. Verify systemd background services<br>
-    sudo systemctl status gems.service gems-updater.path
-  </div>
-
-  <div class="callout callout-info">
-    <div class="callout-title">📂 System File Locations</div>
-    <ul style="margin: 4px 0 0 16px; padding: 0;">
-      <li><strong>Executable &amp; Web Bundle:</strong> <code>/opt/gems/gems-server</code> &amp; <code>/opt/gems/dist/</code></li>
-      <li><strong>Configuration Storage:</strong> 100% UI-driven inside SQLite (no manual config files required)</li>
-      <li><strong>SQLite WAL Database:</strong> <code>/opt/gems/gems.db</code> (with <code>gems.db-wal</code>)</li>
-      <li><strong>System User:</strong> Runs under unprivileged user <code>gems</code> with dialout group access.</li>
-    </ul>
-  </div>
-
-  <!-- ==================== 4. REMOTE ACCESS & COCKPIT ==================== -->
-  <h1 class="section-title" id="sec-remote">4. Remote Access, Cockpit & Kiosk Display</h1>
-  <p>
-    Once installed in an electrical panel, physical keyboards and monitors are unnecessary. The technician can access all diagnostic and operational tools remotely:
+    GEMS is 100% browser-driven. Once connected to power and wired Ethernet, open a web browser on any laptop, tablet, or smartphone connected to the same local network to run the guided commissioning wizard and configure every device visually.
   </p>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="assets/screenshots/dashboard.png" alt="GEMS Dashboard Desktop">
-      <div class="manual-screenshot-caption">Figure 4.1: Primary Web Interface (Port 80 / 8080).</div>
+      <div class="manual-screenshot-caption">Figure 2.1: Primary Local Web Interface (Live Energy Flow Dashboard).</div>
     </div>
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_system_info.png" alt="System Info Console">
-      <div class="manual-screenshot-caption">Figure 4.2: System Identity, Network Configuration &amp; Build Version.</div>
+      <div class="manual-screenshot-caption">Figure 2.2: System Identity, Network Configuration &amp; Firmware Version.</div>
     </div>
   </div>
 
   <table class="data-table">
     <thead>
       <tr>
-        <th>Access Interface</th>
-        <th>URL / Endpoint</th>
-        <th>Default Credentials</th>
-        <th>Primary Purpose</th>
+        <th style="width: 24%;">Access Method</th>
+        <th style="width: 28%;">Address</th>
+        <th style="width: 22%;">Access Control</th>
+        <th style="width: 26%;">Primary Purpose</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>GEMS Web UI</strong></td>
-        <td><code>https://ems.local</code> (LAN) or <code>http://ems.local</code> (Kiosk)</td>
-        <td>Zero login for Dashboard &amp; EV Mode; <strong>Installer PIN</strong> for Settings</td>
-        <td>Daily energy dashboard, device configuration, tariffs, and strategy rules.</td>
+        <td><strong>Local Web Interface</strong></td>
+        <td><code>https://ems.local</code> or <code>http://ems.local</code> (or local IP)</td>
+        <td>Open view for Dashboard &amp; EV Mode; <strong>Installer PIN</strong> for Settings</td>
+        <td>On-site commissioning, device discovery, grid limits, tariffs, strategy rules, and live diagnostics.</td>
       </tr>
       <tr>
-        <td><strong>GRID-EMS-SERVER (Cloud)</strong></td>
+        <td><strong>GEMS Cloud Portal</strong> <em>(Optional)</em></td>
         <td><code>https://ems.newenergygrid.com</code></td>
-        <td>Pairing Token (Settings &rarr; Cloud)</td>
-        <td>Optional remote multi-site fleet management, remote client diagnostics, and mobile app access.</td>
-      </tr>
-      <tr>
-        <td><strong>Cockpit Web Console</strong></td>
-        <td><code>https://&lt;IP-ADDRESS&gt;:9090</code></td>
-        <td>Provisioned Linux Admin Account</td>
-        <td>Browser terminal, NVMe drive SMART health, OS diagnostics, reboot (rotate initial password upon commissioning).</td>
-      </tr>
-      <tr>
-        <td><strong>Raspberry Pi Connect</strong></td>
-        <td><code>https://connect.raspberrypi.com</code></td>
-        <td>Installer's Raspberry Pi ID</td>
-        <td>Secure remote support link without port forwarding (unattended screen sharing disabled by default).</td>
+        <td>Account login + QR / Pairing Token</td>
+        <td>Remote homeowner monitoring, multi-site installer fleet management, remote diagnostics, and PDF commissioning reports.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">4.1 Optional Cloud Synchronization (GRID-EMS-SERVER)</h2>
+  <h2 class="subsection-title">2.1 Optional Cloud Synchronization (GRID-EMS-SERVER)</h2>
   <p>
-    Installers can link customer units to the central cloud platform <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>). 
+    Installers can optionally link customer units to the central cloud platform <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) or a white-label partner portal.
   </p>
   <div class="callout callout-info">
-    <div class="callout-title">💡 Edge Autonomy &amp; 100% Optional Cloud Connectivity</div>
+    <div class="callout-title">💡 Local-First Autonomy &amp; 100% Optional Cloud Connectivity</div>
     <p>
-      GEMS is built with a <strong>local-first architectural guarantee</strong>. Cloud connectivity is <strong>100% optional</strong>: the unit operates with full autonomy, executing sub-second DLB, inverter curtailment, battery arbitrage, and relay automation with zero cloud dependency. When paired, it adds encrypted remote fleet oversight and remote command dispatch without requiring open router ports.
+      GEMS operates with a <strong>local-first guarantee</strong>. Cloud connectivity is <strong>100% optional</strong>: the controller runs completely autonomously on site, executing sub-second Dynamic Load Balancing, inverter curtailment, battery optimization, and relay automation even if the internet is offline. When paired, it adds encrypted remote monitoring and installer fleet support without opening any router ports.
     </p>
   </div>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Fast Commissioning:</strong> Navigate to <strong>Settings &rarr; Cloud Server</strong>, enter the 16-character pairing token, and click <em>Pair &amp; Connect Now</em>. Registration completes in under 15 seconds.</li>
-    <li><strong>Outbound-Only TLS 1.3:</strong> Edge controllers initiate outbound HTTPS telemetry pushes. Inbound router port forwarding, static public IPs, and DDNS are strictly unnecessary.</li>
-    <li><strong>Remote Fleet Orchestration:</strong> Fleet managers can remotely update strategy modes, adjust battery operational states, throttle EV charging currents, and trigger diagnostics.</li>
+    <li><strong>Fast QR or Token Pairing:</strong> Scan the controller's QR label from your smartphone or navigate to <strong>Settings &rarr; Cloud Server</strong>, enter the 16-character pairing token, and click <em>Pair &amp; Connect Now</em>. Registration completes in under 15 seconds.</li>
+    <li><strong>Outbound-Only HTTPS (TLS 1.3):</strong> The controller initiates secure outbound connections only. Inbound router port forwarding, static public IPs, and DDNS are never required.</li>
+    <li><strong>Remote Fleet Support:</strong> Authorized installers can monitor 3-phase telemetry, verify hardware health, adjust strategy settings, and run remote commissioning checks from one portal.</li>
   </ul>
 
-  <h2 class="subsection-title">4.2 Local CA Certificate &amp; Zero-Warning HTTPS (localhost, ems.local &amp; Custom Domains)</h2>
+  <h2 class="subsection-title">2.2 Local HTTPS &amp; Trusted Browser Certificate</h2>
   <p>
-    Browsers natively reject standard self-signed certificates with security warnings (such as <code>NET::ERR_CERT_AUTHORITY_INVALID</code>). To ensure a smooth, secure customer and technician experience with green padlock verification, GEMS includes a dedicated <strong>Local Certificate Authority (CA) engine</strong>.
+    To provide encrypted local browser access on <code>https://ems.local</code> or a custom local hostname (such as <code>myems.lan</code>) without browser security warnings, GEMS includes a built-in <strong>Local Certificate Authority (CA)</strong> managed directly from the web interface.
   </p>
-
-  <div class="callout callout-info">
-    <div class="callout-title">🔒 Automatic SAN Coverage &amp; Dynamic Zero-Downtime Reloads</div>
-    <p>
-      GEMS automatically populates Subject Alternative Names (SANs) for all loopback addresses (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>), default mDNS hostnames (<code>ems.local</code>, <code>gems.local</code>, <code>*.ems.local</code>, <code>*.gems.local</code>), active local interface IPs, and any configured custom local domains (e.g. <code>myems.lan</code>). When custom domains are added, GEMS regenerates the certificate on the fly and hot-reloads it with zero service interruption.
-    </p>
-  </div>
-
-  <table class="spec-table" style="margin-top: 12px;">
+  <table class="data-table" style="margin-top: 12px;">
     <thead>
       <tr>
-        <th style="width: 25%;">Task</th>
-        <th style="width: 40%;">Method / Endpoint</th>
-        <th style="width: 35%;">Action Details</th>
+        <th style="width: 28%;">Task</th>
+        <th style="width: 36%;">Location in GEMS UI</th>
+        <th style="width: 36%;">Details</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Download Root CA</strong></td>
-        <td><code>http://&lt;ip&gt;:8080/api/ca.crt</code> (or <code>/ca.crt</code>)</td>
-        <td>Download public Root CA certificate directly to client device or laptop.</td>
+        <td><strong>Download Local Root Certificate</strong></td>
+        <td><strong>Settings &rarr; System Information &rarr; Local CA &amp; SSL</strong></td>
+        <td>Download the public certificate file directly to your laptop, tablet, or smartphone to enable a green padlock on <code>https://ems.local</code>.</td>
       </tr>
       <tr>
-        <td><strong>Automated Linux / NSS Setup</strong></td>
-        <td><code>./scripts/setup-local-ca.sh [custom domains...]</code></td>
-        <td>Automates certificate generation and registers CA into Chrome NSS (<code>~/.pki/nssdb</code>) and Firefox.</td>
-      </tr>
-      <tr>
-        <td><strong>Web UI Custom Domains</strong></td>
+        <td><strong>Add Custom Local Domains</strong></td>
         <td><strong>Settings &rarr; System Information &rarr; Local CA &amp; SSL</strong> <em>(Installer Mode)</em></td>
-        <td>Unlock Certified Installer Mode, enter comma-separated domains, and click <em>Save &amp; Regenerate Certificate</em>.</td>
+        <td>Unlock Certified Installer Mode, enter optional local hostnames, and click <em>Save &amp; Regenerate Certificate</em>. Changes apply immediately with zero interruption.</td>
       </tr>
     </tbody>
   </table>
 
   <!-- ==================== 5. SUBNET & SERIAL HARDWARE DISCOVERY ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-scanner">5. Subnet &amp; Serial Port Hardware Discovery (The Scanner)</h1>
+  <h1 class="section-title" id="sec-scanner">3. Subnet &amp; Serial Port Hardware Discovery (The Scanner)</h1>
   <p>
     Instead of manually guessing router IP addresses, USB serial port paths, RS-485 baud rates, or Modbus Slave IDs, use the built-in <strong>Scanner</strong> in the primary navigation sidebar (unlocked in <strong>Certified Installer Mode</strong>).
   </p>
 
   <div class="manual-screenshot">
     <img src="assets/screenshots/scanner.png" alt="Serial Bus and Subnet Hardware Scanner">
-    <div class="manual-screenshot-caption">Figure 5.1: Hardware Scanner automatically identifying RS-485 Modbus RTU devices (Solis Hybrid Inverter, RAEDIAN Wallbox), DSMR P1 smart meters, and local /24 LAN endpoints.</div>
+    <div class="manual-screenshot-caption">Figure 3.1: Hardware Scanner automatically identifying RS-485 Modbus RTU devices (Solis Hybrid Inverter, RAEDIAN Wallbox), DSMR P1 smart meters, and local /24 LAN endpoints.</div>
   </div>
 
   <h2 class="subsection-title">Serial Port &amp; RS-485 Bus Discovery</h2>
@@ -782,19 +632,19 @@
 
   <!-- ==================== 6. ADDING & CONFIGURING DEVICES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-devices">6. Device Onboarding & The 170 Hardware Templates</h1>
+  <h1 class="section-title" id="sec-devices">4. Device Onboarding & The 184 Hardware Templates</h1>
   <p>
-    GEMS contains a built-in library of <strong>170 native hardware templates</strong> spanning all major European solar, battery, smart meter, EV charger, linear solar diverter, SG-Ready heat pump, and smart relay brands. Configuration is 100% UI-driven without touching configuration text files.
+    GEMS contains a built-in library of <strong>184 native hardware templates</strong> spanning all major European solar, battery, smart meter, EV charger, linear solar diverter, SG-Ready heat pump, and smart relay brands. Configuration is 100% UI-driven without touching configuration text files.
   </p>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_devices.png" alt="Configured Devices List">
-      <div class="manual-screenshot-caption">Figure 6.1: Active devices list showing live health tags and polling status.</div>
+      <div class="manual-screenshot-caption">Figure 4.1: Active devices list showing live health tags and polling status.</div>
     </div>
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_devices_add_modal.png" alt="Category Picker Modal">
-      <div class="manual-screenshot-caption">Figure 6.2: Device Category Picker Wizard.</div>
+      <div class="manual-screenshot-caption">Figure 4.2: Device Category Picker Wizard.</div>
     </div>
   </div>
 
@@ -819,7 +669,7 @@
   <h2 class="subsection-title">Category A: Solar & Hybrid Inverters (Modbus TCP)</h2>
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_devices_inverter_form.png" alt="Solar Inverter Configuration Form">
-    <div class="manual-screenshot-caption">Figure 6.3: Inverter configuration modal showing Modbus TCP, slave ID, rated power, and battery flags.</div>
+    <div class="manual-screenshot-caption">Figure 4.3: Inverter configuration modal showing Modbus TCP, slave ID, rated power, and battery flags.</div>
   </div>
 
   <table class="data-table">
@@ -908,7 +758,7 @@
   <h2 class="subsection-title">Category B: Grid Smart Meters (P1 Serial, Wi-Fi Bridges & Modbus)</h2>
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_devices_meter_form.png" alt="Smart Meter Configuration Modal">
-    <div class="manual-screenshot-caption">Figure 6.4: Smart Meter configuration modal supporting P1 serial cables, Wi-Fi dongles, and Modbus DIN meters.</div>
+    <div class="manual-screenshot-caption">Figure 4.4: Smart Meter configuration modal supporting P1 serial cables, Wi-Fi dongles, and Modbus DIN meters.</div>
   </div>
 
   <table class="data-table">
@@ -931,7 +781,7 @@
         <td><strong>P1 Wi-Fi Dongle (REST/TCP)</strong></td>
         <td>HomeWizard P1 Meter, ESP8266/ESP32 P1 Bridge</td>
         <td>
-          Enter dongle IP (e.g. <code>192.168.1.121</code>). Port <code>80</code> (REST API) or Port <code>8234</code> (raw TCP serial stream). Zero physical wiring to the Pi!
+          Enter dongle IP (e.g. <code>192.168.1.121</code>). Port <code>80</code> (REST API) or Port <code>8234</code> (raw TCP serial stream). Zero physical wiring to the GEMS Controller!
         </td>
       </tr>
       <tr>
@@ -955,7 +805,7 @@
   <h2 class="subsection-title">Category C: EV Charging Stations (Modbus TCP vs Native OCPP)</h2>
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_devices_charger_form.png" alt="EV Charger Configuration Modal">
-    <div class="manual-screenshot-caption">Figure 6.5: EV Charger configuration modal supporting preferred Modbus TCP and native OCPP 1.6-J.</div>
+    <div class="manual-screenshot-caption">Figure 4.5: EV Charger configuration modal supporting preferred Modbus TCP and native OCPP 1.6-J.</div>
   </div>
 
   <div class="decision-box">
@@ -1000,7 +850,7 @@
       <tr>
         <td><code>Fleet DLB Active &amp; Zero-Touch Auto Onboard</code></td>
         <td>Toggles (Bottom of Devices Tab)</td>
-        <td>Activates multi-charger Dynamic Load Balancing (up to <strong>256 OCPP 1.6-J stations</strong> or 64 Modbus TCP stations on Raspberry Pi 5) and automatically registers incoming OCPP 1.6-J chargers upon <code>BootNotification</code>.</td>
+        <td>Activates multi-charger Dynamic Load Balancing (up to <strong>256 OCPP 1.6-J stations</strong> or 64 Modbus TCP stations on a GEMS Pro Fleet Controller) and automatically registers incoming OCPP 1.6-J chargers upon <code>BootNotification</code>.</td>
       </tr>
       <tr>
         <td><code>Cluster Max Current (A) &amp; Arbitration Mode</code></td>
@@ -1017,14 +867,14 @@
 
   <!-- ==================== 7. GRID CONNECTION & LIMITS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-grid">7. Grid Connection, Multi-Phase Setup & Earthing</h1>
+  <h1 class="section-title" id="sec-grid">5. Grid Connection, Multi-Phase Setup & Earthing</h1>
   <p>
     Navigate to <strong>Settings &rarr; Strategy &rarr; Grid Connection & Limits</strong>. Accurate configuration of the physical main breaker prevents tripped utility fuses and allows dynamic load management.
   </p>
 
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_strategy.png" alt="Grid Connection Settings">
-    <div class="manual-screenshot-caption">Figure 7.1: Physical electrical installation limits and dynamic load management thresholds.</div>
+    <div class="manual-screenshot-caption">Figure 5.1: Physical electrical installation limits and dynamic load management thresholds.</div>
   </div>
 
   <table class="data-table">
@@ -1092,7 +942,7 @@
 
   <!-- ==================== 8. ENERGY CONTRACTS & THE 5 WIZARDS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-contracts">8. Energy Contracts & The 5 Tariff Wizards</h1>
+  <h1 class="section-title" id="sec-contracts">6. Energy Contracts & The 5 Tariff Wizards</h1>
   <p>
     Under <strong>Settings &rarr; Energy Contract</strong>, GEMS models the customer's utility contract to compute net electricity costs, injection returns, and optimal battery charge windows. GEMS fetches hourly EPEX Spot Day-Ahead prices daily at 13:00 CET.
   </p>
@@ -1100,11 +950,11 @@
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_contract.png" alt="Energy Contract Tab">
-      <div class="manual-screenshot-caption">Figure 8.1: Contract Wizard selector and regional parameters.</div>
+      <div class="manual-screenshot-caption">Figure 6.1: Contract Wizard selector and regional parameters.</div>
     </div>
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_contract_tariffs.png" alt="Tariff Visualizer">
-      <div class="manual-screenshot-caption">Figure 8.2: 24-Hour effective retail tariff breakdown curve.</div>
+      <div class="manual-screenshot-caption">Figure 6.2: 24-Hour effective retail tariff breakdown curve.</div>
     </div>
   </div>
 
@@ -1183,14 +1033,14 @@
 
   <!-- ==================== 9. OPTIMIZATION STRATEGY & PEAK SHAVING ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-strategy">9. Optimization Strategy & Flanders Peak Shaving</h1>
+  <h1 class="section-title" id="sec-strategy">7. Optimization Strategy & Flanders Peak Shaving</h1>
   <p>
     Navigate to <strong>Settings &rarr; Strategy</strong> to configure the core optimization engine.
   </p>
 
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_strategy_modes.png" alt="Optimization Strategy Modes">
-    <div class="manual-screenshot-caption">Figure 9.1: Optimization Mode, Flanders Capacity Peak Shaving, and Smart Adaptive Ceiling.</div>
+    <div class="manual-screenshot-caption">Figure 7.1: Optimization Mode, Flanders Capacity Peak Shaving, and Smart Adaptive Ceiling.</div>
   </div>
 
   <h2 class="subsection-title">The Three Core Strategy Modes</h2>
@@ -1271,7 +1121,7 @@
 
   <!-- ==================== 10. FLEMISH GSC VALUE PROTECTION ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-gsc">10. Active Inverter Curtailment & Flemish GSC Protection</h1>
+  <h1 class="section-title" id="sec-gsc">8. Active Inverter Curtailment & Flemish GSC Protection</h1>
   <p>
     Under dynamic contracts, European wholesale power prices occasionally drop below zero during sunny weekend afternoons. Exporting power during negative price hours incurs feed-in penalties. However, legacy Flemish PV systems receive guaranteed <strong>Groenestroomcertificaten (GSC)</strong> subsidies.
   </p>
@@ -1336,7 +1186,7 @@
 
   <!-- ==================== 11. BELGIAN DSO TELECONTROL (IEC 60870-5-104) ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-iec104">11. Belgian DSO Telecontrol (Fluvius / ORES / RESA — IEC 60870-5-104)</h1>
+  <h1 class="section-title" id="sec-iec104">9. Belgian DSO Telecontrol (Fluvius / ORES / RESA — IEC 60870-5-104)</h1>
   <p>
     For commercial, industrial, and distributed generation installations requiring compliance with Belgian distribution grid telecontrol directives (Synergrid C10/11 across Fluvius, ORES, and RESA), GEMS includes an embedded <strong>IEC 60870-5-104 controlled-station slave server</strong> supporting untagged and <code>CP56Time2a</code> time-tagged commands (<code>ASDU 45/48/49/50</code> &amp; <code>58/61/62/63</code>), Select-Before-Execute, command deactivation (<code>COT 8</code>), proportional multi-inverter active power curtailment, closed-loop reactive power (<code>Q</code>) dispatch (including automatic <strong>SunSpec 700-Series Models 701 &amp; 704</strong> DER measurement, active curtailment, and reactive fallback when Models 101–103 / 123 are absent), cyclic/spontaneous <code>P/Q/U</code> telemetry with <code>QDS</code> quality flags, and live zero-drop configuration reloads. For residential P1-driven Belgian Plug &amp; Play batteries, enable the per-device <strong>Synergrid C10/11 800 W AC Cap (<code>plug_in_800w_cap</code>)</strong> on <code>BE</code> installations to clamp bidirectional charge/discharge setpoints strictly to <code>800 W</code> (<code>800 VA</code>; C10/26 homologated devices and mandatory 30-day DSO notification above <code>800 VA</code>).
   </p>
@@ -1403,14 +1253,14 @@
 
   <!-- ==================== 12. BATTERY ARBITRAGE & RULES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-battery-rules">12. Battery Arbitrage & Rule-Based Cost Optimization</h1>
+  <h1 class="section-title" id="sec-battery-rules">10. Battery Arbitrage & Rule-Based Cost Optimization</h1>
   <p>
     GEMS supports automated spot price battery arbitrage and deterministic installer rules under <strong>Settings &rarr; Strategy &rarr; Battery Cost Optimization</strong>.
   </p>
 
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_strategy_rules.png" alt="Battery Cost Optimization Rules">
-    <div class="manual-screenshot-caption">Figure 12.1: Rule-based priority list for automated battery charging, discharging, and hold behavior.</div>
+    <div class="manual-screenshot-caption">Figure 10.1: Rule-based priority list for automated battery charging, discharging, and hold behavior.</div>
   </div>
 
   <h2 class="subsection-title">Arbitrage Parameters & Battery Wear Protection</h2>
@@ -1472,7 +1322,7 @@
 
   <!-- ==================== 13. EV CHARGING CONTROLS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-ev">13. EV Charging Controls & Belgian Elia Green Sync Boost</h1>
+  <h1 class="section-title" id="sec-ev">11. EV Charging Controls & Belgian Elia Green Sync Boost</h1>
   <p>
     GEMS coordinates directly with connected EV chargers to optimize charging currents dynamically:
   </p>
@@ -1510,7 +1360,7 @@
   </p>
 
   <!-- ==================== 14. SMART RELAYS & HEAT PUMPS ==================== -->
-  <h1 class="section-title" id="sec-relays">14. Smart Relays & Heat Pump SG-Ready Automation</h1>
+  <h1 class="section-title" id="sec-relays">12. Smart Relays & Heat Pump SG-Ready Automation</h1>
   <p>
     GEMS integrates smart relays (like Shelly Pro 2 or Shelly Plus 1PM) to automate domestic hot water boilers, pool pumps, and SG-Ready heat pumps.
   </p>
@@ -1518,11 +1368,11 @@
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_relays.png" alt="Relays Tab">
-      <div class="manual-screenshot-caption">Figure 14.1: Configured relays and live status.</div>
+      <div class="manual-screenshot-caption">Figure 12.1: Configured relays and live status.</div>
     </div>
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_relays_rules.png" alt="Relay Automation Rules">
-      <div class="manual-screenshot-caption">Figure 14.2: Excess solar and tariff trigger rules.</div>
+      <div class="manual-screenshot-caption">Figure 12.2: Excess solar and tariff trigger rules.</div>
     </div>
   </div>
 
@@ -1566,14 +1416,14 @@
 
   <!-- ==================== 15. ALERTS & REPORTS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-alerts">15. Alerts, Webhooks & Automated PDF Reports</h1>
+  <h1 class="section-title" id="sec-alerts">13. Alerts, Webhooks & Automated PDF Reports</h1>
   <p>
     Configure external monitoring under <strong>Settings &rarr; Notifications</strong>:
   </p>
 
   <div class="manual-screenshot">
     <img src="assets/screenshots/settings_notifications.png" alt="Notifications Settings Tab">
-    <div class="manual-screenshot-caption">Figure 15.1: Discord/Slack webhook URLs, SMTP credentials, and weekly report recipient.</div>
+    <div class="manual-screenshot-caption">Figure 13.1: Discord/Slack webhook URLs, SMTP credentials, and weekly report recipient.</div>
   </div>
 
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
@@ -1582,26 +1432,26 @@
   </ul>
 
   <!-- ==================== 16. DIAGNOSTICS & SIGN-OFF ==================== -->
-  <h1 class="section-title" id="sec-maint">16. Commissioning Wizard, Installer Access PIN, Network Safety Rollback, Signed Updates &amp; Sign-Off</h1>
+  <h1 class="section-title" id="sec-maint">14. Commissioning Wizard, Installer Access PIN, Network Safety Rollback, Signed Updates &amp; Sign-Off</h1>
   <p>
     Commercial GEMS appliances include built-in field-commissioning and security safeguards under <strong>Installer Mode</strong> (unlocked via the discreet padlock icon in the Settings header):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Guided First-Boot Commissioning Wizard &amp; Clean Homeowner vs. Certified Installer Mode:</strong> Automatically launches on unconfigured units to guide language/location setup (<code>NL</code>, <code>FR</code>, <code>EN</code>), local <strong>Installer PIN/password</strong> creation, main breaker &amp; wiring topology, grid meter discovery, reference hardware onboarding (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>), and energy contract selection. In everyday <strong>Normal Mode</strong> (locked), homeowners see a clean, clutter-free interface—live Dashboard telemetry, daily EV charging mode switching, <strong>Connected Devices</strong> (with live <strong>Debug</strong> diagnostics &amp; one-click report dispatch to <strong>GRID-EMS-SERVER</strong>), <strong>System Info</strong> (with <strong>Software Update</strong> &amp; confirmed <strong>Reboot System</strong>), and the live <strong>Logger</strong>—while the Network Scanner, Cockpit Terminal (<code>:9090</code>) shortcut, Strategy/Contract/Relays/Network/Notifications/Cloud tabs, device add/edit/delete controls, <strong>Local CA &amp; SSL Certificate</strong> management, backups, and factory reset remain hidden until <strong>Certified Installer Mode</strong> is unlocked via the discreet padlock icon (with 5-attempt lockout protection and PIN rotation under <strong>Settings &rarr; System Info</strong>).</li>
+    <li><strong>Guided First-Boot Commissioning Wizard &amp; Clean Homeowner vs. Certified Installer Mode:</strong> Automatically launches on unconfigured units to guide language/location setup (<code>NL</code>, <code>FR</code>, <code>EN</code>), local <strong>Installer PIN/password</strong> creation, main breaker &amp; wiring topology, grid meter discovery, reference hardware onboarding (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>), and energy contract selection. In everyday <strong>Normal Mode</strong> (locked), homeowners see a clean, clutter-free interface—live Dashboard telemetry, daily EV charging mode switching, <strong>Connected Devices</strong> (with live <strong>Debug</strong> diagnostics &amp; one-click report dispatch to <strong>GRID-EMS-SERVER</strong>), <strong>System Info</strong> (with <strong>Software Update</strong> &amp; confirmed <strong>Reboot System</strong>), and the live <strong>Logger</strong>—while the Network Scanner, Strategy/Contract/Relays/Network/Notifications/Cloud tabs, device add/edit/delete controls, <strong>Local CA &amp; SSL Certificate</strong> management, backups, and factory reset remain hidden until <strong>Certified Installer Mode</strong> is unlocked via the discreet padlock icon (with 5-attempt lockout protection and PIN rotation under <strong>Settings &rarr; System Info</strong>).</li>
     <li><strong>Persistent USB Serial Binding (<code>/dev/serial/by-id/*</code>) &amp; Devices Page Layout:</strong> Selecting persistent hardware symlinks ensures USB-P1 and USB-RS485 adapters never swap device numbers across power cycles. On <strong>Settings &rarr; Devices</strong>, the optional <strong>EV Fleet Cluster &amp; Dynamic Load Balancing (DLB)</strong> card is positioned cleanly at the bottom below individual device cards.</li>
-    <li><strong>Appliance Ethernet Network UI with 60-Second Rollback &amp; Automatic DHCP IP Self-Healing:</strong> Assign DHCP or static IPv4 addresses exclusively on wired Ethernet (<code>eth0</code>) interfaces under <strong>Settings &rarr; Network</strong> (wireless interfaces are omitted for deterministic industrial reliability). If the new IP is not confirmed within 60 seconds, GEMS automatically restores the prior working NetworkManager profile. In addition, GEMS learns the MAC address and hardware serial number of connected LAN devices (inverters, smart meters, relays, and EV wallboxes) and automatically updates their configured IPv4 endpoint if a router reboot assigns a new DHCP lease, while refreshing GEMS's own local IP in <strong>GRID-EMS-SERVER</strong> immediately upon any LAN IP change.</li>
+    <li><strong>Appliance Ethernet Network UI with 60-Second Rollback &amp; Automatic DHCP IP Self-Healing:</strong> Assign DHCP or static IPv4 addresses exclusively on wired Ethernet (<code>eth0</code>) interfaces under <strong>Settings &rarr; Network</strong> (wireless interfaces are omitted for deterministic industrial reliability). If the new IP is not confirmed within 60 seconds, GEMS automatically restores the prior working working network configuration. In addition, GEMS learns the MAC address and hardware serial number of connected LAN devices (inverters, smart meters, relays, and EV wallboxes) and automatically updates their configured IPv4 endpoint if a router reboot assigns a new DHCP lease, while refreshing GEMS's own local IP in <strong>GRID-EMS-SERVER</strong> immediately upon any LAN IP change.</li>
     <li><strong>Interactive Commissioning &amp; Hardware Control Test Suite (Local &amp; Cloud):</strong> Under <strong>Settings &rarr; Commissioning Test</strong> (and remotely in <strong>GRID-EMS-SERVER</strong> Device Diagnostics), installers can execute an automated 5-step verification across <strong>Inverter</strong> (e.g., <strong>Solis</strong> live telemetry + 80% active power curtailment write/readback), <strong>Battery Storage</strong> (BMS State-of-Charge + sustained <strong>2-minute active charge</strong> and <strong>2-minute active discharge</strong> dispatch with live BMS wattage readback), and <strong>EV Charger</strong> (e.g., <strong>RAEDIAN</strong> live telemetry + 6.0 A dynamic current modulation), temporarily pausing autonomous strategy dispatch and automatically restoring safe autonomous operation upon completion. Detected configuration or transport issues offer inline <strong>Apply Fix &amp; Re-Test</strong> actions alongside a downloadable A4 <strong>PDF Commissioning Certificate</strong>.</li>
-    <li><strong>Cryptographically Signed Software Updates, Backup &amp; Hardware Watchdog:</strong> Both over-the-air (OTA) and single-file manual <code>.deb</code> package uploads are verified against New Energy Grid's embedded Ed25519 release signature and SHA-256 checksum prior to installation. Export portable JSON site backups before hardware swaps, execute verified Factory Resets, and rely on integrated <code>systemd</code> <code>WatchdogSec=30</code> + Raspberry Pi hardware watchdog supervision for unattended recovery.</li>
+    <li><strong>Cryptographically Signed Software Updates, Backup &amp; Hardware Watchdog:</strong> Both over-the-air (OTA) and manual firmware updates uploaded through the web interface are cryptographically verified against New Energy Grid's Ed25519 release signature and SHA-256 checksum prior to installation. Export portable JSON site backups before a controller swap, execute verified Factory Resets, and rely on built-in automatic watchdog supervision for unattended recovery.</li>
   </ul>
 
   <div class="manual-screenshot-grid">
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_commissioning_test.png" alt="Commissioning and Hardware Control Test Suite">
-      <div class="manual-screenshot-caption">Figure 16.1: Interactive 5-step Commissioning &amp; Hardware Control Test Suite verifying Solis Inverter/Battery and RAEDIAN EV Charger telemetry and active control.</div>
+      <div class="manual-screenshot-caption">Figure 14.1: Interactive 5-step Commissioning &amp; Hardware Control Test Suite verifying Solis Inverter/Battery and RAEDIAN EV Charger telemetry and active control.</div>
     </div>
     <div class="manual-screenshot">
       <img src="assets/screenshots/settings_network.png" alt="Appliance Network Configuration">
-      <div class="manual-screenshot-caption">Figure 16.2: Wired Ethernet IPv4 configuration with 60-second automatic lockout rollback protection.</div>
+      <div class="manual-screenshot-caption">Figure 14.2: Wired Ethernet IPv4 configuration with 60-second automatic lockout rollback protection.</div>
     </div>
   </div>
 
@@ -1618,7 +1468,7 @@
       <tr>
         <td>[ &nbsp; ]</td>
         <td><strong>Hardware &amp; Cooling</strong></td>
-        <td>Raspberry Pi 5 active cooler spinning, NVMe boot confirmed, operating temperature &lt; 50°C in Cockpit.</td>
+        <td>GEMS Controller mounted securely with clear ventilation, wired Ethernet connected, and web interface responsive.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

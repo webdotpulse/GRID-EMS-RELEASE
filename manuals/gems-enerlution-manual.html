@@ -405,7 +405,7 @@
         <div class="cover-meta-grid">
           <div class="cover-meta-item">
             <span class="cover-meta-label">Document Version</span>
-            <span class="cover-meta-val">v9.65.2-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.65.3-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">GEMS Verified Template</span>
@@ -434,8 +434,8 @@
       </div>
 
       <div class="cover-footer">
-        <span>© New Energy Grid &amp; The Charge Grid — Proprietary Field Documentation v9.65.2</span>
-        <span>Target Platform: GRID-EMS Edge Controller (Raspberry Pi ARM64)</span>
+        <span>© New Energy Grid &amp; The Charge Grid — Proprietary Field Documentation v9.65.3</span>
+        <span>Target Platform: GEMS Edge Controller</span>
       </div>
     </div>
 
@@ -1034,14 +1034,8 @@
     </table>
 
     <h2 class="subsection-title">6.3 Live Diagnostic Log Verification</h2>
-    <p>Installers can verify live Enerlution telemetry and 1-Watt curtailment writes in the GEMS <strong>Logger</strong> tab or Cockpit Terminal (<code>:9090</code>):</p>
-    <pre class="code-block"># Inspect live Enerlution polling and active power limit events via Cockpit Terminal:
-sudo journalctl -u gems.service -f | grep -i "Enerlution"
-
-# Expected healthy output during connection, negative-price curtailment, and profitable release:
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Connected via tcp://192.168.1.130:502 (ID: 1)
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Set active power limit to 1450 W
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Released active power limit (40400=0)</pre>
+    <p>Installers can verify live Enerlution telemetry and 1-Watt curtailment writes in the GEMS <strong>Logger</strong> tab:</p>
+    
 
     <div class="callout callout-info">
       <div class="callout-title">📞 Fleet Monitoring &amp; Installer Support</div>

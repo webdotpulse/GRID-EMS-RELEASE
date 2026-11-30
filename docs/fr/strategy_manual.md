@@ -20,7 +20,7 @@ Le moteur de stratégie évalue en permanence les flux énergétiques du site de
 
 La boucle de régulation principale s'exécute chaque seconde :
 1. **Lecture de la Télémétrie** : Relève la puissance active des compteurs intelligents (P1/Modbus), onduleurs solaires, systèmes de stockage batterie (BESS) et bornes VE.
-2. **Calcul de la Moyenne Glissante Quart-Horaire** : Met à jour le prélèvement moyen sur 15 minutes en cours et enregistre les pointes mensuelles dans SQLite.
+2. **Calcul de la Moyenne Glissante Quart-Horaire** : Met à jour le prélèvement moyen sur 15 minutes en cours et enregistre les pointes mensuelles dans stockage local.
 3. **Application des Règles Régionales & Locales** : Évalue le mode actif (Éco, Flandre, Pays-Bas), les seuils d'arbitrage batterie et les plages horaires programmées.
 4. **Envoi des Consignes Dynamiques** : Transmet de façon non bloquante les consignes Modbus, OCPP ou REST aux onduleurs, bornes VE et relais intelligents.
 

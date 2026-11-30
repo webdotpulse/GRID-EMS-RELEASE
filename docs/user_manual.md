@@ -2,7 +2,7 @@
 
 > 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/user_manual.md) | [Français](fr/user_manual.md)
 
-Welcome to the comprehensive user manual for GEMS (Grid Energy Management System by New Energy Grid). GEMS is a lightweight, highly responsive, and fully UI-driven Energy Management System optimized for low-power devices like the Raspberry Pi. This manual details how to set up, configure, and optimize your smart home energy usage using the available features and parameters.
+Welcome to the comprehensive user manual for GEMS (Grid Energy Management System by New Energy Grid). GEMS is a lightweight, highly responsive, and fully UI-driven Energy Management System designed for residential, commercial, and EV fleet installations. This manual details how to set up, configure, and optimize your smart home energy usage using the available features and parameters.
 
 > [!TIP]
 > **Download Official Field Manuals (PDF):**
@@ -21,40 +21,19 @@ GEMS serves as the central brain of your home energy ecosystem, integrating Grid
 ### Core Philosophy
 * **Fully UI-Driven:** Zero YAML or text configuration file editing is required. Every hardware device and optimization rule is configured straight from the frontend interface.
 * **180 Hardware Templates:** Out-of-the-box support for 174 physical hardware profiles (plus 6 built-in simulation profiles) across Solar Inverters, Home Batteries (BESS), EV Chargers (Modbus TCP/RTU, OCPP 1.6-J, REST), Digital P1 & Modbus Meters, Linear Solar Diverters, SG-Ready Heat Pumps, and Smart Relays.
-* **Responsive Architecture:** A highly optimized Go backend paired with an embedded SQLite database and a modern Vue 3 SPA guarantees snappy updates using Server-Sent Events (SSE) and WebSockets.
-* **Minimal Wear:** Database writes are batched and buffered with SQLite WAL mode to maximize the lifespan of your device's SD Card or NVMe SSD.
+* **Instant Real-Time Interface:** Responsive browser interface delivering sub-second live power updates across desktop and mobile.
+* **High-Reliability Local Storage:** Engineered for 24/7 commercial durability with local historical energy telemetry.
 * **Privacy First:** All data is processed and stored locally inside your home.
 
 ---
 
-## 2. Reference Hardware & Installation
+## 2. Controller Setup & First Access
 
-### Official Tested Reference Platform
-* **System Controller:** Raspberry Pi 5 (4GB or 8GB RAM) with official 27W USB-C PD power supply, aluminum metal case, active cooler, and M.2 NVMe PCIe HAT/Base.
-* **Storage:** 128GB+ M.2 2280 NVMe SSD (PCIe Gen 3.0 / Gen 2.0 x4).
-* See [Hardware Reference BOM](hardware_reference.md) for full specs and pinouts.
-
-### Deployment Method A: High-Speed NVMe M.2 SSD (Recommended)
-Booting GEMS from an M.2 NVMe SSD delivers maximum speed and eliminates SD card wear:
-1. **Update Pi 5 Bootloader (1-time):** Use Raspberry Pi Imager to write *Misc utility images* &rarr; *Bootloader* &rarr; *NVMe/PCIe Boot* onto a MicroSD card. Insert into the Pi 5 and power on for 5 seconds until the screen turns green (`BOOT_ORDER=0xf461`, `PCIE_PROBE=1`).
-2. **Flash GEMS Image:** Flash `gems-os-image.img.xz` to the NVMe SSD.
-3. Remove the MicroSD card and power on. System boots in under 8 seconds.
-*For step-by-step instructions and terminal commands, see the dedicated [NVMe Boot & Setup Manual](nvme_boot_guide.md).*
-
-### Deployment Method B: Custom OS Image on MicroSD Card
-1. Download `gems-os-image.img.xz` from the GitHub releases page.
-2. Flash it to an 8GB+ MicroSD card using BalenaEtcher or Raspberry Pi Imager.
-3. Insert into the Raspberry Pi and boot.
-4. Access `http://ems.local` (or `https://ems.local:9090` for the Cockpit administration console using your provisioned system credentials).
-5. On initial boot, the **Guided Commissioning Wizard** opens automatically to walk you through language & location selection (`NL`, `FR`, `EN`), electrical grid limits (main breaker rating, wiring topology, Flanders capacity ceiling), grid meter discovery, solar/battery/EV hardware onboarding, and energy contract setup.
-
-### Deployment Method C: Debian Package (.deb)
-If running an existing Debian or Ubuntu ARM64 installation:
-```bash
-sudo dpkg -i gems_*_arm64.deb
-sudo apt-get install -f
-```
-The `gems.service` systemd daemon will start automatically on port `8080`.
+1. **Mount the GEMS Controller**: Position the pre-configured GEMS Controller in a dry, ventilated location near the electrical panel.
+2. **Connect Field Cables (Power Off)**: Connect your active P1 smart meter cable (USB-to-RJ12) and/or isolated USB-RS485 adapter to the controller USB ports.
+3. **Connect Wired Ethernet & Supplied Power**: Plug a Cat5e/Cat6 Ethernet cable into your router or switch, then connect the supplied official GEMS power adapter.
+4. **Open `http://ems.local`**: From any browser on the same local network, open `http://ems.local` (or the controller's local IP address).
+5. **Run the Guided Commissioning Wizard**: On first access, the 4-step wizard guides you through language & location (`NL`, `FR`, `EN`), electrical grid limits (main breaker rating, wiring topology, regional ceiling), grid meter discovery, solar/battery/EV hardware onboarding, and energy contract setup.
 
 ---
 
@@ -148,7 +127,7 @@ GEMS includes **174 native hardware templates** (plus 6 built-in simulation prof
    * **Modbus Inverters:** Enable Modbus TCP or RS-485 Modbus RTU in your inverter dongle or menu (e.g. Solis S5/S6 Hybrid, SMA Speedwire / SunSpec, SolarEdge SetApp Port 1502).
    * **EV Chargers:** Enable Modbus TCP / RTU in your charger (preferred for sub-second throttling & external CPO billing coexistence, e.g. RAEDIAN NEO / NEX / Gemini), or set the Central System URL in your charger app to `ws://<GEMS-IP>:8887/<ChargePointID>` for native OCPP.
    * **Local REST Meters/Relays:** Enable Local API on local network P1 meters, or enable Gen2 RPC in Shelly devices.
-   * **Serial P1 & RS485 Adapters:** Plug RJ12 / USB-RS485 cables into the Raspberry Pi and click **Auto-Detect Serial Devices** (or select the persistent `/dev/serial/by-id/*` quick-select pill) so port assignments never swap across reboots.
+   * **Serial P1 & RS485 Adapters:** Plug RJ12 / USB-RS485 cables into the GEMS Controller and click **Auto-Detect Serial Devices** (or select the persistent `/dev/serial/by-id/*` quick-select pill) so port assignments never swap across reboots.
 
 3. **Add Device in UI:** Click **Settings &rarr; Devices** (unlocking **Installer Mode** via the discreet padlock icon in the Settings header) and click **+ Add Device**. Verified commercial templates are displayed by default; toggle **Show Experimental Drivers** if you need to reveal **Experimental** or **Monitor-Only** hardware templates. The optional **EV Fleet Cluster & Dynamic Load Balancing (DLB)** module card is positioned at the bottom of the Devices page below individual device management. Choose category, select template, enter parameters, and click **Save Device**.
 
@@ -248,7 +227,7 @@ For chargers without Modbus TCP or standalone residential setups without third-p
 
 ### 5.3 Grid & Smart Meters (40 Templates)
 
-* **P1 Smart Meter (USB / Serial):** Template `p1_serial`. Serial port `/dev/ttyUSB0`, Baud `115200` (DSMR 4/5) or `9600` (DSMR 2/3). Plug RJ12 cable into meter and USB into Raspberry Pi.
+* **P1 Smart Meter (USB / Serial):** Template `p1_serial`. Serial port `/dev/ttyUSB0`, Baud `115200` (DSMR 4/5) or `9600` (DSMR 2/3). Plug RJ12 cable into meter and USB into GEMS Controller.
 * **P1 Smart Meter (Network / TCP Bridge):** Template `p1_network`. Host IP and Port (e.g. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter:** Template `homewizard_meter`. Host IP, Port `80`. (Enable *Local API* in HomeWizard Energy app).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2):** Template `kostal_ksem`. Modbus TCP Port `502`, Slave ID `71` (SunSpec + native float telemetry).
@@ -300,7 +279,7 @@ For chargers without Modbus TCP or standalone residential setups without third-p
 
 ### 7.1 GRID-EMS-SERVER Integration (100% Optional)
 
-GEMS is designed with a **local-first philosophy**: all dynamic load balancing, battery scheduling, solar diversion, and grid protection loops execute autonomously on the Raspberry Pi edge hardware. Cloud connectivity is completely optional.
+GEMS is designed with a **local-first philosophy**: all dynamic load balancing, battery scheduling, solar diversion, and grid protection loops execute autonomously on the GEMS Controller edge hardware. Cloud connectivity is completely optional.
 
 If you or your installer wish to manage your installation remotely:
 * **Endpoint:** `https://ems.newenergygrid.com`

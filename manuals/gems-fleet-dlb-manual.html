@@ -414,7 +414,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Applicable Release</span>
-            <span class="cover-meta-val">v9.65.2-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.65.3-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balancing Engine Cycle</span>
@@ -422,7 +422,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Maximum Cluster Capacity</span>
-            <span class="cover-meta-val">Up to 256 OCPP 1.6-J Stations (64 Modbus TCP on Raspberry Pi 5)</span>
+            <span class="cover-meta-val">Up to 256 OCPP 1.6-J Stations (64 Modbus TCP on GEMS Pro Fleet)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Preferred Reference Hardware</span>
@@ -441,7 +441,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Confidential Field Reference</span>
-        <span>Documentation v9.65.2</span>
+        <span>Documentation v9.65.3</span>
       </div>
     </div>
 
@@ -506,15 +506,15 @@
         <span>🛡️ Complete Edge Autonomy Directive</span>
       </div>
       <div>
-        The GEMS Dynamic Load Balancing engine runs <strong>100% locally on the edge controller</strong> (Raspberry Pi). Unlike cloud-managed load balancers that risk tripping site breakers when broadband or internet connectivity fails, GEMS calculates and executes amperage setpoints every second directly against connected wallboxes without requiring an active internet connection.
+        The GEMS Dynamic Load Balancing engine runs <strong>100% locally on the edge controller</strong> (GEMS Controller). Unlike cloud-managed load balancers that risk tripping site breakers when broadband or internet connectivity fails, GEMS calculates and executes amperage setpoints every second directly against connected wallboxes without requiring an active internet connection.
       </div>
     </div>
 
     <!-- ==================== SECTION 1 ==================== -->
     <h1 class="section-title">Section 1: Architectural Foundations & System Topology</h1>
     
-    <h2 class="subsection-title">1.1 Multi-Station Fleet Clustering on Raspberry Pi</h2>
-    <p>GEMS transforms an off-the-shelf Raspberry Pi 4 or Raspberry Pi 5 into a carrier-grade, industrial multi-bay EV charge controller. A single GEMS edge node on Raspberry Pi 5 (4GB or 8GB RAM with M.2 NVMe SSD) orchestrates up to <strong>256 OCPP 1.6-J charging stations</strong> (or up to <strong>64 Modbus TCP stations</strong>; default configurable ceiling starts at 32 and scales to 256 in Cluster Settings) under a tightly coordinated global electrical ceiling.</p>
+    <h2 class="subsection-title">1.1 Multi-Station Fleet Clustering on GEMS</h2>
+    <p>The <strong>GEMS Pro Fleet Controller</strong> is a carrier-grade, industrial multi-bay EV charge controller. A single GEMS Pro Fleet Controller orchestrates up to <strong>256 OCPP 1.6-J charging stations</strong> (or up to <strong>64 Modbus TCP stations</strong>; default configurable ceiling starts at 32 and scales to 256 in Cluster Settings) under a tightly coordinated global electrical ceiling.</p>
     <p>The cluster controller monitors total site consumption in real time via a smart meter (P1 telegram or Modbus energy meter), calculates instantaneous non-charger base loads, and dynamically distributes all remaining electrical capacity across all active charging bays.</p>
 
     <h2 class="subsection-title">1.2 Baseline Load Subtraction & Per-Phase Distribution</h2>
@@ -543,7 +543,7 @@
 │                                                                        │               │
 │                                              Local Subnet (LAN)        │               │
 │                                         ┌──────────────────────────────┴───────────┐   │
-│                                         │   GEMS EDGE CONTROLLER (Raspberry Pi)    │   │
+│                                         │   GEMS EDGE CONTROLLER (GEMS Controller)    │   │
 │                                         │   • 1-Second Autonomous DLB Loop         │   │
 │                                         │   • Per-Phase Fuse Defense Engine        │   │
 │                                         │   • Straight-Through OCPP Proxy Server   │   │
@@ -945,13 +945,13 @@ ws://&lt;GEMS_LOCAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
     <ul>
       <li>[ ] Verify all wallbox sub-breakers match cable gauge ratings (minimum 2.5 mm² for 16A, 6.0 mm² for 32A).</li>
       <li>[ ] Verify Phase rotation (L1, L2, L3) is consistent across all wallboxes and the main utility meter.</li>
-      <li>[ ] Verify that the P1 meter cable or Modbus RS485 energy meter is connected to the GEMS Raspberry Pi and reporting live voltage and current on the Dashboard.</li>
+      <li>[ ] Verify that the P1 meter cable or Modbus RS485 energy meter is connected to the GEMS Controller and reporting live voltage and current on the Dashboard.</li>
       <li>[ ] Confirm that <code>PhaseLimitAmps</code> in <strong>Settings → Contract & Grid</strong> exactly matches the physical upstream utility fuse rating.</li>
     </ul>
 
     <h2 class="subsection-title">7.2 Step-by-Step Commissioning Procedure</h2>
     <ol>
-      <li><strong>Boot GEMS Edge Node:</strong> Ensure the Raspberry Pi is booted and the green LED on the GEMS Dashboard indicates system health.</li>
+      <li><strong>Boot GEMS Edge Node:</strong> Ensure the GEMS Controller is powered on and the green status indicator on the GEMS Dashboard confirms system health.</li>
       <li><strong>Enable Fleet Cluster:</strong> Navigate to <code>/#fleet</code>, click <strong>Cluster Settings</strong>, and check <em>Enable Fleet Cluster</em>. Enter the shared electrical sub-panel limit (e.g. <code>50 A</code>).</li>
       <li><strong>Power Up Wallboxes:</strong> Power up the first Raedian EVSE. Check the GEMS Fleet Cockpit to confirm that Zero-Touch Auto-Onboarding registers the unit as <code>Bay 01</code>. Repeat for remaining wallboxes.</li>
       <li><strong>Configure Upstream Proxy (If required):</strong> If billing through an external CPO platform, enter the upstream WebSocket URL and save. Verify that the proxy badge displays <span style="color: #0284c7; font-weight: bold;">Proxy Active</span>.</li>
@@ -1023,8 +1023,8 @@ ws://&lt;GEMS_LOCAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
     <p>All DLB arbitration events, Amperage throttles, and proxy communications are logged with microsecond precision in GEMS. Technicians can view live logs directly in the UI under the <strong>Logger</strong> tab or via system terminal:</p>
 
     <pre class="code-block">
-# View live GEMS Fleet & DLB logs via systemd:
-sudo journalctl -u gems.service -f | grep -E "(Fleet|DLB|OCPP|Proxy)"
+# View live GEMS Fleet & DLB logs directly in the GEMS Web UI:
+# Open http://ems.local -> Logger tab -> Filter by "Fleet", "DLB", "OCPP", or "Proxy"
 
 # Sample Output during Dynamic Load Balancing throttle:
 [INFO] ⚡ Fleet Auto-Onboarding: Registered new station 'Raedian Bay 04' (Bay 4, CPID: RD-NEO-08412)

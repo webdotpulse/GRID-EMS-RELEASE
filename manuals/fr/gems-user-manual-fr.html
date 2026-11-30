@@ -785,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version du Système</span>
-          <span class="cover-meta-val">GEMS v9.65.2</span>
+          <span class="cover-meta-val">GEMS v9.65.3</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">À Qui S'adresse Ce Guide</span>
@@ -843,7 +843,7 @@
   <!-- ==================== 1. WELCOME TO GEMS (BROCHURE TOUR) ==================== -->
   <h1 class="section-title" id="sec-intro">1. Bienvenue dans GEMS : Pourquoi Votre Maison Mérite un Cerveau Énergétique</h1>
   <p>
-    Bienvenue dans <strong>GEMS (Grid Energy Management System)</strong> conçu par <strong>New Energy Grid</strong> et <strong>The Charge Grid</strong> ! Installé directement dans votre tableau électrique sur un calculateur industriel Raspberry Pi 5 doté d'un stockage SSD NVMe ultra-endurant, GEMS est le chef d'orchestre autonome de l'ensemble de votre installation électrique.
+    Bienvenue dans <strong>GEMS (Grid Energy Management System)</strong> conçu par <strong>New Energy Grid</strong> et <strong>The Charge Grid</strong> ! Installé directement dans votre tableau électrique sur un Contrôleur GEMS industriel dédié, GEMS est le chef d'orchestre autonome de l'ensemble de votre installation électrique.
   </p>
 
   <div class="brochure-grid-3">
@@ -1047,7 +1047,7 @@
       <tr>
         <td><strong>Outils de la Barre Latérale</strong></td>
         <td><code>Tableau de bord</code>, <code>Journal</code> (journaux en direct &amp; export) et <code>Paramètres</code>.</td>
-        <td>Ajoute <code>Scanner</code> (découverte LAN/Modbus) et <code>Cockpit Terminal (:9090)</code>.</td>
+        <td>Ajoute <code>Scanner</code> (découverte LAN/Modbus).</td>
       </tr>
     </tbody>
   </table>
@@ -1271,7 +1271,7 @@
       <tr>
         <td><strong>DLB Flotte Actif &amp; Auto-Enregistrement</strong></td>
         <td>Interrupteurs Carte Flotte</td>
-        <td>Active l'équilibrage dynamique multi-bornes jusqu'à <strong>256 bornes OCPP 1.6-J</strong> (ou 64 bornes Modbus TCP sur Raspberry Pi 5). Avec <strong>Zero-Touch Auto Onboard</strong>, toute nouvelle borne OCPP pointant vers <code>ws://&lt;gems-ip&gt;:8887/{id}</code> ou <code>ws://ems.local/ocpp/{id}</code> est ajoutée automatiquement dès son premier <code>BootNotification</code> !</td>
+        <td>Active l'équilibrage dynamique multi-bornes jusqu'à <strong>256 bornes OCPP 1.6-J</strong> (ou 64 bornes Modbus TCP sur Contrôleur GEMS Pro Fleet). Avec <strong>Zero-Touch Auto Onboard</strong>, toute nouvelle borne OCPP pointant vers <code>ws://&lt;gems-ip&gt;:8887/{id}</code> ou <code>ws://ems.local/ocpp/{id}</code> est ajoutée automatiquement dès son premier <code>BootNotification</code> !</td>
       </tr>
       <tr>
         <td><strong>Courant Max. Cluster (A) &amp; Arbitrage DLB</strong></td>
@@ -1669,7 +1669,7 @@
   <div class="page-break"></div>
   <h1 class="section-title" id="sec-tab-network">11. Onglet Paramètres 5 : Réseau Ethernet Filaire &amp; Rétablissement 60s</h1>
   <p>
-    <strong>Paramètres &rarr; Réseau</strong> (accessible en Mode Installateur Certifié) pilote l'interface Ethernet filaire principale (<code>eth0</code>) de votre contrôleur Raspberry Pi. Afin de garantir une fiabilité industrielle maximale dans les coffrets électriques métalliques, le Wi-Fi est volontairement écarté au profit d'une liaison Ethernet câblée.
+    <strong>Paramètres &rarr; Réseau</strong> (accessible en Mode Installateur Certifié) pilote l'interface Ethernet filaire principale (<code>eth0</code>) de votre contrôleur GEMS Controller. Afin de garantir une fiabilité industrielle maximale dans les coffrets électriques métalliques, le Wi-Fi est volontairement écarté au profit d'une liaison Ethernet câblée.
   </p>
 
   <div class="manual-screenshot">
@@ -1708,7 +1708,7 @@
       <div class="setting-name"><span>Identité Système, Redémarrage &amp; Réinitialisation</span> <span class="setting-default-pill">Toujours Visible</span></div>
       <div class="setting-meta-row">
         Affiche le <strong>Nom d'hôte</strong>, l'<strong>Adresse IP</strong>, le <strong>Masque</strong>, la <strong>Passerelle</strong>, la <strong>Version logicielle</strong> (<code>v9.37.2</code>) et l'identifiant matériel unique <strong>Asset Tag</strong>.<br>
-        • <strong>Redémarrer le système :</strong> Vide proprement le journal SQLite WAL sur disque et redémarre le contrôleur en plaçant les équipements en sécurité.<br>
+        • <strong>Redémarrer le système :</strong> Sauvegarde proprement toutes les données énergétiques et redémarre le Contrôleur GEMS en plaçant les équipements en sécurité.<br>
         • <strong>Réinitialisation d'usine (Mode Installateur) :</strong> Efface la configuration et l'historique énergétique puis relance l'Assistant Initial en 4 Étapes.
       </div>
     </div>
@@ -1754,7 +1754,7 @@
 
     <div class="setting-card amber" style="grid-column: span 2;">
       <div class="setting-name"><span>Mode Debug (Journaux de Diagnostic Système Détaillés)</span> <span class="setting-default-pill">Défaut : Désactivé (INFO)</span></div>
-      <div class="setting-meta-row"><span class="badge-what">Fonction</span> Bascule le journal système du niveau standard <code>INFO</code> au niveau détaillé <code>DEBUG</code> (consignant les trames brutes de registres Modbus, les messages OCPP et les calculs d'arbitrage). Laissez <strong>Désactivé</strong> en fonctionnement normal pour préserver l'endurance du stockage flash/NVMe ; n'activez que ponctuellement lors du diagnostic d'un nouvel équipement.</div>
+      <div class="setting-meta-row"><span class="badge-what">Fonction</span> Bascule le journal système du niveau standard <code>INFO</code> au niveau détaillé <code>DEBUG</code> (consignant les trames brutes de registres Modbus, les messages OCPP et les calculs d'arbitrage). Laissez <strong>Désactivé</strong> en fonctionnement normal pour garder des journaux concis ; n'activez que ponctuellement lors du diagnostic d'un nouvel équipement.</div>
     </div>
   </div>
 

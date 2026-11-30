@@ -414,7 +414,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balanceringscyclus</span>
@@ -422,7 +422,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Maximale Clustercapaciteit</span>
-            <span class="cover-meta-val">Tot 256 OCPP 1.6-J Laadstations (64 Modbus TCP op Raspberry Pi 5)</span>
+            <span class="cover-meta-val">Tot 256 OCPP 1.6-J Laadstations (64 Modbus TCP op GEMS Pro Fleet)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Aanbevolen Referentiehardware</span>
@@ -441,7 +441,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.65.2</span>
+        <span>Documentatie v9.65.3</span>
       </div>
     </div>
 
@@ -506,15 +506,15 @@
         <span>🛡️ Richtlijn voor Volledige Edge-autonomie</span>
       </div>
       <div>
-        De Dynamic Load Balancing-engine van GEMS draait <strong>100% lokaal op de edge-controller</strong> (Raspberry Pi). In tegenstelling tot cloudgestuurde loadbalancers die bij uitval van de internetverbinding het risico lopen dat de hoofdzekering van het gebouw aanspreekt, berekent en verstuurt GEMS elke seconde stroomsetpoints rechtstreeks naar de aangesloten laadpalen op het lokale netwerk, zonder dat een actieve internetverbinding vereist is.
+        De Dynamic Load Balancing-engine van GEMS draait <strong>100% lokaal op de edge-controller</strong> (GEMS Controller). In tegenstelling tot cloudgestuurde loadbalancers die bij uitval van de internetverbinding het risico lopen dat de hoofdzekering van het gebouw aanspreekt, berekent en verstuurt GEMS elke seconde stroomsetpoints rechtstreeks naar de aangesloten laadpalen op het lokale netwerk, zonder dat een actieve internetverbinding vereist is.
       </div>
     </div>
 
     <!-- ==================== SECTION 1 ==================== -->
     <h1 class="section-title">Hoofdstuk 1: Architecturale Grondslagen &amp; Systeemtopologie</h1>
     
-    <h2 class="subsection-title">1.1 Multi-Laadpaal Clustering op Raspberry Pi</h2>
-    <p>GEMS transformeert een standaard Raspberry Pi 4 of Raspberry Pi 5 tot een industriële multi-laadpuntcontroller. Eén enkele GEMS-edge-node op Raspberry Pi 5 (4GB of 8GB RAM met M.2 NVMe SSD) stuurt tot <strong>256 OCPP 1.6-J laadstations</strong> aan (of tot <strong>64 Modbus TCP laadstations</strong>; het standaard instelbare plafond start op 32 en is uitbreidbaar tot 256 in de Clusterinstellingen) binnen een strak gecoördineerd globaal stroomplafond.</p>
+    <h2 class="subsection-title">1.1 Multi-Laadpaal Clustering op GEMS</h2>
+    <p>GEMS transformeert een standaard GEMS Pro Fleet Controller tot een industriële multi-laadpuntcontroller. Eén enkele GEMS-edge-node op GEMS Pro Fleet Controller stuurt tot <strong>256 OCPP 1.6-J laadstations</strong> aan (of tot <strong>64 Modbus TCP laadstations</strong>; het standaard instelbare plafond start op 32 en is uitbreidbaar tot 256 in de Clusterinstellingen) binnen een strak gecoördineerd globaal stroomplafond.</p>
     <p>De clustercontroller bewaakt in realtime het totale gebouwverbruik via een slimme meter (P1-telegram of Modbus-energiemeter), bepaalt ogenblikkelijk de niet-EV-basisbelasting en verdeelt alle resterende stroomcapaciteit dynamisch over de actieve laadpunten.</p>
 
     <h2 class="subsection-title">1.2 Aftrek van Basisbelasting &amp; Verdeling per Fase</h2>
@@ -542,7 +542,7 @@
 │                                                                        │               │
 │                                              Lokaal Subnet (LAN)       │               │
 │                                         ┌──────────────────────────────┴───────────┐   │
-│                                         │   GEMS EDGE-CONTROLLER (Raspberry Pi)    │   │
+│                                         │   GEMS EDGE-CONTROLLER (GEMS Controller)    │   │
 │                                         │   • Autonome 1-seconde DLB-regellus      │   │
 │                                         │   • Per-fase Hoofdzekeringsbewaking      │   │
 │                                         │   • Straight-Through OCPP Proxyserver    │   │
@@ -941,13 +941,13 @@ ws://&lt;GEMS_LOKAAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
     <ul>
       <li>[ ] Controleer of alle individuele groepsautomaten overeenkomen met de toegepaste aderdoorsnede (minimaal 2,5 mm² voor 16A, 6,0 mm² voor 32A conform AREI / NEN 1010).</li>
       <li>[ ] Controleer of de fasevolgorde en eventuele faserotatie (L1, L2, L3) consistent zijn gedocumenteerd tussen de laadpalen en de hoofdmeter.</li>
-      <li>[ ] Controleer of de P1-meterkabel of RS485 Modbus-energiemeter is aangesloten op de GEMS Raspberry Pi en live spanning en stroom rapporteert op het Dashboard.</li>
+      <li>[ ] Controleer of de P1-meterkabel of RS485 Modbus-energiemeter is aangesloten op de GEMS Controller en live spanning en stroom rapporteert op het Dashboard.</li>
       <li>[ ] Bevestig dat <code>PhaseLimitAmps</code> onder <strong>Instellingen &rarr; Energiecontract</strong> exact overeenkomt met de fysieke waarde van de hoofdautomaat.</li>
     </ul>
 
     <h2 class="subsection-title">7.2 Stapsgewijze Inbedrijfstellingsprocedure</h2>
     <ol>
-      <li><strong>Start de GEMS Edge-controller:</strong> Controleer of de Raspberry Pi volledig is opgestart en de groene statusindicator op het GEMS-dashboard een gezonde systeemstatus meldt.</li>
+      <li><strong>Start de GEMS Edge-controller:</strong> Controleer of de GEMS Controller volledig is opgestart en de groene statusindicator op het GEMS-dashboard een gezonde systeemstatus meldt.</li>
       <li><strong>Activeer het Laadcluster:</strong> Navigeer naar <code>/#fleet</code>, klik op <strong>Clusterinstellingen</strong> en schakel het laadcluster in. Voer de maximale groepsstroom van het gedeelde EV-verdeelbord in (bijv. <code>50 A</code>).</li>
       <li><strong>Schakel de Laadpalen In:</strong> Zet spanning op de eerste Raedian-laadpaal. Controleer in de GEMS Vlootcockpit of Zero-Touch Auto-Onboarding het toestel automatisch registreert als <code>Bay 01</code>. Herhaal dit voor alle overige laadpalen.</li>
       <li><strong>Configureer de Upstream Proxy (indien van toepassing):</strong> Wanneer laadsessies via een extern CPO-platform worden verrekend, vult u de upstream WebSocket-URL in en slaat u op. Controleer of de proxybadge <span style="color: #0284c7; font-weight: bold;">Proxy Active</span> toont.</li>
@@ -1019,8 +1019,8 @@ ws://&lt;GEMS_LOKAAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
     <p>Alle DLB-arbitragebeslissingen, stroomaanpassingen en proxyberichten worden met microseconde-nauwkeurigheid geregistreerd in GEMS. Technici kunnen deze live volgen in de webinterface via het menu <strong>Logboek</strong> (<em>Logger</em>) of via de systeemterminal:</p>
 
     <pre class="code-block">
-# Bekijk live GEMS Fleet- &amp; DLB-logboeken via systemd:
-sudo journalctl -u gems.service -f | grep -E "(Fleet|DLB|OCPP|Proxy)"
+# Bekijk live GEMS Fleet- &amp; DLB-logboeken rechtstreeks in de GEMS Webinterface:
+# Open http://ems.local -&gt; Logboek -&gt; Filter op "Fleet", "DLB", "OCPP" of "Proxy"
 
 # Voorbeelduitvoer tijdens actieve Dynamic Load Balancing terugregeling:
 [INFO] ⚡ Fleet Auto-Onboarding: Registered new station 'Raedian Bay 04' (Bay 4, CPID: RD-NEO-08412)

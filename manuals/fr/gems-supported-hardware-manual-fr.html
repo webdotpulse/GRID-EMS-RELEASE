@@ -700,7 +700,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version Logicielle</span>
-          <span class="cover-meta-val" data-version-release>v9.65.2-release (Tag Officiel)</span>
+          <span class="cover-meta-val" data-version-release>v9.65.3-release (Tag Officiel)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèles Natifs</span>
@@ -715,8 +715,8 @@
           <span class="cover-meta-val">1 Hz Boucle Fermée Sub-Seconde</span>
         </div>
         <div class="cover-meta-item">
-          <span class="cover-meta-label">Architecture Cible</span>
-          <span class="cover-meta-val">Raspberry Pi (Debian/Linux)</span>
+          <span class="cover-meta-label">Plateforme Produit</span>
+          <span class="cover-meta-val">Contrôleur GEMS Edge / Pro Fleet</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèle d’Exécution</span>
@@ -771,7 +771,7 @@
 
   <!-- Section 1: Architecture & Unified Capability Profiles -->
   <h1 id="sec-overview" class="section-title">1. Vue d’Ensemble &amp; Profils Standardisés de Capacités Matérielles</h1>
-  <p>GEMS (Grid Energy Management System) est un système de gestion d’énergie edge conçu spécifiquement pour s’exécuter localement sur matériel Raspberry Pi sans dépendre de serveurs cloud externes. L’ensemble du système est <strong>local-first</strong> : l’équilibrage de puissance, le suivi du surplus solaire, l’écrêtement capacitaire flamand et la protection du disjoncteur principal tournent directement sur le contrôleur local et se configurent intégralement via l’interface web (<strong>Paramètres &rarr; Appareils</strong>).</p>
+  <p>GEMS (Grid Energy Management System) est un système commercial de gestion d’énergie conçu pour fonctionner localement sur le Contrôleur GEMS sans dépendre de serveurs cloud externes. L’ensemble du système est <strong>local-first</strong> : l’équilibrage de puissance, le suivi du surplus solaire, l’écrêtement capacitaire flamand et la protection du disjoncteur principal tournent directement sur le contrôleur local et se configurent intégralement via l’interface web (<strong>Paramètres &rarr; Appareils</strong>).</p>
 
   <h2 class="subsection-title">Niveaux de Support Commercial &amp; Profils de Capacités Standardisés</h2>
   <p>Chaque intégration matérielle dans GEMS est classée selon un niveau de support commercial (<strong>Vérifié</strong> pour les plateformes Tier-1 validées sur le terrain et affichées par défaut, <strong>Expérimental</strong> accessible via le <strong>Mode Installateur</strong>, et <strong>Lecture seule</strong> pour l’acquisition télémétrique pure) et expose des fonctions opérationnelles normalisées :</p>
@@ -1406,7 +1406,7 @@
               <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Port par défaut : 502</span>
             </td>
             <td>Puissance active PV agrégée et par entrée (W), Rendement solaire cumulé (kWh).</td>
-            <td>Limite de puissance active de sortie (<code>0xC006</code> % sur DTU-Pro Modbus ; RAM volatile <code>limit_type=1</code> % sur OpenDTU sans usure EEPROM).</td>
+            <td>Limite de puissance active de sortie (<code>0xC006</code> % sur DTU-Pro Modbus ; RAM volatile <code>limit_type=1</code> % sur OpenDTU sans usure mémoire flash).</td>
             <td>Supervision sans cloud des micro-onduleurs et bridage dynamique de la production PV durant les heures de marché spot à prix négatifs.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
@@ -4784,7 +4784,7 @@
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Consignes Pilotables</div>
-          <p>Limite de puissance active de sortie (<code>0xC006</code> % sur DTU-Pro Modbus ; RAM volatile <code>limit_type=1</code> % sur OpenDTU sans usure EEPROM).</p>
+          <p>Limite de puissance active de sortie (<code>0xC006</code> % sur DTU-Pro Modbus ; RAM volatile <code>limit_type=1</code> % sur OpenDTU sans usure mémoire flash).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
@@ -8406,7 +8406,7 @@
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> Générique</div>
         <div><strong>Interface de Communication :</strong> Port série TTY direct (/dev/ttyUSB0 ou /dev/ttyAMA0, Débit : 115200 pour DSMR 4/5, 9600 pour DSMR 2/3)</div>
-        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> P1 Compteur Intelligent Câble série direct (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> P1 Compteur Intelligent Câble série direct (Official Active USB-to-RJ12 P1 Cable)</div>
       </div>
 
       <div class="capability-grid">
@@ -9628,7 +9628,7 @@
   <!-- Section 5: Communication Protocols & Wiring Guide -->
   <div class="page-break"></div>
   <h1 id="sec-protocols" class="section-title">5. Protocoles de Communication &amp; Schémas de Câblage Terrain</h1>
-  <p>Le raccordement des équipements énergétiques au Raspberry Pi GEMS repose sur des interfaces industrielles standardisées. Voici l’architecture réseau et le câblage de référence :</p>
+  <p>Le raccordement des équipements énergétiques au Contrôleur GEMS repose sur des interfaces industrielles standardisées. Voici la synthèse réseau et le câblage de référence :</p>
 
   <h2 class="subsection-title">1. Modbus TCP &amp; Modbus RTU (RS485)</h2>
   <div class="strategy-card-grid">
@@ -9653,7 +9653,7 @@
   <p>Une fois connectée, la borne transmet ses MeterValues en temps réel (W, Wh, A, V) et reçoit chaque seconde les profils dynamiques <code>SetChargingProfile</code> calculés par GEMS. Le relais proxy OCPP optionnel assure la compatibilité simultanée avec les plateformes externes de facturation CPO et services de remboursement employeur.</p>
 
   <h2 class="subsection-title">3. Compteurs Numériques Port P1 DSMR (Fluvius, Compteur Intelligent NL)</h2>
-  <p>Raccordement direct entre le port RJ12 P1 du compteur numérique et le Raspberry Pi GEMS via un câble USB-vers-RJ12 :</p>
+  <p>Raccordement direct entre le port RJ12 P1 du compteur numérique et le Contrôleur GEMS via le câble actif P1 USB-vers-RJ12 :</p>
   <div class="table-container">
     <table class="matrix-table" style="font-size: 8.2pt;">
       <thead>
@@ -9661,7 +9661,7 @@
           <th>Broche</th>
           <th>Nom du Signal</th>
           <th>Description</th>
-          <th>Raccordement sur Adaptateur USB Raspberry Pi</th>
+          <th>Raccordement sur Câble Actif P1 USB</th>
         </tr>
       </thead>
       <tbody>
@@ -9670,19 +9670,19 @@
           <td><strong>Broche 1</strong></td>
           <td>Alimentation +5 V</td>
           <td>Alimentation fournie par le compteur (+5 V DC, max. 250 mA en DSMR 5.0)</td>
-          <td>Reliée au VCC USB (optionnel, alimente un dongle externe)</td>
+          <td>Ligne d’alimentation optionnelle du compteur</td>
         </tr>
         <tr>
           <td><strong>Broche 2</strong></td>
           <td>Data Request</td>
           <td>Ligne de requête active à l’état haut</td>
-          <td>Reliée au +5 V (pull-up) pour activer le flux continu de télégrammes</td>
+          <td>Maintenue HAUT (+5 V) par le câble actif P1 pour activer les télégrammes</td>
         </tr>
         <tr>
           <td><strong>Broche 3</strong></td>
           <td>Data GND</td>
           <td>Masse de référence données</td>
-          <td>Reliée au GND USB (masse)</td>
+          <td>Masse signal</td>
         </tr>
         <tr>
           <td><strong>Broche 4</strong></td>
@@ -9694,13 +9694,13 @@
           <td><strong>Broche 5</strong></td>
           <td>Ligne Données (TxD)</td>
           <td>Télémétrie série inversée (115200 bauds, 8N1)</td>
-          <td>Reliée au RxD USB (via transistor d’inversion ou entrée FTDI inversée)</td>
+          <td>Reliée via câble actif P1 USB avec inversion de signal intégrée</td>
         </tr>
         <tr>
           <td><strong>Broche 6</strong></td>
           <td>Power GND</td>
           <td>Masse de référence pour le +5 V</td>
-          <td>Reliée au GND USB</td>
+          <td>Masse d’alimentation</td>
         </tr>
       </tbody>
     </table>

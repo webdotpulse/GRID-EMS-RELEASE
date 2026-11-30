@@ -328,7 +328,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Applicable Release</span>
-            <span class="cover-meta-val">v9.65.2-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.65.3-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Central Cloud Service</span>
@@ -344,7 +344,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Edge Target Platform</span>
-            <span class="cover-meta-val">Raspberry Pi 5 / 4 (ARM64 Linux)</span>
+            <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
           </div>
         </div>
 
@@ -355,7 +355,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Confidential Field Reference</span>
-        <span>Documentation v9.65.2</span>
+        <span>Documentation v9.65.3</span>
       </div>
     </div>
 
@@ -446,12 +446,12 @@
                │                            │ (2-5s Interval)            │ Pending Commands
                ▼                            ▼                            ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        EDGE GEMS HARDWARE (Raspberry Pi 5 / ARM64)                     │
+│                        GEMS EDGE CONTROLLER (LOCAL APPLIANCE)                          │
 │                                                                                        │
 │   ┌────────────────────────────────────────────────────────────────────────────────┐   │
-│   │ Golang Core Engine (gems/cloud.go)                                             │   │
+│   │ GEMS Local Control & Sync Engine                                               │   │
 │   │ • CloudManager Singleton Worker           • State Machine Cache                │   │
-│   │ • Device Secret in SQLite (WAL)           • Audit Trail of Executed Commands   │   │
+│   │ • Encrypted Local Device Secret           • Audit Trail of Executed Commands   │   │
 │   └──────▲───────────────────────────▲───────────────────────────────▲─────────────┘   │
 │          │                           │                               │                 │
 │   ┌──────▼──────────┐         ┌──────▼──────────┐             ┌──────▼──────────┐      │
@@ -513,7 +513,7 @@
         <span>⚠️ Corporate / Strict Guest VLAN Guidelines</span>
       </div>
       <div>
-        If installing GEMS behind a strict corporate firewall, ensure that outbound HTTPS traffic to <code>ems.newenergygrid.com</code> is not subject to deep-packet SSL inspection (MITM proxying) unless the enterprise CA root certificate is installed into the Debian system trust store (<code>/usr/local/share/ca-certificates/</code>).
+        If installing GEMS behind a strict corporate firewall, ensure that outbound HTTPS traffic to <code>ems.newenergygrid.com</code> is not subject to deep-packet SSL inspection (MITM proxying) or add an SSL bypass rule for <code>ems.newenergygrid.com</code>.
       </div>
     </div>
 
@@ -525,7 +525,7 @@
     <h2 class="subsection-title">3.1 Step-by-Step Pairing Workflow</h2>
     <ol>
       <li><strong>Acquire Pairing Token:</strong> Log in to the central fleet management portal at <code>https://ems.newenergygrid.com</code>. Navigate to <strong>Sites &rarr; Add New EMS Node</strong> and copy the generated 16-character hardware pairing token (e.g., <code>PAIR-8821-X9K2</code>).</li>
-      <li><strong>Detect or Confirm Serial Number:</strong> GEMS automatically extracts the persistent hardware serial number from the Raspberry Pi SoC via <code>/proc/cpuinfo</code> and prefixes it with <code>TCG-EMS-</code> (e.g., <code>TCG-EMS-83daf13d05f1adad</code> for asset tag <code>83daf13d05f1adad</code>). The Hardware Serial Number is permanently locked to the edge processor asset tag to maintain cryptographic hardware identity.</li>
+      <li><strong>Detect or Confirm Serial Number:</strong> GEMS automatically extracts the persistent hardware serial number from the GEMS Controller hardware identity<code>/proc/cpuinfo</code> and prefixes it with <code>TCG-EMS-</code> (e.g., <code>TCG-EMS-83daf13d05f1adad</code> for asset tag <code>83daf13d05f1adad</code>). The Hardware Serial Number is permanently locked to the edge processor asset tag to maintain cryptographic hardware identity.</li>
       <li><strong>Submit Credentials in GEMS UI:</strong> Open GEMS Settings &rarr; <strong>Cloud Server</strong> tab. Paste the pairing token into the input field.</li>
       <li><strong>Initiate Handshake:</strong> Click <strong>Pair & Connect Now</strong>. The backend immediately dispatches the registration payload:</li>
     </ol>
@@ -534,7 +534,7 @@
 POST /api/v1/device/register HTTP/1.1
 Host: ems.newenergygrid.com
 Content-Type: application/json
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "serial_number": "TCG-EMS-83daf13d05f1adad",
@@ -559,11 +559,11 @@ Content-Type: application/json
 }
     </pre>
 
-    <p>The GEMS engine securely commits the received <code>device_id</code> and <code>device_secret</code> into the local SQLite database (<code>site_settings</code> table). From this moment forward, the pairing token is retired, and all subsequent communications use the cryptographic device secret.</p>
+    <p>The GEMS engine securely commits the received <code>device_id</code> and <code>device_secret</code> into encrypted local controller storage. From this moment forward, the pairing token is retired, and all subsequent communications use the cryptographic device secret.</p>
 
     <!-- ==================== SECTION 4: TELEMETRY SCHEMA ==================== -->
     <h1 class="section-title">4. Live Telemetry Ingestion &amp; Offline Store-and-Forward Buffer</h1>
-    <p>Once paired, the background cloud synchronization service streams real-time telemetry at the configured sync interval (default <code>2s</code>). If WAN connectivity drops temporarily, GEMS buffers telemetry frames locally in a bounded SQLite store-and-forward queue (up to 10,000 snapshots at 60-second intervals) and replays them automatically once connectivity returns. Every sync packet conforms to the standardized GRID-EMS-SERVER JSON schema:</p>
+    <p>Once paired, the background cloud synchronization service streams real-time telemetry at the configured sync interval (default <code>2s</code>). If WAN connectivity drops temporarily, GEMS buffers telemetry frames locally in a bounded local store-and-forward buffer (up to 10,000 snapshots at 60-second intervals) and replays them automatically once connectivity returns. Every sync packet conforms to the standardized GRID-EMS-SERVER JSON schema:</p>
 
     <pre class="code-block">
 POST /api/v1/device/telemetry HTTP/1.1
@@ -571,7 +571,7 @@ Host: ems.newenergygrid.com
 Content-Type: application/json
 X-Device-Secret: &lt;YOUR_DEVICE_SECRET&gt;
 X-Device-Serial: TCG-EMS-83daf13d05f1adad
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "solar_power_watts": 4800,
@@ -671,17 +671,12 @@ Content-Type: application/json
         <tr>
           <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
           <td><code>id</code>: int (for update/delete), <code>template</code>: string, <code>host</code>: string, <code>port</code> / <code>modbus_id</code> / driver parameters</td>
-          <td>Adds, edits, or removes field hardware devices (such as <strong>Solis</strong> hybrid/retrofit inverters, <strong>Raedian</strong> wallboxes, smart meters, and relays) in the local SQLite database, reloads active pollers immediately, preserves existing on-site credentials when masked, and pushes an updated hardware snapshot back to the cloud.</td>
+          <td>Adds, edits, or removes field hardware devices (such as <strong>Solis</strong> hybrid/retrofit inverters, <strong>Raedian</strong> wallboxes, smart meters, and relays) in local controller storage, reloads active pollers immediately, preserves existing on-site credentials when masked, and pushes an updated hardware snapshot back to the cloud.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> / <code>REBOOT</code></td>
           <td><code>target_tag</code>: string (optional, latest)<br><code>delay_sec</code>: int (default 5)</td>
-          <td>Initiates a cryptographically verified over-the-air software update relayed through <strong>GRID-EMS-SERVER</strong> (supporting private release repositories without on-site GitHub tokens and streaming status under <code>updater</code> before rebooting) or executes a graceful appliance reboot after command ACK.</td>
-        </tr>
-        <tr>
-          <td><code>OPEN_SSH_TUNNEL</code> / <code>CLOSE_SSH_TUNNEL</code></td>
-          <td><code>remote_port</code>: int (42000–45999)<br><code>duration_minutes</code>: int (5–120)</td>
-          <td>Opens or terminates an on-demand outbound reverse SSH support session bound strictly to <code>127.0.0.1</code> on <strong>GRID-EMS-SERVER</strong> using a single-use Ed25519 key and pinned host verification, automatically tearing down and wiping temporary key material upon expiry or close.</td>
+          <td>Initiates a cryptographically signed over-the-air firmware update relayed securely through <strong>GRID-EMS-SERVER</strong>, or executes a graceful controller restart after confirmation.</td>
         </tr>
       </tbody>
     </table>
@@ -691,7 +686,7 @@ Content-Type: application/json
 
     <h2 class="subsection-title">5.3 Sub-Device Fault Watchdog, Weather-Aware Pre-Heating &amp; Multi-Site Energy Sharing</h2>
     <ul>
-      <li><strong>Sub-Device &amp; Meter Failsafe Watchdog:</strong> Telemetry frames include <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code>, and <code>faulted_hardware_names</code> so <strong>GRID-EMS-SERVER</strong> raises and auto-resolves targeted sub-device alerts (and encrypted mobile Web Push notifications) even while the Raspberry Pi controller remains online.</li>
+      <li><strong>Sub-Device &amp; Meter Failsafe Watchdog:</strong> Telemetry frames include <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code>, and <code>faulted_hardware_names</code> so <strong>GRID-EMS-SERVER</strong> raises and auto-resolves targeted sub-device alerts (and encrypted mobile Web Push notifications) even while the GEMS Controller controller remains online.</li>
       <li><strong>Weather-Forecasted SG-Ready Thermal Pre-Heating Lockstep:</strong> Bidirectional <code>SiteSettings</code> sync includes <code>thermal_weather_aware_enabled</code> and <code>thermal_cold_snap_threshold_c</code> (<code>-15&deg;C</code> to <code>+15&deg;C</code>), pre-heating 4-state SG-Ready heat pumps (<code>State 3</code>) during solar surplus or cheap dynamic tariff hours ahead of forecasted Open-Meteo <code>temperature_2m</code> cold snaps.</li>
       <li><strong>Cloud Multi-Site Physical Energy Sharing:</strong> Telemetry responses return optional <code>cluster_id</code>, <code>cluster_name</code>, and <code>cluster_participating</code> metadata when an installation participates in an organization-scoped physical Energy Sharing cluster within the same bidding zone (strictly physical <code>Wh</code> coordination, zero financial billing).</li>
     </ul>
@@ -706,7 +701,7 @@ Content-Type: application/json
     </div>
 
     <h3 class="step-title">Step 1: Open Settings &rarr; Cloud Server</h3>
-    <p>Open the GEMS dashboard in your browser (<code>http://&lt;raspberry-pi-ip&gt;</code>) and click <strong>Settings</strong> in the navigation sidebar. Select the <strong>Cloud Server</strong> tab from the horizontal tab strip.</p>
+    <p>Open the GEMS dashboard in your browser (<code>http://&lt;controller-local-ip&gt;</code>) and click <strong>Settings</strong> in the navigation sidebar. Select the <strong>Cloud Server</strong> tab from the horizontal tab strip.</p>
 
     <h3 class="step-title">Step 2: Enter Pairing Credentials</h3>
     <p>Verify that the <strong>Central Cloud Server URL</strong> is set to <code>https://ems.newenergygrid.com</code> (or enter your custom self-hosted endpoint). Paste your 16-character pairing token into the <strong>Pairing Token</strong> field.</p>
@@ -752,8 +747,8 @@ Content-Type: application/json
         </tr>
         <tr>
           <td><code>Handshake failed: dial tcp: lookup...</code></td>
-          <td>DNS resolution failure on Raspberry Pi local network adapter.</td>
-          <td>Verify gateway DNS settings. Test with <code>ping ems.newenergygrid.com</code> in Cockpit terminal (port 9090).</td>
+          <td>DNS resolution failure on the controller's local network connection.</td>
+          <td>Verify gateway and DNS settings under <strong>Settings &rarr; Network</strong> and confirm internet access on the site router.</td>
         </tr>
         <tr>
           <td><code>HTTP 401 Unauthorized</code></td>
@@ -768,31 +763,20 @@ Content-Type: application/json
         <tr>
           <td>High Latency (> 500 ms)</td>
           <td>Poor Wi-Fi signal or congested cellular 4G/5G backup router.</td>
-          <td>Connect Raspberry Pi via dedicated Cat6 Ethernet cable rather than Wi-Fi.</td>
+          <td>Connect the GEMS Controller via a wired Cat5e/Cat6 Ethernet cable to the site router.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> acknowledged without version change</td>
-          <td>Unit is already on a newer or matching semantic version, outbound HTTPS download was interrupted, or the unit is running an early <code>v9.35.1</code>–<code>v9.36.2</code> build requiring a one-time local upgrade.</td>
-          <td>Inspect <code>updater</code> entries in the portal Remote Logs tab (or <code>sudo journalctl -u gems | grep updater</code>), verify outbound TCP port 443 access, and if the unit is on <code>v9.35.1</code>–<code>v9.36.2</code>, install the latest <code>.deb</code> once via SSH or Cockpit Terminal (<code>:9090</code>).</td>
+          <td>Unit is already on the latest version or the outbound HTTPS download was briefly interrupted.</td>
+          <td>Inspect <code>updater</code> entries in the portal Remote Logs tab, verify outbound TCP port 443 access, or apply a manual signed update from <strong>Settings &rarr; System Info</strong>.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2 class="subsection-title">8.1 Live System Diagnostic Commands</h2>
-    <p>Installers can monitor live cloud synchronization diagnostics via SSH or the built-in Cockpit Web Terminal (Port 9090):</p>
+    <h2 class="subsection-title">8.1 Live Cloud Synchronization Diagnostics</h2>
+  <p>Installers can inspect real-time cloud pairing status, telemetry push confirmations, and executed remote commands directly in the GEMS Web Interface under <strong>Settings &rarr; Cloud Server</strong> and the live <strong>Logger</strong> tab—no command line required.</p>
 
-    <pre class="code-block">
-# Inspect live cloud synchronization logs
-sudo journalctl -u gems -f | grep -i cloud
-
-# Test DNS and outbound HTTPS connectivity directly from edge
-curl -Iv https://ems.newenergygrid.com/api/status
-
-# Verify edge site settings and stored cloud device ID
-sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_device_id, cloud_serial_number FROM site_settings WHERE id = 1;"
-    </pre>
-
-    <h2 class="subsection-title">8.2 Pre-Pairing Hardware Check-In &amp; Remote Authorization Lock</h2>
+  <h2 class="subsection-title">8.2 Pre-Pairing Hardware Check-In &amp; Remote Authorization Lock</h2>
     <p>As soon as a <strong>GEMS</strong> controller connects to the internet—even before cloud pairing is completed—it periodically sends a lightweight, privacy-safe hardware check-in to <strong>GRID-EMS-SERVER</strong> containing its hardware serial, firmware version, and an anonymized count of configured equipment categories (such as <strong>Solis</strong> inverters/batteries and <strong>Raedian</strong> EV chargers). No homeowner personal data, site address, or local credentials are transmitted prior to cloud pairing.</p>
     <ul>
       <li><strong>Pre-Pairing Status &amp; Re-Check:</strong> In <strong>Settings → Cloud Server</strong>, installers can view the unit's current <strong>Pre-Pairing Hardware Check-In</strong> status (<em>Authorized</em> or <em>Optimization Locked</em>) and click <strong>Check Now</strong> to verify connectivity and authorization immediately.</li>
@@ -800,7 +784,7 @@ sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_dev
     </ul>
 
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • GRID-EMS-SERVER Official Field Connection Manual • Version v9.65.2
+      GEMS (New Energy Grid) • GRID-EMS-SERVER Official Field Connection Manual • Version v9.65.3
     </div>
 
   </div>

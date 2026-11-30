@@ -28,7 +28,7 @@
 
 ## Vue d'Ensemble & Architecture Système
 
-GEMS est un système de gestion de l'énergie (EMS) léger, à très faible latence et intégralement piloté par interface graphique, conçu pour fonctionner en périphérie (edge) sur Raspberry Pi (Debian/Linux). L'ensemble du système fonctionne en **priorité locale (local-first)** et exécute chaque seconde une boucle de régulation fermée. Aucun fichier YAML ni script manuel n'est requis : la découverte, la configuration, l'étalonnage et le pilotage des équipements s'effectuent entièrement depuis l'interface web.
+GEMS est un système de gestion de l'énergie (EMS) léger, à très faible latence et intégralement piloté par interface graphique, conçu pour fonctionner localement sur le Contrôleur GEMS. L'ensemble du système fonctionne en **priorité locale (local-first)** et exécute chaque seconde une boucle de régulation fermée. Aucun fichier YAML ni script manuel n'est requis : la découverte, la configuration, l'étalonnage et le pilotage des équipements s'effectuent entièrement depuis l'interface web.
 
 ### Niveaux de Support Commercial & Badges de Capacité
 Chaque pilote matériel natif dans GEMS est classé selon un niveau de validation commerciale explicite :
@@ -145,7 +145,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Solplanet / AISWEI Onduleur** | `solplanet_inverter` | Solplanet (AISWEI) | `MODBUS` | Port par défaut : 502, ID esclave : 1 | Puissance solaire PV active (W), Production énergétique totale (kWh), Tension et courant AC par phase, prélèvement/injection réseau (W). | Mode batterie AISWEI / Solplanet (`1103` bus / `41104` doc), consigne signée de charge/décharge (`1152` S16 W) et contrôle de puissance active (`4000` / `5402` `0,01 %`). | Pilotage vérifié en boucle fermée pour onduleurs Solplanet ASW H-T2/T3 et KACO blueplanet hybrid NH3 : applique des consignes batterie exactes en watts et un bridage PV dynamique. |
 | **APsystems EZ1-M / EZ1-D Micro-onduleur Local** | `apsystems_ez1` | APsystems | `REST` | Port par défaut : 8050, Endpoints: `/getOutputData`, `/setMaxPower` | Puissance active PV Canal 1 & Canal 2 (W), Énergie totale produite cumulée (kWh). | Consigne locale directe de puissance AC maximale (`/setMaxPower?p=30..800` W). | Télémétrie locale de micro-onduleur 100 % sans cloud et limitation continue de puissance active lors des prix spot EPEX négatifs ou en mode zéro-injection. |
 | **FENECON Home / OpenEMS Edge (FEMS)** | `fenecon_fems` | FENECON | `REST` | Port par défaut : 8084, `/rest/channel/_sum/*` & `/rest/channel/ess0/*` | Puissance de production solaire PV (W), Énergie PV cumulée (kWh), Puissance de charge/décharge batterie (W), SOC batterie (%), Puissance active réseau (W). | Consigne exacte de puissance active charge / décharge ESS (`ess0/SetActivePowerEquals` W) et Bridage de puissance active PV (`pvInverter0/SetActivePowerLimit` W). | Intégration locale complète en boucle fermée pour systèmes FENECON Home & OpenEMS : coordonne l'arbitrage batterie EPEX Day-Ahead, l'écrêtage capacitaire flamand et le bridage à prix négatifs. |
-| **Hoymiles DTU-Pro / OpenDTU Micro-onduleur** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Port par défaut : 502, ID d'unité : 1 | Puissance active PV agrégée et par entrée (W), Rendement solaire cumulé (kWh). | Limite de puissance active de sortie (`0xC006` % sur DTU-Pro Modbus ; RAM volatile `limit_type=1` % sur OpenDTU sans usure EEPROM). | Supervision sans cloud des micro-onduleurs et bridage dynamique de la production PV durant les heures de marché spot à prix négatifs. |
+| **Hoymiles DTU-Pro / OpenDTU Micro-onduleur** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Port par défaut : 502, ID d'unité : 1 | Puissance active PV agrégée et par entrée (W), Rendement solaire cumulé (kWh). | Limite de puissance active de sortie (`0xC006` % sur DTU-Pro Modbus ; RAM volatile `limit_type=1` % sur OpenDTU sans usure mémoire flash). | Supervision sans cloud des micro-onduleurs et bridage dynamique de la production PV durant les heures de marché spot à prix négatifs. |
 | **KOSTAL Plenticore Plus / G2 / G3 Hybrid** | `kostal_plenticore` | KOSTAL | `MODBUS` | Port par défaut : 1502, ID d'unité : 71, Détection automatique CDAB/ABCD IEEE-754 Float32 | Puissance DC PV totale (W), Rendement cumulé (kWh), Puissance de charge/décharge batterie (W), SOC batterie (%), Puissance du capteur réseau (W), Tensions & courants triphasés. | Consigne signée de gestion externe de batterie (Holding `1034` Float32 W) et SunSpec Model 123 Bridage de puissance active (écrêtement) (`WMaxLimPct`). | Pilotage complet en boucle fermée des installations hybrides KOSTAL Plenticore : exécute l'écrêtage des pointes par batterie, l'arbitrage spot Day-Ahead et le bridage solaire à prix négatifs. |
 | **KACO blueplanet hybrid NH3 / gridsave TL3** | `kaco_inverter` | KACO | `MODBUS` | Port par défaut : 502, ID d'unité : 1, SunSpec Models 103/123/124 & NH3 Storage Block `40200`–`40203` | Puissance solaire PV active (W), Énergie cumulée (kWh), Puissance de charge/décharge batterie (W), SOC batterie (%), Limites de puissance charge/décharge BMS en direct (`40202`–`40203` W), Courants & tensions triphasés. | SunSpec Model 123 Bridage de puissance active (écrêtement) (`WMaxLimPct`, `WMaxLim_Ena`) et Pilotage de stockage Modèle 124 (`WChaMax`, `WChaGra`, `WDisChaGra`, `StorCtl_Mod`, `WChaMaxRvrtTms=300s` Watchdog) plus repli EMS NH3 (`40210`–`40212`). | Pilotage complet en boucle fermée pour installations KACO blueplanet hybrid NH3 et tertiaires gridsave TL3 : assure l'écrêtage par batterie, l'arbitrage spot EPEX Day-Ahead et le bridage solaire à prix négatifs. |
 
@@ -933,7 +933,7 @@ Intégration locale complète en boucle fermée pour systèmes FENECON Home & Op
 Puissance active PV agrégée et par entrée (W), Rendement solaire cumulé (kWh).
 
 #### Consignes Pilotables & Données Écrites par GEMS
-Limite de puissance active de sortie (`0xC006` % sur DTU-Pro Modbus ; RAM volatile `limit_type=1` % sur OpenDTU sans usure EEPROM).
+Limite de puissance active de sortie (`0xC006` % sur DTU-Pro Modbus ; RAM volatile `limit_type=1` % sur OpenDTU sans usure mémoire flash).
 
 #### Rôle Pratique & Automatisation GEMS
 Supervision sans cloud des micro-onduleurs et bridage dynamique de la production PV durant les heures de marché spot à prix négatifs.
@@ -2792,7 +2792,7 @@ Interface réseau principale pour compteurs P1 distants sur LAN : décode les t�
 
 - **Identifiant du Modèle**: `p1_serial`
 - **Fabricant / Marque**: Générique
-- **Modèles Matériels Compatibles**: P1 Compteur Intelligent Câble série direct (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)
+- **Modèles Matériels Compatibles**: P1 Compteur Intelligent Câble série direct (Official Active USB-to-RJ12 P1 Cable)
 - **Interface de Communication**: Port série TTY direct (/dev/ttyUSB0 ou /dev/ttyAMA0, Débit : 115200 pour DSMR 4/5, 9600 pour DSMR 2/3)
 
 #### Données de Télémétrie Lues par GEMS
@@ -3427,7 +3427,7 @@ Dérivation électrothermique solaire proportionnelle à 7 étages et continue p
 ### 1. Recommandations Passerelles Modbus TCP & RTU (Privilégié pour Bornes & Onduleurs)
 - **Latence Infra-Seconde** : Le protocole Modbus TCP permet à GEMS de lire les registres et d'appliquer les consignes de courant en 200 à 500 millisecondes. Cette réactivité est indispensable pour absorber instantanément les appels de puissance domestiques (four électrique, table à induction).
 - **Bus RS485 Multipoint Partagé & Passerelles Mono-Socket** : Plusieurs esclaves Modbus RTU raccordés sur un même adaptateur USB-RS485 (ou derrière une passerelle Ethernet-RS485 mono-connexion) partagent automatiquement un verrou de bus sérialisé et thread-safe avec débit et parité configurables (`8N1` / `8E1` / `8O1`).
-- **Liaison USB Persistante `/dev/serial/by-id/*`** : Lorsque plusieurs câbles USB-RS485 et USB-P1 sont branchés sur le Raspberry Pi, GEMS détecte et affiche les liens matériels persistants (`/dev/serial/by-id/usb-FTDI_...`) sous forme de pastilles cliquables afin d'éviter toute inversion de ports au redémarrage.
+- **Liaison USB Persistante `/dev/serial/by-id/*`** : Lorsque plusieurs câbles USB-RS485 et USB-P1 sont branchés sur le Contrôleur GEMS, GEMS détecte et affiche les liens matériels persistants (`/dev/serial/by-id/usb-FTDI_...`) sous forme de pastilles cliquables afin d'éviter toute inversion de ports au redémarrage.
 - **Coexistence avec la Facturation CPO Externe** : Pour les véhicules de société dont la borne reste connectée en OCPP à un opérateur de facturation tiers ou un service de remboursement employeur, GEMS module localement le courant via Modbus TCP sans jamais interrompre la session ni le canal de facturation.
 - **Ports Standards** : Le Modbus TCP standard utilise le port `502`. SolarEdge et KOSTAL utilisent généralement le port `1502`. Les clés Wi-Fi/LAN Solis, SofarSolar et GoodWe utilisent fréquemment le port `8899`.
 
@@ -3435,13 +3435,13 @@ Dérivation électrothermique solaire proportionnelle à 7 étages et continue p
 - **Serveur CSMS Embarqué** : GEMS intègre nativement un serveur WebSocket OCPP 1.6-J à l'écoute sur le port dédié `8887` ainsi que sur le port `8080` (`/api/ocpp/<ChargePointID>`).
 - **Exploitation 100 % Locale Résidentielle & Flotte** : Les bornes dépourvues de Modbus TCP ouvert (p. ex. Huawei FusionCharge, EVBox, VW ID. Charger, Schneider EVlink) pointent simplement leur URL OCPP vers :
   ```text
-  ws://<IP-Raspberry-Pi-GEMS>:8887/<ChargePointID>
-  ws://<IP-Raspberry-Pi-GEMS>:8080/api/ocpp/<ChargePointID>
+  ws://<IP-Controleur-GEMS>:8887/<ChargePointID>
+  ws://<IP-Controleur-GEMS>:8080/api/ocpp/<ChargePointID>
   ```
 - **Mécanisme de Pilotage** : GEMS émet des profils `SetChargingProfile` avec une résolution de 0,1 A / 1 A (incluant la mise en pause à `0,0 A`) pour réguler finement la puissance de charge.
 
 ### 3. Interfaces Compteurs Intelligents (P1 DSMR & RS485)
-- **Câble Série P1 USB** : Câble direct USB vers RJ12 branché sur le Raspberry Pi (`/dev/ttyUSB0`). Le débit standard est de `115200` bauds pour DSMR 4.x/5.x et Fluvius (Belgique), ou `9600` bauds pour les anciens compteurs DSMR 2.x/3.x. En Belgique, le port client P1 doit être activé via *Mijn Fluvius*.
+- **Câble Série P1 USB** : Câble direct USB vers RJ12 branché sur le Contrôleur GEMS (`/dev/ttyUSB0`). Le débit standard est de `115200` bauds pour DSMR 4.x/5.x et Fluvius (Belgique), ou `9600` bauds pour les anciens compteurs DSMR 2.x/3.x. En Belgique, le port client P1 doit être activé via *Mijn Fluvius*.
 - **Passerelle Réseau P1** : Les lecteurs P1 réseau (HomeWizard Wi-Fi P1, ponts TCP sur les ports `23`, `8088` ou `8234`) diffusent les télégrammes DSMR sur le réseau local sans câblage jusqu'au contrôleur GEMS.
 
 ### 4. API Locales REST & JSON-RPC

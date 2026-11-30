@@ -2,7 +2,7 @@
 
 > 🌐 **Langue / Taal / Language:** [English](../user_manual.md) | [Nederlands](../nl/user_manual.md) | **Français**
 
-Bienvenue dans le manuel utilisateur complet de GEMS (Grid Energy Management System par New Energy Grid). GEMS est un système de gestion de l'énergie léger, ultra-réactif et entièrement piloté par interface web, optimisé pour les contrôleurs basse consommation tels que le Raspberry Pi. Ce manuel détaille l'installation, la configuration et l'optimisation quotidienne de votre écosystème énergétique domestique ou tertiaire.
+Bienvenue dans le manuel utilisateur complet de GEMS (Grid Energy Management System par New Energy Grid). GEMS est un système de gestion de l'énergie léger, ultra-réactif et entièrement piloté par interface web, optimisé pour les contrôleurs basse consommation tels que le GEMS Controller. Ce manuel détaille l'installation, la configuration et l'optimisation quotidienne de votre écosystème énergétique domestique ou tertiaire.
 
 > [!TIP]
 > **Télécharger les Manuels Officiels de Terrain (PDF) :**
@@ -20,40 +20,19 @@ GEMS agit comme le cerveau central de votre installation énergétique en unifia
 ### Philosophie Fondamentale
 * **100 % Piloté par l'Interface Web :** Aucun fichier YAML ou texte à éditer. Chaque appareil matériel et chaque règle d'automatisation se configurent directement depuis le navigateur.
 * **180 Modèles Matériels :** Prise en charge native de 174 profils d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires, batteries domestiques (BESS), bornes VE (Modbus TCP/RTU, OCPP 1.6-J, REST), compteurs numériques P1 & Modbus, routeurs solaires linéaires, pompes à chaleur SG-Ready et relais intelligents.
-* **Architecture Ultra-Réactive :** Un démon backend Go hautement optimisé couplé à SQLite embarqué et à une application Vue 3 SPA garantit un affichage instantané via Server-Sent Events (SSE) et WebSockets.
-* **Usure Minimale du Stockage :** Les écritures en base de données sont mises en tampon et groupées en mode SQLite WAL afin de préserver la durée de vie de votre carte SD ou SSD NVMe.
+* **Interface Temps Réel :** Interface navigateur moderne offrant une actualisation fluide à la seconde sur ordinateur et mobile.
+* **Stockage Local Haute Fiabilité :** Conçu pour un fonctionnement commercial continu 24h/24 et 7j/7 avec historique énergétique local.
 * **Confidentialité Locale :** Toutes les données énergétiques sont traitées et conservées localement chez vous.
 
 ---
 
-## 2. Matériel de Référence & Installation
+## 2. Mise en Route du Contrôleur & Premier Accès
 
-### Plateforme de Référence Officiellement Testée
-* **Contrôleur Système :** Raspberry Pi 5 (4 Go ou 8 Go de RAM) avec alimentation officielle 27 W USB-C PD, boîtier métallique en aluminium, refroidisseur actif et carte M.2 NVMe PCIe HAT/Base.
-* **Stockage :** SSD M.2 2280 NVMe de 128 Go+ (PCIe Gen 3.0 / Gen 2.0 x4).
-* Consultez les [Spécifications du Matériel de Référence (BOM)](hardware_reference.md) pour la nomenclature complète et les brochages.
-
-### Méthode de Déploiement A : SSD M.2 NVMe Haute Vitesse (Recommandée)
-Démarrer GEMS sur un SSD M.2 NVMe offre des performances maximales et élimine toute usure de carte SD :
-1. **Mettre à jour le chargeur d'amorçage du Pi 5 (une seule fois) :** Utilisez Raspberry Pi Imager pour écrire *Misc utility images* &rarr; *Bootloader* &rarr; *NVMe/PCIe Boot* sur une carte MicroSD. Insérez-la dans le Pi 5 et allumez-le 5 secondes jusqu'à l'écran vert (`BOOT_ORDER=0xf461`, `PCIE_PROBE=1`).
-2. **Flasher l'image GEMS :** Écrivez `gems-os-image.img.xz` sur le SSD NVMe.
-3. Retirez la carte MicroSD et mettez sous tension. Le système démarre en moins de 8 secondes.
-*Pour la procédure détaillée et les commandes terminal, consultez le [Guide de Configuration & Dépannage SSD NVMe](nvme_boot_guide.md).*
-
-### Méthode de Déploiement B : Image OS Personnalisée sur Carte MicroSD
-1. Téléchargez `gems-os-image.img.xz` depuis la page des versions GitHub.
-2. Flashez l'image sur une carte MicroSD de 8 Go+ avec BalenaEtcher ou Raspberry Pi Imager.
-3. Insérez la carte dans le Raspberry Pi et mettez sous tension.
-4. Accédez à `http://ems.local` (ou `https://ems.local:9090` pour la console système Cockpit à l'aide de vos identifiants administrateur).
-5. Au premier démarrage, l'**Assistant de mise en service initiale** s'ouvre automatiquement pour configurer la langue et le pays (`NL`, `FR`, `EN`), les limites électriques (calibre du disjoncteur principal, topologie réseau, plafond capacitaire flamand), la découverte du compteur, l'ajout des équipements solaires/batterie/VE et le contrat d'énergie.
-
-### Méthode de Déploiement C : Paquet Debian (.deb)
-Sur une distribution Debian ou Ubuntu ARM64 existante :
-```bash
-sudo dpkg -i gems_*_arm64.deb
-sudo apt-get install -f
-```
-Le démon `systemd` `gems.service` démarre automatiquement sur le port `8080`.
+1. **Positionner le Contrôleur GEMS** : Installez le Contrôleur GEMS préconfiguré dans un endroit sec et ventilé près du tableau électrique.
+2. **Raccorder les Câbles Terrain (Hors Tension)** : Branchez votre câble actif P1 (USB vers RJ12) et/ou votre adaptateur USB-RS485 isolé sur les ports USB du contrôleur.
+3. **Connecter Ethernet & Alimentation Fournie** : Reliez un câble Ethernet Cat5e/Cat6 au routeur ou switch local, puis branchez l'adaptateur secteur officiel GEMS fourni.
+4. **Ouvrir `http://ems.local`** : Depuis tout navigateur sur le même réseau local, ouvrez `http://ems.local` (ou l'adresse IP locale du contrôleur).
+5. **Suivre l'Assistant Guidé** : Au premier accès, l'assistant en 4 étapes configure la langue & localisation (`NL`, `FR`, `EN`), les limites réseau (disjoncteur principal, schéma électrique, plafond régional), la détection du compteur, l'ajout des appareils et le contrat d'énergie.
 
 ---
 
@@ -147,7 +126,7 @@ GEMS embarque **174 modèles matériels physiques natifs** (plus 6 profils de si
    * **Onduleurs Modbus :** Activez Modbus TCP ou RS-485 Modbus RTU sur la clé de communication ou le menu de l'onduleur (ex. Solis S5/S6 Hybride, SMA Speedwire / SunSpec, SolarEdge SetApp port 1502).
    * **Bornes de Recharge VE :** Activez Modbus TCP / RTU sur la borne (recommandé pour une régulation sous la seconde et la coexistence avec un CPO externe, ex. RAEDIAN NEO / NEX / Gemini), ou renseignez l'URL OCPP `ws://<GEMS-IP>:8887/<ChargePointID>` dans l'application de la borne.
    * **Compteurs & Relais REST Locaux :** Activez l'API locale sur les compteurs P1 Wi-Fi ou le protocole RPC Gen2 sur les modules Shelly.
-   * **Adaptateurs Série P1 & RS485 :** Branchez les câbles RJ12 / USB-RS485 sur le Raspberry Pi et cliquez sur **Détecter les appareils série** (ou sélectionnez la pastille persistante `/dev/serial/by-id/*`) afin d'éviter toute permutation de port au redémarrage.
+   * **Adaptateurs Série P1 & RS485 :** Branchez les câbles RJ12 / USB-RS485 sur le Contrôleur GEMS et cliquez sur **Détecter les appareils série** (ou sélectionnez la pastille persistante `/dev/serial/by-id/*`) afin d'éviter toute permutation de port au redémarrage.
 
 3. **Ajouter l'Appareil dans l'UI :** Ouvrez **Paramètres &rarr; Appareils** (après avoir déverrouillé le **Mode Installateur** via l'icône cadenas) et cliquez sur **Ajouter un appareil énergétique**. Les modèles commerciaux **Vérifiés** sont affichés par défaut ; cochez **Afficher les pilotes expérimentaux** pour révéler les profils **Expérimentaux** ou en **Lecture seule**. Le module optionnel **Cluster de Flotte VE & Dynamic Load Balancing (DLB)** figure en bas de la page Appareils. Sélectionnez la catégorie, le modèle matériel, saisissez les paramètres et cliquez sur **Enregistrer**.
 
@@ -247,7 +226,7 @@ Pour les bornes sans Modbus TCP ou les installations résidentielles autonomes s
 
 ### 5.3 Compteurs Réseau & Analyseurs d'Énergie (40 Modèles)
 
-* **Compteur Communicant P1 (USB / Série) :** Modèle `p1_serial`. Port série `/dev/serial/by-id/...` (ou `/dev/ttyUSB0`), Débit `115200` (DSMR 4/5) ou `9600` (DSMR 2/3). Branchez la fiche RJ12 sur le compteur et l'USB sur le Raspberry Pi.
+* **Compteur Communicant P1 (USB / Série) :** Modèle `p1_serial`. Port série `/dev/serial/by-id/...` (ou `/dev/ttyUSB0`), Débit `115200` (DSMR 4/5) ou `9600` (DSMR 2/3). Branchez la fiche RJ12 sur le compteur et l'USB sur le Contrôleur GEMS.
 * **Compteur Communicant P1 (Passerelle Réseau / TCP) :** Modèle `p1_network`. Adresse IP et Port (ex. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter :** Modèle `homewizard_meter`. Adresse IP, Port `80` (activez l'*API locale* dans l'application HomeWizard Energy).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2) :** Modèle `kostal_ksem`. Modbus TCP Port `502`, Slave ID `71` (SunSpec + flottants natifs).
@@ -301,7 +280,7 @@ Pour les bornes sans Modbus TCP ou les installations résidentielles autonomes s
 
 ### 7.1 Intégration GRID-EMS-SERVER (100 % Optionnelle)
 
-GEMS repose sur une **philosophie local-first** : tout l'équilibrage dynamique de charge, la planification batterie, le routage solaire et la protection réseau s'exécutent de manière autonome sur le Raspberry Pi. La connexion cloud reste 100 % facultative.
+GEMS repose sur une **philosophie local-first** : tout l'équilibrage dynamique de charge, la planification batterie, le routage solaire et la protection réseau s'exécutent de manière autonome sur le Contrôleur GEMS. La connexion cloud reste 100 % facultative.
 
 Si vous ou votre installateur souhaitez superviser l'installation à distance :
 * **Portail :** `https://ems.newenergygrid.com`

@@ -20,7 +20,7 @@
         <span class="logo-badge">⚡</span>
         <span>GEMS Docs</span>
       </a>
-      <span class="version-tag">v9.65.2 Release</span>
+      <span class="version-tag">v9.65.3 Release</span>
     </div>
 
     <div class="header-center">
@@ -71,7 +71,7 @@
           <li>
             <a href="index.html#architecture" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-grid"></use></svg>
-              <span>Architecture &amp; Flux de données</span>
+              <span>Points Forts de la Plateforme</span>
             </a>
           </li>
           <li>
@@ -120,7 +120,7 @@
           <li>
             <a href="p1-meter.html" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
-              <span>Compteur P1 &amp; Câble DIY</span>
+              <span>Guide Compteur P1</span>
               <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NOUVEAU</span>
             </a>
           </li>
@@ -149,7 +149,7 @@
             <a href="devices.html" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
               <span>Modèles d'appareils</span>
-              <span class="badge">170</span>
+              <span class="badge">184</span>
             </a>
           </li>
           <li>
@@ -164,6 +164,13 @@
       <div class="sidebar-nav-group">
         <div class="sidebar-group-title">Manuels PDF Officiels (FR)</div>
         <ul class="sidebar-links">
+          <li>
+            <a href="../../docs/fr/GRID-EMS-Quick-Start-Guide-fr.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Démarrage Rapide (PDF)</span>
+              <span class="badge" style="background:#0da195; color:#fff; font-size:10px;">FR</span>
+            </a>
+          </li>
           <li>
             <a href="../../docs/fr/GRID-EMS-Return-On-Investment-fr.pdf" class="sidebar-link" target="_blank">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -243,24 +250,6 @@
           </li>
         </ul>
       </div>
-
-      <div class="sidebar-nav-group">
-        <div class="sidebar-group-title">Outils système</div>
-        <ul class="sidebar-links">
-          <li>
-            <a href="installation.html#cockpit" class="sidebar-link">
-              <svg width="16" height="16"><use href="../assets/icons.svg#icon-terminal"></use></svg>
-              <span>Terminal Cockpit (9090)</span>
-            </a>
-          </li>
-          <li>
-            <a href="installation.html#rpi-connect" class="sidebar-link">
-              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg>
-              <span>Raspberry Pi Connect</span>
-            </a>
-          </li>
-        </ul>
-      </div>
     </aside>
 
     <!-- Main Content Area -->
@@ -278,7 +267,7 @@
         <div class="hero-banner">
           <h1 class="hero-title">Documentation GEMS</h1>
           <p class="hero-lead">
-            GEMS (New Energy Grid) est un système de gestion énergétique (EMS) léger, ultra-réactif et entièrement piloté par interface graphique, conçu spécifiquement pour le matériel Raspberry Pi et les installations résidentielles ou tertiaires.
+            GEMS (New Energy Grid) est un système de gestion d'énergie (EMS) réactif et 100 % piloté par navigateur, conçu pour les installations résidentielles, commerciales et flottes VE.
           </p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <a href="installation.html" class="tab-btn active" style="border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.5rem; background:var(--brand-primary); color:#ffffff; padding:0.6rem 1.2rem;">
@@ -307,7 +296,7 @@
             </div>
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span class="badge" style="background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700;">EN | NL | FR</span>
-              <span class="badge" style="background: var(--brand-primary); color: #fff; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;">v9.65.2 Edition</span>
+              <span class="badge" style="background: var(--brand-primary); color: #fff; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;">v9.65.3 Edition</span>
             </div>
           </div>
           <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0;">
@@ -324,6 +313,25 @@
               <p class="card-text" style="font-size: 0.85rem;">Brochure de rentabilité résidentielle et tertiaire : gains d'autoconsommation solaire, écrêtage du tarif capacitaire, arbitrage batterie EPEX dynamique et équilibrage DLB multi-bornes.</p>
               <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
                 <a href="../../docs/fr/GRID-EMS-Return-On-Investment-fr.pdf" target="_blank" class="tab-btn active" style="background: #059669; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>Télécharger le PDF (FR)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(13, 161, 149, 0.15); color: #0da195;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Guide de Démarrage Rapide GEMS</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Du Déballage à la Gestion Active de l'Énergie (EN | NL | FR)</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Guide visuel clair en 4 pages : vérification du colis, checklist site 5 points, schéma de raccordement illustré, assistant local <code>http://ems.local</code>, appairage Cloud QR 1 clic et fiche de réception.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                <a href="../../docs/fr/GRID-EMS-Quick-Start-Guide-fr.pdf" target="_blank" class="tab-btn active" style="background: #0da195; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
                   <span>Télécharger le PDF (FR)</span>
                 </a>
@@ -359,7 +367,7 @@
                   <span style="font-size: 0.75rem; color: #64748b;">Matériel, Appareils, Certificats Verts &amp; Stratégie</span>
                 </div>
               </div>
-              <p class="card-text" style="font-size: 0.85rem;">Mise en service pas à pas pour électriciens et installateurs photovoltaïques : montage Raspberry Pi 5 NVMe, onduleurs Modbus TCP, compteurs P1, OCPP natif et écrêtage de pointe.</p>
+              <p class="card-text" style="font-size: 0.85rem;">Mise en service pas à pas pour électriciens et installateurs : installation plug-and-play du contrôleur, onduleurs Modbus TCP/RTU, compteurs P1, OCPP natif et écrêtage capacitaire.</p>
               <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
                 <a href="gems-installer-manual-fr.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -416,10 +424,10 @@
                 </div>
                 <div>
                   <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Manuel Compteur P1 &amp; Câble Série</h3>
-                  <span style="font-size: 0.75rem; color: #64748b;">Fluvius / ORES DSMR 5.0.2 &amp; Adaptateur USB DIY</span>
+                  <span style="font-size: 0.75rem; color: #64748b;">Activation Fluvius / DSMR 5.0.2 &amp; Raccordement Câble</span>
                 </div>
               </div>
-              <p class="card-text" style="font-size: 0.85rem;">Guide dédié aux compteurs communicants : nomenclature des composants, brochages RJ12 vs RJ11, inversion de signal par transistor BC547 ou EEPROM FTDI, ouverture du port P1 et configuration GEMS.</p>
+              <p class="card-text" style="font-size: 0.85rem;">Guide dédié aux compteurs communicants : brochages RJ12, activation du port P1 (Fluvius/ORES/Sibelga/RESA), câble actif P1 USB, relevés gaz/eau M-Bus et configuration GEMS.</p>
               <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
                 <a href="gems-p1-meter-manual-fr.pdf" target="_blank" class="tab-btn active" style="background: #10b981; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -436,7 +444,7 @@
                 </div>
                 <div>
                   <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Manuel du Matériel Compatible</h3>
-                  <span style="font-size: 0.75rem; color: #64748b;">170 Profils Natifs &bull; Onduleurs, BESS, Bornes VE, Compteurs &amp; PAC</span>
+                  <span style="font-size: 0.75rem; color: #64748b;">184 Profils Natifs &bull; Onduleurs, BESS, Bornes VE, Compteurs &amp; PAC</span>
                 </div>
               </div>
               <p class="card-text" style="font-size: 0.85rem;">Catalogue matériel complet : lecture télémétrique en temps réel, modulation dynamique du courant (6A&ndash;32A), commutation de phases, écrêtement solaire, arbitrage batterie et délestage thermique.</p>
@@ -541,7 +549,7 @@
               <svg width="22" height="22"><use href="../assets/icons.svg#icon-download"></use></svg>
             </div>
             <h3 class="card-title">Manuel d'installation</h3>
-            <p class="card-text">Écriture pas à pas de l'image système Raspberry Pi OS préconfigurée, installation du paquet Debian <code>.deb</code>, console web Cockpit et schémas de câblage RS485/P1.</p>
+            <p class="card-text">Installation plug-and-play du contrôleur, accès réseau Ethernet filaire et schémas de câblage RS-485 Modbus / compteur P1.</p>
             <span class="card-link">Lire le guide d'installation &rarr;</span>
           </a>
 
@@ -577,182 +585,133 @@
               <svg width="22" height="22"><use href="../assets/icons.svg#icon-wrench"></use></svg>
             </div>
             <h3 class="card-title">Dépannage &amp; FAQ</h3>
-            <p class="card-text">Procédures de diagnostic pour les délais d'attente Modbus, les débits série P1, les connexions WebSocket OCPP, le démarrage NVMe, l'intégrité SQLite WAL et les journaux.</p>
+            <p class="card-text">Procédures de diagnostic pour les délais Modbus, compteurs intelligents P1, bornes OCPP, appairage cloud, alertes et journaux en direct.</p>
             <span class="card-link">Voir les diagnostics &rarr;</span>
           </a>
 
-          <a href="installation.html#cockpit" class="card">
+          <a href="cloud-server.html" class="card">
             <div class="card-icon">
-              <svg width="22" height="22"><use href="../assets/icons.svg#icon-terminal"></use></svg>
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-cloud"></use></svg>
             </div>
-            <h3 class="card-title">Administration à distance</h3>
-            <p class="card-text">Accédez au terminal web intégré Cockpit sur le port 9090 et associez Raspberry Pi Connect pour un accès distant chiffré sans redirection de port.</p>
-            <span class="card-link">Configurer l'accès distant &rarr;</span>
+            <h3 class="card-title">Connexion Portail Cloud</h3>
+            <p class="card-text">Reliez votre Contrôleur GEMS au Portail Cloud New Energy Grid via TLS 1.3 sortant (aucun port routeur à ouvrir) pour le suivi à distance et la gestion de flotte.</p>
+            <span class="card-link">Configurer l'Accès Cloud &rarr;</span>
           </a>
         </div>
 
         <!-- Architecture & Core Philosophy -->
-        <h2 id="architecture">Architecture système &amp; Philosophie</h2>
+        <h2 id="architecture">Points Forts de la Plateforme &amp; Philosophie</h2>
         <p>
-          GEMS est conçu comme une application unifiée haute performance destinée à fonctionner en continu 24h/24 avec une empreinte mémoire minimale.
+          GEMS est conçu comme un contrôleur énergétique commercial local-first qui fonctionne 24h/24 et 7j/7 sans dépendance cloud ni fichier de configuration manuel.
         </p>
-
-        <div class="alert alert-note">
-          <div class="alert-header">
-            <svg width="18" height="18"><use href="../assets/icons.svg#icon-info"></use></svg>
-            <span>Protection de la carte SD &amp; Optimisation du stockage Raspberry Pi</span>
-          </div>
-          <p>
-            Les écritures en base de données sont mises en mémoire tampon et regroupées en transactions atomiques chaque minute. Associée au mode Write-Ahead Logging (<code>WAL</code>) de SQLite et aux partitions temporaires en RAM, cette architecture réduit les cycles d'écriture sur carte SD de plus de 98 % par rapport aux systèmes de journalisation classiques.
-          </p>
-        </div>
 
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Couche</th>
-                <th>Technologie</th>
-                <th>Responsabilités principales</th>
+                <th>Capacité</th>
+                <th>Avantage Concret</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Moteur Backend</strong></td>
-                <td>Go (Golang 1.24)</td>
-                <td>Serveur HTTP unifié, boucles d'interrogation matérielle (1s/5s), boucles de régulation, récupération des prix spot Day-Ahead et serveur WebSocket OCPP natif.</td>
+                <td><strong>Boucle Locale à la Seconde</strong></td>
+                <td>Lit votre compteur chaque seconde pour protéger le disjoncteur principal, écrêter les pointes 15 min et éviter l'injection à prix négatif—même sans Internet.</td>
               </tr>
               <tr>
-                <td><strong>Base de données &amp; Séries temporelles</strong></td>
-                <td>SQLite 3 (mode WAL)</td>
-                <td>Stockage local léger, tampons d'agrégation en mémoire vive et tâche automatisée de purge à 90 jours de rétention.</td>
+                <td><strong>Interface 100 % Navigateur</strong></td>
+                <td>Assistant initial guidé, schéma animé PowerFlow en direct, assistants contractuels visuels et découverte en un clic depuis tout ordinateur, tablette ou smartphone.</td>
               </tr>
               <tr>
-                <td><strong>Interface Frontend SPA</strong></td>
-                <td>Vue 3 + TypeScript + Tailwind CSS</td>
-                <td>Tableau de bord réactif, vecteurs SVG PowerFlow animés, graphiques temporels Chart.js et configuration 100 % graphique sans fichiers YAML.</td>
+                <td><strong>184 Profils Matériels Natifs</strong></td>
+                <td>Compatibilité validée avec les principaux onduleurs solaires (ex. Solis, Huawei, SMA), batteries, bornes VE (ex. RAEDIAN), compteurs intelligents et pompes à chaleur SG-Ready.</td>
               </tr>
               <tr>
-                <td><strong>Télémétrie temps réel</strong></td>
-                <td>Server-Sent Events (SSE)</td>
-                <td>Diffusion unidirectionnelle inférieure à la seconde (<code>/api/live</code>) éliminant la surcharge liée aux requêtes AJAX répétées.</td>
+                <td><strong>Portail Cloud Chiffré Optionnel</strong></td>
+                <td>Liaison HTTPS sortante uniquement (TLS 1.3) vers <code>ems.newenergygrid.com</code> pour le suivi propriétaire à distance, le portail marque blanche installateur et l'accès mobile.</td>
               </tr>
               <tr>
-                <td><strong>Système &amp; Affichage</strong></td>
-                <td>Wayfire + Chromium Kiosk</td>
-                <td>Compositeur Wayland minimaliste lançant automatiquement Chromium sur <code>http://ems.local</code> sans environnement de bureau lourd.</td>
+                <td><strong>Mises à Jour Signées Automatiques</strong></td>
+                <td>Mises à jour vérifiées cryptographiquement avec restauration automatique en cas d'interruption pour une fiabilité durable et la conformité EU CRA.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- Hardware Requirements -->
-        <h2 id="requirements">Matrice de compatibilité matérielle</h2>
-        <p>GEMS fonctionne de manière fluide sur toutes les cartes Raspberry Pi ARM 64 bits standard :</p>
+        <h2 id="requirements">Gamme de Contrôleurs GEMS</h2>
+        <p>Chaque Contrôleur GEMS est livré préconfiguré et prêt à être installé près du tableau électrique :</p>
 
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Modèle matériel &amp; Stockage</th>
-                <th>RAM</th>
-                <th>Rôle recommandé &amp; Configuration de stockage</th>
+                <th>Modèle Produit</th>
+                <th>Usage Recommandé</th>
+                <th>Capacités Clés</th>
                 <th>Statut</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>
-                  <strong>Matériel de référence Raspberry Pi 5</strong><br>
-                  <span style="font-size:0.85rem; color:var(--text-muted);">RPi 5 (4 Go) + Base M.2 NVMe &amp; SSD 128 Go</span>
-                </td>
-                <td>4 Go</td>
-                <td>Plateforme officielle de référence. Démarrage NVMe ultra-rapide (&lt;8s), zéro usure de carte SD et refroidissement actif.</td>
-                <td><span class="badge-pill badge-green">Référence Officielle</span></td>
+                <td><strong>Contrôleur GEMS Edge</strong></td>
+                <td>Résidentiel &amp; PME</td>
+                <td>Optimisation locale complète à la seconde, coordination PV + batterie + borne VE + PAC SG-Ready et préréglages tarifaires BE/NL/DE/LU.</td>
+                <td><span class="badge-pill badge-green">Modèle Standard</span></td>
               </tr>
               <tr>
-                <td><strong>Raspberry Pi 5 (4 Go / 8 Go)</strong></td>
-                <td>4 Go+</td>
-                <td>Installations intensives avec écran kiosque fluide et plus de 10 équipements Modbus</td>
-                <td><span class="badge-pill badge-green">Recommandé</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi 4 Modèle B</strong></td>
-                <td>2 Go / 4 Go</td>
-                <td>Installations résidentielles standard avec écran tactile ou fonctionnement sans écran (headless)</td>
-                <td><span class="badge-pill badge-green">Recommandé</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi 3 Modèle B+</strong></td>
-                <td>1 Go</td>
-                <td>Gestion énergétique résidentielle sans écran local (mode headless)</td>
-                <td><span class="badge-pill badge-blue">Compatible</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi Zero 2 W</strong></td>
-                <td>512 Mo</td>
-                <td>Installation headless ultra-compacte avec un nombre réduit d'équipements connectés</td>
-                <td><span class="badge-pill badge-amber">Headless uniquement</span></td>
+                <td><strong>Contrôleur GEMS Pro Fleet</strong></td>
+                <td>Entreprises, Copropriétés &amp; Parcs VE</td>
+                <td>Délestage dynamique jusqu'à 256 bornes OCPP 1.6-J (ou 64 Modbus TCP), proxy OCPP split-billing transparent et protection du raccordement général.</td>
+                <td><span class="badge-pill badge-blue">Commercial &amp; Flotte</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- 5-Minute Quickstart -->
-        <h2 id="quickstart">Guide de démarrage rapide en 5 minutes</h2>
-        <p>Mettez votre unité GEMS en service en trois étapes simples :</p>
+        <h2 id="quickstart">Guide de Démarrage Rapide (5 Minutes)</h2>
+        <p>Mettez votre Contrôleur GEMS en service en trois étapes simples :</p>
 
         <div class="tab-container">
           <div class="tab-nav">
-            <button class="tab-btn active" data-tab="tab-os-img">Étape 1 : Flasher l'image OS</button>
-            <button class="tab-btn" data-tab="tab-boot">Étape 2 : Démarrer &amp; Ouvrir l'UI</button>
-            <button class="tab-btn" data-tab="tab-devices">Étape 3 : Détecter les appareils</button>
+            <button class="tab-btn active" data-tab="tab-connect">Étape 1 : Raccordement &amp; Alimentation</button>
+            <button class="tab-btn" data-tab="tab-boot">Étape 2 : Ouvrir l'Interface Web</button>
+            <button class="tab-btn" data-tab="tab-devices">Étape 3 : Découvrir les Appareils</button>
           </div>
 
-          <div class="tab-pane active" id="tab-os-img">
-            <h4>Écrire l'image Raspberry Pi précompilée</h4>
-            <p>Téléchargez la dernière archive officielle et écrivez-la sur une carte MicroSD (8 Go minimum) ou un SSD NVMe à l'aide de BalenaEtcher ou Raspberry Pi Imager :</p>
-            <div class="code-block-wrapper">
-              <div class="code-header">
-                <span class="code-lang">Bash / Terminal</span>
-                <button class="copy-code-btn" aria-label="Copier l'extrait de code">
-                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
-                  <span>Copier</span>
-                </button>
-              </div>
-              <pre><code># 1. Télécharger la dernière image depuis GitHub
-curl -LO https://github.com/webdotpulse/GRID-EMS-RELEASE/releases/latest/download/gems-os-image.img.xz
-
-# 2. Flasher sur carte SD ou SSD NVMe avec BalenaEtcher ou Raspberry Pi Imager
-# (Sélectionnez directement gems-os-image.img.xz sans décompression manuelle)</code></pre>
-            </div>
+          <div class="tab-pane active" id="tab-connect">
+            <h4>Connecter Ethernet, Compteur &amp; Alimentation Fournie</h4>
+            <ol>
+              <li>Placez le <strong>Contrôleur GEMS</strong> préconfiguré dans un endroit sec et ventilé près du tableau électrique.</li>
+              <li>Branchez votre câble actif P1 ou adaptateur USB-RS485 sur les ports USB du contrôleur.</li>
+              <li>Reliez un câble Ethernet Cat5e/Cat6 au routeur ou switch local, puis branchez l'adaptateur secteur fourni.</li>
+            </ol>
           </div>
 
           <div class="tab-pane" id="tab-boot">
-            <h4>Insérer le support et mettre sous tension</h4>
-            <p>Raccordez votre Raspberry Pi à votre réseau local par câble Ethernet (recommandé), puis branchez l'alimentation.</p>
-            <p>Ouvrez un navigateur web sur n'importe quel smartphone, tablette ou PC connecté au même réseau et accédez à :</p>
+            <h4>Accéder à l'Interface Web Locale</h4>
+            <p>Depuis tout ordinateur, tablette ou smartphone connecté au même réseau local, ouvrez votre navigateur :</p>
             <div class="code-block-wrapper">
               <div class="code-header">
-                <span class="code-lang">URL du navigateur</span>
+                <span class="code-lang">URL Navigateur</span>
                 <button class="copy-code-btn" aria-label="Copier l'URL">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
                   <span>Copier</span>
                 </button>
               </div>
               <pre><code>http://ems.local
-# Ou directement via l'adresse IP :
-http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
+# Ou via l'adresse IP locale attribuée par votre routeur :
+http://&lt;ip-locale-controleur&gt;</code></pre>
             </div>
           </div>
 
           <div class="tab-pane" id="tab-devices">
-            <h4>Découvrir et ajouter vos équipements</h4>
+            <h4>Découvrir &amp; Ajouter vos Équipements</h4>
             <ol>
-              <li>Rendez-vous dans <strong>Paramètres</strong> &rarr; <strong>Appareils</strong>.</li>
-              <li>Utilisez le <strong>Scanner</strong> pour identifier automatiquement vos onduleurs Modbus, compteurs intelligents P1 et bornes de recharge VE.</li>
-              <li>Cliquez sur <strong>Ajouter un appareil énergétique</strong>, choisissez le modèle correspondant (ex. <em>Solis Hybrid Inverter</em>, <em>RAEDIAN Wallbox</em> ou <em>Compteur P1</em>), testez la connexion et enregistrez.</li>
-              <li>Revenez sur le <strong>Tableau de bord</strong> pour visualiser vos flux énergétiques PowerFlow en temps réel !</li>
+              <li>Complétez l'assistant guidé en 4 étapes (langue, disjoncteur principal, stratégie régionale et contrat d'énergie).</li>
+              <li>Ouvrez le <strong>Scanner</strong> pour détecter automatiquement vos compteurs P1/RS-485, onduleurs et bornes VE.</li>
+              <li>Sélectionnez votre profil (ex. <em>Onduleur Hybride Solis</em>, <em>Borne VE RAEDIAN</em> ou <em>Compteur P1</em>), vérifiez le statut <strong>En ligne</strong> et consultez le <strong>Tableau de Bord</strong>.</li>
             </ol>
           </div>
         </div>
@@ -760,10 +719,10 @@ http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
         <div class="alert alert-tip">
           <div class="alert-header">
             <svg width="18" height="18"><use href="../assets/icons.svg#icon-check"></use></svg>
-            <span>Aucun fichier de configuration requis</span>
+            <span>Aucun Fichier de Configuration Requis</span>
           </div>
           <p>
-            GEMS ne nécessite jamais l'édition manuelle de fichiers YAML ou JSON. Tous les paramètres d'appareils, registres Modbus, contrats tarifaires et seuils de stratégie se configurent dynamiquement depuis l'interface web intuitive.
+            GEMS ne nécessite jamais de fichier texte manuel ni de commande terminal. Chaque équipement, limite réseau, contrat tarifaire et règle d'automatisation se paramètre visuellement via l'interface web.
           </p>
         </div>
 
@@ -814,7 +773,7 @@ http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <p>Documentation GEMS (New Energy Grid) &bull; Conçu avec Go, SQLite, Vue 3 et Tailwind CSS &bull; Optimisé pour Raspberry Pi</p>
+    <p>Documentation GEMS (New Energy Grid) &bull; Manuels Commerciaux Officiels</p>
   </footer>
 
   <!-- Scripts -->

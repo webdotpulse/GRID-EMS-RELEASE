@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P1 Port Smart Meter Connection & DIY Cable Manual - GEMS</title>
-  <meta name="description" content="Complete guide to connecting GEMS to digital electricity meters via the P1 port, assembling DIY USB-to-RJ11/RJ12 cables, signal inversion, and Fluvius e-MUCS telemetry.">
+  <title>P1 Smart Meter Connection &amp; Cable Manual - GEMS</title>
+  <meta name="description" content="Official guide to connecting the GEMS Controller to digital electricity meters via the P1 port, grid operator activation, and GEMS UI setup.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 </head>
@@ -93,27 +93,9 @@
             </a>
           </li>
           <li>
-            <a href="#signal-inversion" class="sidebar-link">
-              <svg width="16" height="16"><use href="assets/icons.svg#icon-shield"></use></svg>
-              <span>Inverted Logic Physics</span>
-            </a>
-          </li>
-          <li>
-            <a href="#bill-of-materials" class="sidebar-link">
-              <svg width="16" height="16"><use href="assets/icons.svg#icon-wrench"></use></svg>
-              <span>Bill of Materials (BOM)</span>
-            </a>
-          </li>
-          <li>
-            <a href="#method-hardware" class="sidebar-link">
+            <a href="#active-cable" class="sidebar-link">
               <svg width="16" height="16"><use href="assets/icons.svg#icon-bolt"></use></svg>
-              <span>Method A: Transistor</span>
-            </a>
-          </li>
-          <li>
-            <a href="#method-ftdi" class="sidebar-link">
-              <svg width="16" height="16"><use href="assets/icons.svg#icon-chip"></use></svg>
-              <span>Method B: FTDI Software</span>
+              <span>Official Active P1 Cable</span>
             </a>
           </li>
           <li>
@@ -180,7 +162,7 @@
           <span style="color:var(--text-primary); font-weight:600;">P1 Port Smart Meter Manual</span>
         </nav>
 
-        <h1 id="p1-overview">P1 Port Smart Meter Connection & DIY Cable Manual</h1>
+        <h1 id="p1-overview">P1 Smart Meter Connection &amp; Cable Manual</h1>
         <p class="hero-lead">
           Connect your GEMS Energy Management System directly to the utility digital electricity meter. Read high-frequency 1-second grid telemetry, monitor fiscal 15-minute capacity peaks, and learn how to build your own reliable USB-to-RJ11/RJ12 cable for under €5.
         </p>
@@ -306,118 +288,17 @@
           </table>
         </div>
 
-        <!-- Section 4: Signal Inversion -->
-        <h2 id="signal-inversion">3. Signal Inversion Explained (Why Direct Connection Fails)</h2>
+        <!-- Section 3: Active P1 Cable -->
+        <h2 id="active-cable">3. Connecting the Official Active P1 Cable</h2>
         <p>
-          Unlike standard TTL serial ports where an idle line sits at +5V and a binary 0 pulls to 0V, the DSMR / Fluvius P1 interface uses <strong>inverted open-collector logic</strong>:
+          Digital utility meters transmit an <strong>inverted open-collector serial signal</strong> on Pin 5 and require Pin 2 (RTS) to be held active. Standard passive telephone cords cannot read P1 telegrams.
         </p>
-        <ul>
-          <li><strong>Idle Line:</strong> Transistor open / pulled to 0V &rarr; Logic 1</li>
-          <li><strong>Active Transmission:</strong> Pulled to +5V &rarr; Logic 0</li>
-        </ul>
         <p>
-          If you connect Pin 5 directly to an ordinary USB serial adapter, Linux reads reversed bits, producing framing errors and garbled symbols. You must invert the signal either in <strong>hardware (Method A)</strong> or in <strong>FTDI EEPROM firmware (Method B)</strong>.
+          Simply plug the <strong>Official GEMS Active P1 Cable</strong> (USB-to-RJ12 with built-in signal inversion) into your digital meter's P1 port and any free USB port on the <strong>GEMS Controller</strong>, or use a supported Wi-Fi P1 dongle on your local network.
         </p>
-
-        <!-- Section 5: BOM -->
-        <h2 id="bill-of-materials">4. Bill of Materials (BOM) & Tools</h2>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Component</th>
-                <th>Recommended Model</th>
-                <th>Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>USB-UART Adapter</strong></td>
-                <td>FTDI FT232RL (or CH340G / CP2102) with 5V logic</td>
-                <td>Translates serial bits to USB for Raspberry Pi.</td>
-              </tr>
-              <tr>
-                <td><strong>Modular Cable & Plug</strong></td>
-                <td>RJ12 (6P6C) or RJ11 (6P4C) crimp plug with 1–2m 4-core cable</td>
-                <td>Plugs into the smart meter P1 port.</td>
-              </tr>
-              <tr>
-                <td><strong>NPN Transistor</strong> <em>(Method A)</em></td>
-                <td>BC547, BC548, or 2N3904</td>
-                <td>Hardware logic inverter.</td>
-              </tr>
-              <tr>
-                <td><strong>Resistor R1 (1 kΩ)</strong> <em>(Method A)</em></td>
-                <td>1 kΩ 1/4W resistor</td>
-                <td>Pull-up resistor to +5V.</td>
-              </tr>
-              <tr>
-                <td><strong>Resistor R2 (10 kΩ)</strong> <em>(Method A)</em></td>
-                <td>10 kΩ 1/4W resistor</td>
-                <td>Transistor base current limiting.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Section 6: Method A -->
-        <h2 id="method-hardware">5. Method A: Hardware Transistor Inverter Build</h2>
-        <p>This schematic works universally with any USB-UART adapter:</p>
-        <pre class="terminal-box" style="background:#0f172a; color:#38bdf8; font-family:'Fira Code',monospace; padding:1rem; border-radius:8px; line-height:1.4;">
-P1 PORT (RJ11/RJ12)                             USB-UART ADAPTER
-===================                             ================
-
-[ Pin 2: RTS ] ────────────────────────────────── [ +5V VCC ] (Pulls RTS High)
-
-[ Pin 3: GND ] ────────────────────────────────── [ GND ]
-
-                                +5V (from USB)
-                                     │
-                                    ┌┴┐
-                                    │ │ R1 (1 kΩ Pull-up)
-                                    └┬┘
-                                     ├─────────── [ RXD Pin ] (Inverted TTL)
-                                     │
-                                   C │
-[ Pin 5: TXD ] ────[ 10 kΩ R2 ]────┤  BC547 NPN
-                                   B ╲
-                                     │ E
-                                     │
-[ Pin 3/6: GND ] ────────────────────┴─────────── [ GND Pin ]
-        </pre>
-
-        <!-- Section 7: Method B -->
-        <h2 id="method-ftdi">6. Method B: Clean 3-Wire FTDI Software Inversion (Zero Extra Parts!)</h2>
-        <p>
-          If you use an official <strong>FTDI FT232RL</strong> adapter, you can invert the RX pin in EEPROM software without any transistors:
-        </p>
-        <pre class="terminal-box" style="background:#0f172a; color:#4ade80; font-family:'Fira Code',monospace; padding:1rem; border-radius:8px; line-height:1.4;">
-P1 PORT (RJ11/RJ12)                             FTDI FT232RL ADAPTER
-===================                             ====================
-
-[ Pin 2: RTS ] ────────────────────────────────── [ +5V VCC ] (Pulls RTS High)
-
-[ Pin 3: GND ] ────────────────────────────────── [ GND ]
-
-[ Pin 5: TXD ] ────────────────────────────────── [ RXD ] (Direct wire!)
-        </pre>
-
-        <h3>60-Second Linux EEPROM Flash</h3>
-        <pre class="terminal-box" style="background:#0f172a; color:#f8fafc; font-family:'Fira Code',monospace; padding:1rem; border-radius:8px; line-height:1.4;">
-sudo apt-get update && sudo apt-get install -y ftdi-eeprom
-
-cat &lt;&lt; 'EOF' &gt; ftdi_p1.conf
-vendor_id=0x0403
-product_id=0x6001
-invert_rxd=true
-EOF
-
-sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf
-# Unplug and replug the USB dongle. Done!
-        </pre>
 
         <!-- Section 8: Port Activation -->
-        <h2 id="port-activation">7. Activating the P1 Port (Mijn Fluvius)</h2>
+        <h2 id="port-activation">4. Activating the P1 Port (Mijn Fluvius / DNO)</h2>
         <p>In Flanders (Belgium), the P1 port must be activated through the utility portal:</p>
         <ol>
           <li>Log into <strong><a href="https://www.fluvius.be" target="_blank" style="color:var(--brand-primary); font-weight:600;">Mijn Fluvius</a></strong>.</li>
@@ -428,7 +309,7 @@ sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf
         </ol>
 
         <!-- Section 9: GEMS Setup -->
-        <h2 id="gems-ui-setup">8. Configuring the Smart Meter in GEMS UI</h2>
+        <h2 id="gems-ui-setup">5. Configuring the Smart Meter in GEMS UI</h2>
         <ol>
           <li>Open GEMS at <code>http://ems.local</code> &rarr; <strong>Settings</strong> &rarr; <strong>Devices</strong> (unlocking <strong>Installer Mode</strong> via the padlock icon).</li>
           <li>Click <strong>Auto-Detect Serial Devices</strong> (or use <strong>Scanner &rarr; Scan Serial Ports &rarr; + Configure</strong>) to automatically detect your P1 cable's persistent <code>/dev/serial/by-id/*</code> path and baud rate (<code>115200</code> or <code>9600</code>).</li>
@@ -437,7 +318,7 @@ sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf
         </ol>
 
         <!-- Section 10: Troubleshooting -->
-        <h2 id="troubleshooting">9. Troubleshooting & Common Pitfalls</h2>
+        <h2 id="troubleshooting">6. Troubleshooting &amp; Common Pitfalls</h2>
         <div class="table-wrapper">
           <table>
             <thead>
@@ -449,19 +330,19 @@ sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf
             </thead>
             <tbody>
               <tr>
-                <td><strong>Garbled characters in terminal</strong></td>
-                <td>Signal not inverted or incorrect baud rate</td>
-                <td>Check transistor circuit or FTDI <code>invert_rxd</code>. Set baud to 115200.</td>
+                <td><strong>Garbled readings or invalid frames</strong></td>
+                <td>Passive telephone cord without signal inversion, or wrong baud rate</td>
+                <td>Use an official active P1 USB cable with built-in signal inversion and set baud rate to <code>115200</code> (DSMR 5.0) or <code>9600</code> (DSMR 2/3/4).</td>
               </tr>
               <tr>
-                <td><strong>No data / cursor hangs on <code>cat /dev/ttyUSB0</code></strong></td>
-                <td>Pin 2 (RTS) not pulled to +5V, or P1 port locked</td>
-                <td>Verify Pin 2 has 5.0V with multimeter. Check meter LCD for padlock icon.</td>
+                <td><strong>Meter stays Offline / no data</strong></td>
+                <td>P1 user port is still locked by the grid operator, or cable not seated</td>
+                <td>Verify on the meter LCD that the padlock icon (&#128274;) is gone and the triangle (&#9660;) is visible. Re-seat the RJ12 plug and run <strong>Scanner &rarr; Scan Serial Ports</strong>.</td>
               </tr>
               <tr>
-                <td><strong>Linux "Permission denied" on /dev/ttyUSB0</strong></td>
-                <td><code>gems</code> user missing dialout group</td>
-                <td>Run <code>sudo usermod -a -G dialout gems && sudo systemctl restart gems</code>.</td>
+                <td><strong>Port changes after reboot</strong></td>
+                <td>Multiple USB serial adapters connected</td>
+                <td>Always select the persistent <code>/dev/serial/by-id/...</code> path offered automatically by <strong>Scanner &rarr; Scan Serial Ports</strong>.</td>
               </tr>
               <tr>
                 <td><strong>Intermittent <code>DSMR CRC mismatch</code> warnings</strong></td>

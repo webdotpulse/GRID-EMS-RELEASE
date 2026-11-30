@@ -330,7 +330,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Centrale Cloudservice</span>
@@ -346,7 +346,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Edge-doelplatform</span>
-            <span class="cover-meta-val">Raspberry Pi 5 / 4 (ARM64 Linux)</span>
+            <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
           </div>
         </div>
 
@@ -357,7 +357,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.65.2</span>
+        <span>Documentatie v9.65.3</span>
       </div>
     </div>
 
@@ -447,12 +447,12 @@
                │                            │ (Interval 2-5s)            │ Wachtende Commando's
                ▼                            ▼                            ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        EDGE GEMS-HARDWARE (Raspberry Pi 5 / ARM64)                     │
+│                        GEMS EDGE CONTROLLER (LOKAAL TOESTEL)                              │
 │                                                                                        │
 │   ┌────────────────────────────────────────────────────────────────────────────────┐   │
-│   │ Golang Core Engine (gems/cloud.go)                                             │   │
+│   │ GEMS Local Control & Sync Engine                                               │   │
 │   │ • CloudManager Singleton Worker           • State Machine Cache                │   │
-│   │ • Device Secret in SQLite (WAL)           • Auditlog Uitgevoerde Commando's    │   │
+│   │ • Encrypted Local Device Secret           • Auditlog Uitgevoerde Commando's    │   │
 │   └──────▲───────────────────────────▲───────────────────────────────▲─────────────┘   │
 │          │                           │                               │                 │
 │   ┌──────▼──────────┐         ┌──────▼──────────┐             ┌──────▼──────────┐      │
@@ -513,7 +513,7 @@
         <span>⚠️ Richtlijnen voor Zakelijke Firewalls &amp; Strikte Gast-VLAN's</span>
       </div>
       <div>
-        Wanneer GEMS achter een strikte bedrijfsfirewall wordt geïnstalleerd, dient u te controleren dat uitgaand HTTPS-verkeer naar <code>ems.newenergygrid.com</code> niet wordt onderworpen aan deep-packet SSL-inspectie (MITM-proxy), tenzij het zakelijke CA-rootcertificaat is geïnstalleerd in de Debian-systeemcertificaatopslag (<code>/usr/local/share/ca-certificates/</code>).
+        Wanneer GEMS achter een strikte bedrijfsfirewall wordt geïnstalleerd, dient u te controleren dat uitgaand HTTPS-verkeer naar <code>ems.newenergygrid.com</code> niet wordt onderworpen aan deep-packet SSL-inspectie (MITM-proxy), of voeg een SSL-uitzondering toe voor <code>ems.newenergygrid.com</code>.
       </div>
     </div>
 
@@ -525,7 +525,7 @@
     <h2 class="subsection-title">3.1 Stapsgewijze Koppelingsprocedure</h2>
     <ol>
       <li><strong>Koppelingstoken ophalen:</strong> Meld u aan op het centrale vlootbeheerportaal via <code>https://ems.newenergygrid.com</code>. Navigeer naar <strong>Sites &rarr; Add New EMS Node</strong> en kopieer het gegenereerde hardware-koppelingstoken van 16 tekens (bijv. <code>PAIR-8821-X9K2</code>).</li>
-      <li><strong>Serienummer detecteren of controleren:</strong> GEMS leest automatisch het permanente hardwareserienummer uit de Raspberry Pi SoC via <code>/proc/cpuinfo</code> en voorziet dit van het voorvoegsel <code>TCG-EMS-</code> (bijv. <code>TCG-EMS-83daf13d05f1adad</code> voor asset-tag <code>83daf13d05f1adad</code>). Het hardwareserienummer is permanent gekoppeld aan de processor-ID om een onveranderlijke cryptografische hardware-identiteit te waarborgen.</li>
+      <li><strong>Serienummer detecteren of controleren:</strong> GEMS leest automatisch het permanente hardwareserienummer uit de GEMS Controller SoC via <code>/proc/cpuinfo</code> en voorziet dit van het voorvoegsel <code>TCG-EMS-</code> (bijv. <code>TCG-EMS-83daf13d05f1adad</code> voor asset-tag <code>83daf13d05f1adad</code>). Het hardwareserienummer is permanent gekoppeld aan de processor-ID om een onveranderlijke cryptografische hardware-identiteit te waarborgen.</li>
       <li><strong>Koppelingsgegevens invoeren in GEMS UI:</strong> Open in GEMS <strong>Instellingen</strong> &rarr; tabblad <strong>Cloudserver</strong> (<em>Cloud Server</em>). Plak het koppelingstoken in het invoerveld.</li>
       <li><strong>Handshake starten:</strong> Klik op <strong>Pair &amp; Connect Now</strong> (Koppelen &amp; Nu Verbinden). De backend verstuurt onmiddellijk het registratieverzoek:</li>
     </ol>
@@ -534,7 +534,7 @@
 POST /api/v1/device/register HTTP/1.1
 Host: ems.newenergygrid.com
 Content-Type: application/json
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "serial_number": "TCG-EMS-83daf13d05f1adad",
@@ -559,11 +559,11 @@ Content-Type: application/json
 }
     </pre>
 
-    <p>De GEMS-engine slaat de ontvangen <code>device_id</code> en <code>device_secret</code> veilig op in de lokale SQLite-database (tabel <code>site_settings</code>). Vanaf dat moment vervalt het eenmalige koppelingstoken en gebruikt alle verdere communicatie uitsluitend het cryptografische toestelgeheim.</p>
+    <p>De GEMS-engine slaat de ontvangen <code>device_id</code> en <code>device_secret</code> veilig op in de lokale beveiligde opslag van de controller. Vanaf dat moment vervalt het eenmalige koppelingstoken en gebruikt alle verdere communicatie uitsluitend het cryptografische toestelgeheim.</p>
 
     <!-- ==================== SECTION 4: TELEMETRY SCHEMA ==================== -->
     <h1 class="section-title">4. Live Telemetrie-overdracht &amp; Offline Store-and-Forward Buffer</h1>
-    <p>Na koppeling stuurt de achterliggende cloudsynchronuratieservice realtime telemetrie door op het ingestelde synchronisatie-interval (standaard <code>2s</code>). Als de internetverbinding (WAN) tijdelijk wegvalt, buffert GEMS telemetrieframes lokaal in een begrensde SQLite store-and-forward-wachtrij (tot 10.000 momentopnamen met een interval van 60 seconden) en speelt deze automatisch af zodra de verbinding herstelt. Elk synchronisatiepakket voldoet aan het gestandaardiseerde GRID-EMS-SERVER JSON-schema:</p>
+    <p>Na koppeling stuurt de achterliggende cloudsynchronuratieservice realtime telemetrie door op het ingestelde synchronisatie-interval (standaard <code>2s</code>). Als de internetverbinding (WAN) tijdelijk wegvalt, buffert GEMS telemetrieframes lokaal in een lokale store-and-forward buffer (tot 10.000 momentopnamen met een interval van 60 seconden) en speelt deze automatisch af zodra de verbinding herstelt. Elk synchronisatiepakket voldoet aan het gestandaardiseerde GRID-EMS-SERVER JSON-schema:</p>
 
     <pre class="code-block">
 POST /api/v1/device/telemetry HTTP/1.1
@@ -571,7 +571,7 @@ Host: ems.newenergygrid.com
 Content-Type: application/json
 X-Device-Secret: &lt;YOUR_DEVICE_SECRET&gt;
 X-Device-Serial: TCG-EMS-83daf13d05f1adad
-User-Agent: GRID-EMS-Agent/9.4.0
+User-Agent: GEMS-Controller
 
 {
   "solar_power_watts": 4800,
@@ -671,17 +671,12 @@ Content-Type: application/json
         <tr>
           <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
           <td><code>id</code>: int (bij wijzigen/verwijderen), <code>template</code>: string, <code>host</code>: string, <code>port</code> / <code>modbus_id</code> / driverparameters</td>
-          <td>Voegt gekoppelde hardwaretoestellen (zoals <strong>Solis</strong> hybride/retrofit-omvormers, <strong>Raedian</strong> laadpunten, slimme meters en relais) op afstand toe, werkt deze bij of verwijdert ze uit de lokale SQLite-database, herlaadt direct de actieve pollers met behoud van gemaskeerde lokale wachtwoorden en stuurt een bijgewerkte hardwaresnapshot terug naar de cloud.</td>
+          <td>Voegt gekoppelde hardwaretoestellen (zoals <strong>Solis</strong> hybride/retrofit-omvormers, <strong>Raedian</strong> laadpunten, slimme meters en relais) op afstand toe, werkt deze bij of verwijdert ze in de lokale controlleropslag, herlaadt direct de actieve pollers met behoud van gemaskeerde lokale wachtwoorden en stuurt een bijgewerkte hardwaresnapshot terug naar de cloud.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> / <code>REBOOT</code></td>
           <td><code>target_tag</code>: string (optioneel, nieuwste)<br><code>delay_sec</code>: int (standaard 5)</td>
-          <td>Start een cryptografisch geverifieerde over-the-air software-update via het <strong>GRID-EMS-SERVER</strong> firmwarerelais (zodat privé release-repositories werken zonder lokale GitHub-tokens, met live status onder <code>updater</code> vóór herstart) of voert na commando-ACK een gecontroleerde herstart uit.</td>
-        </tr>
-        <tr>
-          <td><code>OPEN_SSH_TUNNEL</code> / <code>CLOSE_SSH_TUNNEL</code></td>
-          <td><code>remote_port</code>: int (42000–45999)<br><code>duration_minutes</code>: int (5–120)</td>
-          <td>Opent of beëindigt een on-demand uitgaande reverse SSH-supportsessie uitsluitend gebonden aan <code>127.0.0.1</code> op <strong>GRID-EMS-SERVER</strong> met een eenmalige Ed25519-sleutel en hostsleutelverificatie, en verwijdert tijdelijk sleutelmateriaal automatisch na afloop of sluiting.</td>
+          <td>Start een cryptografisch ondertekende over-the-air firmware-update via <strong>GRID-EMS-SERVER</strong> of voert na bevestiging een gecontroleerde herstart van de controller uit.</td>
         </tr>
       </tbody>
     </table>
@@ -691,7 +686,7 @@ Content-Type: application/json
 
     <h2 class="subsection-title">5.3 Subtoestel-storingsbewaking, Weersafhankelijk Voorverwarmen &amp; Fysiek Energiedelen</h2>
     <ul>
-      <li><strong>Subtoestel- &amp; Meter-noodloopbewaking:</strong> Telemetrieframes bevatten <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> en <code>faulted_hardware_names</code> zodat <strong>GRID-EMS-SERVER</strong> gericht storingen en herstelmeldingen (inclusief versleutelde mobiele Web Push-berichten) verstuurt wanneer een individuele omvormer, laadpaal of P1-meter uitvalt terwijl de Raspberry Pi online blijft.</li>
+      <li><strong>Subtoestel- &amp; Meter-noodloopbewaking:</strong> Telemetrieframes bevatten <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> en <code>faulted_hardware_names</code> zodat <strong>GRID-EMS-SERVER</strong> gericht storingen en herstelmeldingen (inclusief versleutelde mobiele Web Push-berichten) verstuurt wanneer een individuele omvormer, laadpaal of P1-meter uitvalt terwijl de GEMS Controller online blijft.</li>
       <li><strong>Weersafhankelijk SG-Ready Thermisch Voorverwarmen:</strong> Bidirectionele <code>SiteSettings</code>-synchronisatie omvat <code>thermal_weather_aware_enabled</code> en <code>thermal_cold_snap_threshold_c</code> (<code>-15&deg;C</code> tot <code>+15&deg;C</code>), waarmee 4-standen SG-Ready warmtepompen (<code>Stand 3</code>) proactief thermische energie bufferen bij zonne-overschot of lage dynamische spotprijzen voorafgaand aan een voorspelde Open-Meteo <code>temperature_2m</code>-koudegolf.</li>
       <li><strong>Cloud Multi-Site Fysiek Energiedelen:</strong> Telemetrieresponsen leveren optioneel <code>cluster_id</code>, <code>cluster_name</code> en <code>cluster_participating</code> terug wanneer een installatie deelneemt aan een fysiek energiedeelcluster binnen dezelfde organisatie en biedzone (uitsluitend fysieke <code>Wh</code>-afstemming, zonder facturatie).</li>
     </ul>
@@ -706,7 +701,7 @@ Content-Type: application/json
     </div>
 
     <h3 class="step-title">Stap 1: Open Instellingen &rarr; Cloudserver</h3>
-    <p>Open het GEMS-dashboard in uw browser (<code>http://&lt;raspberry-pi-ip&gt;</code>) en klik op <strong>Instellingen</strong> (<em>Settings</em>) in de zijbalk. Ontgrendel indien nodig de installateursmodus en selecteer het tabblad <strong>Cloudserver</strong> (<em>Cloud Server</em>) in de horizontale tabbalk.</p>
+    <p>Open het GEMS-dashboard in uw browser (<code>http://&lt;controller-local-ip&gt;</code>) en klik op <strong>Instellingen</strong> (<em>Settings</em>) in de zijbalk. Ontgrendel indien nodig de installateursmodus en selecteer het tabblad <strong>Cloudserver</strong> (<em>Cloud Server</em>) in de horizontale tabbalk.</p>
 
     <h3 class="step-title">Stap 2: Voer de Koppelingsgegevens in</h3>
     <p>Controleer of de <strong>Central Cloud Server URL</strong> is ingesteld op <code>https://ems.newenergygrid.com</code> (of voer uw eigen gehoste server-endpoint in). Plak uw koppelingstoken van 16 tekens in het veld <strong>Pairing Token</strong>.</p>
@@ -752,8 +747,8 @@ Content-Type: application/json
         </tr>
         <tr>
           <td><code>Handshake failed: dial tcp: lookup...</code></td>
-          <td>DNS-naamomzetting mislukt op de lokale netwerkadapter van de Raspberry Pi.</td>
-          <td>Controleer de DNS-instellingen van de gateway. Test met <code>ping ems.newenergygrid.com</code> in de Cockpit-terminal (poort 9090).</td>
+          <td>DNS-naamomzetting mislukt op de lokale netwerkverbinding van de GEMS Controller.</td>
+          <td>Controleer de gateway- en DNS-instellingen onder <strong>Instellingen &rarr; Netwerk</strong> en verifieer de internetverbinding van de router.</td>
         </tr>
         <tr>
           <td><code>HTTP 401 Unauthorized</code></td>
@@ -768,31 +763,20 @@ Content-Type: application/json
         <tr>
           <td>Hoge Latentie (&gt; 500 ms)</td>
           <td>Zwak Wi-Fi-signaal of overbelaste mobiele 4G/5G-back-uprouter.</td>
-          <td>Sluit de Raspberry Pi bij voorkeur aan met een vaste Cat6-ethernetkabel in plaats van Wi-Fi.</td>
+          <td>Sluit de GEMS Controller bij voorkeur aan met een vaste Cat6-ethernetkabel in plaats van Wi-Fi.</td>
         </tr>
         <tr>
           <td><code>OTA_UPDATE</code> bevestigd zonder versiewijziging</td>
-          <td>De unit draait al op een nieuwere of gelijke semantische versie, de uitgaande HTTPS-download is onderbroken, of de unit draait op een vroege <code>v9.35.1</code>–<code>v9.36.2</code>-build die een eenmalige lokale upgrade vereist.</td>
-          <td>Controleer de <code>updater</code>-regels in het tabblad Remote Logs van het portaal (of via <code>sudo journalctl -u gems | grep updater</code>), verifieer uitgaande toegang op TCP-poort 443, en installeer bij versie <code>v9.35.1</code>–<code>v9.36.2</code> eenmalig het nieuwste <code>.deb</code>-pakket via SSH of Cockpit Terminal (<code>:9090</code>).</td>
+          <td>De unit draait al op de nieuwste versie of de uitgaande HTTPS-download werd tijdelijk onderbroken.</td>
+          <td>Controleer de <code>updater</code>-regels in het tabblad Remote Logs van het portaal, verifieer uitgaande TCP-poort 443 of upload een ondertekende update via <strong>Instellingen &rarr; Systeeminformatie</strong>.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2 class="subsection-title">8.1 Live Diagnostische Systeemcommando's</h2>
-    <p>Installateurs kunnen live diagnostiek van de cloudsynchronisatie volgen via SSH of de ingebouwde Cockpit-webterminal (poort 9090):</p>
+    <h2 class="subsection-title">8.1 Live Cloudsynchronisatie Diagnose</h2>
+  <p>Installateurs kunnen de actuele koppelingsstatus, telemetrieverzending en uitgevoerde opdrachten op afstand rechtstreeks bekijken in de GEMS Webinterface onder <strong>Instellingen &rarr; Cloudserver</strong> en in het live <strong>Logboek</strong>—zonder commandoregel.</p>
 
-    <pre class="code-block">
-# Bekijk live logboeken van de cloudsynchronisatie
-sudo journalctl -u gems -f | grep -i cloud
-
-# Test DNS en uitgaande HTTPS-connectiviteit rechtstreeks vanaf de edge-controller
-curl -Iv https://ems.newenergygrid.com/api/status
-
-# Controleer lokale locatie-instellingen en opgeslagen cloud-toestel-ID
-sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_device_id, cloud_serial_number FROM site_settings WHERE id = 1;"
-    </pre>
-
-    <h2 class="subsection-title">8.2 Pre-Pairing Hardware-Aanmelding &amp; Autorisatievergrendeling</h2>
+  <h2 class="subsection-title">8.2 Pre-Pairing Hardware-Aanmelding &amp; Autorisatievergrendeling</h2>
     <p>Zodra een <strong>GEMS</strong>-controller verbinding maakt met het internet—nog vóór cloud-koppeling is voltooid—verstuurt het toestel periodiek een lichte, privacyvriendelijke hardware-aanmelding naar <strong>GRID-EMS-SERVER</strong> met het hardware-serienummer, de firmwareversie en een geanonimiseerd overzicht van geconfigureerde apparatuurtypes (zoals <strong>Solis</strong>-omvormers/batterijen en <strong>Raedian</strong>-laadpalen). Er worden geen persoonsgegevens van bewoners of lokale wachtwoorden verzonden vóór cloud-koppeling.</p>
     <ul>
       <li><strong>Status &amp; Direct Controleren:</strong> Onder <strong>Instellingen → Cloudserver</strong> zien installateurs de actuele status van de <strong>Pre-pairing hardware-aanmelding</strong> (<em>Geautoriseerd</em> of <em>Optimalisatie vergrendeld</em>) met de knop <strong>Nu controleren</strong>.</li>
@@ -800,7 +784,7 @@ sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_dev
     </ul>
 
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.65.2
+      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.65.3
     </div>
 
   </div>

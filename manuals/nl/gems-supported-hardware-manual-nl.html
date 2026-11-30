@@ -700,7 +700,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversie</span>
-          <span class="cover-meta-val" data-version-release>v9.65.2-release (Officiële Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.65.3-release (Officiële Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Ingebouwde Templates</span>
@@ -715,8 +715,8 @@
           <span class="cover-meta-val">1 Hz Sub-seconde Closed-Loop</span>
         </div>
         <div class="cover-meta-item">
-          <span class="cover-meta-label">Doelarchitectuur</span>
-          <span class="cover-meta-val">Raspberry Pi (Debian/Linux)</span>
+          <span class="cover-meta-label">Productplatform</span>
+          <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Uitvoeringsmodel</span>
@@ -771,7 +771,7 @@
 
   <!-- Section 1: Architecture & Unified Capability Profiles -->
   <h1 id="sec-overview" class="section-title">1. Algemeen Overzicht &amp; Gestandaardiseerde Hardware-functieprofielen</h1>
-  <p>GEMS (Grid Energy Management System) is een edge-energiemanagementsysteem dat specifiek ontwikkeld is om lokaal op Raspberry Pi-hardware te draaien zonder afhankelijkheid van externe cloudservers. Het volledige systeem werkt <strong>local-first</strong>: alle vermogensbalancering, zonne-overschotsturing, Vlaamse piekbewaking en hoofdzekeringbeveiliging draaien rechtstreeks op de lokale controller en zijn volledig configureerbaar via de webinterface (<strong>Instellingen &rarr; Toestellen</strong>).</p>
+  <p>GEMS (Grid Energy Management System) is een commercieel energiebeheersysteem dat volledig lokaal op de GEMS Controller draait zonder afhankelijkheid van externe cloudservers. Het volledige systeem werkt <strong>local-first</strong>: alle vermogensbalancering, zonne-overschotsturing, Vlaamse piekbewaking en hoofdzekeringbeveiliging draaien rechtstreeks op de lokale controller en zijn volledig configureerbaar via de webinterface (<strong>Instellingen &rarr; Toestellen</strong>).</p>
 
   <h2 class="subsection-title">Commerciële Ondersteuningsniveaus &amp; Gestandaardiseerde Functieprofielen</h2>
   <p>Elke hardware-integratie in GEMS is ingedeeld in een commercieel ondersteuningsniveau (<strong>Geverifieerd</strong> voor in het veld gevalideerde Tier-1 platformen die standaard zichtbaar zijn, <strong>Experimenteel</strong> toegankelijk via de schakelaar in de <strong>Installateursmodus</strong>, en <strong>Enkel uitlezing</strong> voor alleen-lezen telemetrie) en biedt gestandaardiseerde operationele functies:</p>
@@ -1406,7 +1406,7 @@
               <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Standaardpoort: 502</span>
             </td>
             <td>Geaggregeerd &amp; per-poort actief PV-vermogen (W), Cumulatieve zonne-opbrengst (kWh).</td>
-            <td>Actieve uitgangsvermogenslimiet (<code>0xC006</code> % op DTU-Pro Modbus; vluchtig RAM <code>limit_type=1</code> % op OpenDTU zonder EEPROM-slijtage).</td>
+            <td>Actieve uitgangsvermogenslimiet (<code>0xC006</code> % op DTU-Pro Modbus; vluchtig RAM <code>limit_type=1</code> % op OpenDTU zonder flash-slijtage).</td>
             <td>Cloudvrije monitoring van micro-omvormers en dynamische PV-terugregeling tijdens uren met negatieve spotmarktprijzen.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
@@ -4784,7 +4784,7 @@
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Stuurbare Setpoints</div>
-          <p>Actieve uitgangsvermogenslimiet (<code>0xC006</code> % op DTU-Pro Modbus; vluchtig RAM <code>limit_type=1</code> % op OpenDTU zonder EEPROM-slijtage).</p>
+          <p>Actieve uitgangsvermogenslimiet (<code>0xC006</code> % op DTU-Pro Modbus; vluchtig RAM <code>limit_type=1</code> % op OpenDTU zonder flash-slijtage).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rol &amp; Automatisering</div>
@@ -8406,7 +8406,7 @@
       <div class="device-meta-row">
         <div><strong>Fabrikant / Merk:</strong> Generiek</div>
         <div><strong>Communicatie-interface:</strong> Directe Seriële TTY (/dev/ttyUSB0 of /dev/ttyAMA0, Baudrate: 115200 voor DSMR 4/5, 9600 voor DSMR 2/3)</div>
-        <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> P1 Slimme Meter Directe Seriële Kabel (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)</div>
+        <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> P1 Slimme Meter Directe Seriële Kabel (Official Active USB-to-RJ12 P1 Cable)</div>
       </div>
 
       <div class="capability-grid">
@@ -9628,7 +9628,7 @@
   <!-- Section 5: Communication Protocols & Wiring Guide -->
   <div class="page-break"></div>
   <h1 id="sec-protocols" class="section-title">5. Communicatieprotocollen &amp; Bekabelingsreferentie</h1>
-  <p>Het fysiek koppelen van energietoestellen aan de GEMS Raspberry Pi verloopt via industriële standaardinterfaces. Hieronder volgt het referentieoverzicht voor netwerk- en veldbekabeling:</p>
+  <p>Het fysiek koppelen van energietoestellen aan de GEMS Controller verloopt via industriële standaardinterfaces. Hieronder volgt het referentieoverzicht voor netwerk- en veldbekabeling:</p>
 
   <h2 class="subsection-title">1. Modbus TCP &amp; Modbus RTU (RS485)</h2>
   <div class="strategy-card-grid">
@@ -9653,7 +9653,7 @@
   <p>Na configuratie stuurt de laadpaal realtime MeterValues (W, Wh, Ampère, Volt) door en ontvangt elke seconde dynamische <code>SetChargingProfile</code>-setpoints vanuit de GEMS-regellus. Via de optionele OCPP-proxy blijven externe CPO-afrekenplatformen en werkgeversvergoedingen gelijktijdig werken.</p>
 
   <h2 class="subsection-title">3. P1-poort DSMR Slimme Meters (Fluvius &amp; Nederlandse Slimme Meter)</h2>
-  <p>Rechtstreekse aansluiting vanaf de RJ12 P1-poort van de digitale meter naar de GEMS Raspberry Pi via een USB-naar-RJ12-kabel:</p>
+  <p>Rechtstreekse aansluiting vanaf de RJ12 P1-poort van de digitale meter naar de GEMS Controller via de actieve USB-naar-RJ12 P1-kabel:</p>
   <div class="table-container">
     <table class="matrix-table" style="font-size: 8.2pt;">
       <thead>
@@ -9661,7 +9661,7 @@
           <th>Pin</th>
           <th>Signaalnaam</th>
           <th>Beschrijving</th>
-          <th>Aansluiting op Raspberry Pi USB-adapter</th>
+          <th>Aansluiting op Actieve P1 USB-kabel</th>
         </tr>
       </thead>
       <tbody>
@@ -9670,19 +9670,19 @@
           <td><strong>Pin 1</strong></td>
           <td>+5V Voeding</td>
           <td>Metervoeding (+5V DC, max. 250mA op DSMR 5.0)</td>
-          <td>Verbonden met USB VCC (optioneel, voedt externe dongle)</td>
+          <td>Optionele metervoedingslijn</td>
         </tr>
         <tr>
           <td><strong>Pin 2</strong></td>
           <td>Data Request</td>
           <td>Actief-hoge aanvraaglijn</td>
-          <td>Verbonden met +5V (pull-up) voor continue telegramuitvoer</td>
+          <td>Hoog (+5V) aangestuurd door de actieve P1-kabel voor continue telegramuitvoer</td>
         </tr>
         <tr>
           <td><strong>Pin 3</strong></td>
           <td>Data GND</td>
           <td>Massareferentie data</td>
-          <td>Verbonden met USB GND (massa)</td>
+          <td>Signaalmassa</td>
         </tr>
         <tr>
           <td><strong>Pin 4</strong></td>
@@ -9694,13 +9694,13 @@
           <td><strong>Pin 5</strong></td>
           <td>Datalijn (TxD)</td>
           <td>Geïnverteerde seriële telemetrie (115200 baud, 8N1)</td>
-          <td>Verbonden met USB RxD (via hardwaretransistor of geïnverteerde FTDI RX)</td>
+          <td>Verbonden via actieve P1 USB-kabel met ingebouwde signaalinversie</td>
         </tr>
         <tr>
           <td><strong>Pin 6</strong></td>
           <td>Power GND</td>
           <td>Massareferentie voor +5V</td>
-          <td>Verbonden met USB GND</td>
+          <td>Voedingsmassa</td>
         </tr>
       </tbody>
     </table>

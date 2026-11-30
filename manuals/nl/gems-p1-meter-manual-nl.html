@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEMS P1-Poort Aansluiting &amp; Zelfbouw-Kabelhandleiding</title>
-  <meta name="description" content="Complete handleiding voor het aansluiten van GEMS op de P1-poort van digitale slimme meters (Fluvius, DSMR), zelfbouw van USB-naar-RJ11/RJ12-kabels, inverter-schema's en seriële diagnostiek.">
+  <title>GEMS P1 Slimme Meter &amp; Kabelhandleiding</title>
+  <meta name="description" content="Officiële handleiding voor het aansluiten van de GEMS Controller op digitale elektriciteitsmeters via de P1-poort, poortactivering en DSMR / Fluvius e-MUCS telemetrie.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
   <style>
@@ -360,15 +360,15 @@
     <div>
       <div class="cover-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid" style="height: 40px; width: auto; object-fit: contain;">
-        <div class="cover-badge" style="margin-bottom: 0;">⚡ HARDWARE-INTEGRATIE &amp; ZELFBOUW-KABELHANDLEIDING</div>
+        <div class="cover-badge" style="margin-bottom: 0;">⚡ P1 SLIMME METER AANSLUITHANDLEIDING</div>
       </div>
-      <h1 class="cover-title">GEMS P1-Poort Aansluiting &amp; Zelfbouw-Kabelgids</h1>
-      <div class="cover-subtitle">GEMS aansluiten op digitale elektriciteitsmeters via de P1-poort, assemblage van zelfbouw USB-naar-RJ11/RJ12-kabels, signaalinverter-schema's &amp; Fluvius e-MUCS / DSMR-telemetrie</div>
+      <h1 class="cover-title">GEMS P1 Slimme Meter &amp; Kabelhandleiding</h1>
+      <div class="cover-subtitle">De GEMS Controller Aansluiten op Belgische (Fluvius, Sibelga, ORES, RESA) en Nederlandse DSMR Digitale Meters via de Officiële Actieve P1-Kabel</div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Officiële Release)</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Officiële Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Ondersteunde Standaarden</span>
@@ -380,7 +380,7 @@
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Doelgroep</span>
-          <span class="cover-meta-val">Elektriciens, Installateurs &amp; Doe-het-zelvers</span>
+          <span class="cover-meta-val">Elektriciens, Installateurs &amp; Woningeigenaars</span>
         </div>
       </div>
 
@@ -396,22 +396,17 @@
   </div>
 
   <!-- ==================== TABLE OF CONTENTS ==================== -->
-  <div class="toc-box">
+    <div class="toc-box">
     <div class="toc-title">Inhoudsopgave</div>
     <ul class="toc-list">
-      <li><strong>1.</strong> <a href="#sec-intro">Werking van de P1-gebruikerspoort</a></li>
+      <li><strong>1.</strong> <a href="#sec-intro">De P1-gebruikerspoort Begrijpen</a></li>
       <li><strong>2.</strong> <a href="#sec-meters">Ondersteunde Slimme Meters &amp; Netbeheerders</a></li>
-      <li><strong>3.</strong> <a href="#sec-pinout">RJ12 vs. RJ11 Pinbezetting &amp; Elektrische Specs</a></li>
-      <li><strong>4.</strong> <a href="#sec-inversion">Geïnverteerde Logica &amp; Open-Collector Uitgelegd</a></li>
-      <li><strong>5.</strong> <a href="#sec-bom">Onderdelenlijst (BOM) &amp; Benodigd Gereedschap</a></li>
-      <li><strong>6.</strong> <a href="#sec-hardware-inverter">Methode A: Hardware Transistor-inverter</a></li>
-      <li><strong>7.</strong> <a href="#sec-ftdi-inverter">Methode B: FTDI Software-inversie (Zonder componenten)</a></li>
-      <li><strong>8.</strong> <a href="#sec-assembly">Stapsgewijze Kabelassemblage &amp; Controle</a></li>
-      <li><strong>9.</strong> <a href="#sec-activation">P1-poort Activeren (Mijn Fluvius / Netbeheerder)</a></li>
-      <li><strong>10.</strong> <a href="#sec-linux">Linux-herkenning &amp; Ruwe Seriële Verificatie</a></li>
-      <li><strong>11.</strong> <a href="#sec-ui">De P1-meter Configureren in de GEMS UI</a></li>
-      <li><strong>12.</strong> <a href="#sec-obis">OBIS-telegramdecodering &amp; Vlaamse Kwartierpieken</a></li>
-      <li><strong>13.</strong> <a href="#sec-troubleshoot">Uitgebreide Probleemoplossing &amp; Veelgestelde Vragen</a></li>
+      <li><strong>3.</strong> <a href="#sec-pinout">RJ12 Pinout &amp; Elektrische Specificaties</a></li>
+      <li><strong>4.</strong> <a href="#sec-cable">De Officiële Actieve P1-Kabel Aansluiten</a></li>
+      <li><strong>5.</strong> <a href="#sec-activation">P1-poort Activeren (Mijn Fluvius / DNB)</a></li>
+      <li><strong>6.</strong> <a href="#sec-ui">De P1-meter Configureren in de GEMS UI</a></li>
+      <li><strong>7.</strong> <a href="#sec-obis">OBIS-telegrammen &amp; Vlaamse Kwartierpieken</a></li>
+      <li><strong>8.</strong> <a href="#sec-troubleshoot">Probleemoplossing &amp; Opleverchecklist</a></li>
     </ul>
   </div>
 
@@ -533,7 +528,7 @@
       <strong>Ja!</strong> Een gangbare telefoonstekker is fysiek een <strong>RJ11 (6P4C)</strong>-connector. Deze heeft 6 plastic posities, waarvan alleen de middelste 4 posities metalen contactpennen bevatten (overeenkomend met Pin 2, 3, 4 en 5 van de RJ12-poort).
     </p>
     <p>
-      Omdat Pin 2 (RTS / Data Request), Pin 3 (GND) en Pin 5 (Data) zich allemaal op deze middelste posities bevinden, <strong>werkt een 4-aderige RJ11-kabel uitstekend</strong> voor het uitlezen van telemetrie in GEMS! De enige ontbrekende pin op RJ11 is Pin 1 (+5V voedingsuitgang). Aangezien GEMS wordt aangesloten op een USB-poort van de Raspberry Pi, haalt de USB-adapter zijn 5V-voeding al uit de Pi en is Pin 1 volledig optioneel!
+      Omdat Pin 2 (RTS / Data Request), Pin 3 (GND) en Pin 5 (Data) zich allemaal op deze middelste posities bevinden, <strong>werkt een 4-aderige RJ11-kabel uitstekend</strong> voor het uitlezen van telemetrie in GEMS! De enige ontbrekende pin op RJ11 is Pin 1 (+5V voedingsuitgang). Aangezien de actieve P1-kabel wordt aangesloten op een USB-poort van de GEMS Controller, haalt de kabel zijn 5V-voeding rechtstreeks uit de controller en is Pin 1 optioneel.
     </p>
   </div>
 
@@ -609,225 +604,26 @@
              Platte Kabel                            Platte Kabel</div>
   </div>
 
-  <!-- ==================== 4. INVERTED LOGIC EXPLAINED ==================== -->
-  <h1 class="section-title" id="sec-inversion">4. Geïnverteerde Logica &amp; Open-Collector Uitgelegd</h1>
+  <!-- ==================== 4. OFFICIËLE ACTIEVE P1-KABEL ==================== -->
+  <h1 class="section-title" id="sec-cable">4. De Officiële Actieve P1-Kabel Aansluiten</h1>
   <p>
-    De meest voorkomende oorzaak waarom zelfbouwkabels voor de P1-poort niet werken, is het ontbreken van <strong>signaalinversie</strong>.
+    Digitale meters gebruiken een <strong>geïnverteerd open-collector signaal</strong> op Pin 5 en vereisen dat Pin 2 (Data Request / RTS) actief hoog wordt aangestuurd voordat telegrammen worden verzonden. Een standaard telefoonsnoer of passieve USB-kabel kan de P1-poort niet rechtstreeks uitlezen.
   </p>
   <p>
-    Standaard TTL seriële UART (bijvoorbeeld op een Arduino of standaard USB-naar-serieel adapter) werkt met niet-geïnverteerde logica:
+    Gebruik voor een probleemloze plug-and-play aansluiting altijd de <strong>Officiële GEMS Actieve P1-Kabel</strong> (USB-naar-RJ12 met ingebouwde signaalinversie) of een ondersteunde lokale Wi-Fi P1-dongle.
   </p>
-  <ul style="margin: 6px 0 10px 18px; padding: 0;">
-    <li>Rusttoestand (Idle) = Hoog (+5V / +3,3V) &rarr; Logische 1</li>
-    <li>Actieve startbit = Laag (0V) &rarr; Logische 0</li>
-  </ul>
-  <p>
-    De DSMR- / Fluvius P1-specificatie gebruikt daarentegen een <strong>open-collector uitgang met geïnverteerde logica</strong>:
-  </p>
-  <ul style="margin: 6px 0 10px 18px; padding: 0;">
-    <li>Rusttoestand (Idle) = Laag getrokken (0V) &rarr; Logische 1</li>
-    <li>Actieve overdracht = Hoog getrokken (+5V) &rarr; Logische 0</li>
-  </ul>
-  <p>
-    Als u Pin 5 rechtstreeks aansluit op de RX-pin van een standaard USB-serieelconverter, leest het besturingssysteem omgekeerde enen en nullen in. Dit resulteert in volledig onleesbare binaire ruis (framing-fouten en vreemde tekens zoals <code>\xff\xfc\x00</code>).
-  </p>
-  <p>
-    <strong>Om dit op te lossen moet het signaal worden geïnverteerd.</strong> GEMS ondersteunt twee nette oplossingen:
-  </p>
-  <ol style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Methode A (Hardware Transistor-inverter):</strong> Plaats één goedkope NPN-transistor (bijv. BC547) en een pull-upweerstand tussen Pin 5 en de USB RX-pin. Werkt met <em>elke</em> USB-naar-serieel adapter (CH340, CP2102, FTDI, PL2303).</li>
-    <li><strong>Methode B (FTDI Software-inversie):</strong> Gebruik een originele FTDI FT232RL- of FT232R-USB-adapter. FTDI-chips beschikken over interne logische poorten die de RX-polariteit in de hardware-EEPROM kunnen omkeren zonder enige externe transistor of weerstand!</li>
-  </ol>
-
-  <!-- ==================== 5. BILL OF MATERIALS (BOM) ==================== -->
-  <div class="page-break"></div>
-  <h1 class="section-title" id="sec-bom">5. Onderdelenlijst (BOM) &amp; Benodigd Gereedschap</h1>
-  <p>
-    Het bouwen van uw eigen professionele USB-naar-P1-kabel kost ongeveer 15 minuten en minder dan € 5 aan onderdelen.
-  </p>
-
-  <h2 class="subsection-title">Benodigde Componenten</h2>
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Component</th>
-        <th>Aanbevolen Onderdeel</th>
-        <th>Richtprijs</th>
-        <th>Functie</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>USB-naar-Serieel UART-module</strong></td>
-        <td>FTDI FT232RL USB UART-adapter (of CH340G / CP2102) met 5V-logicajumper</td>
-        <td>€ 3,50 – € 6,00</td>
-        <td>Zet seriële bits om naar USB voor de Raspberry Pi. FTDI wordt aanbevolen voor softwarematige signaalinversie.</td>
-      </tr>
-      <tr>
-        <td><strong>Modulaire Kabel &amp; Stekker</strong></td>
-        <td>RJ12 (6P6C) of RJ11 (6P4C) krimpstekker met 1–2 meter 4-aderige of 6-aderige platte telefoonkabel (of CAT5/CAT6 UTP-kabel)</td>
-        <td>€ 1,00</td>
-        <td>Fysieke stekker die in de P1-poort van de slimme meter klikt.</td>
-      </tr>
-      <tr>
-        <td><strong>NPN-transistor</strong><br><em>(Alleen Methode A)</em></td>
-        <td>BC547, BC548, 2N3904 of 2N2222 universele NPN bipolaire transistor</td>
-        <td>€ 0,15</td>
-        <td>Inverteert het open-collectorsignaal uit de meter vóór de UART RX-pin.</td>
-      </tr>
-      <tr>
-        <td><strong>Weerstand R1 (Pull-up)</strong><br><em>(Alleen Methode A)</em></td>
-        <td>1 kΩ (of 2,2 kΩ) 1/4W metaalfilmweerstand</td>
-        <td>€ 0,05</td>
-        <td>Trekt de collector van de transistor omhoog naar +5V.</td>
-      </tr>
-      <tr>
-        <td><strong>Weerstand R2 (Basis)</strong><br><em>(Alleen Methode A)</em></td>
-        <td>10 kΩ (of 4,7 kΩ) 1/4W metaalfilmweerstand</td>
-        <td>€ 0,05</td>
-        <td>Begrenst de basisstroom vanuit de P1 Data-uitgang naar de transistor.</td>
-      </tr>
-      <tr>
-        <td><strong>Krimpkous</strong></td>
-        <td>3 mm en 6 mm polyolefine krimpkous</td>
-        <td>€ 0,20</td>
-        <td>Isoleert soldeerverbindingen en voorkomt onbedoelde kortsluiting.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2 class="subsection-title">Benodigd Gereedschap</h2>
-  <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Modulaire Krimptang:</strong> Voor het aankrimpen van RJ11- / RJ12-stekkers. (Tip: u kunt ook een bestaande telefoonkabel doormidden knippen en de aders aanstrippen!).</li>
-    <li><strong>Striptang &amp; Zijsnijtang:</strong> Voor het netjes blootleggen van de binnenaders.</li>
-    <li><strong>Soldeerbout &amp; Loodvrij Soldeertin:</strong> Voor het solderen van de componenten op de headerpinnen van de USB-adapter.</li>
-    <li><strong>Digitale Multimeter:</strong> Voor doorgangscontrole en om te verifiëren dat er geen sluiting (0,00 Ω) tussen +5V en GND bestaat.</li>
-  </ul>
-
-  <!-- ==================== 6. METHOD A: HARDWARE TRANSISTOR INVERTER ==================== -->
-  <h1 class="section-title" id="sec-hardware-inverter">6. Methode A: Opbouw met Hardware Transistor-inverter</h1>
-  <p>
-    Deze schakeling werkt universeel met <strong>elke USB-serieelchip op de markt</strong> (CH340G, CP2102, PL2303, FTDI en Raspberry Pi GPIO UART).
-  </p>
-
-  <h2 class="subsection-title">Elektrisch Schema</h2>
-  <div class="schematic-box">  SLIMME METER P1-POORT                             USB-UART ADAPTER (bijv. CH340 / FTDI)
-  =====================                             =====================================
-
-  [ Pin 2: RTS ] ─────────────────────────────────────────── [ +5V VCC-pin ]
-                                                      (Trekt RTS HOOG om streaming te starten)
-
-  [ Pin 3: GND ] ─────────────────────────────────────────── [ GND-pin ]
-                                                      (Gemeenschappelijke signaalmassa)
-
-                                  +5V (uit USB)
-                                       │
-                                      ┌┴┐
-                                      │ │ R1 (1 kΩ Pull-up)
-                                      └┬┘
-                                       ├──────────── [ RXD-pin ] (Geïnverteerde TTL-ingang)
-                                       │
-                                     C │
-  [ Pin 5: TXD ] ────[ 10 kΩ R2 ]────┤  BC547 (NPN-transistor)
-                                     B ╲
-                                       │ E
-                                       │
-  [ Pin 3/6: GND ] ────────────────────┴──────────── [ GND-pin ]</div>
-
-  <h2 class="subsection-title">Werking van de Transistorschakeling</h2>
-  <ol style="margin: 6px 0 12px 18px; padding: 0;">
-    <li>Wanneer P1 Pin 5 <strong>Laag (0V / Rust)</strong> is, loopt er geen stroom in de basis van de BC547. De transistor spert (open). Weerstand R1 trekt de RXD-pin van de USB-adapter omhoog naar <strong>+5V (Hoog)</strong>. Dit komt exact overeen met de standaard UART-rusttoestand!</li>
-    <li>Wanneer P1 Pin 5 <strong>Hoog (+5V / Bit 0)</strong> wordt, loopt er stroom via R2 naar de basis, waardoor de transistor geleidt (verzadigd). De collector trekt de RXD-pin van de USB-adapter direct naar <strong>0V (GND)</strong>.</li>
-    <li>Het logische niveau wordt op nanosecondesnelheid strak geïnverteerd, waardoor een perfecte 115.200 baud UART-golfvorm ontstaat!</li>
-  </ol>
-
-  <!-- ==================== 7. METHOD B: FTDI SOFTWARE INVERSION ==================== -->
-  <div class="page-break"></div>
-  <h1 class="section-title" id="sec-ftdi-inverter">7. Methode B: FTDI Software-inversie (Zonder Extra Componenten!)</h1>
-  <p>
-    Gebruikt u een originele <strong>FTDI FT232R</strong> USB-UART-adapter, dan hebt u geen enkele transistor of weerstand nodig! De FT232R-chip bevat interne programmeerbare inverterpoorten op zijn I/O-pinnen.
-  </p>
-
-  <h2 class="subsection-title">Overzichtelijk 3-draads Aansluitschema</h2>
-  <div class="schematic-box">  SLIMME METER P1-POORT (RJ11 of RJ12)              FTDI FT232RL USB-ADAPTER
-  ====================================              ========================
-
-  [ Pin 2: Data Request (RTS) ] ──────────────────── [ +5V (VCC) ] (Trekt RTS Hoog)
-
-  [ Pin 3: Data GND ] ────────────────────────────── [ GND ]
-
-  [ Pin 5: Data TxD ] ────────────────────────────── [ RXD ] (Rechtstreekse verbinding!)</div>
-
-  <h2 class="subsection-title">FTDI RX-inversie Programmeren onder Linux (ftdi_eeprom)</h2>
-  <p>
-    U kunt de EEPROM van de FTDI-adapter binnen 60 seconden permanent programmeren op uw Raspberry Pi:
-  </p>
-
-  <div class="terminal-box">
-    # 1. Installeer het open-source hulpprogramma ftdi-eeprom<br>
-    <code>sudo apt-get update &amp;&amp; sudo apt-get install -y ftdi-eeprom</code><br><br>
-    # 2. Maak een tijdelijk configuratiebestand aan<br>
-    <code>cat &lt;&lt; 'EOF' &gt; ftdi_p1.conf<br>
-vendor_id=0x0403<br>
-product_id=0x6001<br>
-invert_rxd=true<br>
-EOF</code><br><br>
-    # 3. Schrijf de inversie-vlag weg naar het FTDI EEPROM-geheugen<br>
-    <code>sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf</code><br><br>
-    # 4. Koppel de USB-adapter kort los en sluit deze opnieuw aan<br>
-    <code># De adapter inverteert inkomende seriële bits nu direct in hardware!</code>
-  </div>
-
   <div class="callout callout-tip">
-    <div class="callout-title">🌟 Programmeren via Windows (FT_Prog)</div>
-    <p>
-      Werkt u op Windows, download dan het gratis hulpprogramma <strong>FT_Prog</strong> van de officiële FTDI-website. Sluit de adapter aan &rarr; klik op <strong>Scan and Parse</strong> &rarr; klap <strong>Hardware Specific &rarr; Invert RS232 Signals</strong> uit &rarr; vink <strong>Invert RXD</strong> aan &rarr; klik op <strong>Program</strong> (bliksem-icoon). Klaar!
-    </p>
-  </div>
-
-  <!-- ==================== 8. STEP-BY-STEP CABLE ASSEMBLY ==================== -->
-  <h1 class="section-title" id="sec-assembly">8. Stapsgewijze Kabelassemblage &amp; Verificatie</h1>
-
-  <h3 class="step-title">Stap 1: Kabel Aanstrippen en Voorbereiden</h3>
-  <p>
-    Verwijder 25 mm van de buitenmantel van de telefoon- of UTP-kabel zonder de isolatie van de binnenaders te beschadigen. Strip 4 mm isolatie van elke benodigde ader aan de zijde van de USB-adapter.
-  </p>
-
-  <h3 class="step-title">Stap 2: De RJ11- / RJ12-stekker Aankrimpen</h3>
-  <p>
-    Houd de transparante modulaire stekker vast met het <strong>plastic vergrendellipje van u af gericht (omlaag)</strong> en de vergulde contactmesjes omhoog. Voer de aders van links naar rechts in:
-  </p>
-  <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Voor RJ12 (6P6C):</strong> Pin 1 (uiterst links, +5V optioneel) &bull; Pin 2 (RTS Request) &bull; Pin 3 (GND) &bull; Pin 4 (NC) &bull; Pin 5 (TxD Data) &bull; Pin 6 (uiterst rechts, GND).</li>
-    <li><strong>Voor RJ11 (4-aderige platte kabel):</strong> Ader 1 &rarr; Pin 2 (RTS) &bull; Ader 2 &rarr; Pin 3 (GND) &bull; Ader 3 &rarr; Pin 4 (NC) &bull; Ader 4 &rarr; Pin 5 (TxD Data).</li>
-  </ul>
-  <p>
-    Schuif de aders stevig door tot ze tegen de voorzijde van de stekker aanliggen en knijp de krimptang volledig dicht tot de ratel ontgrendelt.
-  </p>
-
-  <h3 class="step-title">Stap 3: Aansluitingen op de USB-adapter Solderen</h3>
-  <p>
-    Soldeer de kabeladers aan uw USB-UART-printplaat volgens Methode A (met transistor) of Methode B (directe FTDI). Controleer dat de spanningskeuze-jumper op het USB-UART-bordje op <strong>5V</strong> staat ingesteld (niet op 3,3V).
-  </p>
-
-  <h3 class="step-title">Stap 4: Multimetercontrole vóór Inpluggen (Cruciale Veiligheidsstap!)</h3>
-  <div class="callout callout-warning">
-    <div class="callout-title">⚠️ Verplichte Multimetertest vóór het Aansluiten</div>
-    <p>
-      Neem voordat u de stekker in uw digitale elektriciteitsmeter steekt uw digitale multimeter en zet deze op de <strong>Doorgangs- / Weerstandsstand (Ω)</strong>:
-    </p>
-    <ul style="margin: 4px 0 0 18px; padding: 0;">
-      <li>Meet tussen <strong>+5V (Pin 2 / USB 5V)</strong> en <strong>GND (Pin 3)</strong>: controleer dat er <strong>GEEN kortsluiting</strong> is (weerstand moet oneindig / OL zijn).</li>
-      <li>Meet tussen <strong>TxD (Pin 5)</strong> en <strong>GND</strong>: controleer dat er geen kortsluiting bestaat.</li>
-    </ul>
-    <p style="margin-top: 6px;">
-      Een kortsluiting tussen +5V en GND kan de interne polyfuse van de slimme meter aanspreken of de USB-bus van uw Raspberry Pi beschadigen!
-    </p>
+    <div class="callout-title">⚡ Plug-and-Play Aansluiting in 3 Stappen</div>
+    <ol style="margin: 6px 0 0 18px; padding: 0;">
+      <li><strong>Sluit aan op de Digitale Meter:</strong> Klik de RJ12 (6P6C) stekker stevig vast in de <strong>P1</strong>-poort van uw digitale meter (meestal achter een beschermklepje).</li>
+      <li><strong>Sluit aan op de GEMS Controller:</strong> Steek de USB-stekker in een vrije USB-poort van de <strong>GEMS Controller</strong>.</li>
+      <li><strong>Netjes Geleiden:</strong> Leid de P1-kabel uit de buurt van zware AC-voedingskabels van omvormers of laadpalen om storing te voorkomen.</li>
+    </ol>
   </div>
 
   <!-- ==================== 9. ACTIVATING THE P1 PORT ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-activation">9. De P1-poort Activeren bij uw Netbeheerder</h1>
+  <h1 class="section-title" id="sec-activation">5. De P1-poort Activeren bij uw Netbeheerder</h1>
   <p>
     In België (Fluvius) is de P1-gebruikerspoort <strong>standaard elektronisch vergrendeld</strong> ter bescherming van de consumentenprivacy. U moet eenmalig online activering aanvragen voordat de meter meetgegevens uitstuurt.
   </p>
@@ -854,66 +650,16 @@ EOF</code><br><br>
     </p>
   </div>
 
-  <!-- ==================== 10. LINUX RECOGNITION & SERIAL TESTING ==================== -->
-  <h1 class="section-title" id="sec-linux">10. Linux-herkenning &amp; Ruwe Seriële Verificatie</h1>
-  <p>
-    Sluit uw voltooide USB-P1-kabel aan op een vrije USB-poort van uw GEMS Raspberry Pi 5.
-  </p>
-
-  <h2 class="subsection-title">1. USB-apparaatherkenning Controleren</h2>
-  <p>Open de Cockpit-terminal op poort 9090 of maak verbinding via SSH met uw Raspberry Pi en voer uit:</p>
-  <div class="terminal-box">
-    <code>dmesg | grep -E "ttyUSB|FTDI|ch341"</code>
-  </div>
-  <p>U ziet nu uitvoer vergelijkbaar met:</p>
-  <div class="terminal-box" style="color: #4ade80;">
-    [ 124.512] usb 1-1.2: FTDI USB Serial Device converter detected<br>
-    [ 124.513] usb 1-1.2: Detected FT232RL<br>
-    [ 124.514] usb 1-1.2: FTDI USB Serial Device converter now attached to ttyUSB0
-  </div>
-
-  <h2 class="subsection-title">2. Ruwe Telegramstroom Testen in de Terminal</h2>
-  <p>
-    Stel de seriële poortparameters in (115.200 baud, 8 databits, geen pariteit, 1 stopbit) en lees de live telegrammen uit:
-  </p>
-  <div class="terminal-box">
-    <code>stty -F /dev/ttyUSB0 115200 cs8 -cstopb -parenb</code><br>
-    <code>cat /dev/ttyUSB0</code>
-  </div>
-  <p>
-    Binnen 1 à 2 seconden verschijnen er schone ASCII-teksttelegrammen op uw scherm:
-  </p>
-  <div class="terminal-box" style="color: #38bdf8; font-size: 8pt; line-height: 1.3;">
-    /FLU5\253769484_A<br><br>
-    0-0:96.1.4(50217)<br>
-    0-0:96.1.1(3153414733313030313233343536)<br>
-    0-0:1.0.0(260912224500S)<br>
-    1-0:1.8.1(004218.412*kWh)<br>
-    1-0:1.8.2(003189.102*kWh)<br>
-    1-0:2.8.1(001890.871*kWh)<br>
-    1-0:2.8.2(000652.319*kWh)<br>
-    1-0:1.7.0(01.850*kW)<br>
-    1-0:2.7.0(00.000*kW)<br>
-    1-0:1.6.0(260908183000S)(02.450*kW)<br>
-    1-0:31.7.0(008.2*A)<br>
-    1-0:32.7.0(231.4*V)<br>
-    !5F2A
-  </div>
-
-  <p>
-    Ziet u leesbare tekst die begint met <code>/FLU5...</code> en eindigt op een controlegetal <code>!CRC</code>, dan <strong>werkt uw zelfbouwkabel voor 100%!</strong>
-  </p>
-
   <!-- ==================== 11. UI CONFIGURATION IN GEMS ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-ui">11. De P1-meter Configureren in de GEMS UI</h1>
+  <h1 class="section-title" id="sec-ui">6. De P1-meter Configureren in de GEMS UI</h1>
   <p>
     Zodra de kabel is aangesloten en getest, voegt u de slimme meter zonder enige programmeerarbeid toe in GEMS:
   </p>
 
   <div class="manual-screenshot">
     <img src="../assets/screenshots/settings_devices_meter_form.png" alt="Configuratie van de Slimme Meter in GEMS">
-    <div class="manual-screenshot-caption">Figuur 11.1: Configureren van de DSMR P1 Slimme Meter in GEMS onder Instellingen &rarr; Toestellen.</div>
+    <div class="manual-screenshot-caption">Figuur 6.1: Configureren van de DSMR P1 Slimme Meter in GEMS onder Instellingen &rarr; Toestellen.</div>
   </div>
 
   <h2 class="subsection-title">Stapsgewijze Inbedrijfstelling</h2>
@@ -964,7 +710,7 @@ EOF</code><br><br>
   </ol>
 
   <!-- ==================== 12. OBIS TELEGRAM DECODING ==================== -->
-  <h1 class="section-title" id="sec-obis">12. OBIS-telegramdecodering &amp; Vlaamse Kwartierpieken</h1>
+  <h1 class="section-title" id="sec-obis">7. OBIS-telegrammen &amp; Vlaamse Kwartierpieken</h1>
   <p>
     De P1-datastroom volgt de internationale <strong>OBIS-standaard (Object Identification System)</strong>. GEMS ontleedt elk binnenkomend telegram en verwerkt de volgende kernregisters:
   </p>
@@ -1054,57 +800,44 @@ EOF</code><br><br>
     </tbody>
   </table>
 
-  <!-- ==================== 13. TROUBLESHOOTING & FAQ ==================== -->
+  <!-- ==================== 8. PROBLEEMOPLOSSING & CHECKLIST ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-troubleshoot">13. Uitgebreide Probleemoplossing &amp; Veelgemaakte Fouten</h1>
+  <h1 class="section-title" id="sec-troubleshoot">8. Probleemoplossing &amp; Opleverchecklist</h1>
 
-  <h2 class="subsection-title">Probleem 1: Terminal toont uitsluitend vreemde tekens of vraagtekens</h2>
-  <p><strong>Oorzaak:</strong> Signaalinversie ontbreekt of er is een verkeerde baudrate ingesteld.</p>
+  <h2 class="subsection-title">Probleem 1: Onleesbare tekens of ongeldige telegrammen in het GEMS Logboek</h2>
+  <p><strong>Oorzaak:</strong> Passieve kabel zonder signaalinversie of verkeerde baudrate.</p>
   <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Oplossing:</strong> Controleer of uw hardware-invertertransistor (Methode A) correct is aangesloten met een pull-upweerstand naar +5V op de collector en een 10 kΩ-weerstand aan de basis. Gebruikt u Methode B, controleer dan of <code>invert_rxd=true</code> daadwerkelijk naar de FTDI-EEPROM is geflasht.</li>
-    <li><strong>Baudrate:</strong> Controleer dat de baudrate op <code>115200</code> staat voor Fluvius / DSMR 5. Betreft het een oudere DSMR 3- of 4-meter, schakel dan over naar <code>9600</code>.</li>
+    <li><strong>Controleer Actieve P1-kabel:</strong> Gebruik een officiële actieve P1-kabel met ingebouwde signaalinversie en geen standaard telefoonsnoer.</li>
+    <li><strong>Controleer Baudrate:</strong> Gebruik <code>115200</code> (8N1) voor Fluvius / DSMR 5.0 meters, of <code>9600</code> (7E1) voor oudere DSMR 2/3/4 meters.</li>
   </ul>
 
-  <h2 class="subsection-title">Probleem 2: <code>cat /dev/ttyUSB0</code> toont helemaal niets (cursor blijft stil staan)</h2>
-  <p><strong>Oorzaak:</strong> Pin 2 (Data Request / RTS) wordt niet HOOG getrokken, of de P1-poort is elektronisch vergrendeld.</p>
+  <h2 class="subsection-title">Probleem 2: Meter blijft Offline of ontvangt geen gegevens</h2>
+  <p><strong>Oorzaak:</strong> P1-gebruikerspoort is nog vergrendeld bij de netbeheerder of de stekker zit niet volledig vast.</p>
   <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Controleer RTS Pin 2:</strong> Meet met uw multimeter de gelijkspanning tussen Pin 2 en Pin 3. Deze <strong>moet +5,0V bedragen</strong>. Staat hier 0V op, dan blijft de slimme meter volledig stil! Verbind Pin 2 rechtstreeks met de +5V VCC-aansluiting van de USB-adapter.</li>
-    <li><strong>Controleer P1-vergrendeling:</strong> Kijk op het scherm van uw digitale meter. Staat er een hangslot-icoon (🔒) boven "P1", dan is de poort nog vergrendeld bij de netbeheerder. Log in op "Mijn Fluvius" en vraag activering van de gebruikerspoort aan.</li>
+    <li><strong>Controleer het Meterscherm:</strong> Controleer op Belgische meters (Fluvius, Sibelga, ORES, RESA) of het hangslotje (&#128274;) boven "P1" verdwenen is en het driehoekje (&#9660;) zichtbaar is.</li>
+    <li><strong>Controleer de Aansluiting:</strong> Klik de RJ12-stekker opnieuw vast, probeer desgewenst een andere USB-poort op de GEMS Controller en kies <strong>Scanner &rarr; Seriële Poorten Scannen</strong>.</li>
   </ul>
 
-  <h2 class="subsection-title">Probleem 3: Linux meldt "Permission denied" bij openen van <code>/dev/ttyUSB0</code></h2>
-  <p><strong>Oorzaak:</strong> De systeemgebruiker <code>gems</code> moet lid zijn van de groep <code>dialout</code>.</p>
+  <h2 class="subsection-title">Probleem 3: USB-poort wisselt bij meerdere aangesloten USB-adapters</h2>
+  <p><strong>Oorzaak:</strong> Generieke poortnamen kunnen verschuiven wanneer zowel een P1-kabel als een USB-RS485 adapter is aangesloten.</p>
   <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Oplossing:</strong> Voer uit: <code>sudo usermod -a -G dialout gems &amp;&amp; sudo systemctl restart gems</code>.</li>
+    <li><strong>Oplossing:</strong> Koppel de meter altijd via <strong>Scanner &rarr; Seriële Poorten Scannen &rarr; + Configureren</strong> (of <strong>Seriële Toestellen Auto-Detecteren</strong>), zodat GEMS automatisch de vaste hardware-koppeling (<code>/dev/serial/by-id/...</code>) opslaat.</li>
   </ul>
 
-  <h2 class="subsection-title">Probleem 4: Naam van de USB-poort wijzigt na herstart (bijv. van <code>ttyUSB0</code> naar <code>ttyUSB1</code>)</h2>
-  <p><strong>Oorzaak:</strong> Er zijn meerdere USB-serieeladapters aangesloten op de Raspberry Pi.</p>
+  <h2 class="subsection-title">Probleem 4: Af en toe <code>DSMR CRC mismatch</code> meldingen</h2>
+  <p><strong>Oorzaak:</strong> Elektromagnetische storing (EMI) bij lange kabels of een passieve P1-splitter zonder voeding.</p>
   <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Oplossing:</strong> Gebruik altijd het permanente hardwarepad in plaats van het generieke <code>/dev/ttyUSB0</code>. Voer in de terminal uit:
-      <div class="terminal-box">
-        <code>ls -l /dev/serial/by-id/</code>
-      </div>
-      Kopieer het vaste pad (bijv. <code>/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0</code>) en plak dit rechtstreeks in het veld Seriële poort binnen GEMS!
-    </li>
-  </ul>
-
-  <h2 class="subsection-title">Probleem 5: Incidentele <code>DSMR CRC mismatch</code>- of <code>invalid DSMR CRC hex</code>-meldingen</h2>
-  <p><strong>Oorzaak:</strong> Elektromagnetische stoorvelden (EMI) op lange onafgeschermde RJ12-kabels of passieve P1-splitters zonder voeding.</p>
-  <ul style="margin: 4px 0 10px 18px; padding: 0;">
-    <li><strong>Ingebouwde GEMS-fouttolerantie:</strong> GEMS verwerkt seriële P1-stromen continu op 1-seconde ritme, filtert loze UART-startpulsruis vóór <code>/</code>-headers weg en leest bij een verstoord telegram direct het eerstvolgende 1 Hz-telegram uit voordat er een fout ontstaat.</li>
-    <li><strong>Fysieke Oplossing:</strong> Leg de RJ12 P1-kabel gescheiden van zware AC-voedingskabels van omvormers of laadpalen en vervang passieve Y-splitters door een actieve P1-splitter met eigen voeding.</li>
+    <li><strong>Ingebouwde GEMS-bescherming:</strong> GEMS verwerkt P1-telegrammen elke seconde en herprobeert gestoorde frames automatisch voordat een fout wordt gemeld.</li>
+    <li><strong>Fysieke Oplossing:</strong> Houd de P1-kabel weg van AC-vermogenskabels en gebruik altijd een <strong>actieve gevoede P1-splitter</strong> wanneer u de P1-poort deelt.</li>
   </ul>
 
   <div class="callout callout-tip">
-    <div class="callout-title">🛠️ Samenvattende Checklist voor een Foutloze P1-installatie</div>
+    <div class="callout-title">🛠️ Opleverchecklist voor een Foutloze P1-Installatie</div>
     <ul style="margin: 4px 0 0 16px; padding: 0;">
-      <li>[✓] P1-poort geactiveerd op Mijn Fluvius (hangslot-icoon verdwenen, driehoekje zichtbaar).</li>
-      <li>[✓] Pin 2 (RTS) omhoog getrokken naar +5V.</li>
-      <li>[✓] Signaal geïnverteerd (via BC547-transistor of FTDI-EEPROM).</li>
-      <li>[✓] Baudrate ingesteld op 115.200 (8N1).</li>
-      <li>[✓] Met multimeter gecontroleerd op afwezigheid van sluiting tussen 5V en GND vóór inpluggen.</li>
-      <li>[✓] GEMS-toesteltemplate toegevoegd met een uitleesinterval van 1 seconde.</li>
+      <li>[✓] P1-gebruikerspoort geactiveerd bij de netbeheerder (slotje weg, driehoekje zichtbaar op Belgische meters).</li>
+      <li>[✓] Officiële actieve P1 USB-naar-RJ12 kabel stevig aangesloten op meter en GEMS Controller.</li>
+      <li>[✓] Meter gekoppeld via <strong>Scanner &rarr; Seriële Poorten Scannen</strong> met vaste seriële binding en 1-seconde uitlezing.</li>
+      <li>[✓] Live afname/injectie op het GEMS Dashboard komt overeen met het scherm van de digitale meter.</li>
     </ul>
   </div>
 

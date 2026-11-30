@@ -1,8 +1,8 @@
-# Manuel d'Interface Compteur Communicant P1 & Câble DIY GEMS
+# Manuel Compteur Communicant P1 & Câble GEMS
 
 > 🌐 **Langue / Taal / Language:** [English](../p1_port_manual.md) | [Nederlands](../nl/p1_port_manual.md) | **Français**
 
-Ce manuel fournit toutes les instructions techniques nécessaires pour raccorder **GEMS (Grid Energy Management System)** aux compteurs électriques numériques communicants via le **port P1** (DSMR 5.0.2 / e-MUCS belge v1.4). Il détaille les spécifications électriques, le brochage, le principe du signal collecteur ouvert inversé, la liste complète des composants (BOM) et l'assemblage pas à pas d'un **câble USB vers RJ11 / RJ12** avec inverseur matériel à transistor ou inversion logicielle FTDI.
+Ce manuel fournit toutes les instructions pour raccorder le **Contrôleur GEMS** aux compteurs communicants via le **port P1** (DSMR 5.0.2 / e-MUCS belge v1.4), couvrant les compteurs compatibles, le brochage RJ12, le câble actif P1 officiel, l'activation GRD et la configuration GEMS.
 
 ---
 
@@ -42,7 +42,7 @@ Le port P1 transmet directement à GEMS les données métrologiques officielles 
 L'embase P1 du compteur communicant est une prise modulaire **6 positions, 6 contacts (6P6C)** de type RJ12.
 
 ### Peut-on Utiliser un Câble Téléphonique Standard RJ11 à 4 Fils ?
-**Oui.** Les fiches téléphoniques standard sont au format **RJ11 (6P4C)**. Elles s'insèrent parfaitement au centre de la prise 6P6C et établissent le contact avec les **broches centrales 2, 3, 4 et 5**. Comme l'adaptateur USB est alimenté en 5 V directement par le port USB du Raspberry Pi, la broche 1 (+5 V fournie par le compteur) est facultative !
+**Oui.** Les fiches téléphoniques standard sont au format **RJ11 (6P4C)**. Elles s'insèrent parfaitement au centre de la prise 6P6C et établissent le contact avec les **broches centrales 2, 3, 4 et 5**. Comme l'adaptateur USB est alimenté en 5 V directement par le port USB du GEMS Controller, la broche 1 (+5 V fournie par le compteur) est facultative !
 
 ### Comparaison du Brochage
 | Broche | Nom du Signal | Fonction Électrique | RJ12 (6P6C) | RJ11 (6P4C) |
@@ -68,122 +68,15 @@ L'embase P1 du compteur communicant est une prise modulaire **6 positions, 6 con
 
 ---
 
-## 4. Pourquoi l'Inversion du Signal est Indispensable
+## 4. Raccorder le Câble Actif P1 Officiel
 
-La norme DSMR / e-MUCS impose une **sortie à collecteur ouvert en logique inversée** :
-- **Ligne au repos (Idle) :** Tirée à 0 V &rarr; 1 logique
-- **Bits actifs :** Tirés à +5 V &rarr; 0 logique
+Les compteurs communicants délivrent un **signal série inversé à collecteur ouvert** sur la broche 5 et exigent que la broche 2 (RTS) soit active. Un câble téléphonique passif ne peut pas lire le port P1.
 
-Or un contrôleur UART TTL standard attend un état de repos HAUT (+5 V) et un bit de start BAS (0 V). Relier directement la broche 5 à une entrée RX UART classique produit des bits inversés, provoquant des erreurs de trame et des caractères illisibles sous Linux.
+1. Insérez fermement la fiche **RJ12 (6P6C)** du **Câble Actif P1 Officiel GEMS** dans le port P1 de votre compteur communicant.
+2. Branchez la prise **USB** sur un port USB libre du **Contrôleur GEMS**.
+3. Éloignez le câble des conducteurs de puissance AC (onduleur ou borne VE).
 
-Pour inverser proprement ce signal, GEMS prend en charge deux méthodes DIY :
-1. **Méthode A (Inverseur Matériel à Transistor) :** Un transistor NPN (BC547) et une résistance de rappel (*pull-up*). Compatible avec *toutes* les puces USB-série (CH340, CP2102, FTDI, PL2303).
-2. **Méthode B (Inversion Logicielle FTDI) :** Une puce authentique FTDI FT232RL configurée par EEPROM pour inverser l'entrée RX en interne — sans aucun composant électronique externe !
-
----
-
-## 5. Liste du Matériel (BOM) & Outillage
-
-| Réf. | Composant | Modèle Recommandé | Coût indicatif |
-| :--- | :--- | :--- | :--- |
-| 1 | **Module USB vers UART Série** | FTDI FT232RL (ou CH340G / CP2102) en logique 5 V | 3,50 € – 6,00 € |
-| 2 | **Fiche Modulaire & Câble** | Fiche RJ12 (6P6C) ou RJ11 (6P4C) + 1–2 m de câble plat 4/6 fils | 1,00 € |
-| 3 | **Transistor NPN** *(Méthode A)* | BC547, BC548, 2N3904 ou 2N2222 | 0,15 € |
-| 4 | **Résistance R1** *(Méthode A)* | Résistance 1 kΩ 1/4 W (*Pull-up*) | 0,05 € |
-| 5 | **Résistance R2** *(Méthode A)* | Résistance 10 kΩ 1/4 W (limitation courant de base) | 0,05 € |
-| 6 | **Gaine Thermorétractable** | Manchons polyoléfines 3 mm et 6 mm | 0,20 € |
-
-**Outils requis :** Pince à sertir RJ11/RJ12, pince à dénuder, fer à souder et multimètre numérique.
-
----
-
-## 6. Méthode A : Assemblage avec Inverseur Matériel à Transistor
-
-```
-  PORT P1 DU COMPTEUR COMMUNICANT                   CARTE USB-UART (CH340 / FTDI)
-  ===============================                   =============================
-
-  [ Broche 2: RTS ] ──────────────────────────────────────── [ Broche +5V VCC ]
-                                                      (Maintient RTS HAUT pour émettre)
-
-  [ Broche 3: GND ] ──────────────────────────────────────── [ Broche GND ]
-                                                      (Masse de signal)
-
-                                  +5V (depuis USB)
-                                       │
-                                      ┌┴┐
-                                      │ │ R1 (1 kΩ Pull-up)
-                                      └┬┘
-                                       ├──────────── [ Broche RXD ] (Entrée TTL inversée)
-                                       │
-                                     C │
-  [ Broche 5: TXD ] ──[ 10 kΩ R2 ]────┤  BC547 (Transistor NPN)
-                                     B ╲
-                                       │ E
-                                       │
-  [ Broche 3/6: GND ] ─────────────────┴──────────── [ Broche GND ]
-```
-
-### Fonctionnement du Montage
-1. Lorsque la broche 5 P1 est **Basse (0 V / Repos)**, le transistor est bloqué. La résistance R1 ramène l'entrée RXD de l'adaptateur USB à **+5 V (Haut)**, ce qui correspond au repos UART.
-2. Lorsque la broche 5 P1 passe à **+5 V (Bit 0)**, le transistor sature et tire la broche RXD à **0 V (Masse)**.
-3. Les bits sont inversés proprement avec un temps de propagation inférieur à la microseconde.
-
----
-
-## 7. Méthode B : Câblage Direct 3 Fils avec Inversion EEPROM FTDI
-
-Avec un adaptateur USB authentique **FTDI FT232RL**, aucune résistance ni transistor ne sont nécessaires.
-
-### Schéma de Câblage 3 Fils
-```
-  COMPTEUR COMMUNICANT P1 (RJ11 ou RJ12)            ADAPTATEUR USB FTDI FT232RL
-  ======================================            ===========================
-
-  [ Broche 2: RTS ] ──────────────────────────────── [ +5V (VCC) ] (Tire RTS à +5V)
-
-  [ Broche 3: GND ] ──────────────────────────────── [ GND ]
-
-  [ Broche 5: TXD ] ──────────────────────────────── [ RXD ] (Liaison directe)
-```
-
-### Flasher l'Inversion FTDI sous Linux (en 60 Secondes)
-```bash
-# 1. Installer ftdi-eeprom
-sudo apt-get update && sudo apt-get install -y ftdi-eeprom
-
-# 2. Créer le fichier de configuration
-cat << 'EOF' > ftdi_p1.conf
-vendor_id=0x0403
-product_id=0x6001
-invert_rxd=true
-EOF
-
-# 3. Flasher l'EEPROM de la puce FTDI
-sudo ftdi_eeprom --flash-eeprom ftdi_p1.conf
-
-# 4. Débrancher puis rebrancher le câble USB
-```
-
-*(Sous Windows, utilisez l'outil gratuit **FT_Prog** de FTDI : Scan &rarr; Hardware Specific &rarr; Invert RS232 Signals &rarr; Cochez « Invert RXD » &rarr; Program).*
-
----
-
-## 8. Montage du Câble & Vérification au Multimètre
-
-1. **Dénudage :** Retirez 25 mm de gaine extérieure et dénudez chaque conducteur sur 4 mm.
-2. **Sertissage de la fiche :** Ergot plastique orienté vers le bas, contacts dorés vers le haut :
-   - RJ12 (6P6C) : Broche 1 (gauche, +5V optionnel) &bull; Broche 2 (RTS) &bull; Broche 3 (GND) &bull; Broche 4 (NC) &bull; Broche 5 (TxD) &bull; Broche 6 (GND).
-   - RJ11 (4 fils) : Fil 1 &rarr; Broche 2 (RTS) &bull; Fil 2 &rarr; Broche 3 (GND) &bull; Fil 3 &rarr; Broche 4 (NC) &bull; Fil 4 &rarr; Broche 5 (TxD).
-3. **Soudure sur l'adaptateur USB :** Reliez RTS au +5V, GND au GND et TxD selon la Méthode A ou la Méthode B.
-4. **Contrôle de Sécurité Obligatoire au Multimètre :**
-   - Réglez le multimètre en mode **Continuité / Ohmmètre (Ω)**.
-   - Testez entre **+5V et GND** : vérifiez l'**absence totale de court-circuit** (résistance infinie / OL).
-   - Testez entre **TxD et GND** : vérifiez l'absence de court-circuit.
-
----
-
-## 9. Activer le Port P1 auprès de Votre Gestionnaire de Réseau
+## 5. Activer le Port P1 auprès de Votre Gestionnaire de Réseau
 
 En Belgique (Fluvius, ORES, RESA, Sibelga), le port P1 est verrouillé électroniquement par défaut afin de protéger la vie privée de l'usager.
 
@@ -200,37 +93,7 @@ En Belgique (Fluvius, ORES, RESA, Sibelga), le port P1 est verrouillé électron
 
 ---
 
-## 10. Vérification Série sous Linux
-
-Branchez le câble USB sur votre Raspberry Pi 5 GEMS :
-
-```bash
-# 1. Vérifier la détection USB
-dmesg | grep -E "ttyUSB|FTDI|ch341"
-# Résultat : usb 1-1.2: FTDI USB Serial Device converter now attached to ttyUSB0
-
-# 2. Lire les télégrammes en direct
-stty -F /dev/ttyUSB0 115200 cs8 -cstopb -parenb
-cat /dev/ttyUSB0
-```
-
-Des télégrammes ASCII parfaitement lisibles doivent défiler chaque seconde :
-```
-/FLU5\253769484_A
-
-0-0:96.1.4(50217)
-0-0:1.0.0(260912224500S)
-1-0:1.8.1(004218.412*kWh)
-1-0:1.8.2(003189.102*kWh)
-1-0:1.7.0(01.850*kW)
-1-0:2.7.0(00.000*kW)
-1-0:1.6.0(260908183000S)(02.450*kW)
-!5F2A
-```
-
----
-
-## 11. Configurer le Compteur Communicant dans l'Interface GEMS
+## 6. Configurer le Compteur Communicant dans l'Interface GEMS
 
 1. Ouvrez votre navigateur à l'adresse `http://ems.local`.
 2. Rendez-vous dans **Paramètres &rarr; Appareils** (en déverrouillant le **Mode installateur certifié** via l'icône cadenas).
@@ -244,12 +107,11 @@ Des télégrammes ASCII parfaitement lisibles doivent défiler chaque seconde :
 
 ---
 
-## 12. Guide de Dépannage
+## 7. Guide de Dépannage
 
-| Symptôme | Cause Probable | Action Corrective |
+| Symptôme | Cause Probable | Résolution |
 | :--- | :--- | :--- |
-| **Caractères illisibles ou bruit binaire** | Inversion du signal absente ou mauvais débit en bauds | Vérifiez le montage inverseur à transistor ou FTDI `invert_rxd=true`. Réglez le débit sur 115200. |
-| **`cat /dev/ttyUSB0` n'affiche rien** | Broche RTS 2 à 0 V ou port P1 verrouillé | Vérifiez la présence de +5,0 V sur la broche 2 au multimètre. Vérifiez l'absence du cadenas sur l'écran LCD du compteur (demandez l'activation sur le portail GRD). |
-| **« Permission denied » sur `/dev/ttyUSB0`** | L'utilisateur `gems` n'appartient pas au groupe `dialout` | Exécutez `sudo usermod -a -G dialout gems && sudo systemctl restart gems`. |
-| **Le port bascule vers `/dev/ttyUSB1`** | Réattribution USB après redémarrage | Utilisez systématiquement `/dev/serial/by-id/<device-id>` au lieu de `/dev/ttyUSB0` dans GEMS. |
-| **Avertissements intermittents `DSMR CRC mismatch`** | Couplage CEM sur cordon RJ12 non blindé ou doubleur P1 passif | GEMS draine automatiquement le flux 1 Hz et relit immédiatement la trame suivante ; éloignez le cordon RJ12 des câbles AC de puissance et utilisez un répartiteur P1 actif. |
+| **Caractères illisibles ou trames invalides** | Câble passif sans inversion ou mauvais débit | Utilisez un câble actif P1 officiel et réglez le débit sur `115200` (DSMR 5.0) ou `9600` (anciens compteurs). |
+| **Compteur Hors Ligne / aucune donnée** | Port P1 verrouillé chez le GRD ou fiche mal enclenchée | Vérifiez la disparition du cadenas (🔒) et la présence du triangle (▼) sur l'écran du compteur. Réinsérez le RJ12 et lancez **Scanner &rarr; Scanner les Ports Série**. |
+| **Changement de port après redémarrage** | Plusieurs adaptateurs USB série branchés | Ajoutez toujours via **Scanner &rarr; Scanner les Ports Série** pour enregistrer le lien persistant `/dev/serial/by-id/...`. |
+| **`DSMR CRC mismatch` intermittents** | Interférences EMI ou répartiteur P1 passif | Éloignez le câble P1 des câbles AC et utilisez un répartiteur P1 actif alimenté en cas de partage. |

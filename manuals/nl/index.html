@@ -20,7 +20,7 @@
         <span class="logo-badge">⚡</span>
         <span>GEMS Docs</span>
       </a>
-      <span class="version-tag">v9.65.2 Release</span>
+      <span class="version-tag">v9.65.3 Release</span>
     </div>
 
     <div class="header-center">
@@ -77,7 +77,7 @@
           <li>
             <a href="index.html#requirements" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
-              <span>Hardwarevereisten</span>
+              <span>Controller Modellen</span>
             </a>
           </li>
           <li>
@@ -120,7 +120,7 @@
           <li>
             <a href="p1-meter.html" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
-              <span>P1-meter &amp; Zelfbouwkabel</span>
+              <span>P1 Slimme Metergids</span>
               <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NIEUW</span>
             </a>
           </li>
@@ -149,7 +149,7 @@
             <a href="devices.html" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
               <span>Toesteltemplates</span>
-              <span class="badge">170</span>
+              <span class="badge">184</span>
             </a>
           </li>
           <li>
@@ -164,6 +164,13 @@
       <div class="sidebar-nav-group">
         <div class="sidebar-group-title">Officiële PDF-handleidingen (NL)</div>
         <ul class="sidebar-links">
+          <li>
+            <a href="../../docs/nl/GRID-EMS-Quick-Start-Guide-nl.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Snelstartgids (PDF)</span>
+              <span class="badge" style="background:#0da195; color:#fff; font-size:10px;">NL</span>
+            </a>
+          </li>
           <li>
             <a href="../../docs/nl/GRID-EMS-Return-On-Investment-nl.pdf" class="sidebar-link" target="_blank">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -243,24 +250,6 @@
           </li>
         </ul>
       </div>
-
-      <div class="sidebar-nav-group">
-        <div class="sidebar-group-title">Systeembeheer</div>
-        <ul class="sidebar-links">
-          <li>
-            <a href="installation.html#cockpit" class="sidebar-link">
-              <svg width="16" height="16"><use href="../assets/icons.svg#icon-terminal"></use></svg>
-              <span>Cockpit Terminal (9090)</span>
-            </a>
-          </li>
-          <li>
-            <a href="installation.html#rpi-connect" class="sidebar-link">
-              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg>
-              <span>Raspberry Pi Connect</span>
-            </a>
-          </li>
-        </ul>
-      </div>
     </aside>
 
     <!-- Main Content Area -->
@@ -278,7 +267,7 @@
         <div class="hero-banner">
           <h1 class="hero-title">GEMS Documentatie</h1>
           <p class="hero-lead">
-            GEMS (New Energy Grid) is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energiebeheersysteem (EMS), specifiek ontwikkeld voor Raspberry Pi-hardware en residentiële of kleinzakelijke installaties.
+            GEMS (New Energy Grid) is een responsief, volledig browsergestuurd Energiebeheersysteem (EMS), ontwikkeld voor residentiële, zakelijke en EV-vlootinstallaties.
           </p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <a href="installation.html" class="tab-btn active" style="border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.5rem; background:var(--brand-primary); color:#ffffff; padding:0.6rem 1.2rem;">
@@ -307,7 +296,7 @@
             </div>
             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span class="badge" style="background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700;">EN | NL | FR</span>
-              <span class="badge" style="background: var(--brand-primary); color: #fff; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;">v9.65.2 Edition</span>
+              <span class="badge" style="background: var(--brand-primary); color: #fff; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;">v9.65.3 Edition</span>
             </div>
           </div>
           <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0;">
@@ -324,6 +313,25 @@
               <p class="card-text" style="font-size: 0.85rem;">Uitgebreide rendementsbrochure voor gezinnen en bedrijven: verhoging van zonnezelfverbruik, besparing op het Vlaams capaciteitstarief, dynamische EPEX-batterijsturing en DLB-terugverdienmodellen.</p>
               <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
                 <a href="../../docs/nl/GRID-EMS-Return-On-Investment-nl.pdf" target="_blank" class="tab-btn active" style="background: #059669; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>Download PDF (NL)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(13, 161, 149, 0.15); color: #0da195;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">GEMS Snelstartgids</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Van Uitpakken tot Actief Energiebeheer (EN | NL | FR)</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Heldere visuele snelstartgids in 4 pagina's: pakketcontrole, 5-punten locatievoorbereiding, geïllustreerd aansluitschema, lokale <code>http://ems.local</code> wizard, 1-tik QR cloudkoppeling en opleveringschecklist.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                <a href="../../docs/nl/GRID-EMS-Quick-Start-Guide-nl.pdf" target="_blank" class="tab-btn active" style="background: #0da195; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
                   <span>Download PDF (NL)</span>
                 </a>
@@ -359,7 +367,7 @@
                   <span style="font-size: 0.75rem; color: #64748b;">Hardware, Toestellen, Vlaamse GSC &amp; Strategie</span>
                 </div>
               </div>
-              <p class="card-text" style="font-size: 0.85rem;">Stapsgewijze inbedrijfstelling voor elektriciens en zonne-installateurs: Raspberry Pi 5 NVMe-opbouw, Modbus TCP-omvormers, P1-slimme meters, native OCPP en Vlaamse piekbewaking.</p>
+              <p class="card-text" style="font-size: 0.85rem;">Stapsgewijze inbedrijfstelling voor elektriciens en installateurs: plug-and-play controlleropstart, Modbus TCP/RTU-omvormers, P1-slimme meters, native OCPP en Vlaamse piekbewaking.</p>
               <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
                 <a href="gems-installer-manual-nl.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -416,10 +424,10 @@
                 </div>
                 <div>
                   <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">P1 Slimme Meter &amp; Kabelhandleiding</h3>
-                  <span style="font-size: 0.75rem; color: #64748b;">Fluvius DSMR 5.0.2 &amp; Zelfbouw USB-dongle</span>
+                  <span style="font-size: 0.75rem; color: #64748b;">Fluvius / DSMR 5.0.2 Activatie &amp; Kabelaansluiting</span>
                 </div>
               </div>
-              <p class="card-text" style="font-size: 0.85rem;">Praktijkgids voor digitale meters: onderdelenlijst, RJ12- vs. RJ11-pinbezetting, zelfbouwkabel met BC547-signaalinversie of FTDI EEPROM-inversie, Fluvius-poortactivering en GEMS-configuratie.</p>
+              <p class="card-text" style="font-size: 0.85rem;">Praktijkgids voor digitale meters: RJ12-pinbezetting, Fluvius/DSMR-poortactivering, actieve P1 USB-kabelaansluiting, gas-/watermeting en GEMS-configuratie.</p>
               <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
                 <a href="gems-p1-meter-manual-nl.pdf" target="_blank" class="tab-btn active" style="background: #10b981; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
@@ -436,7 +444,7 @@
                 </div>
                 <div>
                   <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Ondersteunde Hardware Handleiding</h3>
-                  <span style="font-size: 0.75rem; color: #64748b;">170 Native Profielen &bull; Omvormers, BESS, Laadpalen, Meters &amp; Warmtepompen</span>
+                  <span style="font-size: 0.75rem; color: #64748b;">184 Native Profielen &bull; Omvormers, BESS, Laadpalen, Meters &amp; Warmtepompen</span>
                 </div>
               </div>
               <p class="card-text" style="font-size: 0.85rem;">Volledig hardwarenaslagwerk: realtime telemetrie, dynamische stroomregeling (6A&ndash;32A), fase-omschakeling, actieve PV-terugregeling, batterij-arbitrage en thermische sturing voor alle 170 templates.</p>
@@ -541,7 +549,7 @@
               <svg width="22" height="22"><use href="../assets/icons.svg#icon-download"></use></svg>
             </div>
             <h3 class="card-title">Installatiehandleiding</h3>
-            <p class="card-text">Stapsgewijs flashen van het kant-en-klare Raspberry Pi OS-image, Debian <code>.deb</code>-pakketinstallatie, Cockpit-webconsole en RS485/P1-aansluitschema's.</p>
+            <p class="card-text">Plug-and-play controlleropstart, bekabelde Ethernet-toegang en RS-485 Modbus / P1 slimme meter aansluitschema's.</p>
             <span class="card-link">Lees installatiegids &rarr;</span>
           </a>
 
@@ -577,182 +585,133 @@
               <svg width="22" height="22"><use href="../assets/icons.svg#icon-wrench"></use></svg>
             </div>
             <h3 class="card-title">Probleemoplossing &amp; FAQ</h3>
-            <p class="card-text">Diagnostische stappenplannen voor Modbus-time-outs, P1-baudrates, OCPP-verbindingen, NVMe-opstartcontrole, SQLite WAL-integriteit en systeemlogboeken.</p>
+            <p class="card-text">Diagnostische stappenplannen voor Modbus-time-outs, P1 slimme meters, OCPP-laadpalen, cloudkoppeling, meldingen en live systeemlogboeken.</p>
             <span class="card-link">Bekijk diagnosegids &rarr;</span>
           </a>
 
-          <a href="installation.html#cockpit" class="card">
+          <a href="cloud-server.html" class="card">
             <div class="card-icon">
-              <svg width="22" height="22"><use href="../assets/icons.svg#icon-terminal"></use></svg>
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-cloud"></use></svg>
             </div>
-            <h3 class="card-title">Beheer op afstand</h3>
-            <p class="card-text">Gebruik de ingebouwde Cockpit-webterminal op poort 9090 en koppel Raspberry Pi Connect voor beveiligde toegang zonder port forwarding.</p>
-            <span class="card-link">Configureer externe toegang &rarr;</span>
+            <h3 class="card-title">Cloudportaal Koppeling</h3>
+            <p class="card-text">Koppel uw GEMS Controller veilig met het New Energy Grid Cloudportaal via uitgaande TLS 1.3 (geen open routerpoorten) voor monitoring en vlootbeheer op afstand.</p>
+            <span class="card-link">Cloudkoppeling Instellen &rarr;</span>
           </a>
         </div>
 
         <!-- Architecture & Core Philosophy -->
-        <h2 id="architecture">Systeemarchitectuur &amp; Ontwerpfilosofie</h2>
+        <h2 id="architecture">Platformkenmerken &amp; Kernfilosofie</h2>
         <p>
-          GEMS is opgebouwd als een samenhangende, hoogperformante applicatie die continu draait met een minimaal geheugen- en energieverbruik.
+          GEMS is gebouwd als een toegewijde, local-first commerciële energiecontroller die 24/7 betrouwbaar werkt zonder abonnementsverplichting en zonder handmatige configuratiebestanden.
         </p>
-
-        <div class="alert alert-note">
-          <div class="alert-header">
-            <svg width="18" height="18"><use href="../assets/icons.svg#icon-info"></use></svg>
-            <span>Raspberry Pi SD-kaart &amp; Opslagoptimalisatie</span>
-          </div>
-          <p>
-            Database-schrijfacties worden in het werkgeheugen gebufferd en gebundeld in atomaire transacties per minuut. In combinatie met SQLite Write-Ahead Logging (<code>WAL</code>-modus) en tijdelijke RAM-opslag worden schrijfcycli naar de SD-kaart met meer dan 98% verminderd ten opzichte van klassieke logsystemen.
-          </p>
-        </div>
 
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Laag</th>
-                <th>Technologie</th>
-                <th>Kerntaken</th>
+                <th>Kenmerk</th>
+                <th>Voordeel in de Praktijk</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Backend Engine</strong></td>
-                <td>Go (Golang 1.24)</td>
-                <td>Geïntegreerde HTTP-server, hardware-uitleeslussen (1s/5s), regelalgoritmes, ophalen van Day-Ahead spotprijzen en native OCPP WebSocket-server.</td>
+                <td><strong>1-Seconde Lokale Regellus</strong></td>
+                <td>Leest uw netmeter elke seconde uit voor hoofdzekeringsbewaking, Vlaamse 15-minuten piekbewaking en bescherming tegen negatieve injectieprijzen—ook zonder internet.</td>
               </tr>
               <tr>
-                <td><strong>Database &amp; Tijdreeksen</strong></td>
-                <td>SQLite 3 (WAL-modus)</td>
-                <td>Efficiënte lokale opslag, aggregatiebuffers in het geheugen en automatische opschoning na de retentieperiode van 90 dagen.</td>
+                <td><strong>100% Browsergestuurde Interface</strong></td>
+                <td>Begeleide opstartwizard, geanimeerd PowerFlow-overzicht, visuele contractwizards en 1-klik toesteldetectie vanaf elke laptop, tablet of smartphone.</td>
               </tr>
               <tr>
-                <td><strong>Frontend SPA</strong></td>
-                <td>Vue 3 + TypeScript + Tailwind CSS</td>
-                <td>Reactief dashboard, geanimeerde SVG PowerFlow-vectoren, Chart.js-tijdreeksgrafieken en 100% UI-configuratie zonder YAML-bestanden.</td>
+                <td><strong>184 Native Hardwaretemplates</strong></td>
+                <td>Gevalideerde compatibiliteit met toonaangevende omvormers (bijv. Solis, Huawei, SMA), thuisbatterijen, laadpalen (bijv. RAEDIAN), slimme meters en SG-Ready warmtepompen.</td>
               </tr>
               <tr>
-                <td><strong>Realtime Telemetrie</strong></td>
-                <td>Server-Sent Events (SSE)</td>
-                <td>Directe sub-seconde datastreaming (<code>/api/live</code>) zonder onnodige AJAX-polling door de browser.</td>
+                <td><strong>Optioneel Versleuteld Cloudportaal</strong></td>
+                <td>Uitsluitend uitgaande HTTPS (TLS 1.3) koppeling met <code>ems.newenergygrid.com</code> voor monitoring op afstand, white-label installateursbeheer en mobiele toegang.</td>
               </tr>
               <tr>
-                <td><strong>OS &amp; Schermweergave</strong></td>
-                <td>Wayfire + Chromium Kiosk</td>
-                <td>Minimale Wayland-displayserver die Chromium automatisch opstart op <code>http://ems.local</code> zonder zware desktopomgeving.</td>
+                <td><strong>Ondertekende Automatische Updates</strong></td>
+                <td>Cryptografisch geverifieerde firmware-updates met automatische terugvalbeveiliging voor langdurige betrouwbaarheid en EU CRA-conformiteit.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- Hardware Requirements -->
-        <h2 id="requirements">Hardware- &amp; Compatibiliteitsmatrix</h2>
-        <p>GEMS draait soepel op alle gangbare 64-bit ARM Raspberry Pi-modellen:</p>
+        <h2 id="requirements">GEMS Controller Modellen</h2>
+        <p>Elke GEMS Controller wordt voorgeconfigureerd geleverd en is direct klaar voor plaatsing nabij de verdeelkast:</p>
 
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Hardwaremodel &amp; Opslag</th>
-                <th>RAM</th>
-                <th>Aanbevolen Toepassing &amp; Opslagconfiguratie</th>
+                <th>Productmodel</th>
+                <th>Ideale Toepassing</th>
+                <th>Belangrijkste Mogelijkheden</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>
-                  <strong>Raspberry Pi 5 Referentiehardware</strong><br>
-                  <span style="font-size:0.85rem; color:var(--text-muted);">RPi 5 (4GB) + M.2 NVMe Base &amp; 128GB SSD</span>
-                </td>
-                <td>4GB</td>
-                <td>Officieel referentieplatform. Ultrasnel opstarten vanaf NVMe (&lt;8s), nul SD-kaartslijtage en actieve koeling.</td>
-                <td><span class="badge-pill badge-green">Officiële Referentie</span></td>
+                <td><strong>GEMS Edge Controller</strong></td>
+                <td>Woningen &amp; KMO-installaties</td>
+                <td>Volledige 1-seconde lokale energie-optimalisatie, aansturing van zonnepanelen, batterij, laadpaal &amp; SG-Ready warmtepomp, met BE/NL/DE/LU tariefpresets.</td>
+                <td><span class="badge-pill badge-green">Standaardmodel</span></td>
               </tr>
               <tr>
-                <td><strong>Raspberry Pi 5 (4GB / 8GB)</strong></td>
-                <td>4GB+</td>
-                <td>Uitgebreide installaties met snelle kioskweergave en 10+ Modbus-toestellen</td>
-                <td><span class="badge-pill badge-green">Aanbevolen</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi 4 Model B</strong></td>
-                <td>2GB / 4GB</td>
-                <td>Standaard residentiële installaties met touchscreen of headless opstelling</td>
-                <td><span class="badge-pill badge-green">Aanbevolen</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi 3 Model B+</strong></td>
-                <td>1GB</td>
-                <td>Headless residentieel energiebeheer (zonder lokaal kioskscherm)</td>
-                <td><span class="badge-pill badge-blue">Ondersteund</span></td>
-              </tr>
-              <tr>
-                <td><strong>Raspberry Pi Zero 2 W</strong></td>
-                <td>512MB</td>
-                <td>Ultracompacte headless opstelling met een beperkt aantal gekoppelde toestellen</td>
-                <td><span class="badge-pill badge-amber">Enkel Headless</span></td>
+                <td><strong>GEMS Pro Fleet Controller</strong></td>
+                <td>Bedrijven, Appartementen &amp; EV-Laadpleinen</td>
+                <td>Dynamic Load Balancing tot 256 OCPP 1.6-J (of 64 Modbus TCP) laadpunten, transparante CPO split-billing proxy en volledige aansluitingsbewaking.</td>
+                <td><span class="badge-pill badge-blue">Zakelijk &amp; Vloot</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- 5-Minute Quickstart -->
-        <h2 id="quickstart">Snelstartgids in 5 minuten</h2>
-        <p>Breng uw GEMS-systeem online in drie eenvoudige stappen:</p>
+        <h2 id="quickstart">Snelstartgids in 5 Minuten</h2>
+        <p>Breng uw GEMS Controller in drie eenvoudige stappen online:</p>
 
         <div class="tab-container">
           <div class="tab-nav">
-            <button class="tab-btn active" data-tab="tab-os-img">Stap 1: OS-image flashen</button>
-            <button class="tab-btn" data-tab="tab-boot">Stap 2: Opstarten &amp; UI openen</button>
-            <button class="tab-btn" data-tab="tab-devices">Stap 3: Toestellen detecteren</button>
+            <button class="tab-btn active" data-tab="tab-connect">Stap 1: Kabels &amp; Voeding Aansluiten</button>
+            <button class="tab-btn" data-tab="tab-boot">Stap 2: Webinterface Openen</button>
+            <button class="tab-btn" data-tab="tab-devices">Stap 3: Toestellen Koppelen</button>
           </div>
 
-          <div class="tab-pane active" id="tab-os-img">
-            <h4>Flash het kant-en-klare Raspberry Pi OS-image</h4>
-            <p>Download het nieuwste release-image en schrijf het naar een MicroSD-kaart (min. 8GB) of NVMe-SSD met BalenaEtcher of Raspberry Pi Imager:</p>
-            <div class="code-block-wrapper">
-              <div class="code-header">
-                <span class="code-lang">Bash / Terminal</span>
-                <button class="copy-code-btn" aria-label="Kopieer codefragment">
-                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
-                  <span>Kopiëren</span>
-                </button>
-              </div>
-              <pre><code># 1. Download het nieuwste release-image vanaf GitHub
-curl -LO https://github.com/webdotpulse/GRID-EMS-RELEASE/releases/latest/download/gems-os-image.img.xz
-
-# 2. Schrijf naar SD-kaart of NVMe via BalenaEtcher of Raspberry Pi Imager
-# (Selecteer gems-os-image.img.xz rechtstreeks zonder handmatig uitpakken)</code></pre>
-            </div>
+          <div class="tab-pane active" id="tab-connect">
+            <h4>Sluit Ethernet, Meter &amp; Meegeleverde Voeding aan</h4>
+            <ol>
+              <li>Plaats de voorgeconfigureerde <strong>GEMS Controller</strong> op een droge, geventileerde plek nabij de verdeelkast.</li>
+              <li>Steek uw actieve P1 slimme meterkabel of USB-RS485 adapter in de USB-poorten van de controller.</li>
+              <li>Sluit een bekabelde Cat5e/Cat6 Ethernetkabel aan op de router of switch en steek daarna de meegeleverde voedingsadapter in.</li>
+            </ol>
           </div>
 
           <div class="tab-pane" id="tab-boot">
-            <h4>Plaats het opslagmedium en start op</h4>
-            <p>Verbind uw Raspberry Pi via een Ethernet-kabel met uw lokale thuisnetwerk (aanbevolen) en sluit de voeding aan.</p>
-            <p>Open een webbrowser op een smartphone, tablet of pc op hetzelfde netwerk en ga naar:</p>
+            <h4>Open de Lokale Webinterface</h4>
+            <p>Open op een laptop, tablet of smartphone op hetzelfde lokale netwerk uw browser en ga naar:</p>
             <div class="code-block-wrapper">
               <div class="code-header">
                 <span class="code-lang">Browser-URL</span>
-                <button class="copy-code-btn" aria-label="Kopieer URL">
+                <button class="copy-code-btn" aria-label="URL kopiëren">
                   <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
                   <span>Kopiëren</span>
                 </button>
               </div>
               <pre><code>http://ems.local
-# Of rechtstreeks via het IP-adres:
-http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
+# Of via het lokale IP-adres toegewezen door uw router:
+http://&lt;lokaal-controller-ip&gt;</code></pre>
             </div>
           </div>
 
           <div class="tab-pane" id="tab-devices">
-            <h4>Detecteer en voeg uw energietoestellen toe</h4>
+            <h4>Ontdek &amp; Koppel uw Energieapparatuur</h4>
             <ol>
-              <li>Ga naar <strong>Instellingen</strong> &rarr; <strong>Toestellen</strong>.</li>
-              <li>Gebruik de <strong>Scanner</strong> om lokale Modbus-omvormers, slimme P1-meters en EV-laadpalen direct te vinden.</li>
-              <li>Klik op <strong>Nieuw energietoestel toevoegen</strong>, kies de juiste hardwaretemplate (bijv. <em>Solis Hybrid Inverter</em>, <em>RAEDIAN Wallbox</em> of <em>P1 Slimme Meter</em>), test de verbinding en sla op.</li>
-              <li>Keer terug naar het <strong>Dashboard</strong> om uw realtime PowerFlow-diagram te bekijken!</li>
+              <li>Doorloop de begeleide 4-stappen opstartwizard (taal, hoofdzekering, regionale strategie en energiecontract).</li>
+              <li>Open de <strong>Scanner</strong> om aangesloten P1/RS-485 meters en omvormers of laadpalen op het netwerk automatisch te vinden.</li>
+              <li>Kies uw template (bijv. <em>Solis Hybride Omvormer</em>, <em>RAEDIAN Laadpaal</em> of <em>P1 Slimme Meter</em>), controleer dat de status op <strong>Online</strong> springt en bekijk het live <strong>Dashboard</strong>.</li>
             </ol>
           </div>
         </div>
@@ -760,10 +719,10 @@ http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
         <div class="alert alert-tip">
           <div class="alert-header">
             <svg width="18" height="18"><use href="../assets/icons.svg#icon-check"></use></svg>
-            <span>Geen configuratiebestanden nodig</span>
+            <span>Geen Configuratiebestanden Vereist</span>
           </div>
           <p>
-            GEMS vereist nooit handmatige bewerkingen in YAML- of JSON-bestanden. Alle toestelparameters, Modbus-registers, energiecontracten en strategielimieten worden volledig en intuïtief beheerd via de webinterface.
+            GEMS vereist nooit handmatige tekstbestanden of terminalcommando's. Elk toestel, netlimiet, energiecontract en automatiseringsregel wordt visueel via de webinterface ingesteld.
           </p>
         </div>
 
@@ -784,8 +743,8 @@ http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
       <div class="toc-title">Op deze pagina</div>
       <ul class="toc-list">
         <li class="toc-item"><a href="#documentation-sections" class="toc-link">Documentatieonderdelen</a></li>
-        <li class="toc-item"><a href="#architecture" class="toc-link">Systeemarchitectuur</a></li>
-        <li class="toc-item"><a href="#requirements" class="toc-link">Hardwarevereisten</a></li>
+        <li class="toc-item"><a href="#architecture" class="toc-link">Platformkenmerken</a></li>
+        <li class="toc-item"><a href="#requirements" class="toc-link">Controller Modellen</a></li>
         <li class="toc-item"><a href="#quickstart" class="toc-link">Snelstart in 5 minuten</a></li>
       </ul>
     </aside>
@@ -814,7 +773,7 @@ http://&lt;raspberry-pi-ip&gt;:8080</code></pre>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <p>GEMS (New Energy Grid) Documentatie &bull; Gebouwd met Go, SQLite, Vue 3 en Tailwind CSS &bull; Geoptimaliseerd voor Raspberry Pi</p>
+    <p>GEMS (New Energy Grid) Documentatie &bull; Officiële Commerciële Producthandleidingen</p>
   </footer>
 
   <!-- Scripts -->

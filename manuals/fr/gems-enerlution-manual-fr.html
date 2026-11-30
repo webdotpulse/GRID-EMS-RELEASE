@@ -405,7 +405,7 @@
         <div class="cover-meta-grid">
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version du Document</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Modèle GEMS Vérifié</span>
@@ -435,7 +435,7 @@
 
       <div class="cover-footer">
         <span>© New Energy Grid &amp; The Charge Grid — Documentation Terrain Propriétaire v9.37.2</span>
-        <span>Plateforme Cible : Contrôleur Edge GRID-EMS (Raspberry Pi ARM64)</span>
+        <span>Plateforme Cible : Contrôleur GEMS Edge</span>
       </div>
     </div>
 
@@ -1034,14 +1034,8 @@
     </table>
 
     <h2 class="subsection-title">6.3 Vérification en Direct via les Journaux de Diagnostic</h2>
-    <p>Les installateurs peuvent contrôler en temps réel la télémétrie Enerlution et les écritures d'écrêtage au Watt près dans l'onglet <strong>Journal</strong> de GEMS ou via le Terminal Cockpit (<code>:9090</code>) :</p>
-    <pre class="code-block"># Inspecter en direct les lectures Enerlution et les consignes de limitation de puissance via Cockpit Terminal :
-sudo journalctl -u gems.service -f | grep -i "Enerlution"
-
-# Sortie nominale attendue lors de la connexion, d'un bridage à prix négatif et de la libération :
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Connected via tcp://192.168.1.130:502 (ID: 1)
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Set active power limit to 1450 W
-[INFO] EnerlutionPoller [Enerlution HYTH-10K]: Released active power limit (40400=0)</pre>
+    <p>Les installateurs peuvent contrôler en temps réel la télémétrie Enerlution et les écritures d'écrêtage au Watt près dans l'onglet <strong>Journal</strong> de GEMS :</p>
+    
 
     <div class="callout callout-info">
       <div class="callout-title">📞 Supervision de Flotte &amp; Support Installateurs</div>

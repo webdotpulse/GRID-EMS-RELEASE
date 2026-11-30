@@ -405,7 +405,7 @@
         <div class="cover-meta-grid">
           <div class="cover-meta-item">
             <span class="cover-meta-label">Documentversie</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.65.2-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.65.3-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">GEMS Native Templates</span>
@@ -435,7 +435,7 @@
 
       <div class="cover-footer">
         <span>© New Energy Grid &amp; The Charge Grid — Eigendomsrechtelijke Velddocumentatie v9.37.2</span>
-        <span>Doelplatform: GRID-EMS Edge Controller (Raspberry Pi ARM64)</span>
+        <span>Doelplatform: GEMS Edge Controller</span>
       </div>
     </div>
 
@@ -511,7 +511,7 @@
       <svg viewBox="0 0 820 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
         <rect x="10" y="25" width="165" height="105" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
         <text x="92" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">GEMS Controller</text>
-        <text x="92" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0369a1">Raspberry Pi (Bekabeld eth0)</text>
+        <text x="92" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0369a1">GEMS Controller (Bekabeld LAN)</text>
         <text x="92" y="90" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">Vast IP: .50</text>
         <text x="92" y="108" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#16a34a">+ USB P1 Slimme Meter</text>
 
@@ -1108,14 +1108,8 @@
     </table>
 
     <h2 class="subsection-title">6.4 Verificatie via Live Diagnostische Logboeken</h2>
-    <p>Installateurs kunnen realtime Huawei Modbus-transacties rechtstreeks opvolgen in het GEMS-tabblad <strong>Logboek</strong> of via de Cockpit Terminal (<code>:9090</code>):</p>
-    <pre class="code-block"># Inspecteer live Huawei-omvormer &amp; LUNA2000-stuurevents via de Cockpit Terminal:
-sudo journalctl -u gems.service -f | grep -i "Huawei"
-
-# Verwachte gezonde uitvoer tijdens normale uitlezing, piekbewaking / arbitrage en herstel:
-[INFO] HuaweiInverterPoller [Huawei SUN2000 + LUNA2000]: Connected via tcp://192.168.1.120:502 (Slave ID: 1)
-[INFO] HuaweiInverterPoller [Huawei SUN2000 + LUNA2000]: Commanded forcible battery charge at 3500 W (duration=10m)
-[INFO] HuaweiInverterPoller [Huawei SUN2000 + LUNA2000]: Stopped forcible battery dispatch (47100=0, 47086=2)</pre>
+    <p>Installateurs kunnen realtime Huawei Modbus-transacties rechtstreeks opvolgen in het GEMS-tabblad <strong>Logboek</strong>:</p>
+    
 
     <div class="callout callout-info">
       <div class="callout-title">📞 Vlootmonitoring &amp; Installateursondersteuning</div>

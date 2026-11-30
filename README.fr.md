@@ -10,15 +10,13 @@
 
 <h1 align="center">⚡ GEMS (Grid Energy Management System)</h1>
 
-<p align="center">Un système de gestion énergétique (EMS) léger, ultra-réactif et entièrement piloté par interface graphique, optimisé pour Raspberry Pi afin de superviser, piloter, automatiser et optimiser les installations solaires, batteries domestiques, bornes de recharge VE et réseaux électriques résidentiels et tertiaires.</p>
+<p align="center">Un système de gestion énergétique (EMS) léger, ultra-réactif et entièrement piloté par interface graphique, conçu pour superviser, piloter, automatiser et optimiser les installations solaires, batteries domestiques, bornes de recharge VE et réseaux électriques résidentiels et tertiaires.</p>
 
 <p align="center">
-  <a href="https://go.dev/"><img alt="Version Go" src="https://img.shields.io/badge/Go-1.24+-00ADD8?style=for-the-badge&logo=go&logoColor=white" /></a>
-  <a href="https://vuejs.org/"><img alt="Vue 3" src="https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" /></a>
-  <a href="https://www.sqlite.org/"><img alt="SQLite" src="https://img.shields.io/badge/SQLite-Mode%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" /></a>
-  <a href="https://www.raspberrypi.com/"><img alt="Plateforme Cible" src="https://img.shields.io/badge/Plateforme-Raspberry%20Pi%205%20%2F%20ARM64-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" /></a>
-  <a href="https://openchargealliance.org/"><img alt="Protocole OCPP" src="https://img.shields.io/badge/OCPP-1.6--J-FF6F00?style=for-the-badge&logo=socketdotio&logoColor=white" /></a>
-  <img alt="Licence" src="https://img.shields.io/badge/Licence-Propriétaire-0284c7?style=for-the-badge" />
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-GEMS%20Edge%20%2F%20Pro%20Fleet-0284c7?style=for-the-badge" />
+  <img alt="Protocols" src="https://img.shields.io/badge/Protocols-Modbus%20%C2%B7%20OCPP%201.6--J%20%C2%B7%20P1%20%C2%B7%20EEBUS-10b981?style=for-the-badge" />
+  <img alt="Languages" src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20NL%20%C2%B7%20FR-0d9488?style=for-the-badge" />
+  <img alt="License" src="https://img.shields.io/badge/License-Proprietary-475569?style=for-the-badge" />
 </p>
 
 <p align="center">
@@ -38,19 +36,19 @@
 
 ## Fonctionnalités Clés
 
-- **Plateforme Matérielle Optimisée** : Spécialement conçu pour Raspberry Pi (Debian/Linux ARM64). Les métriques de charge CPU sont volontairement exclues de l'interface afin de garantir une empreinte système minimale. Le numéro de build est généré dynamiquement depuis le tag de version (`git describe --tags --always`).
-- **Architecture Monolithique** : Binaire unique cohérent associant un backend Go (Golang) servant à la fois d'API et de serveur web à une application web moderne Vue 3 (SPA).
+- **Contrôleur Énergétique Local Dédié** : Équipement commercial préconfiguré fonctionnant à 100 % en local sans dépendance cloud.
+- **Interface Web Temps Réel** : Interface réactive moderne diffusant les flux d'énergie à la seconde sur ordinateur, tablette et smartphone.
 - **Intégration Cloud GRID-EMS-SERVER** : Synchronisation sortante exclusivement chiffrée en TLS 1.3 vers la plateforme centrale de gestion de flotte (`https://ems.newenergygrid.com`). Prend en charge la télémétrie haute fréquence, l'exécution d'ordres distants (`set_strategy_mode`, `set_battery_mode`, `throttle_ev_charger`, `set_relay`), l'authentification cryptographique par jeton matériel et une sécurité sans aucun port entrant ouvert.
-- **Usure Minimale du Stockage SD / NVMe** : Base de données locale SQLite finement optimisée en mode Write-Ahead Logging (WAL) avec écritures transactionnelles groupées en mémoire.
+- **Stockage Local Haute Fiabilité** : Conçu pour un fonctionnement commercial continu 24h/24 et 7j/7 avec historique énergétique durable.
 - **Pilotage 100 % Graphique** : Aucune configuration YAML requise. Découverte, ajout, paramétrage, test et suppression des équipements entièrement depuis l'interface web intuitive (disponible en français, néerlandais et anglais).
 - **187 Modèles Matériels Enregistrés** : Prise en charge native de 181 modèles d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires et hybrides, batteries stationnaires (BESS), bornes de recharge VE (Modbus TCP/RTU, OCPP 1.6-J, EEBUS SHIP/SPINE, REST local), compteurs communicants P1, EEBUS et Modbus, routeurs solaires linéaires, pompes à chaleur SG-Ready 4 états et EEBUS, relais intelligents et profils Modbus personnalisés via l'UI.
 - **Pilotage Réseau & Équipements Natif EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0`)** : Pile Customer Energy Manager (CEM) complète avec identité ECDSA X.509 / SKI persistante, découverte mDNS, téléconduite GRD Smart Meter Gateway (`CS-LPC` écrêtage §14a EnWG avec mode repli + `CS-LPP` bridage injection PV), pilotage local des bornes VE EEBUS (`OPEV` / `OSCEV` / `EVCC` / `EVCEM`), modulation des pompes à chaleur (`EG-LPC` / `MA-MPC`) et mesure du point de raccordement réseau (`MA-MGCP`).
 - **Plateformes Matérielles de Référence** : Conformément aux directives d'architecture système, **RAEDIAN** (gammes NEO, NEX et Gemini) constitue le modèle de référence principal pour les bornes de recharge VE et l'équilibrage dynamique de charge, et **Solis** (séries S5/S6 Hybride et Solis Retrofit) constitue le modèle de référence principal pour les onduleurs solaires hybrides et le stockage batterie.
 - **Proxy OCPP 1.6-J Pass-Through pour Facturation Externe & DLB** : Moteur proxy OCPP 1.6-J bidirectionnel transparent permettant aux bornes (telles que Raedian et les wallbox OCPP 1.6-J) de se connecter directement aux plateformes de facturation CPO externes et aux services de remboursement employeur. GEMS achemine tous les messages OCPP sans altération tout en inspectant les télémesures, états de prise et transactions pour exécuter un équilibrage dynamique de charge (DLB) autonome à la seconde. Résilient en périphérie (edge) : en cas de coupure Internet, le délestage local continue sans interruption pour protéger l'installation électrique du site.
-- **Cluster de Flotte VE Autonome & Dynamic Load Balancing (DLB) (Module Optionnel)** : Gestion multi-bornes prenant en charge jusqu'à **256 bornes de recharge** en OCPP 1.6-J (et jusqu'à 64 bornes en Modbus TCP sur Raspberry Pi 5 ; plafond configurable par défaut de 32 jusqu'à 256) sous un plafond électrique partagé avec trois stratégies (`Equal Share`, `Priority Queue` à cinq niveaux `VIP > Haute > Normale > Basse > Solaire Seul` et `Solar First`), provisionnement automatique et cockpit dédié **Flotte EV**. Activable ou désactivable comme module optionnel dans **Paramètres &rarr; Appareils** afin de conserver une interface épurée sur les sites résidentiels.
+- **Cluster de Flotte VE Autonome & Dynamic Load Balancing (DLB) (Module Optionnel)** : Gestion multi-bornes prenant en charge jusqu'à **256 bornes de recharge** en OCPP 1.6-J (et jusqu'à 64 bornes en Modbus TCP sur un Contrôleur GEMS Pro Fleet ; plafond configurable par défaut de 32 jusqu'à 256) sous un plafond électrique partagé avec trois stratégies (`Equal Share`, `Priority Queue` à cinq niveaux `VIP > Haute > Normale > Basse > Solaire Seul` et `Solar First`), provisionnement automatique et cockpit dédié **Flotte EV**. Activable ou désactivable comme module optionnel dans **Paramètres &rarr; Appareils** afin de conserver une interface épurée sur les sites résidentiels.
 - **Stratégies Dynamiques d'Optimisation du Site** :
   - *Mode Éco Solaire* : Maximise l'autoconsommation photovoltaïque et privilégie le stockage local et la charge VE plutôt que l'injection sur le réseau.
-  - *Mode Flandre (Écrêtage Prédictif & Suivi du Pic Mensuel)* : Suit en continu la puissance quart-horaire glissante (15 minutes) dans SQLite. Réduit proactivement le courant des bornes VE et décharge la batterie domestique pour maintenir le pic quart-horaire projeté sous `capacity_peak_limit_kw`. Applique les tarifs moyens VNR flamands par année (`2026` : `53,39 €/kW/an`, `2027+` : `57,74 €/kW/an` HTVA, ou tarif personnalisé optionnel `capacity_tariff_kw_year` `20–150 €/kW/an` + TVA 6 %) pour des économies fidèles à la facture, intègre le **Plafond Adaptatif Intelligent** et protège les **Certificats Verts (GSC)** (90–450 €/MWh).
+  - *Mode Flandre (Écrêtage Prédictif & Suivi du Pic Mensuel)* : Suit en continu la puissance quart-horaire glissante (15 minutes) localement. Réduit proactivement le courant des bornes VE et décharge la batterie domestique pour maintenir le pic quart-horaire projeté sous `capacity_peak_limit_kw`. Applique les tarifs moyens VNR flamands par année (`2026` : `53,39 €/kW/an`, `2027+` : `57,74 €/kW/an` HTVA, ou tarif personnalisé optionnel `capacity_tariff_kw_year` `20–150 €/kW/an` + TVA 6 %) pour des économies fidèles à la facture, intègre le **Plafond Adaptatif Intelligent** et protège les **Certificats Verts (GSC)** (90–450 €/MWh).
   - *Mode Pays-Bas (Saldering Intelligent, Règles d'Injection Post-2027 & Zéro-Injection)* : Protection par phase `3×25A` et limitation d'injection solaire (`min_profitable_export_price`), avec préréglages légaux HTVA 2026/2027 d'*Energiebelasting* (`0,09161 €` / `0,08802 €/kWh`), frais d'injection post-saldering (`fixed_feed_in_cost_kwh`) et vérification du plancher légal 2027–2029 (`>= 50 %` du tarif de fourniture nu).
   - *Arbitrage Dynamique de Batterie & Réserve Solaire Prix Négatifs* : Combine les tarifs EPEX Spot Day-Ahead quart-horaires (`15m`) ou horaires moyens (`60m`), la prévision solaire désactivable (`solar_forecast_enabled`) tenant compte de l'inclinaison/azimut de double toiture avec auto-étalonnage d'ombrage, des bornes SoC configurables (`min_battery_soc` `0 %–80 %`, `max_battery_soc` `50 %–100 %`) et l'apprentissage épuré de la charge domestique Semaine/Week-end sur 24 h — incluant le maintien **Réserve Solaire (`solar_hold`)** le matin afin de conserver de la capacité batterie libre pour absorber le photovoltaïque à prix négatif l'après-midi avant tout écrêtement.
   - *Objectif de Départ Borne VE (`+kWh avant HH:MM`, Sans API Véhicule)* : Cible énergétique et heure de départ optionnelles par borne (mesurées exclusivement par le compteur interne de la borne telle que **RAEDIAN**), sélectionnant le surplus solaire et les quarts d'heure les moins chers dans le respect du disjoncteur principal et du plafond capacitaire flamand.
@@ -59,7 +57,7 @@
 - **Sous-Comptage Automatique Gaz (`m³`) & Eau (`m³` / `L`) via P1 M-Bus** : Décode automatiquement les canaux M-Bus gaz (`0-n:24.1.0(003)`, dont `24.2.3` belge) et eau potable (`0-n:24.1.0(007)`) des compteurs P1 DSMR / e-MUCS (ainsi que HomeWizard, YouLess, ESPHome et Custom Modbus), avec suivi journalier/mensuel/annuel, index fiscaux, graphiques historiques, rapports PDF et synchronisation 1:1 vers `GRID-EMS-SERVER`.
 - **Marché Benelux 2026/2027, Bihoraire Wallon 7j/7 & Préréglages GRD** : Modèles tarifaires natifs pour Vattenfall Nederland FlexPrijs, Eneco Dynamic, Frank Energie, TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi et Bihoraire Belge (incluant la grille **Bihoraire Classique Wallonne 7j/7 obligatoire** : Heures creuses `22h00–07h00` & `11h00–17h00`, Heures pleines `07h00–11h00` & `17h00–22h00` lun–dim, strictement isolée de la Flandre, Bruxelles et des Pays-Bas), avec préréglages GRD 2026/2027 pour la Flandre (Fluvius), Bruxelles (SIBELGA), la Wallonie (ORES & RESA fixe ou CWaPE `Tarif Impact` `ECO`/`MEDIUM`/`PIC`), l'accise fédérale belge par année (`2026` : `0,0422 €/kWh` ; `2027+` : `0,0392 €/kWh` HTVA 6 %), la **limite AC `800 W` Synergrid C10/11 pour stockage Plug & Play** en Belgique et l'*Energiebelasting* néerlandaise (TVA `21 %`).
 - **Visualiseur Interactif de Courbe Tarifaire 24h** : Graphique `15m` / `60m` empilé détaillant le prix spot de gros, la marge fournisseur, les tarifs réseau GRD (y compris les tranches wallonnes `ECO`/`MEDIUM`/`PIC` et le Bihoraire 7j/7 de midi), les accises et la TVA, le tarif d'injection dynamique et les alertes d'écrêtement à prix négatif.
-- **Compatibilité DER SunSpec Série 700 (`Modèles 701 & 704`)** : Découverte automatique de repli des modèles SunSpec 701 (mesures AC DER) et 704 (limitation de puissance active `WMaxLimPct` et pilotage réactif `VarSet`) aux côtés des modèles 101–103 / 123 / 124 pour les onduleurs IEEE 1547, EN 50549 et Synergrid C10/11 avec rafraîchissement sans usure EEPROM.
+- **Compatibilité DER SunSpec Série 700 (`Modèles 701 & 704`)** : Découverte automatique de repli des modèles SunSpec 701 (mesures AC DER) et 704 (limitation de puissance active `WMaxLimPct` et pilotage réactif `VarSet`) aux côtés des modèles 101–103 / 123 / 124 pour les onduleurs IEEE 1547, EN 50549 et Synergrid C10/11 avec rafraîchissement sans usure mémoire flash.
 - **Intégration des Bornes VE (Modbus TCP Recommandé & OCPP 1.6-J Natif)** : Pilotage local direct prenant en charge la modulation dynamique de courant sous la seconde (pause 0 A et plage 6 A–32 A) pour l'écrêtage capacitaire et le suivi solaire. **Modbus TCP** est privilégié pour sa réactivité instantanée et permet aux bornes de rester connectées simultanément en OCPP aux plateformes CPO / split-billing (remboursement employeur). En alternative, un serveur WebSocket **OCPP 1.6-J** natif embarqué (`ws://<ems-ip>:8887/<ChargePointID>` et `ws://<ems-ip>:8080/api/ocpp/<ChargePointID>`) est disponible pour les bornes autonomes ou en mode proxy.
 - **Scanner Réseau Local** : Scanner de sous-réseau local et bus RS-485 sans dépendance externe exploitant une base MAC OUI embarquée pour identifier instantanément les équipements compatibles.
 - **Schéma Interactif des Flux Énergétiques (PowerFlow)** : Vue centrale du tableau de bord illustrant en direct les flux entre Réseau, Solaire, Batterie, Maison et Borne VE. Un clic sur chaque nœud ouvre ses courbes historiques et métriques détaillées.
@@ -151,95 +149,34 @@ GEMS intègre **178 modèles matériels natifs** (plus 6 profils de simulation �
 
 ---
 
-## 🛠️ Matériel de Référence Officiel
+## 📦 Gamme de Contrôleurs GEMS & Mise en Service Rapide
 
-GEMS est conçu, testé et validé sur l'architecture matérielle de référence suivante :
+Chaque **Contrôleur GEMS** de **New Energy Grid** est livré préconfiguré et prêt à être installé près du tableau électrique—sans aucune installation logicielle ni ligne de commande.
 
-| Composant | Spécification Matérielle | Standard / Exigence |
+| Modèle Produit | Usage Recommandé | Points Forts |
 | :--- | :--- | :--- |
-| **Contrôleur Système & Boîtier** | **Matériel de Référence Raspberry Pi 5**<br>• Raspberry Pi 5 (4 Go ou 8 Go de RAM)<br>• Alimentation officielle USB-C PD 27 W (5 V / 5 A)<br>• Boîtier aluminium avec refroidisseur actif<br>• Carte d'extension M.2 NVMe PCIe HAT & nappe FPC 16 broches<br>• Carte MicroSD (pour la configuration initiale du bootloader) | Plateforme matérielle de référence recommandée |
-| **Stockage Interne Haute Vitesse** | **SSD M.2 NVMe 128 Go+**<br>• Format : M.2 2280 (ou 2230/2242) clé M<br>• Interface : PCIe Gen 3.0 / Gen 2.0 x4 NVMe<br>• Haute endurance (TBW), faible consommation<br>• Lecture : jusqu'à 1 600+ Mo/s / Écriture : jusqu'à 600+ Mo/s | Stockage NVMe sans usure et latence inférieure à la seconde |
+| **Contrôleur GEMS Edge** | Résidentiel &amp; PME | Optimisation énergétique locale à la seconde pour solaire PV, batterie, borne VE et pompe à chaleur SG-Ready avec moteurs tarifaires régionaux BE/NL/DE/LU. |
+| **Contrôleur GEMS Pro Fleet** | Entreprises, Copropriétés &amp; Parcs VE | Délestage dynamique jusqu'à **256 bornes OCPP 1.6-J** (ou **64 Modbus TCP**) avec proxy OCPP split-billing transparent et protection du disjoncteur principal. |
 
-> 📖 **Spécifications Matérielles Complètes & Brochages** : Voir [docs/fr/hardware_reference.md](docs/fr/hardware_reference.md).
+### ⚡ Mise en Service Plug-and-Play en 4 Étapes
 
----
+1. **Positionner le Contrôleur** : Installez le Contrôleur GEMS dans un emplacement sec et ventilé près du tableau électrique.
+2. **Raccorder les Câbles Compteur &amp; Bus (Hors Tension)** : Branchez le **Câble Actif P1 Officiel GEMS** (USB vers RJ12 avec inversion de signal intégrée) sur le port P1 du compteur communicant (Fluvius/Sibelga/ORES/RESA/DSMR 5.0.2) et sur un port USB de GEMS, ou raccordez un adaptateur USB-RS485 isolé.
+3. **Connecter Ethernet &amp; Alimentation Fournie** : Reliez un câble Ethernet Cat5e/Cat6 au routeur ou switch local, puis branchez l'adaptateur secteur officiel fourni.
+4. **Ouvrir l'Interface Navigateur** : Rendez-vous sur `http://ems.local` (ou l'adresse IP locale) depuis un ordinateur, une tablette ou un smartphone pour suivre l'assistant guidé en 4 étapes et détecter automatiquement vos équipements.
 
-## ⚡ Connexion au Compteur Communicant du Gestionnaire de Réseau (Port P1 & Câble DIY)
+### 📌 Référence Brochage RJ12 Compteur P1
 
-GEMS lit en temps réel le prélèvement, l'injection, les tensions et les courants par phase directement depuis le port client P1 du compteur communicant (ex. Fluvius, ORES et RESA en Belgique, Enexis/Liander/Stedin aux Pays-Bas, ou tout compteur conforme DSMR 5.0.2 / e-MUCS v1.4).
+| Broche RJ12 | Signal | Fonction |
+| :---: | :--- | :--- |
+| **Broche 1** | Alimentation +5V | Ligne d'alimentation optionnelle du compteur (DSMR 5.0+) |
+| **Broche 2** | Data Request (RTS) | Maintenu HAUT (+5V) par le câble actif P1 pour demander les télégrammes |
+| **Broche 3** | Masse Données (GND) | Référence de masse série |
+| **Broche 4** | Non Connectée (NC) | Inutilisée |
+| **Broche 5** | Données (TxD) | Flux série inversé (115200 8N1 en DSMR 5.0 ; 9600 7E1 sur anciens compteurs) |
+| **Broche 6** | Masse Alimentation (GND) | Référence de masse d'alimentation |
 
-### 🛠️ Matériel Nécessaire (Nomenclature)
-- **Adaptateur Série USB-vers-UART** : FTDI FT232R (recommandé) ou CP2102.
-- **Câble Téléphonique RJ11 (6P4C) ou RJ12 (6P6C)** : Câble téléphonique plat standard à 4 ou 6 conducteurs.
-- **Inverseur de Signal** : Le port P1 utilise une logique inversée à collecteur ouvert (0 V = 1, 5 V = 0).
-  - *Inversion matérielle* : 1 transistor NPN BC547, 1 résistance 1 kΩ, 1 résistance 10 kΩ.
-  - *Inversion logicielle (FTDI uniquement)* : Puce FT232R configurée via `ftdi_eeprom` avec `invert_rxd=true`.
-
-### 📌 Brochage du Port P1
-| Broche RJ12 | Fil RJ11 | Fonction | Connexion GEMS / USB |
-| :---: | :---: | :--- | :--- |
-| **Broche 1** | *N/A* | Alimentation +5 V | Non requise (le Raspberry Pi alimente le dongle USB) |
-| **Broche 2** | Fil 1 | Demande de données (RTS) | Relier au +5 V USB (active l'envoi continu des télégrammes) |
-| **Broche 3** | Fil 2 | Masse données (GND) | Relier au GND USB |
-| **Broche 4** | Fil 3 | Non connecté (NC) | Inutilisé |
-| **Broche 5** | Fil 4 | Ligne de données (TxD) | Signal inversé vers RXD USB |
-| **Broche 6** | *N/A* | Masse alimentation (GND) | Reliée à la broche 3 / GND USB |
-
-> 📖 **Guide Complet d'Assemblage DIY** : Pour les schémas électroniques complets, montages sur platine d'essai, vérifications au multimètre, activation du port client (Fluvius / ORES / RESA) et commandes de test, consultez le **[Manuel Compteur P1 (PDF)](manuals/fr/gems-p1-meter-manual-fr.pdf)**, le **[Guide Web Interactif P1](manuals/fr/p1-meter.html)** ou **[docs/fr/p1_port_manual.md](docs/fr/p1_port_manual.md)**.
-
----
-
-## ⚡ Configuration du Bootloader SSD NVMe (Démarrage sur NVMe)
-
-Sur un Raspberry Pi 5 neuf équipé d'une carte NVMe HAT et d'un SSD M.2 NVMe, l'EEPROM d'usine démarre exclusivement sur la carte SD (`BOOT_ORDER=0xf41`) sans interroger le bus PCIe.
-
-### 🌟 Procédure Rapide en 3 Minutes (avec Raspberry Pi Imager)
-1. Insérez une carte MicroSD dans votre ordinateur.
-2. Ouvrez **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)** &rarr; Choisissez l'appareil : **Raspberry Pi 5** &rarr; Choisissez l'OS : **Misc utility images** &rarr; **Bootloader** &rarr; **NVMe/PCIe Boot**.
-3. Sélectionnez votre carte MicroSD et cliquez sur **Écrire (Write)**.
-4. Installez le SSD M.2 NVMe sur le HAT NVMe du Pi 5, insérez la carte MicroSD et branchez l'alimentation officielle 27 W.
-5. En ~5 secondes, la LED ACT clignote rapidement et l'écran HDMI devient **vert fixe**, confirmant la mise à jour de l'EEPROM (`BOOT_ORDER=0xf461`, `PCIE_PROBE=1`).
-6. Débranchez l'alimentation, retirez la carte MicroSD et flashez `gems-os-image.img.xz` directement sur le SSD NVMe (ou consultez [docs/fr/nvme_boot_guide.md](docs/fr/nvme_boot_guide.md) pour flasher en ligne de commande).
-7. Remettez sous tension sans carte SD : le système démarre sur le SSD NVMe en moins de 8 secondes !
-
-> 📖 **Dépannage & Diagnostic NVMe Détaillés** : Voir [docs/fr/nvme_boot_guide.md](docs/fr/nvme_boot_guide.md).
-
----
-
-## Déploiement & Installation
-
-GEMS est déployé principalement via des livrables automatisés : une image système Raspberry Pi OS préconfigurée et un paquet Debian (`.deb`).
-
-### Option A : Image Système Raspberry Pi OS Préconfigurée (Recommandé)
-
-La méthode la plus rapide pour déployer GEMS consiste à flasher l'image personnalisée Raspberry Pi OS Lite (Bookworm ARM64) sur un SSD NVMe ou une carte SD.
-
-1. Téléchargez `gems-os-image.img.xz` depuis la dernière version publiée (`v*`).
-2. Flashez directement l'archive `.img.xz` avec [BalenaEtcher](https://etcher.balena.io/) ou [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
-3. Insérez le support dans votre Raspberry Pi et démarrez.
-
-**Configuration Clé en Main** :
-- **Nom d'hôte** : `ems` (accessible sur `http://ems` ou `http://ems.local`).
-- **Proxy Inverse Nginx** : Préconfiguré avec SSL et prise en charge WebSocket/SSE redirigeant vers GEMS sur le port 8080.
-- **Bureau Kiosque** : Environnement Wayland léger (`wayfire`) exécuté sous le compte sans privilèges `gems-kiosk`, lançant automatiquement Chromium en mode kiosque sur `http://127.0.0.1`.
-- **Terminal Web Cockpit** : Console d'administration web accessible sur `https://ems.local:9090` (réservée aux identifiants installateur autorisés).
-- **Raspberry Pi Connect** : Préinstallé pour l'assistance à distance supervisée après appairage par un installateur agréé (accès automatique non supervisé désactivé par défaut).
-- **Prêt pour NVMe** : `dtparam=pciex1` et `dtparam=pciex1_gen=2` activés d'origine.
-
----
-
-### Option B : Installation via Paquet Debian (.deb)
-
-Si vous disposez déjà d'une installation Debian/Ubuntu ARM64 sur votre Raspberry Pi :
-
-1. Téléchargez le dernier paquet `gems_*_arm64.deb` depuis les ressources de version.
-2. Installez le paquet :
-   ```bash
-   sudo dpkg -i gems_*_arm64.deb
-   sudo apt-get install -f # résout les éventuelles dépendances manquantes
-   ```
-
-Le paquet crée automatiquement un utilisateur système restreint `gems` (membre du groupe `dialout` pour l'accès série aux adaptateurs P1 et RS485), installe le service et l'interface compilée dans `/opt/gems`, puis active et démarre `gems.service` via systemd.
+> 📖 **Guide Complet Compteur P1** : Pour l'activation du port GRD (Fluvius / Sibelga / ORES / RESA), le raccordement du câble actif P1, les codes OBIS et la configuration GEMS, consultez le **[Manuel Compteur P1 (PDF)](manuals/fr/gems-p1-meter-manual-fr.pdf)**, **[Guide Web P1](manuals/fr/p1-meter.html)** ou **[Manuel Markdown P1](docs/fr/p1_port_manual.md)**.
 
 ---
 
@@ -247,12 +184,13 @@ Le paquet crée automatiquement un utilisateur système restreint `gems` (membre
 
 | Guide / Manuel | Langues / Téléchargements | Description |
 | :--- | :---: | :--- |
+| ⚡ **[Guide de Démarrage Rapide GEMS — Du Déballage à la Gestion Active (PDF)](docs/fr/GRID-EMS-Quick-Start-Guide-fr.pdf)** | [🇫🇷 FR](docs/fr/GRID-EMS-Quick-Start-Guide-fr.pdf) · [🇬🇧 EN](docs/GRID-EMS-Quick-Start-Guide.pdf) · [🇳🇱 NL](docs/nl/GRID-EMS-Quick-Start-Guide-nl.pdf) | **Guide visuel clair en 4 pages** (Vérification du colis, checklist site 5 points, schéma de raccordement illustré, assistant local `http://ems.local`, appairage Cloud QR 1 clic et fiche de réception imprimable) |
 | 📈 **[Brochure Retour sur Investissement (ROI) (PDF)](docs/fr/GRID-EMS-Return-On-Investment-fr.pdf)** | [🇫🇷 FR](docs/fr/GRID-EMS-Return-On-Investment-fr.pdf) · [🇬🇧 EN](docs/GRID-EMS-Return-On-Investment.pdf) · [🇳🇱 NL](docs/nl/GRID-EMS-Return-On-Investment-nl.pdf) | **Brochure exécutive & rentabilité client** (Analyse chiffrée du temps de retour, gain d'autoconsommation solaire, économies sur le tarif capacitaire, arbitrage dynamique EPEX et protection des certificats verts) |
 | 🧭 **[Guide des Stratégies Optimales par Pays & Installation (PDF)](docs/fr/GRID-EMS-Strategy-Guide-fr.pdf)** | [🇫🇷 FR](docs/fr/GRID-EMS-Strategy-Guide-fr.pdf) · [🇬🇧 EN](docs/GRID-EMS-Strategy-Guide.pdf) · [🇳🇱 NL](docs/nl/GRID-EMS-Strategy-Guide-nl.pdf) | **Guide visuel de sélection en 4 pages** (Arbre de décision en 10 secondes, matrice Pays × Contrat pour Flandre, Wallonie, Bruxelles, Pays-Bas, Allemagne & Luxembourg, les 6 profils 1-Clic, schémas par équipement, modes DLB Flotte VE et checklist de mise en service en 5 minutes) |
-| 📕 **[Manuel d'Installation & de Mise en Service (PDF)](manuals/fr/gems-installer-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-installer-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-installer-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-installer-manual-nl.pdf) | **Guide PDF imprimable officiel pour installateurs** (Nomenclature matérielle, démarrage NVMe, intégration des 184 modèles d'appareils, limites réseau, écrêtage capacitaire, protection GSC et alertes webhook) |
+| 📕 **[Manuel d'Installation & de Mise en Service (PDF)](manuals/fr/gems-installer-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-installer-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-installer-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-installer-manual-nl.pdf) | **Guide PDF imprimable officiel pour installateurs** (Installation plug-and-play du contrôleur, intégration des 184 modèles d'appareils, limites réseau, écrêtage capacitaire, protection GSC et alertes webhook) |
 | 📗 **[Manuel Utilisateur & Propriétaire (PDF)](manuals/fr/gems-user-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-user-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-user-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-user-manual-nl.pdf) | **Guide PDF imprimable officiel pour utilisateurs finaux** (Schéma PowerFlow, fenêtres historiques détaillées, modes de charge VE, courbe tarifaire 24h, relais intelligents et rapports PDF) |
 | ☁️ **[Manuel de Connexion GRID-EMS-SERVER (PDF)](manuals/fr/gems-server-connection-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-server-connection-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-server-connection-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-server-connection-manual-nl.pdf) | **Guide PDF imprimable officiel pour l'intégration cloud & flotte** (Architecture sortante TLS 1.3, appairage par jeton matériel, ingestion JSON temps réel et commandes à distance) |
-| ⚡ **[Manuel Compteur Intelligent P1 & Câble DIY (PDF)](manuals/fr/gems-p1-meter-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-p1-meter-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-p1-meter-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-p1-meter-manual-nl.pdf) | **Guide PDF imprimable officiel pour compteurs communicants** (Standard Fluvius/ORES/RESA/DSMR, brochages RJ12/RJ11, assemblage câble USB DIY avec BC547/FTDI, activation du port P1 et intégration GEMS) |
+| ⚡ **[Manuel Compteur Intelligent P1 & Câble (PDF)](manuals/fr/gems-p1-meter-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-p1-meter-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-p1-meter-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-p1-meter-manual-nl.pdf) | **Guide PDF imprimable officiel pour compteurs communicants** (Standard Fluvius/ORES/RESA/DSMR, brochage RJ12, câble actif P1 officiel, activation du port P1 et intégration GEMS) |
 | 🔌 **[Manuel du Matériel & des Appareils Compatibles (PDF)](manuals/fr/gems-supported-hardware-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-supported-hardware-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-supported-hardware-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-supported-hardware-manual-nl.pdf) | **Référentiel PDF imprimable officiel du matériel supporté** (Spécifications complètes des registres, télémétrie lue, consignes pilotables et câblage pour les 168 profils matériels natifs) |
 | ⚡ **[Manuel Cluster de Flotte VE & Dynamic Load Balancing (PDF)](manuals/fr/gems-fleet-dlb-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-fleet-dlb-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-fleet-dlb-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-fleet-dlb-manual-nl.pdf) | **Guide PDF imprimable officiel pour flottes VE & DLB** (Équilibrage autonome en périphérie, seuil minimal 6 A IEC 61851, protection par phase du disjoncteur, surplus solaire et proxy OCPP pass-through) |
 | 🔋 **[Manuel Solis Retrofit / Hybride & Easyway UNIV5200 (PDF)](manuals/fr/gems-solis-easyway-manual-fr.pdf)** | [🇫🇷 FR](manuals/fr/gems-solis-easyway-manual-fr.pdf) · [🇬🇧 EN](manuals/gems-solis-easyway-manual.pdf) · [🇳🇱 NL](manuals/nl/gems-solis-easyway-manual-nl.pdf) | **Guide PDF imprimable officiel Solis & Easyway UNIV5200** (Câblage DC parallèle & jeu de barres, brochages CAN RJ45 isolés, commutateurs DIP ADD, compteurs Eastron `SDM72D-M` & `SDM630-M`, précharge et recettes GEMS) |
@@ -266,7 +204,7 @@ Le paquet crée automatiquement un utilisateur système restreint `gems` (membre
 | ☀️ [Guide Interactif Huawei & FusionSolar (HTML)](manuals/fr/huawei.html) | [🇫🇷 FR](manuals/fr/huawei.html) · [🇬🇧 EN](manuals/huawei.html) · [🇳🇱 NL](manuals/nl/huawei.html) | Guide dédié Huawei SUN2000, LUNA2000, SDongleA-05, EMMA-A02 et optimisation GEMS |
 | ⚡ [Guide Interactif Enerlution Hybride & Stockage (HTML)](manuals/fr/enerlution.html) | [🇫🇷 FR](manuals/fr/enerlution.html) · [🇬🇧 EN](manuals/enerlution.html) · [🇳🇱 NL](manuals/nl/enerlution.html) | Guide dédié onduleurs Enerlution HY/HYTH, batteries LFPWall/Roller/GroundHV et optimisation GEMS |
 | ☁️ [Manuel Serveur Cloud Interactif (HTML)](manuals/fr/cloud-server.html) | [🇫🇷 FR](manuals/fr/cloud-server.html) · [🇬🇧 EN](manuals/cloud-server.html) · [🇳🇱 NL](manuals/nl/cloud-server.html) | Guide web pour relier les unités locales GEMS à la plateforme centrale GRID-EMS-SERVER |
-| ⚡ [Guide Interactif Compteur P1 & Câble DIY (HTML)](manuals/fr/p1-meter.html) | [🇫🇷 FR](manuals/fr/p1-meter.html) · [🇬🇧 EN](manuals/p1-meter.html) · [🇳🇱 NL](manuals/nl/p1-meter.html) | Guide pas à pas d'assemblage DIY avec schémas électriques et liste des composants |
+| ⚡ [Guide Interactif Compteur P1 (HTML)](manuals/fr/p1-meter.html) | [🇫🇷 FR](manuals/fr/p1-meter.html) · [🇬🇧 EN](manuals/p1-meter.html) · [🇳🇱 NL](manuals/nl/p1-meter.html) | Guide interactif d'activation du port P1, brochage RJ12, câble actif P1 officiel et configuration GEMS |
 | 🔌 [Manuel Interactif du Matériel Compatible (HTML)](manuals/fr/gems-supported-hardware-manual-fr.html) | [🇫🇷 FR](manuals/fr/gems-supported-hardware-manual-fr.html) · [🇬🇧 EN](manuals/gems-supported-hardware-manual.html) · [🇳🇱 NL](manuals/nl/gems-supported-hardware-manual-nl.html) | Répertoire matériel exhaustif des profils compatibles avec recherche instantanée et filtres |
 | 🔌 [Manuels d'Appareils & Modèles (HTML)](manuals/fr/devices.html) | [🇫🇷 FR](manuals/fr/devices.html) · [🇬🇧 EN](manuals/devices.html) · [🇳🇱 NL](manuals/nl/devices.html) | Procédures d'intégration détaillées pour chaque modèle d'équipement pris en charge |
 | 📋 [Référentiel des Appareils Compatibles (Markdown)](Supported_devices.fr.md) | [🇫🇷 FR](Supported_devices.fr.md) · [🇬🇧 EN](Supported_devices.md) · [🇳🇱 NL](Supported_devices.nl.md) | Spécification technique complète au niveau des registres pour les 168 profils matériels natifs |

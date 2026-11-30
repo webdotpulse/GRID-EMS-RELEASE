@@ -21,7 +21,7 @@ The strategy engine continuously evaluates your home's energy flow based on a un
 
 The core control loop executes every second:
 1. **Reads Telemetry**: Pulls active power from smart meters (P1/Modbus), solar inverters, battery storage (BESS), and EV chargers.
-2. **Evaluates 15-Minute Rolling Average**: Updates the current quarter-hour rolling average import and tracks monthly peak records in SQLite.
+2. **Evaluates 15-Minute Rolling Average**: Updates the current quarter-hour rolling average import and tracks monthly peak records in local storage.
 3. **Applies Regional & Site Rules**: Evaluates active mode rules (Eco, Flanders, Netherlands), battery arbitrage thresholds, and scheduled windows.
 4. **Dispatches Dynamic Setpoints**: Sends non-blocking Modbus, OCPP, or REST setpoint commands to inverters, EV chargers, and smart relays.
 

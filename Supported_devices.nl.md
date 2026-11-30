@@ -28,7 +28,7 @@
 
 ## Overzicht & Systeemarchitectuur
 
-GEMS is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energiebeheersysteem (EMS), geoptimaliseerd voor edge-uitrol op Raspberry Pi-hardware (Debian/Linux). Het volledige systeem werkt **local-first** en voert elke seconde een regelcyclus in gesloten lus uit. Er zijn geen YAML-bestanden of configuratiescripts nodig: alle toesteldetectie, configuratie, kalibratie en aansturing verlopen volledig via de webinterface.
+GEMS is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energiebeheersysteem (EMS), geoptimaliseerd voor edge-uitrol lokaal op de GEMS Controller. Het volledige systeem werkt **local-first** en voert elke seconde een regelcyclus in gesloten lus uit. Er zijn geen YAML-bestanden of configuratiescripts nodig: alle toesteldetectie, configuratie, kalibratie en aansturing verlopen volledig via de webinterface.
 
 ### Commerciële Ondersteuningsniveaus & Badges
 Elke ingebouwde hardwaredriver in GEMS is ingedeeld in een duidelijk commercieel ondersteuningsniveau en functieprofiel:
@@ -145,7 +145,7 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Solplanet / AISWEI Omvormer** | `solplanet_inverter` | Solplanet (AISWEI) | `MODBUS` | Standaardpoort: 502, Slave-ID: 1 | Actief PV-zonnevermogen (W), Totale energieopbrengst (kWh), AC-spanning en -stroom per fase, netafname/-injectie (W). | AISWEI / Solplanet batterijwerkmodus (`1103` bus / `41104` doc), richtingsgevoelig laad-/ontlaadsetpoint (`1152` S16 W) en actieve vermogenssturing (`4000` / `5402` `0,01%`). | Geverifieerde closed-loop aansturing voor Solplanet ASW H-T2/T3 en KACO blueplanet hybrid NH3-omvormers: verstuurt exacte batterijsetpoints in Watt en dynamische PV-terugregeling. |
 | **APsystems EZ1-M / EZ1-D Lokale Micro-omvormer** | `apsystems_ez1` | APsystems | `REST` | Standaardpoort: 8050, Endpoints: `/getOutputData`, `/setMaxPower` | Kanaal 1 & Kanaal 2 actief PV-vermogen (W), Totale cumulatieve opwekkingsenergie (kWh). | Direct lokaal setpoint voor max. AC-uitgangsvermogen (`/setMaxPower?p=30..800` W). | 100% cloudvrije lokale micro-omvormertelemetrie en traploze actieve vermogensbegrenzing tijdens negatieve EPEX-spotprijzen of zero-exportwerking. |
 | **FENECON Home / OpenEMS Edge (FEMS)** | `fenecon_fems` | FENECON | `REST` | Standaardpoort: 8084, `/rest/channel/_sum/*` & `/rest/channel/ess0/*` | PV-productievermogen (W), Cumulatieve PV-energie (kWh), Batterij laad-/ontlaadvermogen (W), Batterij-SOC (%), Actief netvermogen (W). | Exact ESS actief laad-/ontlaadsetpoint (`ess0/SetActivePowerEquals` W) en PV actieve vermogensbegrenzing (curtailment) (`pvInverter0/SetActivePowerLimit` W). | Volledige lokale closed-loop integratie voor FENECON Home & OpenEMS-systemen: coördineert EPEX Day-Ahead batterijarbitrage, Vlaamse capaciteitspiekbewaking en terugregeling bij negatieve prijzen. |
-| **Hoymiles DTU-Pro / OpenDTU Micro-omvormer** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Standaardpoort: 502, Unit-ID: 1 | Geaggregeerd & per-poort actief PV-vermogen (W), Cumulatieve zonne-opbrengst (kWh). | Actieve uitgangsvermogenslimiet (`0xC006` % op DTU-Pro Modbus; vluchtig RAM `limit_type=1` % op OpenDTU zonder EEPROM-slijtage). | Cloudvrije monitoring van micro-omvormers en dynamische PV-terugregeling tijdens uren met negatieve spotmarktprijzen. |
+| **Hoymiles DTU-Pro / OpenDTU Micro-omvormer** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Standaardpoort: 502, Unit-ID: 1 | Geaggregeerd & per-poort actief PV-vermogen (W), Cumulatieve zonne-opbrengst (kWh). | Actieve uitgangsvermogenslimiet (`0xC006` % op DTU-Pro Modbus; vluchtig RAM `limit_type=1` % op OpenDTU zonder flash-slijtage). | Cloudvrije monitoring van micro-omvormers en dynamische PV-terugregeling tijdens uren met negatieve spotmarktprijzen. |
 | **KOSTAL Plenticore Plus / G2 / G3 Hybrid** | `kostal_plenticore` | KOSTAL | `MODBUS` | Standaardpoort: 1502, Unit-ID: 71, Automatisch gedetecteerde CDAB/ABCD IEEE-754 Float32 | Totaal DC PV-vermogen (W), Cumulatieve opbrengst (kWh), Batterij laad-/ontlaadvermogen (W), Batterij-SOC (%), Netsensorvermogen (W), 3-fasenspanningen & -stromen. | Extern batterijbeheer richtingsgevoelig vermogenssetpoint (Holding `1034` Float32 W) en SunSpec Model 123 Actieve vermogensbegrenzing (curtailment) (`WMaxLimPct`). | Volledige closed-loop aansturing voor KOSTAL Plenticore hybride installaties: voert batterij-piekbewaking, Day-Ahead spotarbitrage en zonneterugregeling bij negatieve prijzen uit. |
 | **KACO blueplanet hybrid NH3 / gridsave TL3** | `kaco_inverter` | KACO | `MODBUS` | Standaardpoort: 502, Unit-ID: 1, SunSpec Models 103/123/124 & NH3 Storage Block `40200`–`40203` | Actief PV-zonnevermogen (W), Cumulatieve energie (kWh), Batterij laad-/ontlaadvermogen (W), Batterij-SOC (%), Live BMS laad-/ontlaadvermogenslimieten (`40202`–`40203` W), 3-fasenstromen & -spanningen. | SunSpec Model 123 Actieve vermogensbegrenzing (curtailment) (`WMaxLimPct`, `WMaxLim_Ena`) en Model 124 opslagsturing (`WChaMax`, `WChaGra`, `WDisChaGra`, `StorCtl_Mod`, `WChaMaxRvrtTms=300s` Watchdog) plus NH3 EMS-terugvalmodus (`40210`–`40212`). | Volledige closed-loop aansturing voor KACO blueplanet hybrid NH3 en commerciële gridsave TL3-installaties: voert batterij-piekbewaking, EPEX Day-Ahead spotarbitrage en zonneterugregeling bij negatieve prijzen uit. |
 
@@ -933,7 +933,7 @@ Volledige lokale closed-loop integratie voor FENECON Home & OpenEMS-systemen: co
 Geaggregeerd & per-poort actief PV-vermogen (W), Cumulatieve zonne-opbrengst (kWh).
 
 #### Stuurbare Setpoints & Geschreven Data door GEMS
-Actieve uitgangsvermogenslimiet (`0xC006` % op DTU-Pro Modbus; vluchtig RAM `limit_type=1` % op OpenDTU zonder EEPROM-slijtage).
+Actieve uitgangsvermogenslimiet (`0xC006` % op DTU-Pro Modbus; vluchtig RAM `limit_type=1` % op OpenDTU zonder flash-slijtage).
 
 #### Wat GEMS Concreet met dit Toestel Doet
 Cloudvrije monitoring van micro-omvormers en dynamische PV-terugregeling tijdens uren met negatieve spotmarktprijzen.
@@ -2792,7 +2792,7 @@ Primaire netinterface voor P1-meters via LAN: decodeert officiële Fluvius- (Bel
 
 - **Template-ID**: `p1_serial`
 - **Fabrikant / Merk**: Generiek
-- **Ondersteunde Hardwaremodellen**: P1 Slimme Meter Directe Seriële Kabel (USB-to-RJ12 FTDI / CP2102 Cable on Raspberry Pi USB)
+- **Ondersteunde Hardwaremodellen**: P1 Slimme Meter Directe Seriële Kabel (Official Active USB-to-RJ12 P1 Cable)
 - **Communicatie-interface**: Directe Seriële TTY (/dev/ttyUSB0 of /dev/ttyAMA0, Baudrate: 115200 voor DSMR 4/5, 9600 voor DSMR 2/3)
 
 #### Uitgelezen Telemetrie door GEMS
@@ -3427,7 +3427,7 @@ Proportionele 7-traps en traploze zonthermische sturing voor Askoma ASKOHEAT+ do
 ### 1. Richtlijnen voor Modbus TCP & RTU Gateways (Aanbevolen voor Laadpalen & Omvormers)
 - **Sub-seconde Reactietijd**: Met Modbus TCP leest GEMS registers uit en verstuurt stroomsetpoints binnen 200–500 milliseconden. Deze hoge snelheid is essentieel om plotselinge huishoudelijke pieken (zoals een oven of inductiekookplaat) direct op te vangen.
 - **Gedeelde Multi-drop RS485 & Single-socket Gateways**: Meerdere Modbus RTU-slaves op dezelfde USB-RS485-adapter (of achter een single-socket Ethernet-naar-RS485-bridge) delen automatisch een thread-veilige busvergrendeling met instelbare baudrate en pariteit (`8N1` / `8E1` / `8O1`).
-- **Persistente `/dev/serial/by-id/*` USB-koppeling**: Wanneer meerdere USB-RS485- en USB-P1-kabels op de Raspberry Pi zijn aangesloten, toont GEMS persistente hardware-symlinks (`/dev/serial/by-id/usb-FTDI_...`) als aanklikbare knoppen zodat seriële poorten nooit verwisselen na een herstart.
+- **Persistente `/dev/serial/by-id/*` USB-koppeling**: Wanneer meerdere USB-RS485- en USB-P1-kabels op de GEMS Controller zijn aangesloten, toont GEMS persistente hardware-symlinks (`/dev/serial/by-id/usb-FTDI_...`) als aanklikbare knoppen zodat seriële poorten nooit verwisselen na een herstart.
 - **Co-existentie met Externe CPO-verrekening**: Bij bedrijfswagens waarbij de laadpaal via OCPP verbonden blijft met een extern CPO-verrekensysteem of werkgeversplatform, regelt GEMS de laadstroom lokaal via Modbus TCP zonder de externe facturatieverbinding te verstoren.
 - **Poortconfiguratie**: Standaard Modbus TCP gebruikt poort `502`. SolarEdge en KOSTAL gebruiken vaak poort `1502`. Wi-Fi-/LAN-sticks van Solis, SofarSolar en GoodWe gebruiken veelal poort `8899`.
 
@@ -3435,14 +3435,14 @@ Proportionele 7-traps en traploze zonthermische sturing voor Askoma ASKOHEAT+ do
 - **Embedded CSMS-server**: GEMS bevat een ingebouwde OCPP 1.6-J WebSocket-server op poort `8887` én op poort `8080` (`/api/ocpp/<ChargePointID>`).
 - **100% Lokale Werking voor Woning & Laadplein**: Wallboxen zonder open Modbus TCP (zoals Huawei FusionCharge, EVBox, VW ID. Charger, Schneider EVlink) verwijzen hun OCPP WebSocket-URL rechtstreeks naar:
   ```text
-  ws://<GEMS-Raspberry-Pi-IP>:8887/<ChargePointID>
-  ws://<GEMS-Raspberry-Pi-IP>:8080/api/ocpp/<ChargePointID>
+  ws://<GEMS-Controller-IP>:8887/<ChargePointID>
+  ws://<GEMS-Controller-IP>:8080/api/ocpp/<ChargePointID>
   ```
 - **Sturingsmechanisme**: GEMS verstuurt `SetChargingProfile`-commando's met een resolutie van 0,1 A / 1 A (inclusief `0,0 A` pauze) om het laadvermogen nauwkeurig te regelen.
 
 ### 3. Slimme Meterinterfaces (P1 DSMR & RS485)
-- **P1 Seriële USB-kabel**: Rechtstreekse USB-naar-RJ12-kabel op een USB-poort van de Raspberry Pi (`/dev/ttyUSB0`). Standaard baudrate is `115200` voor DSMR 4.x/5.x en Fluvius België; `9600` voor oudere DSMR 2.x/3.x meters. De P1-gebruikerspoort moet geactiveerd zijn via *Mijn Fluvius* (België).
-- **P1 Netwerkbridge**: Draadloze of bekabelde P1-lezers (zoals HomeWizard Wi-Fi P1 of TCP-bridges op poort `23`, `8088` of `8234`) sturen DSMR-telegrammen via het lokale netwerk door zonder bekabeling naar de Raspberry Pi.
+- **P1 Seriële USB-kabel**: Rechtstreekse USB-naar-RJ12-kabel op een USB-poort van de GEMS Controller (`/dev/ttyUSB0`). Standaard baudrate is `115200` voor DSMR 4.x/5.x en Fluvius België; `9600` voor oudere DSMR 2.x/3.x meters. De P1-gebruikerspoort moet geactiveerd zijn via *Mijn Fluvius* (België).
+- **P1 Netwerkbridge**: Draadloze of bekabelde P1-lezers (zoals HomeWizard Wi-Fi P1 of TCP-bridges op poort `23`, `8088` of `8234`) sturen DSMR-telegrammen via het lokale netwerk door zonder bekabeling naar de GEMS Controller.
 
 ### 4. Lokale REST- & JSON-RPC API's
 - Toestellen zoals HomeWizard (`/api/v1/data`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`), go-e Charger (`/api/status`), APsystems EZ1 (`:8050/getOutputData`) en Enphase Envoy (`/ivp/livedata/status`) worden rechtstreeks via het lokale LAN uitgelezen en aangestuurd zonder afhankelijkheid van fabrikantclouds.

@@ -2,7 +2,7 @@
 
 > 🌐 **Taal / Langue / Language:** [English](../user_manual.md) | **Nederlands** | [Français](../fr/user_manual.md)
 
-Welkom bij de uitgebreide gebruikershandleiding van GEMS (Grid Energy Management System van New Energy Grid). GEMS is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energy Management System geoptimaliseerd voor energiezuinige edge-hardware zoals de Raspberry Pi. Deze handleiding beschrijft stap voor stap hoe u uw slimme energie-installatie instelt, configureert en optimaliseert.
+Welkom bij de uitgebreide gebruikershandleiding van GEMS (Grid Energy Management System van New Energy Grid). GEMS is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energy Management System geoptimaliseerd voor energiezuinige edge-hardware zoals de GEMS Controller. Deze handleiding beschrijft stap voor stap hoe u uw slimme energie-installatie instelt, configureert en optimaliseert.
 
 > [!TIP]
 > **Download Officiële Veldhandleidingen (PDF):**
@@ -20,40 +20,19 @@ GEMS vormt het centrale brein van uw energie-ecosysteem en verbindt het elektric
 ### Kernfilosofie
 * **Volledig UI-gestuurd:** U hoeft nooit YAML- of tekstbestanden te bewerken. Elk energietoestel en elke optimalisatieregel wordt rechtstreeks vanuit de webinterface geconfigureerd.
 * **180 Hardwaretemplates:** Directe ondersteuning voor 174 fysieke toestelprofielen (plus 6 ingebouwde simulatieprofielen) voor zonne-omvormers, thuisbatterijen (BESS), EV-laadpalen (Modbus TCP/RTU, OCPP 1.6-J, REST), digitale P1- & Modbus-meters, lineaire zonneboilers, SG-Ready warmtepompen en slimme relais.
-* **Responsieve Architectuur:** Een geoptimaliseerde Go-backend gekoppeld aan een embedded SQLite-database en een moderne Vue 3 SPA levert directe live updates via Server-Sent Events (SSE) en WebSockets.
-* **Minimale Opslagslijtage:** Schrijfacties naar de database worden gebufferd en gebatcht met SQLite WAL-modus voor een maximale levensduur van uw SD-kaart of NVMe SSD.
+* **Snelle Realtime Webinterface:** Responsieve browserinterface met live vermogensmetingen op desktop en smartphone.
+* **Duurzame Lokale Opslag:** Ontworpen voor betrouwbare 24/7 werking met langdurige lokale energiehistoriek.
 * **Privacy Eerst:** Alle meetgegevens worden lokaal in uw eigen woning of bedrijfspand verwerkt en opgeslagen.
 
 ---
 
-## 2. Referentiehardware & Installatie
+## 2. Controlleropstart & Eerste Toegang
 
-### Officieel Getest Referentieplatform
-* **Systeemcontroller:** Raspberry Pi 5 (4 GB of 8 GB RAM) met officiële 27W USB-C PD-voeding, aluminium behuizing, actieve koeler en M.2 NVMe PCIe HAT/Base.
-* **Opslag:** 128 GB+ M.2 2280 NVMe SSD (PCIe Gen 3.0 / Gen 2.0 x4).
-* Raadpleeg de [Specificaties Referentiehardware (BOM)](hardware_reference.md) voor alle details en pinbezettingen.
-
-### Installatiemethode A: Snelle M.2 NVMe SSD (Aanbevolen)
-Opstarten vanaf een M.2 NVMe SSD levert maximale snelheid en voorkomt elke vorm van SD-kaartslijtage:
-1. **Update de Pi 5 Bootloader (eenmalig):** Schrijf met Raspberry Pi Imager *Misc utility images* &rarr; *Bootloader* &rarr; *NVMe/PCIe Boot* naar een MicroSD-kaart. Plaats deze in de Pi 5 en schakel 5 seconden in tot het scherm groen kleurt (`BOOT_ORDER=0xf461`, `PCIE_PROBE=1`).
-2. **Flash het GEMS-image:** Schrijf `gems-os-image.img.xz` naar de NVMe SSD.
-3. Verwijder de MicroSD-kaart en schakel de stroom in. Het systeem start in minder dan 8 seconden op.
-*Zie voor alle stappen en terminalcommando's de [NVMe Opstart- & Probleemoplossingshandleiding](nvme_boot_guide.md).*
-
-### Installatiemethode B: Aangepast OS-image op MicroSD-kaart
-1. Download `gems-os-image.img.xz` vanaf de GitHub-releasepagina.
-2. Flash het bestand naar een MicroSD-kaart van 8 GB+ met BalenaEtcher of Raspberry Pi Imager.
-3. Plaats de kaart in de Raspberry Pi en start op.
-4. Open `http://ems.local` (of `https://ems.local:9090` voor de Cockpit-systeemconsole met uw beheerdersgegevens).
-5. Bij de eerste keer opstarten opent automatisch de **Inbedrijfstellingswizard**, die u stap voor stap begeleidt bij taal- en locatiekeuze (`NL`, `FR`, `EN`), elektrische netlimieten (hoofdzekering, netaansluiting, Vlaams capaciteitstarief piekplafond), detectie van de slimme meter, toevoegen van omvormer/batterij/laadpaal en het instellen van uw energiecontract.
-
-### Installatiemethode C: Debian-pakket (.deb)
-Op een bestaande 64-bit Debian- of Ubuntu ARM64-installatie:
-```bash
-sudo dpkg -i gems_*_arm64.deb
-sudo apt-get install -f
-```
-De `gems.service` systemd-service start automatisch op poort `8080`.
+1. **Plaats de GEMS Controller**: Positioneer de voorgeconfigureerde GEMS Controller op een droge, geventileerde plek nabij de verdeelkast.
+2. **Sluit Veldbuskabels aan (Spanning Uit)**: Verbind uw actieve P1 slimme meterkabel (USB-naar-RJ12) en/of geïsoleerde USB-RS485 adapter met de USB-poorten van de controller.
+3. **Verbind Ethernet & Meegeleverde Voeding**: Sluit een Cat5e/Cat6 Ethernetkabel aan op uw router of switch en steek daarna de officiële meegeleverde GEMS-voedingsadapter in.
+4. **Open `http://ems.local`**: Open vanuit elke browser op hetzelfde lokale netwerk `http://ems.local` (of het lokale IP-adres van de controller).
+5. **Doorloop de Begeleide Opstartwizard**: Bij de eerste toegang begeleidt de 4-stappen wizard u door taal & locatie (`NL`, `FR`, `EN`), netlimieten (hoofdzekering, netstelsel, regionaal piekplafond), slimme meterdetectie, toestelkoppeling en energiecontract.
 
 ---
 
@@ -147,7 +126,7 @@ GEMS bevat **174 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofiel
    * **Modbus-omvormers:** Schakel Modbus TCP of RS-485 Modbus RTU in via de dongle of het menu van uw omvormer (bijv. Solis S5/S6 Hybride, SMA Speedwire / SunSpec, SolarEdge SetApp poort 1502).
    * **EV-laadpalen:** Schakel Modbus TCP / RTU in op uw laadpaal (aanbevolen voor sub-seconde regeling & behoud van externe CPO-afrekening, bijv. RAEDIAN NEO / NEX / Gemini), of stel de OCPP Central System-URL in de laadpaal-app in op `ws://<GEMS-IP>:8887/<ChargePointID>`.
    * **Lokale REST-meters & Relais:** Activeer de *Lokale API* op netwerk-P1-meters of Gen2 RPC op Shelly-modules.
-   * **Seriële P1- & RS485-kabels:** Sluit de RJ12- / USB-RS485-kabels aan op de Raspberry Pi en klik op **Seriële toestellen detecteren** (of kies de voorgestelde `/dev/serial/by-id/*`-knop) zodat poortnamen nooit wisselen na een herstart.
+   * **Seriële P1- & RS485-kabels:** Sluit de RJ12- / USB-RS485-kabels aan op de GEMS Controller en klik op **Seriële toestellen detecteren** (of kies de voorgestelde `/dev/serial/by-id/*`-knop) zodat poortnamen nooit wisselen na een herstart.
 
 3. **Toestel Toevoegen in de UI:** Ga naar **Instellingen &rarr; Toestellen** (ontgrendel eerst de **Installateursmodus** via het hangsloticoon bovenaan) en klik op **Nieuw energietoestel toevoegen**. Standaard worden alle **Geverifieerde** commerciële templates getoond; schakel **Experimentele drivers tonen** in wanneer u **Experimentele** of **Enkel uitlezing**-templates wilt weergeven. Onderaan de toestellenpagina vindt u tevens de module **EV-Laadcluster & Dynamic Load Balancing (DLB)**. Kies de categorie, selecteer de hardwaretemplate, vul de verbindingsparameters in en klik op **Opslaan**.
 
@@ -247,7 +226,7 @@ Voor laadpalen zonder Modbus TCP of zelfstandige residentiële installaties zond
 
 ### 5.3 Net- & Slimme Energiemeters (40 Templates)
 
-* **P1 Slimme Meter (USB / Serieel):** Template `p1_serial`. Seriële poort `/dev/serial/by-id/...` (of `/dev/ttyUSB0`), Baudrate `115200` (DSMR 4/5) of `9600` (DSMR 2/3). Steek de RJ12-stekker in de digitale meter en de USB-stekker in de Raspberry Pi.
+* **P1 Slimme Meter (USB / Serieel):** Template `p1_serial`. Seriële poort `/dev/serial/by-id/...` (of `/dev/ttyUSB0`), Baudrate `115200` (DSMR 4/5) of `9600` (DSMR 2/3). Steek de RJ12-stekker in de digitale meter en de USB-stekker in de GEMS Controller.
 * **P1 Slimme Meter (Netwerk / TCP-bridge):** Template `p1_network`. Host-IP en Poort (bijv. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter:** Template `homewizard_meter`. Host-IP, Poort `80` (activeer *Lokale API* in de HomeWizard Energy-app).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2):** Template `kostal_ksem`. Modbus TCP Poort `502`, Slave ID `71` (SunSpec + float-registers).
@@ -301,7 +280,7 @@ Voor laadpalen zonder Modbus TCP of zelfstandige residentiële installaties zond
 
 ### 7.1 GRID-EMS-SERVER Integratie (100% Optioneel)
 
-GEMS werkt volgens een strikte **local-first filosofie**: alle dynamic load balancing, batterijschema's, zonne-sturing en netbeveiligingen draaien volledig autonoom op de lokale Raspberry Pi. Cloudkoppeling is 100% optioneel.
+GEMS werkt volgens een strikte **local-first filosofie**: alle dynamic load balancing, batterijschema's, zonne-sturing en netbeveiligingen draaien volledig autonoom op de lokale GEMS Controller. Cloudkoppeling is 100% optioneel.
 
 Wilt u of uw installateur de installatie op afstand beheren:
 * **Portaal:** `https://ems.newenergygrid.com`

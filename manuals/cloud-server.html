@@ -179,7 +179,7 @@
         <div class="hero-banner">
           <h1 class="hero-title">GRID-EMS-SERVER Connection Guide</h1>
           <p class="hero-lead">
-            Learn how to securely link your local GEMS Raspberry Pi edge node to <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) for multi-site fleet monitoring, continuous high-frequency telemetry ingestion, and bidirectional remote control with zero inbound port forwarding.
+            Learn how to securely link your local GEMS Controller to <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) for multi-site fleet monitoring, continuous high-frequency telemetry ingestion, and bidirectional remote control with zero inbound port forwarding.
           </p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
             <a href="gems-server-connection-manual.pdf" target="_blank" class="tab-btn active" style="background:#0284c7; color:#fff; text-decoration:none; padding:0.5rem 1rem; border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.4rem; font-weight:600;">
@@ -261,14 +261,14 @@
         <section id="pairing" class="docs-section">
           <h2>3. Pairing & Authentication Handshake</h2>
           <p>
-            Pairing binds the physical Raspberry Pi edge controller to your customer account in the central portal using a one-time token.
+            Pairing binds the GEMS Controller to your customer account in the central portal using a one-time token.
           </p>
           <ol style="padding-left:1.25rem; color:var(--text-secondary); line-height:1.7;">
             <li>Log in to <code>https://ems.newenergygrid.com</code> and navigate to <strong>Fleet &rarr; Add Node</strong> to generate an edge pairing token (e.g., <code>PAIR-8821-X9K2</code>).</li>
             <li>In the GEMS Web UI, navigate to <strong>Settings &rarr; Cloud Server</strong>.</li>
             <li>Paste your pairing token and click <strong>Pair & Connect Now</strong>.</li>
             <li>GEMS transmits the token along with the hardware serial number to <code>/api/v1/device/register</code>. The server replies with a unique <code>device_id</code> and high-entropy <code>device_secret</code>.</li>
-            <li>GEMS stores these credentials locally in the SQLite database and retires the pairing token.</li>
+            <li>GEMS stores these credentials locally in encrypted local controller storage and retires the pairing token.</li>
           </ol>
         </section>
 
@@ -279,140 +279,7 @@
             Every 2 to 5 seconds, GEMS pushes a standardized JSON packet containing all live measurements:
           </p>
 
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang">JSON (POST /api/v1/device/telemetry)</span>
-            </div>
-            <pre><code>{
-  "solar_power_watts": 4800,
-  "grid_power_watts": -1450,
-  "battery_power_watts": -1200,
-  "battery_soc": 78.5,
-  "battery_temperature": 24.2,
-  "battery_health": 99.0,
-  "home_consumption_watts": 850,
-  "ev_power_watts": 1300,
-  "ev_charging_mode": "eco",
-  "ev_connected": 1,
-  "heat_pump_watts": 1200,
-  "heat_pump_state": "boost",
-  "relay1_state": 1,
-  "relay2_state": 0,
-  "current_tariff_eur_kwh": 0.1245,
-  "spot_price_eur_mwh": 80.0,
-  "l1_current_amps": 6.3,
-  "l2_current_amps": 0.0,
-  "l3_current_amps": 0.0,
-  "voltage_v": 231.4,
-  "solar_energy_today_kwh": 24.6,
-  "grid_import_today_kwh": 2.1,
-  "grid_export_today_kwh": 14.8,
-  "home_energy_today_kwh": 11.4
-}</code></pre>
-          </div>
-        </section>
-
-        <!-- Section 5: Remote Commands -->
-        <section id="commands" class="docs-section">
-          <h2>5. Dispatched Remote Commands Catalog</h2>
-          <p>
-            When telemetry is ingested, the cloud server piggybacks any pending remote actions in the HTTP response:
-          </p>
-
-          <div class="table-container">
-            <table class="api-table">
-              <thead>
-                <tr>
-                  <th>Command</th>
-                  <th>Payload Keys</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>SET_OPERATING_MODE</code> / <code>set_strategy_mode</code></td>
-                  <td><code>mode</code>, <code>peak_limit_kw</code></td>
-                  <td>Switches between Flanders Peak Shaving, Eco Self-Consumption, or Netherlands Zero-Export modes.</td>
-                </tr>
-                <tr>
-                  <td><code>SET_BATTERY_MODE</code></td>
-                  <td><code>device_id</code>, <code>mode</code>, <code>target_power_w</code></td>
-                  <td>Sets battery control mode (<code>auto</code>, <code>hold</code>, <code>force_charge</code>, <code>force_discharge</code>) or overrides power target.</td>
-                </tr>
-                <tr>
-                  <td><code>SET_EV_CHARGE_MODE</code> / <code>SET_EV_CURRENT</code></td>
-                  <td><code>device_id</code>, <code>charge_mode</code>, <code>max_current_a</code></td>
-                  <td>Switches EV charging mode (<code>now</code>, <code>eco</code>, <code>pv_only</code>, <code>off</code>) or adjusts dynamic amperage limit (6A–32A).</td>
-                </tr>
-                <tr>
-                  <td><code>TOGGLE_RELAY</code> / <code>set_relay</code></td>
-                  <td><code>device_id</code>, <code>state</code></td>
-                  <td>Actuates smart relay or contactor for SG-Ready heat pump boost or domestic hot water heating.</td>
-                </tr>
-                <tr>
-                  <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
-                  <td><code>id</code>, <code>template</code>, <code>host</code>, driver parameters</td>
-                  <td>Remotely adds, edits, or removes hardware devices (e.g. <strong>Solis</strong> inverters, <strong>Raedian</strong> wallboxes, smart meters) while preserving masked local credentials.</td>
-                </tr>
-                <tr>
-                  <td><code>UPDATE_SETTINGS</code> / <code>OTA_UPDATE</code> / <code>REBOOT</code></td>
-                  <td>Setting keys, <code>execution_mode</code> (<code>direct</code> | <code>scheduled</code> <code>23:59</code>), or <code>delay_sec</code></td>
-                  <td>Applies validated site parameters, triggers an immediate or scheduled cloud-relayed signed OTA package installation (supporting private release repositories), or executes a graceful appliance reboot.</td>
-                </tr>
-                <tr>
-                  <td><code>OPEN_SSH_TUNNEL</code> / <code>CLOSE_SSH_TUNNEL</code></td>
-                  <td><code>remote_port</code>, <code>duration_minutes</code>, ephemeral key</td>
-                  <td>Establishes or closes a time-bounded outbound reverse SSH support tunnel to <strong>GRID-EMS-SERVER</strong> loopback for Superadmin diagnostics without opening inbound site firewall ports.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Section 6: UI Commissioning -->
-        <section id="commissioning" class="docs-section">
-          <h2>6. Step-by-Step UI Commissioning</h2>
-          <div class="step-card">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h3>Open Settings &rarr; Cloud Server</h3>
-              <p>Navigate to Settings in the sidebar and click the <strong>Cloud Server</strong> tab.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h3>Configure Endpoint & Credentials</h3>
-              <p>Confirm the server URL (<code>https://ems.newenergygrid.com</code>) and enter your pairing token.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h3>Pair & Verify Telemetry Stream</h3>
-              <p>Click <strong>Pair & Connect Now</strong>. Verify that the indicator turns green (<span style="color:#10b981; font-weight:bold;">● ONLINE & SYNCED</span>) and latency displays around 15–30 ms.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 7: Troubleshooting -->
-        <section id="troubleshooting" class="docs-section">
-          <h2>7. Field Troubleshooting & Diagnostic Commands</h2>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang">Bash (Cockpit Port 9090 or SSH)</span>
-            </div>
-            <pre><code># Monitor live edge cloud synchronization daemon
-sudo journalctl -u gems -f | grep CloudManager
-
-# Test DNS and outbound HTTPS connectivity
-curl -Iv https://ems.newenergygrid.com/api/status
-
-# Check stored credentials in edge database
-sqlite3 /opt/gems/gems.db "SELECT id, cloud_enabled, cloud_server_url, cloud_device_id FROM site_settings;"</code></pre>
-          </div>
+          <p>Inspect live cloud pairing status, telemetry heartbeat timestamps, and executed remote commands directly in <strong>Settings &rarr; Cloud Server</strong> and the live <strong>Logger</strong> tab.</p>
         </section>
 
         <!-- Section 8: Pre-Pairing Hardware Check-In & Remote Authorization Lock -->

@@ -422,7 +422,7 @@
         <div class="cover-meta-grid">
           <div class="cover-meta-item">
             <span class="cover-meta-label">Document Version</span>
-            <span class="cover-meta-val">v9.65.2-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.65.3-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">GEMS Primary Reference Templates</span>
@@ -451,8 +451,8 @@
       </div>
 
       <div class="cover-footer">
-        <span>© New Energy Grid &amp; The Charge Grid — Proprietary Field Documentation v9.65.2</span>
-        <span>Target Platform: GRID-EMS Edge Controller (Raspberry Pi ARM64)</span>
+        <span>© New Energy Grid &amp; The Charge Grid — Proprietary Field Documentation v9.65.3</span>
+        <span>Target Platform: GEMS Edge Controller</span>
       </div>
     </div>
 
@@ -1132,7 +1132,7 @@
       <svg viewBox="0 0 820 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
         <rect x="10" y="22" width="175" height="110" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
         <text x="97" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">GEMS Controller</text>
-        <text x="97" y="66" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0369a1">Raspberry Pi (Wired eth0)</text>
+        <text x="97" y="66" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0369a1">GEMS Controller (Wired LAN)</text>
         <text x="97" y="86" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#16a34a">+ P1 or SDM72D/630 Meter</text>
         <text x="97" y="105" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">+ Raedian EV Wallbox</text>
 
@@ -1464,7 +1464,7 @@
 
     <h2 class="subsection-title">8.1 How GEMS Protects Solis Flash Memory &amp; Easyway UNIV5200 Cells</h2>
     <ul>
-      <li><strong>Zero-EEPROM-Wear Volatile Remote Control &amp; Mode Sanitization:</strong> Naive controllers repeatedly rewrite Solis's non-volatile storage mode flash register every few seconds, wearing out inverter EEPROM within a year. GEMS checks baseline storage permissions and clears conflicting <code>TOU</code>, <code>Backup Reserve</code>, and <code>Feed-in Priority</code> bits <em>once</em> per connection, executing all real-time charge, discharge, and hold modulation exclusively via Solis's <strong>volatile RAM Remote Control registers</strong> (<code>43135</code> Force Mode, <code>43136</code> Force Charge Power, and <code>43129</code> Force Discharge Power) with a 25-second watchdog keepalive—causing zero flash memory wear!</li>
+      <li><strong>Zero-Flash-Wear Volatile Remote Control &amp; Mode Sanitization:</strong> Naive controllers repeatedly rewrite Solis's non-volatile storage mode flash register every few seconds, wearing out inverter flash memory within a year. GEMS checks baseline storage permissions and clears conflicting <code>TOU</code>, <code>Backup Reserve</code>, and <code>Feed-in Priority</code> bits <em>once</em> per connection, executing all real-time charge, discharge, and hold modulation exclusively via Solis's <strong>volatile RAM Remote Control registers</strong> (<code>43135</code> Force Mode, <code>43136</code> Force Charge Power, and <code>43129</code> Force Discharge Power) with a 25-second watchdog keepalive—causing zero flash memory wear!</li>
       <li><strong>Live BMS Dynamic Current Clamping:</strong> Cold winter utility rooms (&lt; 10 °C) and high State-of-Charge (&gt; 90% SOC) cause the Easyway <code>UNIV5200</code> BMS to lower permissible charge current automatically. GEMS reads live BMS charge/discharge amp limits and pack voltage directly from the Solis inverter and clamps setpoints smoothly.</li>
       <li><strong>Periodic 100% LiFePO<sub>4</sub> Top-Balancing:</strong> Because LiFePO<sub>4</sub> cells have a very flat voltage curve between 20% and 90% SOC, allowing the UNIV5200 stack to reach <code>100% SOC</code> from solar (or occasional cheap grid hours) at least once every 1–2 weeks keeps the BMS SOC coulomb counter razor-sharp across all parallel packs.</li>
     </ul>

@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.65.3] - 2026-11-30
+
+### Added
+- **Visual Trilingual GEMS Quick Start Guide PDF (`docs/GRID-EMS-Quick-Start-Guide.pdf`, `docs/nl/GRID-EMS-Quick-Start-Guide-nl.pdf` & `docs/fr/GRID-EMS-Quick-Start-Guide-fr.pdf`):**
+  - Published a clean, illustrated 4-page **GEMS Quick Start Guide** (*Van Uitpakken tot Actief Energiebeheer* / *From Unboxing to Active Energy Management* / *Du Déballage à la Gestion Active de l'Énergie*) across English, Dutch, and French featuring box contents, a 5-point site pre-check, a custom plug-and-play connection diagram, guided `http://ems.local` commissioning screenshots, 1-tap QR cloud pairing, and a printable handover checklist.
+
+### Changed
+- **Streamlined Commercial Trilingual Manuals & Documentation (`EN` / `NL` / `FR`, `GRID-EMS-SERVER` & Website Lockstep):** Simplified all English, Dutch, and French customer, installer, P1 meter, Fleet DLB, hardware, and Cloud Portal manuals and documentation hub pages into clean, easy-to-follow commercial product guides focused on plug-and-play commissioning, web UI workflows, and everyday operation—removing low-level internal hardware assembly, system administration, and infrastructure setup material across all compiled PDFs and web guides.
+
+---
+
 ## [v9.65.2] - 2026-11-30
 
 ### Fixed

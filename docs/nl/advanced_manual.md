@@ -27,7 +27,7 @@ Welkom bij de **GEMS Geavanceerde Operationele Handleiding**. Dit document biedt
 
 ## 1. Architectuur & Systeemoverzicht
 
-GEMS (Grid Energy Management System van New Energy Grid & The Charge Grid) is ontworpen voor een minimaal geheugengebruik en maximale reactiesnelheid op Raspberry Pi-hardware (Debian/Linux ARM64).
+GEMS (Grid Energy Management System van New Energy Grid & The Charge Grid) is ontworpen voor een minimaal geheugengebruik en maximale reactiesnelheid op de GEMS Controller.
 
 ```mermaid
 graph TD
@@ -53,8 +53,6 @@ graph TD
 ```
 
 > [!NOTE]
-> **Optimalisatie voor Raspberry Pi & NVMe-opslag:** GEMS is officieel geverifieerd op de Raspberry Pi 5 met een M.2 NVMe PCIe Base en een high-endurance 128 GB+ M.2 NVMe SSD. Schrijfacties naar de database worden in het RAM-geheugen gebufferd en per minuut in één transactiebatch weggeschreven. SQLite Write-Ahead Logging (`WAL`) en periodieke niet-blokkerende downsampling voorkomen slijtage van opslagmedia en garanderen sub-milliseconde responstijden op NVMe-opslag.
-
 ---
 
 ## 2. Dashboard & Hero Energiestroommonitor
@@ -273,11 +271,8 @@ sequenceDiagram
 
 ![Diagnostisch Logboek](../../screenshots/logger.png)
 
-### 8.2 Snelkoppeling naar Cockpit Webterminal
-* Open in de **Gecertificeerde installateursmodus** rechtstreeks de webgebaseerde Linux-terminal en systeembeheeromgeving via de knop **Terminal** in de bovenste navigatiebalk (`https://<pi-ip>:9090`).
-
-### 8.3 Cryptografisch Ondertekende OTA- & Offline Systeemupdates
-* Ga naar **Instellingen &rarr; Systeeminformatie** om te controleren op officiële ondertekende releases of upload handmatig een offline `.deb`-updatepakket.
+### 8.2 Cryptografisch Ondertekende OTA- & Offline Systeemupdates
+* Ga naar **Instellingen &rarr; Systeeminformatie** om te controleren op officiële ondertekende releases of upload handmatig een offline ondertekend firmware-updatebestand.
 * Klik op **Downloaden & installeren** (of **Updatepakket uploaden & installeren**) om de cryptografische Ed25519-handtekening en SHA-256-hash te verifiëren en het systeem naadloos bij te werken met volledig behoud van uw lokale database en instellingen.
 
 ---
