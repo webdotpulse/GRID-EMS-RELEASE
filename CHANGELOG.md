@@ -14,6 +14,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.65.2] - 2026-11-30
+
+### Fixed
+- **Flanders Peak-Shaving Resilience with Read-Only Wallboxes, Meterless AC-Retrofit 0 W Hold Stability & Outage Log Consolidation (`GRID-EMS` & `GRID-EMS-SERVER` Lockstep):**
+  - **Battery Peak Shaving & Main-Breaker Priority Alongside Read-Only EV Wallboxes (`Raedian Gemini`):** Excluded EV chargers operating in read-only HTTPS telemetry fallback mode from virtual load-shedding budgets during Flemish capacity tariff peak shaving and per-phase main-breaker protection, ensuring connected battery storage immediately throttles grid charging or discharges to shave peaks rather than assuming an uncontrollable wallbox reduced its draw.
+  - **Continuous Active `0 W` Hold for Meterless AC-Coupled Retrofit Batteries (`Solis`):** Kept active `0 W` standby hold latched on meterless AC-coupled retrofit storage systems once uncommanded grid charging is blocked (instead of releasing back to inverter-native Self-Use every 15 minutes), while still releasing immediately whenever solar surplus, scheduled cheap charging, discharge demand, or low-SoC BMS recovery occurs; also escalated hold windows on repeat re-triggers and aligned retry pacing with inverter write deduplication.
+  - **Rate-Limited Outage, Failsafe & Main-Breaker Logging + Extended Solar Forecast Timeout:** Rate-limited repeated grid-meter failsafe warnings, per-phase battery main-breaker throttle jitter logs, and prolonged device-outage poll errors into clean initial + periodic summary notices with recovery confirmation (while deduplicating redundant driver connection-failure lines and redundant same-amp EV change logs), and increased external solar forecast request timeouts to prevent transient cloud forecast timeouts on slower residential connections.
+
+---
+
 ## [v9.65.1] - 2026-11-29
 
 ### Changed
