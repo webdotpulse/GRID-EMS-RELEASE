@@ -44,6 +44,7 @@ GEMS serves as the central brain of your home energy ecosystem, integrating Grid
 | ![GEMS Dashboard](../screenshots/dashboard.png) | ![Mobile Dashboard](../screenshots/dashboard_mobile.png) |
 
 * **Power Flow Interactive Graphic:** Displays active power nodes (Grid, Solar, Battery, Charger, Home). Nodes are intelligently hidden if not configured or inactive.
+* **Live Location Weather & Ambient Sky Status:** Displays a subtle atmospheric sky tint and a borderless top-left weather readout inside the PowerFlow canvas (temperature, localized condition, cloud cover, and daytime solar irradiance or nighttime wind speed on desktop; compact icon, temperature, and short condition on mobile). Clicking the readout opens the 24-hour Solar Forecast modal, and the indicator hides automatically if offline or unconfigured.
 * **Click-to-Reveal:** Clicking any individual node in the power flow diagram reveals detailed historical line charts, energy breakdown metrics, and time-range selections (Day, Week, Month, Year).
 
 | Solar History Modal | Battery Telemetry Modal |

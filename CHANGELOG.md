@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.68.0] - 2026-12-03
+
+### Added
+- **Cloud-Synced Role Visibility Enforcement (`GRID-EMS-SERVER` Lockstep):**
+  - **Automatic Homeowner View Synchronization:** Paired **GEMS** controllers now automatically synchronize the **User (Client)** visibility profile configured by Superadministrators in **GRID-EMS-SERVER** (**Management -> Role Visibility**), hiding disabled views (**Strategy Advisor**, **EV Fleet**, **Logger**, **Settings**, and homeowner **Devices** / **System Info** tabs) from local desktop and mobile navigation whenever local Installer Mode is locked while keeping the live **PowerFlow Dashboard** always accessible.
+  - **Guaranteed On-Site Technician Unlock & SD-Card Protection:** Entering the local Installer PIN immediately restores full on-site access (reachable via a discreet top-bar lock button even when **Settings** is hidden from homeowners). The synced visibility profile is cached in memory, persisted locally only when the policy changes, and automatically restored to full defaults upon cloud disconnection.
+- **Live Location Weather & Ambient Living Sky inside PowerFlow (`Dashboard`, Mobile View & `GRID-EMS-SERVER` Lockstep):**
+  - **Subtle Living Sky Atmosphere & Borderless Top-Left Weather Readout:** The Interactive PowerFlow Matrix now reflects real-time weather conditions for your configured site location across both light and dark themes—pairing a gentle top-edge ambient sky tint (clear sun, partly cloudy, overcast, rain, snow, storm, or clear night) with a clean, borderless vector weather stamp in the open top-left quadrant.
+  - **Responsive Desktop & Mobile Design (`EN` / `NL` / `FR`):** Desktop displays temperature, localized condition, city/locality, cloud cover (`%`), and daytime solar irradiance (`W/m²`) or nighttime wind speed (`km/h`), while mobile viewports automatically collapse into a compact icon, temperature, and short condition label with zero overlap over energy nodes. Clicking the readout opens the 24-hour Solar Forecast, and the indicator hides cleanly when offline or unconfigured.
+  - **Zero-Key Caching & Edge-to-Cloud Parity:** Weather observations are cached in memory for 15 minutes (zero additional SD-card writes on Raspberry Pi) and synchronized automatically to **GRID-EMS-SERVER** for 1:1 visual parity across desktop and mobile cloud dashboards.
+
+---
+
 ## [v9.67.0] - 2026-11-30
 
 ### Added

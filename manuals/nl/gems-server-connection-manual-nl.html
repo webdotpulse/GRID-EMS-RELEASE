@@ -330,7 +330,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.67.0-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Centrale Cloudservice</span>
@@ -357,7 +357,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.67.0</span>
+        <span>Documentatie v9.68.0</span>
       </div>
     </div>
 
@@ -784,8 +784,16 @@ Content-Type: application/json
       <li><strong>Optimalisatievergrendeling op Afstand:</strong> Wanneer een ongeregistreerde, gekloonde of uitgeschakelde unit door een Superadmin wordt vergrendeld, toont de lokale interface een rode meldingsbalk <strong>Optimalisatie vergrendeld</strong> met het serienummer en plaatst de apparatuur in veilige passieve modus. Zodra het toestel in <strong>GRID-EMS-SERVER</strong> is goedgekeurd of ontgrendeld, hervat de autonome optimalisatie direct na klikken op <strong>Autorisatie opnieuw controleren</strong> (of automatisch binnen 2 minuten).</li>
     </ul>
 
+  <h2 class="subsection-title">8.3 Cloud-Gesynchroniseerde Zichtbaarheid &amp; Lokale Installateurstoegang</h2>
+    <p>Wanneer een Superadmin op <strong>GRID-EMS-SERVER</strong> (<strong>Beheer &rarr; Zichtbaarheid per rol</strong>) specifieke zichtbaarheidsregels voor <strong>Gebruikers (Klanten)</strong> instelt, worden alle opties met het label <em>Edge Sync</em> automatisch naar de lokale <strong>GEMS</strong>-controller gesynchroniseerd:</p>
+    <ul>
+      <li><strong>Overzichtelijke Lokale Gebruikersinterface:</strong> Zolang de lokale <strong>Installateursmodus</strong> vergrendeld is, worden uitgeschakelde onderdelen (zoals <strong>Strategieadviseur</strong>, <strong>EV-Vloot</strong>, <strong>Logboek</strong>, <strong>Instellingen</strong> of de tabbladen <strong>Apparaten</strong> / <strong>Systeeminformatie</strong>) verborgen in desktop- en mobiele navigatie, terwijl het live <strong>PowerFlow-dashboard</strong> altijd beschikbaar blijft.</li>
+      <li><strong>Volledige Toegang op Locatie voor Installateurs:</strong> Zodra de installateur ter plaatse de <strong>Installateursmodus</strong> ontgrendelt met de lokale PIN (ook rechtstreeks bereikbaar via een discreet sloticoon in de bovenbalk wanneer <strong>Instellingen</strong> verborgen is), zijn alle schermen en diagnosetools direct weer volledig beschikbaar.</li>
+      <li><strong>Minimale SD-Kaartbelasting:</strong> Het zichtbaarheidsprofiel blijft in het werkgeheugen en wordt alleen lokaal weggeschreven wanneer het beleid wijzigt; bij ontkoppeling van de cloud worden automatisch alle standaardweergaven hersteld.</li>
+    </ul>
+
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.67.0
+      GEMS (New Energy Grid) • GRID-EMS-SERVER Officiële Verbindingshandleiding • Versie v9.68.0
     </div>
 
   </div>

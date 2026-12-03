@@ -330,7 +330,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version Applicable</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.67.0-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Service Cloud Central</span>
@@ -357,7 +357,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Référence Terrain Confidentielle</span>
-        <span>Documentation v9.67.0</span>
+        <span>Documentation v9.68.0</span>
       </div>
     </div>
 
@@ -784,8 +784,16 @@ Content-Type: application/json
       <li><strong>Verrouillage d'Optimisation à Distance :</strong> Si une unité non enregistrée, clonée ou désactivée est verrouillée par un Superadmin, un bandeau rouge <strong>Optimisation verrouillée</strong> affiche le numéro de série matériel et maintient les équipements connectés en mode passif sûr. Dès approbation ou déverrouillage dans <strong>GRID-EMS-SERVER</strong>, un clic sur <strong>Vérifier l'autorisation</strong> (ou une attente maximale de 2 minutes) rétablit immédiatement l'optimisation autonome.</li>
     </ul>
 
+  <h2 class="subsection-title">8.3 Visibilité Client Synchronisée depuis le Cloud &amp; Accès Installateur Local</h2>
+    <p>Lorsqu'un Superadmin personnalise la visibilité du rôle <strong>Utilisateur (Client)</strong> dans <strong>GRID-EMS-SERVER</strong> (<strong>Gestion &rarr; Visibilité par rôle</strong>), les commutateurs portant le badge <em>Edge Sync</em> sont automatiquement synchronisés vers le contrôleur <strong>GEMS</strong> local :</p>
+    <ul>
+      <li><strong>Interface Propriétaire Simplifiée :</strong> Tant que le <strong>Mode Installateur</strong> local reste verrouillé, les vues désactivées (telles que <strong>Conseiller Stratégie</strong>, <strong>Flotte VE</strong>, <strong>Journal</strong>, <strong>Paramètres</strong> ou les onglets <strong>Appareils</strong> / <strong>Infos Système</strong>) sont masquées de la navigation ordinateur et mobile, tout en conservant le tableau de bord <strong>PowerFlow</strong> toujours accessible.</li>
+      <li><strong>Accès Complet sur Site pour le Technicien :</strong> Le déverrouillage local du <strong>Mode Installateur</strong> par code PIN rétablit immédiatement l'accès complet à tous les écrans et diagnostics (y compris via une icône cadenas discrète dans la barre supérieure lorsque <strong>Paramètres</strong> est masqué aux utilisateurs).</li>
+      <li><strong>Préservation de la Carte SD :</strong> La politique synchronisée est mise en cache en mémoire vive et n'est enregistrée localement qu'en cas de changement, avec réinitialisation automatique par défaut en cas de déconnexion du cloud.</li>
+    </ul>
+
     <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
-      GEMS (New Energy Grid) • Manuel Officiel de Connexion Terrain GRID-EMS-SERVER • Version v9.67.0
+      GEMS (New Energy Grid) • Manuel Officiel de Connexion Terrain GRID-EMS-SERVER • Version v9.68.0
     </div>
 
   </div>

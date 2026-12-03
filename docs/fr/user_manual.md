@@ -43,6 +43,7 @@ GEMS agit comme le cerveau central de votre installation énergétique en unifia
 | ![Tableau de bord GEMS](../../screenshots/dashboard.png) | ![Tableau de bord Mobile](../../screenshots/dashboard_mobile.png) |
 
 * **Synoptique Interactif Power Flow :** Représente les nœuds énergétiques actifs (Réseau, Solaire, Batterie, Borne VE, Maison). Les équipements non installés sont automatiquement masqués.
+* **Météo Locale en Temps Réel & Ciel Ambiant :** Affiche une teinte atmosphérique discrète et un indicateur météo sans bordure en haut à gauche du synoptique PowerFlow (température, état du ciel, couverture nuageuse et irradiance solaire de jour ou vent la nuit sur ordinateur ; icône, température et libellé compact sur mobile). Un clic ouvre la prévision solaire 24h ; l'indicateur se masque automatiquement hors ligne ou si aucune localisation n'est définie.
 * **Exploration au Clic :** Cliquer sur un nœud du synoptique ouvre ses courbes historiques détaillées, sa répartition énergétique et les sélecteurs de période (Jour, Semaine, Mois, Année).
 
 | Historique Solaire | Fenêtre Télémétrie Batterie |

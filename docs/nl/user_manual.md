@@ -43,6 +43,7 @@ GEMS vormt het centrale brein van uw energie-ecosysteem en verbindt het elektric
 | ![GEMS Dashboard](../../screenshots/dashboard.png) | ![Mobiel Dashboard](../../screenshots/dashboard_mobile.png) |
 
 * **Interactief Energiestroomdiagram:** Toont de actieve energieknooppunten (Net, Zon, Batterij, Laadpaal, Woning). Niet-geconfigureerde onderdelen worden automatisch verborgen.
+* **Lokaal Live Weer & Sfeerachtergrond:** Toont een subtiele luchtgloei en een kaderloze weerweergave linksboven in het PowerFlow-diagram (temperatuur, weertype, bewolkingsgraad en zonnestraling overdag of windsnelheid 's nachts op desktop; compact icoon, temperatuur en kort weertype op mobiel). Klikken opent de 24-uurs zonprognose; zonder internet of locatie blijft de weergave automatisch verborgen.
 * **Klik-voor-Detail:** Klik op elk knooppunt in het energiestroomdiagram om gedetailleerde lijngrafieken, energiebalansen en tijdsbereiken (Dag, Week, Maand, Jaar) te openen.
 
 | Zonneproductie Historie | Batterij-telemetrievenster |
