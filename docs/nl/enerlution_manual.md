@@ -1,6 +1,6 @@
 # GEMS: Handleiding Inbedrijfstelling & Bekabeling voor Enerlution Hybride Omvormers & LiFePO4 Batterijopslag
 
-> 🌐 **Taal / Langue / Language:** [English](../enerlution_manual.md) | **Nederlands** | [Français](../fr/enerlution_manual.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../enerlution_manual.md) | **Nederlands** | [Français](../fr/enerlution_manual.md) | [Deutsch](../de/enerlution_manual.md)
 
 Deze uitgebreide handleiding voor elektriciens en woningeigenaren behandelt **beide Enerlution-opslagarchitecturen** — **51,2 V Laagspanning Parallel (`LFPWall-5000`, `LFPWall-10K-V2`, `Roller-16K`)** én **150–600 V Hoogspanning Stapelbaar (`GroundHV-2500`, `GH02-5324` + PDU/BCU)** — inclusief fysieke DC-vermogensbekabeling, CAN RJ45-pinbezetting, DIP-switch-adressering bij meerdere pakketten, aansluitklemmen voor externe RS-485 slimme meters (`CHINT DTSU666` / `DDSU666` / `Eastron SDM630`), vereiste inbedrijfstellingsparameters in de **Enerlution App** en de optimale configuratie in **GRID-EMS (GEMS)**.
 

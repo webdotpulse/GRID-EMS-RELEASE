@@ -46,6 +46,7 @@
         <a href="../configuration.html" hreflang="en" title="English">EN</a>
         <a href="configuration.html" class="active" hreflang="nl" title="Nederlands">NL</a>
         <a href="../fr/configuration.html" hreflang="fr" title="Français">FR</a>
+        <a href="../de/configuration.html" hreflang="de" title="Deutsch">DE</a>
       </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Wissel kleurenthema">
         <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
@@ -485,6 +486,11 @@
                 <td>Luxemburg</td>
                 <td><code>enovos_markup</code>, <code>enovos_multiplier</code>, <code>enovos_inject_multiplier</code> en Creos-nettarieven.</td>
               </tr>
+              <tr>
+                <td><strong>Dynamic-DE (&sect;41a EnWG EPEX Spot DE-LU)</strong></td>
+                <td>Duitsland</td>
+                <td>Specifieke <code>Dynamic-DE</code>-wizard voor Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE en E.ON/Vattenfall/EnBW Dynamic DE: <code>15m</code> of <code>60m</code> EPEX DE-LU + opslag + Duitse wettelijke heffingen 2026 (<code>0,06656 &euro;/kWh</code> excl. MwSt) + vlakke of <strong>&sect;14a EnWG Modul 3 tijdvariabele <em>Netzentgelte</em> (<code>NT / ST / HT</code>)</strong> + <strong>19% MwSt</strong>, aangevuld met &sect;14a BK6-22-300 <em>EMS-Steuerung</em> (4,2 kW + GZF + PV), <em>Solarspitzengesetz</em> (&sect;9 60% / &sect;51 EEG) en VDE-AR-N 4105 <em>Schieflast</em> (&le; 20 A).</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -498,6 +504,7 @@
           <li><strong>Fluvius (Vlaanderen):</strong> &euro;0,0204 / kWh distributienettarief (plus jaarbewuste BE federale accijns <code>2026: &euro;0,0422</code> / <code>2027+: &euro;0,0392 / kWh</code> &amp; VNR-capaciteitstarief <code>2026: &euro;53,39</code> / <code>2027+: &euro;57,74 / kW / jr</code> excl. btw) + 6% btw.</li>
           <li><strong>ORES &amp; RESA (Wallonië &mdash; 7d/7 Bihoraire, Vlak of CWaPE <code>Tarif Impact</code>):</strong> Verplicht 7d/7 klassiek Bihoraire (Daluren <code>22:00&ndash;07:00</code> &amp; <code>11:00&ndash;17:00</code> ma&ndash;zo), vlakke presets (&euro;0,0950 / &euro;0,0920 / kWh + 2026/2027 BE accijns) of het officiële CWaPE <strong><code>Tarif Impact</code></strong> 7d/7 (<code>ECO</code> 01:00&ndash;07:00 &amp; 11:00&ndash;17:00: RESA &euro;0,0252 / ORES &euro;0,0284; <code>MEDIUM</code> 07:00&ndash;11:00 &amp; 22:00&ndash;01:00: RESA &euro;0,0755 / ORES &euro;0,0812; <code>PIC</code> 17:00&ndash;22:00: RESA &euro;0,1258 / ORES &euro;0,1345 / kWh) + 6% btw.</li>
           <li><strong>SIBELGA (Brussel):</strong> &euro;0,0820 / kWh (plus jaarbewuste BE federale accijns <code>2026: &euro;0,0422</code> / <code>2027+: &euro;0,0392 / kWh</code>) + 6% btw.</li>
+          <li id="germany-enwg-eeg"><strong>Duitsland (Westnetz / Bayernwerk / Netze BW &mdash; &sect;14a EnWG Modul 3, Solarspitzengesetz &amp; Schieflast):</strong> Duitse heffingen 2026 (<code>&euro;0,06656 / kWh</code> excl. 19% MwSt) met vlakke <em>Netzentgelte</em> (<code>&euro;0,15556 / kWh</code>) of tijdvariabele <strong>&sect;14a EnWG Modul 3</strong> <code>NT / ST / HT</code>-schema's + 19% MwSt. In de Duitse strategiemodus ondersteunt GEMS bovendien BNetzA BK6-22-300 <em>EMS-Steuerung</em> (<code>4,2 kW + GZF</code> + lokale PV-overschotverrekening + SG-Ready Stand 1 via <code>fnn_steuerbox</code>), het <em>Solarspitzengesetz</em> (<code>&sect;9 EEG 60%</code> injectieplafond &amp; <code>&sect;51 EEG</code> nulvergoeding bij negatieve spotprijzen) en VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (<code>&le; 4,6 kVA / 20 A</code>).</li>
         </ul>
 
         <!-- Phase Balancing & Safety -->

@@ -1,6 +1,6 @@
 # GEMS Gebruikershandleiding
 
-> 🌐 **Taal / Langue / Language:** [English](../user_manual.md) | **Nederlands** | [Français](../fr/user_manual.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../user_manual.md) | **Nederlands** | [Français](../fr/user_manual.md) | [Deutsch](../de/user_manual.md)
 
 Welkom bij de uitgebreide gebruikershandleiding van GEMS (Grid Energy Management System van New Energy Grid). GEMS is een lichtgewicht, uiterst responsief en volledig UI-gestuurd Energy Management System geoptimaliseerd voor energiezuinige edge-hardware zoals de GEMS Controller. Deze handleiding beschrijft stap voor stap hoe u uw slimme energie-installatie instelt, configureert en optimaliseert.
 
@@ -19,7 +19,7 @@ GEMS vormt het centrale brein van uw energie-ecosysteem en verbindt het elektric
 
 ### Kernfilosofie
 * **Volledig UI-gestuurd:** U hoeft nooit YAML- of tekstbestanden te bewerken. Elk energietoestel en elke optimalisatieregel wordt rechtstreeks vanuit de webinterface geconfigureerd.
-* **180 Hardwaretemplates:** Directe ondersteuning voor 174 fysieke toestelprofielen (plus 6 ingebouwde simulatieprofielen) voor zonne-omvormers, thuisbatterijen (BESS), EV-laadpalen (Modbus TCP/RTU, OCPP 1.6-J, REST), digitale P1- & Modbus-meters, lineaire zonneboilers, SG-Ready warmtepompen en slimme relais.
+* **194 Hardwaretemplates:** Directe ondersteuning voor 188 fysieke toestelprofielen (plus 6 ingebouwde simulatieprofielen) voor zonne-omvormers, thuisbatterijen (BESS), EV-laadpalen (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), digitale P1-, Duitse optische SML/D0 IR-, EEBUS- & Modbus-meters, FNN Steuerbox DNB-relais, lineaire zonneboilers, SG-Ready & EEBUS-warmtepompen en slimme relais.
 * **Snelle Realtime Webinterface:** Responsieve browserinterface met live vermogensmetingen op desktop en smartphone.
 * **Duurzame Lokale Opslag:** Ontworpen voor betrouwbare 24/7 werking met langdurige lokale energiehistoriek.
 * **Privacy Eerst:** Alle meetgegevens worden lokaal in uw eigen woning of bedrijfspand verwerkt en opgeslagen.
@@ -29,10 +29,10 @@ GEMS vormt het centrale brein van uw energie-ecosysteem en verbindt het elektric
 ## 2. Controlleropstart & Eerste Toegang
 
 1. **Plaats de GEMS Controller**: Positioneer de voorgeconfigureerde GEMS Controller op een droge, geventileerde plek nabij de verdeelkast.
-2. **Sluit Veldbuskabels aan (Spanning Uit)**: Verbind uw actieve P1 slimme meterkabel (USB-naar-RJ12) en/of geïsoleerde USB-RS485 adapter met de USB-poorten van de controller.
+2. **Sluit Veldbuskabels aan (Spanning Uit)**: Verbind uw actieve P1 slimme meterkabel (USB-naar-RJ12), Duitse optische USB SML/D0 IR-leeskop (`9600 8N1`) en/of geïsoleerde USB-RS485 adapter met de USB-poorten van de controller.
 3. **Verbind Ethernet & Meegeleverde Voeding**: Sluit een Cat5e/Cat6 Ethernetkabel aan op uw router of switch en steek daarna de officiële meegeleverde GEMS-voedingsadapter in.
 4. **Open `http://ems.local`**: Open vanuit elke browser op hetzelfde lokale netwerk `http://ems.local` (of het lokale IP-adres van de controller).
-5. **Doorloop de Begeleide Opstartwizard**: Bij de eerste toegang begeleidt de 4-stappen wizard u door taal & locatie (`NL`, `FR`, `EN`), netlimieten (hoofdzekering, netstelsel, regionaal piekplafond), slimme meterdetectie, toestelkoppeling en energiecontract.
+5. **Doorloop de Begeleide Opstartwizard**: Bij de eerste toegang begeleidt de 4-stappen wizard u door taal & locatie (`NL`, `FR`, `EN`, `DE`), netlimieten (hoofdzekering, netstelsel, regionaal piekplafond), slimme meterdetectie, toestelkoppeling en energiecontract.
 
 ---
 
@@ -101,15 +101,20 @@ Open **Instellingen** via de navigatiezijbalk (in- of uitklapbaar met de menukno
 | :---: | :---: |
 | ![Tabblad Energiecontract](../../screenshots/settings_contract.png) | ![Tariefvisualisatie](../../screenshots/settings_contract_tariffs.png) |
 
-* **`contract_type`**: Ingebouwde profielen voor Nederlandse dynamische contracten (**Vattenfall Nederland — FlexPrijs, Eneco Dynamisch, Frank Energie Dynamisch**), Belgische dynamische contracten (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), Belgisch Tweevoudig Tarief (Piek/Dal + 6% btw), Enovos Dynamic (Luxemburg) en vaste/dynamische tarieven (inclusief Nederlandse post-2027 *terugleverkosten* `fixed_feed_in_cost_kwh`, controle op de wettelijke `>= 50%`-minimumvergoeding en `15m`/`60m`-spotafrekenschaal).
-* **Netbeheerder- & Belastingprofielen**: Ingebouwde regionale presets voor wettelijke Nederlandse *Energiebelasting* excl. btw (**2026: `€ 0,09161/kWh`** / **2027: `€ 0,08802/kWh`** + 21% btw), Fluvius (Vlaanderen), ORES & RESA (Wallonië vlak of CWaPE 7d/7 **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Brussel) en Belgische bijzondere federale accijns 2027 (`€ 0,0392/kWh` excl. 6% btw).
-* **Live 24-uurs Tariefvisualisatie**: Gestapelde `15m`/`60m`-prijscurve met kale EPEX-spotprijs, leveranciersopslag, netbeheer-/belastingcomponent (kleurgecodeerd per `ECO`/`MEDIUM`/`PIC`-schijf in Wallonië), btw (`6%` BE / `21%` NL), dynamische terugleververgoeding en waarschuwingen bij negatieve prijzen.
+* **`contract_type`**: Ingebouwde profielen voor Duitse dynamische contracten (**`Dynamic-DE` §41a EnWG EPEX Spot DE-LU** met Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE en E.ON / Vattenfall / EnBW Dynamic DE), Nederlandse dynamische contracten (**Vattenfall Nederland — FlexPrijs, Eneco Dynamisch, Frank Energie Dynamisch**), Belgische dynamische contracten (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), Belgisch Tweevoudig Tarief (Piek/Dal + 6% btw), Enovos Dynamic (Luxemburg) en vaste/dynamische tarieven (inclusief Nederlandse post-2027 *terugleverkosten* `fixed_feed_in_cost_kwh`, controle op de wettelijke `>= 50%`-minimumvergoeding en `15m`/`60m`-spotafrekenschaal).
+* **Netbeheerder- & Belastingprofielen**: Ingebouwde regionale presets voor Duitse wettelijke heffingen 2026 + **§14a EnWG Modul 3 tijdvariabele *Netzentgelte*** (`NT`/`ST`/`HT` + `19% MwSt`), wettelijke Nederlandse *Energiebelasting* excl. btw (**2026: `€ 0,09161/kWh`** / **2027: `€ 0,08802/kWh`** + 21% btw), Fluvius (Vlaanderen), ORES & RESA (Wallonië vlak of CWaPE 7d/7 **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Brussel) en Belgische bijzondere federale accijns 2027 (`€ 0,0392/kWh` excl. 6% btw).
+* **Live 24-uurs Tariefvisualisatie**: Gestapelde `15m`/`60m`-prijscurve met kale EPEX-spotprijs, leveranciersopslag, netbeheer-/belastingcomponent (kleurgecodeerd per `NT`/`ST`/`HT` in Duitsland en `ECO`/`MEDIUM`/`PIC` in Wallonië), btw (`6%` BE / `21%` NL / `19%` DE), dynamische terugleververgoeding en waarschuwingen bij negatieve prijzen.
+
+### 4.4 Begeleide Strategie-Adviseur & Automatisch Eerste Back-upprofiel
+
+* **Automatische Eerste Back-up**: De allereerste **keer** dat u via de **Strategie-Adviseur** een plan toepast op een controller zonder opgeslagen profielen, maakt GEMS automatisch een **benoemd en gedateerd back-upprofiel** aan onder **Instellingen → Opgeslagen Profielen** (zonder duplicaten bij latere aanpassingen). U kunt die beginconfiguratie altijd met één klik herstellen.
+* **Duitse §14a EnWG — Automatische Netsignalen vs. Handmatige / Test-override**: Op Duitse (`DE`) installaties reageert GEMS automatisch op live §14a-dimsignalen via **EEBUS (LPC)** of de **FNN Steuerbox (`fnn_steuerbox`)**. Laat de schakelaar **Handmatige / Test-override** tijdens normaal bedrijf op **Auto (Stand-by)** staan — gebruik **Nu Actief (24/7)** uitsluitend bij inbedrijfstelling of tests.
 
 ---
 
 ## 5. Toestelbeheer & Stapsgewijze Inbedrijfstelling
 
-GEMS bevat **174 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofielen — **180 in totaal**). Toestellen toevoegen verloopt 100% via de gebruikersinterface.
+GEMS bevat **188 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofielen — **194 in totaal**). Toestellen toevoegen verloopt 100% via de gebruikersinterface.
 
 | Beheer Geconfigureerde Toestellen | Categoriekeuze Nieuw Toestel |
 | :---: | :---: |
@@ -139,12 +144,15 @@ GEMS bevat **174 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofiel
 
 ---
 
-### 5.1 Zonne- & Hybride Omvormers (40+ Templates)
+### 5.1 Zonne- & Hybride Omvormers (44 Templates — Plus 22 Toegewijde BESS-templates)
 
 | Template | Merk & Serie | Protocol | Standaardpoort | Slave ID | Terugregeling & Batterijsturing |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `solis_hybrid` / `solis_inverter` | **Solis Hybride (S5 / S6 1- & 3-fasig)** *(Primair Referentieplatform)* | Modbus TCP | `502` / `8899` | `1` | Ja (Geverifieerd) |
 | `solis_retrofit` | **Solis Retrofit Omvormer (RAI / S6-EA1P AC-opslag)** *(Primair Referentieplatform)* | Modbus TCP | `502` / `8899` | `1` | Ja (Geverifieerd) |
+| `e3dc_hauskraftwerk` | E3/DC S10 Hauskraftwerk (E / X / SE / PRO / MINI) | Modbus TCP (Simple-Mode) | `502` | `1` | Alleen telemetrie (Alleen-lezen; RSCP-poort `5033` vereist voor sturing) |
+| `rct_power` | RCT Power Storage DC / Storage AC | Native Binary TCP | `8899` | — | Ja (Batterij + PV-limiet) |
+| `senec_home` *(BESS)* | SENEC.Home V2.1 / V3 hybrid / P4 | Lokale HTTPS JSON (`/lala.cgi`) | `443` / `80` | — | Ja (Geverifieerd BESS) |
 | `huawei_inverter` | Huawei SUN2000 (L1/M1/M2/M3/MB0 + LUNA2000) | Modbus TCP | `502` | `1` (of `2`) | Ja (Geverifieerd) |
 | `sma_inverter` | SMA Sunny Boy / Tripower / Storage | Modbus TCP | `502` | `126` (of `3`) | Ja (Geverifieerd) |
 | `fronius_inverter` | Fronius Gen24 Plus / Symo / Primo | Modbus TCP SunSpec | `502` | `1` | Ja (M123 + M124 StorCtl) |
@@ -225,9 +233,11 @@ Voor laadpalen zonder Modbus TCP of zelfstandige residentiële installaties zond
 
 ---
 
-### 5.3 Net- & Slimme Energiemeters (40 Templates)
+### 5.3 Net- & Slimme Energiemeters (43 Templates)
 
 * **P1 Slimme Meter (USB / Serieel):** Template `p1_serial`. Seriële poort `/dev/serial/by-id/...` (of `/dev/ttyUSB0`), Baudrate `115200` (DSMR 4/5) of `9600` (DSMR 2/3). Steek de RJ12-stekker in de digitale meter en de USB-stekker in de GEMS Controller.
+* **Duitse mME / iMSys Optische IR-leeskop (USB SML & IEC 62056-21 D0):** Template `sml_usb_ir`. Magnetische DIN 43863-5 optische USB IR-leeskop op `/dev/serial/by-id/...`, Baudrate `9600` (`8N1`). Decodeert automatisch binaire SML v1- en ASCII D0 OBIS-telegrammen (`16.7.0` / `1.7.0` / `2.7.0` W, `1.8.0` / `2.8.0` kWh en L1–L3 V/A).
+* **EEBUS Slimme Meter / SMGW (`MA-MGCP` / `MA-MPC`):** Template `eebus_meter`. Gekoppeld via 40-tekens SKI.
 * **P1 Slimme Meter (Netwerk / TCP-bridge):** Template `p1_network`. Host-IP en Poort (bijv. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter:** Template `homewizard_meter`. Host-IP, Poort `80` (activeer *Lokale API* in de HomeWizard Energy-app).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2):** Template `kostal_ksem`. Modbus TCP Poort `502`, Slave ID `71` (SunSpec + float-registers).
@@ -243,11 +253,15 @@ Voor laadpalen zonder Modbus TCP of zelfstandige residentiële installaties zond
 
 ---
 
-### 5.4 Slimme Relais, Zonneboilers & SG-Ready Warmtepompen (12 Templates)
+### 5.4 Slimme Relais, DNB Steuerbox, Zonneboilers & SG-Ready Warmtepompen (16 Templates)
 
 | Beheer Relais & Schakelaars | Relais-automatiseringsregels |
 | :---: | :---: |
 | ![Tabblad Relais](../../screenshots/settings_relays.png) | ![Relaisregels](../../screenshots/settings_relays_rules.png) |
+
+* **FNN Steuerbox / Rundsteuerempfänger (4-Relais Digitale Ingang):** Template `fnn_steuerbox`. Leest 4 potentiaalvrije DNB-contacten uit via Modbus TCP/RTU Discrete Inputs (`FC02`/`FC03`) of Shelly HTTP RPC (`K1`/`K2` -> `100% / 60% / 30% / 0%` §9 EEG PV-terugleverstappen; `K3`/`K4` -> §14a EnWG *SteuVE*-dimming).
+* **Viessmann Vitocal 200-S / 250-A One Base & Vaillant aroTHERM plus / Bosch Compress:** Templates `viessmann_heatpump` en `vaillant_heatpump`. Modbus TCP Poort `502`. Volledige 4-standen SG-Ready-regeling (inclusief §14a EnWG Stand 1 *EVU-Sperre*) en comfort-/boost-doeltemperatuur voor tapwaterboiler.
+* **EEBUS Warmtepomp / Stuurbare Verbruiker (`EG-LPC`):** Template `eebus_heatpump`. Gekoppeld via 40-tekens SKI.
 
 * **my-PV AC•THOR / AC•THOR 9s / AC ELWA 2 Lineaire PV-diverter:** Template `mypv_acthor`. Modbus TCP Poort `502`. Traploze sturing van zonne-overschot op 1 Watt nauwkeurig (`0–9000 W`) en warmwater-doeltemperatuur.
 * **Askoma ASKOHEAT+ Modbus TCP PV-weerstand:** Template `askoheat_diverter`. Modbus TCP Poort `502`.
@@ -289,9 +303,13 @@ Wilt u of uw installateur de installatie op afstand beheren:
 * **Eenvoudig Koppelen:** Ga naar **Instellingen &rarr; Cloudserver**, vul het koppelingstoken van 16 tekens in en klik op **Koppelen & Verbinden**.
 * **Vlootbeheer & Diagnose:** Bekijk op afstand live energiestromen, ontvang meldingen en pas strategiemodi aan vanaf elke browser of smartphone.
 
-### 7.2 Regionale Intelligentie: Nederland vs. België
+### 7.2 Regionale Intelligentie: Duitsland, Nederland & België
 
 GEMS stemt zowel de rekenkern als de gebruikersinterface automatisch af op uw land en energiecontract:
+* **🇩🇪 Duitsland-modus (`country: 'DE'`):**
+  * Handhaaft **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung*** (`4,2 kW` basis geschaald met gelijktijdigheidsfactor *GZF*, realtime compensatie met lokaal PV-overschot en gecoördineerde SG-Ready Stand 1 warmtepompdimming via EEBUS `CS-LPC` of **FNN Steuerbox**).
+  * Implementeert het ***Solarspitzengesetz* van februari 2025** (**§9 EEG 60% terugleverbeperking** na lokale batterij-/EV-opslag en **§51 EEG nulvergoeding bij negatieve spotprijs** met PV-terugregeling) plus **VDE-AR-N 4105 *Schieflastbegrenzung*** (`≤ 4,6 kVA` / `20 A`).
+  * Ondersteunt **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU)**-contracten met `19% MwSt` en **§14a EnWG Modul 3** tijdvariabele *Netzentgelte* (`NT` / `ST` / `HT`).
 * **🇳🇱 Nederland-modus (`country: 'NL'` / `strategy_mode: 'netherlands'`):**
   * Optimaliseert voor Nederlandse Day-Ahead dynamische energiecontracten op basis van de EPEX Spot NL-prijszone.
   * Neemt automatisch de Nederlandse *Energiebelasting* en leveranciersopslagen op in alle berekeningen.

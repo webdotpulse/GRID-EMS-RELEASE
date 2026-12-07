@@ -46,6 +46,7 @@
         <a href="configuration.html" class="active" hreflang="en" title="English">EN</a>
         <a href="nl/configuration.html" hreflang="nl" title="Nederlands">NL</a>
         <a href="fr/configuration.html" hreflang="fr" title="Français">FR</a>
+        <a href="de/configuration.html" hreflang="de" title="Deutsch">DE</a>
       </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme">
         <svg width="18" height="18"><use href="assets/icons.svg#icon-sun"></use></svg>
@@ -78,6 +79,12 @@
             <a href="configuration.html#active-curtailment" class="sidebar-link">
               <svg width="16" height="16"><use href="assets/icons.svg#icon-sun"></use></svg>
               <span>Netherlands Zero-Export</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#germany-enwg-eeg" class="sidebar-link">
+              <svg width="16" height="16"><use href="assets/icons.svg#icon-shield"></use></svg>
+              <span>Germany §14a &amp; EEG 2025</span>
             </a>
           </li>
           <li>
@@ -390,6 +397,17 @@
           </p>
         </div>
 
+        <!-- German Market Compliance (§14a EnWG, Solarspitzengesetz & VDE-AR-N 4105) -->
+        <h2 id="germany-enwg-eeg">3b. German Market Compliance: &sect;14a EnWG, Solarspitzengesetz &amp; VDE-AR-N 4105</h2>
+        <p>
+          When <strong>Country = Germany (<code>DE</code>)</strong> is selected in <strong>Settings &rarr; Strategy</strong>, GEMS unlocks a dedicated German regulatory engine strictly isolated to German installations (automatically disabling Flemish 2.5 kW peak caps and Dutch zero-export rules):
+        </p>
+        <ul>
+          <li><strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em>:</strong> Enforces DSO controllable-load (<em>Steuerbare Verbrauchseinrichtungen / SteuVE</em> &gt; 4.2 kW) dimming signals received from an <strong>FNN Steuerbox / Rundsteuerempf&auml;nger (<code>fnn_steuerbox</code>)</strong> or manual/API trigger. In <strong><em>EMS-Steuerung</em></strong> mode, GEMS computes the statutory guaranteed grid budget using the Bundesnetzagentur simultaneity factor (<em>Gleichzeitigkeitsfaktor</em> <code>GZF</code>: <code>P<sub>min</sub> = 4.2 kW + (n - 1) &times; GZF &times; 4.2 kW</code>, with <code>0.4 &times; P<sub>HP</sub></code> scaling for heat pumps &gt; 11 kW), <strong>dynamically adds 100% of local rooftop PV surplus on top</strong> so EV wallboxes (e.g. <strong>Raedian</strong>) and home batteries (e.g. <strong>Solis</strong>) keep charging from local solar during a grid dimming event, and coordinates SG-Ready heat pumps via <strong>SG-Ready State 1</strong> (<em>EVU-Sperre</em> / dimming). Standard <strong><em>Direktsteuerung</em></strong> (strict 4.2 kW per device) is also selectable.</li>
+          <li><strong><em>Solarspitzengesetz</em> (&sect;9 EEG 60% Feed-In Limit &amp; &sect;51 EEG Negative-Spot Curtailment):</strong> For German PV installations commissioned from February 2025 onward without an active smart-meter Steuerbox test, enabling the <strong>&sect;9 EEG 60% Feed-In Cap</strong> restricts net export at the grid connection point (<em>Netzanschlusspunkt</em>) to <strong>60% of installed DC peak kWp</strong>—routing excess midday solar into EVs, batteries, and SG-Ready heat pumps first before smoothly curtailing inverter output. Enabling <strong>&sect;51 EEG Negative-Spot Zero Remuneration</strong> overrides fixed EEG feed-in revenue to <code>0.00 &euro;/kWh</code> whenever EPEX Spot DE-LU drops below zero, preventing unremunerated grid injection.</li>
+          <li><strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4.6 kVA / 20.0 A):</strong> Limits single-phase EV wallboxes and single-phase storage inverters on three-phase German service connections (<em>Hausanschluss</em>) so asymmetric current difference against neighboring phases never exceeds <strong>20.0 A (4.6 kVA)</strong>.</li>
+        </ul>
+
         <!-- Dynamic Pricing & Battery Arbitrage -->
         <h2 id="battery-arbitrage">4. Day-Ahead EPEX Spot Price Arbitrage</h2>
         <p>
@@ -485,6 +503,11 @@
                 <td>Luxembourg</td>
                 <td><code>enovos_markup</code>, <code>enovos_multiplier</code>, <code>enovos_inject_multiplier</code>, Creos distribution fees.</td>
               </tr>
+              <tr>
+                <td><strong>Dynamic-DE (&sect;41a EnWG EPEX Spot DE-LU)</strong></td>
+                <td>Germany</td>
+                <td>Dedicated <code>Dynamic-DE</code> wizard for Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE, and E.ON/Vattenfall/EnBW Dynamic DE: <code>15m</code> or <code>60m</code> EPEX DE-LU spot + procurement markup + 2026 German statutory levies (<code>0.06656 &euro;/kWh</code> excl. MwSt: <em>Stromsteuer, KWK, Offshore, &sect;19 StromNEV, Konzessionsabgabe</em>) + flat or <strong>&sect;14a EnWG Modul 3 time-variable <em>Netzentgelte</em> (<code>NT / ST / HT</code>)</strong> + <strong>19% MwSt</strong>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -498,6 +521,7 @@
           <li><strong>Fluvius (Flanders):</strong> &euro;0.0204 / kWh distribution grid fee (plus year-aware BE federal special excise <code>2026: &euro;0.0422</code> / <code>2027+: &euro;0.0392 / kWh</code> helpers &amp; VNR capacity tariff <code>2026: &euro;53.39</code> / <code>2027+: &euro;57.74 / kW / yr</code> excl. VAT) + 6% BTW (VAT).</li>
           <li><strong>ORES &amp; RESA (Wallonia &mdash; 7d/7 Bihoraire, Flat or CWaPE <code>Tarif Impact</code>):</strong> Mandatory 7d/7 classic Bihoraire (Off-Peak <code>22:00&ndash;07:00</code> &amp; <code>11:00&ndash;17:00</code> Mon&ndash;Sun), flat presets (&euro;0.0950 / &euro;0.0920 / kWh + 2026/2027 BE excise), or CWaPE 7-days/week <strong><code>Tarif Impact</code></strong> (<code>ECO</code> 01:00&ndash;07:00 &amp; 11:00&ndash;17:00: RESA &euro;0.0252 / ORES &euro;0.0284; <code>MEDIUM</code> 07:00&ndash;11:00 &amp; 22:00&ndash;01:00: RESA &euro;0.0755 / ORES &euro;0.0812; <code>PIC</code> 17:00&ndash;22:00: RESA &euro;0.1258 / ORES &euro;0.1345 / kWh) + 6% BTW.</li>
           <li><strong>SIBELGA (Brussels):</strong> &euro;0.0820 / kWh (plus year-aware BE federal special excise <code>2026: &euro;0.0422</code> / <code>2027+: &euro;0.0392 / kWh</code> helpers) + 6% BTW.</li>
+          <li><strong>Germany (Westnetz / Bayernwerk / Netze BW &mdash; Flat or &sect;14a EnWG Modul 3):</strong> 2026 German statutory levies preset (<code>&euro;0.06656 / kWh</code> excl. 19% MwSt) combined with either flat all-in <em>Netzentgelte</em> (<code>&euro;0.15556 / kWh</code> excl. MwSt) or time-variable <strong>&sect;14a EnWG Modul 3</strong> <code>NT / ST / HT</code> DSO schedules (e.g. Westnetz <code>NT 1.78 / ST 8.90 / HT 14.95 ct/kWh</code>, Bayernwerk <code>NT 1.45 / ST 8.20 / HT 14.20 ct/kWh</code>, Netze BW <code>NT 2.10 / ST 9.10 / HT 15.60 ct/kWh</code>) + 19% MwSt so batteries and EVs target cheap night <code>NT</code> windows and ride through evening <code>HT</code> peaks.</li>
         </ul>
 
         <!-- Phase Balancing & Safety -->
@@ -736,6 +760,7 @@
         <li class="toc-item"><a href="#strategy-modes" class="toc-link">Site Optimization Strategies</a></li>
         <li class="toc-item"><a href="#flanders-peak-shaving" class="toc-link">Flanders Peak Shaving</a></li>
         <li class="toc-item"><a href="#active-curtailment" class="toc-link">Netherlands Zero-Export</a></li>
+        <li class="toc-item"><a href="#germany-enwg-eeg" class="toc-link">Germany &sect;14a &amp; EEG 2025</a></li>
         <li class="toc-item"><a href="#battery-arbitrage" class="toc-link">EPEX Spot Arbitrage</a></li>
         <li class="toc-item"><a href="#energy-contracts" class="toc-link">Contracts & Tariffs</a></li>
         <li class="toc-item"><a href="#phase-balancing" class="toc-link">Phase Load Balancing</a></li>

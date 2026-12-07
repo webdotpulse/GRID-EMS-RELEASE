@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfigurations- &amp; Einstellungsreferenz - GEMS</title>
+  <meta name="description" content="Vollständige Konfigurationsreferenz für GEMS: Optimierungsstrategien, Deutschland §14a EnWG &amp; EEG 2025, Flandern Peak Shaving, Niederlande Nulleinspeisung, Batterie-Arbitrage, Tarife und smarte Relais.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Konfiguration</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Parameter, Strategien, Tarife, §14a suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="installation.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Installation</span>
+      </a>
+      <a href="user-manual.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+        <span>Benutzerhandbuch</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../configuration.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/configuration.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/configuration.html" hreflang="fr" title="Français">FR</a>
+        <a href="configuration.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Konfigurationsreferenz</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="configuration.html#strategy-modes" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Optimierungsstrategien</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#flanders-peak-shaving" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Flandern Peak Shaving</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#active-curtailment" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Nulleinspeisung &amp; Abregelung</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#germany-enwg-eeg" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>Deutschland &sect;14a &amp; EEG 2025</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#battery-arbitrage" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-battery"></use></svg>
+              <span>EPEX-Arbitrage &amp; Speicher</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#energy-contracts" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Stromverträge &amp; Tarife</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#phase-balancing" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>Phasenbalance &amp; Sicherheit</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#relay-automation" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-relay"></use></svg>
+              <span>Relais &amp; SG-Ready-Regeln</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html#alerts-reporting" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg>
+              <span>Alarme &amp; Benachrichtigungen</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Benutzerhandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="cloud-server.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+              <span>Cloud-Server-Kopplung</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Gerätevorlagen</span>
+              <span class="badge">190+</span>
+            </a>
+          </li>
+          <li>
+            <a href="p1-meter.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>SML- &amp; P1-Smart-Meter</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>SML- &amp; P1-Zähler (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+        
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <a href="index.html">Dokumentation</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Konfigurationsreferenz</span>
+        </nav>
+
+        <h1>Konfigurations- &amp; Einstellungsreferenz</h1>
+        <p class="hero-lead">
+          Dieses Handbuch bietet eine vollständige Referenz aller Konfigurationsparameter in GEMS. Sämtliche Einstellungen greifen direkt in die Steuerungs-Engine und werden vollständig über die Weboberfläche verwaltet.
+        </p>
+
+        <!-- Site Optimization Strategies -->
+        <h2 id="strategy-modes">1. Standort-Optimierungsstrategien (<code>strategy_mode</code>)</h2>
+        <p>
+          Die Strategie-Engine führt im Sekundentakt einen Bewertungszyklus aus, um PV-Wechselrichter, Batteriespeicher und EV-Ladepunkte exakt nach Ihrem Betriebsziel zu koordinieren.
+        </p>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_strategy.png" alt="Tab Optimierungsstrategie und Peak Shaving" loading="lazy">
+            <div class="doc-screenshot-caption">Strategie-Tab: Optimierungsparameter, Peak-Shaving-Puffer, dynamische EV-Ladezeiten und Phasenlastgrenzen.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_strategy_modes.png" alt="Auswahl der Betriebsmodi" loading="lazy">
+            <div class="doc-screenshot-caption">Strategiemodi: Wechsel zwischen Flandern-Kapazitätstarif, Eco-Eigenverbrauch, Niederlande-Nulleinspeisung und EPEX-Arbitrage.</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Modus</th>
+                <th>Zielsetzung</th>
+                <th>Primäre Regelmaßnahme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>eco</code></strong></td>
+                <td>Maximierung des PV-Eigenverbrauchs</td>
+                <td>Leitet überschüssigen Solarstrom zuerst in den Heimspeicher, anschließend in EV-Wallboxen und zuletzt an thermische Warmwasser-Relais. Beschränkt Netzbezug oder -einspeisung nicht, sofern keine Arbitrage- oder Einspeiseregeln aktiv sind.</td>
+              </tr>
+              <tr>
+                <td><strong><code>flanders</code></strong></td>
+                <td>Peak Shaving (Kapazitätstarif)</td>
+                <td>Überwacht den gleitenden 15-Minuten-Mittelwert des Netzbezugs. Drosselt EV-Wallboxen dynamisch und entlädt den Batteriespeicher, um Abrechnungsspitzen zu kappen.</td>
+              </tr>
+              <tr>
+                <td><strong><code>netherlands</code></strong></td>
+                <td>Nulleinspeisung &amp; Smart Saldering</td>
+                <td>Verhindert Einspeisegebühren. Lenkt Solarüberschuss in lokale Speicher/Wallboxen oder regelt die Wirkleistung der PV-Wechselrichter bei negativen Börsenpreisen aktiv ab.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Flanders Peak Shaving -->
+        <h2 id="flanders-peak-shaving">2. Flandern Peak Shaving &amp; Monatsspitzen-Tracking (<code>flanders</code>)</h2>
+        <p>
+          In Flandern (Belgien) berechnet der Kapazitätstarif (<em>capaciteitstarief</em>) die Netznutzung für Haushaltskunden auf Basis des monatlichen Höchstwerts der 15-minütigen Durchschnittsleistung (Mindestbasis 2,5&nbsp;kW).
+        </p>
+
+        <h3>Prädiktive Einhaltung des Viertelstunden-Budgets</h3>
+        <p>
+          Anstatt erst nach dem Überschreiten einer Abrechnungsspitze zu reagieren, verfolgt GEMS kontinuierlich die bezogene Energie in jedem synchronisierten 15-Minuten-Uhrzeitfenster und passt Wallbox-Sollwerte, smarte Relais sowie die Entladeleistung des Heimspeichers vorausschauend über die verbleibenden Minuten an, sodass der Mittelwert sicher unter dem Zielwert abzüglich Sicherheitspuffer bleibt.
+        </p>
+
+        <div class="alert alert-important">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+            <span>Intelligente adaptive Obergrenze im Flandern-Modus</span>
+          </div>
+          <p>
+            GEMS protokolliert die tatsächliche monatliche 15-Minuten-Spitzenlast lokal (<code>/api/peaks/monthly</code>). Tritt eine unvermeidbare Spitze auf (z.&nbsp;B. 4,2&nbsp;kW durch mehrere Küchengeräte gleichzeitig), hebt GEMS die betriebliche Obergrenze für den Rest des Kalendermonats dynamisch auf 4,2&nbsp;kW an &ndash; für höhere EV-Ladegeschwindigkeit ohne zusätzliche Kapazitätstarifkosten.
+          </p>
+        </div>
+
+        <h3>Wichtige Flandern-Parameter</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter-Schlüssel</th>
+                <th>Typ</th>
+                <th>Standard</th>
+                <th>Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>capacity_peak_limit_kw</code></td>
+                <td>Float (kW)</td>
+                <td><code>2.50</code></td>
+                <td>Feste Obergrenze für den durchschnittlichen 15-Minuten-Netzbezug.</td>
+              </tr>
+              <tr>
+                <td><code>peak_shaving_buffer_w</code></td>
+                <td>Integer (W)</td>
+                <td><code>200</code></td>
+                <td>Sicherheitsmarge, die zum Ausgleich kurzer Lastspitzen vom Ziellimit abgezogen wird.</td>
+              </tr>
+              <tr>
+                <td><code>peak_shaving_rampup_w</code></td>
+                <td>Integer (W)</td>
+                <td><code>500</code></td>
+                <td>Begrenzt, wie schnell gedrosselte Geräte (z.&nbsp;B. EV-Wallboxen) bei sinkender Netzlast wieder hochfahren dürfen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Active Inverter Curtailment & GSC Protection -->
+        <h2 id="active-curtailment">3. Aktive Wechselrichter-Abregelung &amp; flämischer GSC-Wertschutz</h2>
+        <p>
+          In Phasen sehr hoher europäischer Einspeisung aus erneuerbaren Energien können Day-Ahead-Spotpreise an der EPEX Spot deutlich ins Negative fallen. Um Hausbesitzer vor Einspeisekosten zu schützen und gleichzeitig bei geförderten Anlagen den vollen Förderertrag zu sichern, verfügt GEMS über eine <strong>intelligente Schwellenwert-Abregelung</strong>.
+        </p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/settings_strategy_modes.png" alt="GEMS Optimierungsstrategien und flämische GSC-Einstellungen" loading="lazy">
+          <div class="doc-screenshot-caption">Einstellungen der Optimierungsstrategie &mdash; Flandern Peak Shaving, aktive Wechselrichter-Abregelung und flämische GSC-Wertvorgaben mit Echtzeit-Schwellenwertberechnung.</div>
+        </div>
+
+        <h3>Parameter für aktive Abregelung &amp; Region</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter-Schlüssel</th>
+                <th>Typ</th>
+                <th>Standard</th>
+                <th>Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>region</code></td>
+                <td>String</td>
+                <td><code>flanders</code></td>
+                <td>Regulatorische Zielregion (<code>flanders</code>, <code>brussels</code>, <code>wallonia</code> oder <code>netherlands</code>).</td>
+              </tr>
+              <tr>
+                <td><code>allowed_grid_export_kw</code></td>
+                <td>Float (kW)</td>
+                <td><code>0.0</code></td>
+                <td>Harte Obergrenze für dauerhafte Netzeinspeisung. Für strikte Nulleinspeisung in den Niederlanden auf <code>0.0</code> setzen.</td>
+              </tr>
+              <tr>
+                <td><code>active_inverter_curtailment</code></td>
+                <td>Boolean</td>
+                <td><code>true</code></td>
+                <td>Ermöglicht es dem lokalen Controller, Wirkleistungsbegrenzungen per Modbus (SunSpec <code>WMaxLimPct</code>) an Wechselrichter zu senden, sobald die Einspeisung unrentabel wird.</td>
+              </tr>
+              <tr>
+                <td><code>min_profitable_export_price</code></td>
+                <td>Float (&euro;/kWh)</td>
+                <td><code>0.00</code></td>
+                <td>Basis-Einspeisepreisschwelle, unterhalb derer die Einspeisung als verlustbringend gilt.</td>
+              </tr>
+              <tr>
+                <td><code>gsc_value_eur_mwh</code></td>
+                <td>Float (&euro;/MWh)</td>
+                <td><code>0.0</code></td>
+                <td>Förderwert flämischer <em>Groenestroomcertificaten</em> (GSC) in &euro; pro 1.000&nbsp;kWh (z.&nbsp;B. 250&nbsp;&euro;/Zertifikat). Verschiebt die Abregelschwelle entsprechend.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-tip">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-zap"></use></svg>
+            <span>Schnellauswahl für flämische Groenestroomcertificaten (GSC)</span>
+          </div>
+          <p>
+            Anlagenbetreiber in Flandern mit PV-Inbetriebnahme vor 2021 erhalten garantierte Grünstromzertifikate (GSC). Bei <strong>250&nbsp;&euro;/Zertifikat (0,250&nbsp;&euro;/kWh)</strong> bleibt die Einspeisung selbst bei negativen Spotpreisen bis <strong>&minus;250,0&nbsp;&euro;/MWh (&minus;0,250&nbsp;&euro;/kWh)</strong> wirtschaftlich profitabel!
+          </p>
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-family: monospace; font-size: 0.85rem; margin: 0.5rem 0;">
+            Effektive Abregelschwelle = min_profitable_export_price - (gsc_value_eur_mwh / 1000.0)<br>
+            Beispiel: 0,00 &euro; - (250 &euro; / 1000) = -0,250 &euro;/kWh (-250,0 &euro;/MWh)
+          </div>
+          <p style="margin-bottom: 0;">
+            GEMS bietet Schnellwahl-Tasten für alle gängigen flämischen GSC-Stufen: <strong>0&nbsp;&euro;, 90&nbsp;&euro;, 210&nbsp;&euro;, 230&nbsp;&euro;, 250&nbsp;&euro;, 270&nbsp;&euro;, 330&nbsp;&euro;, 350&nbsp;&euro;, 450&nbsp;&euro;/MWh</strong>. Eine Abregelung erfolgt NUR dann, wenn die negativen Börsenpreise Ihren GSC-Ertrag übersteigen.
+          </p>
+        </div>
+
+        <!-- German Market Compliance (§14a EnWG, Solarspitzengesetz & VDE-AR-N 4105) -->
+        <h2 id="germany-enwg-eeg">3b. Deutscher Markt &amp; Normen: &sect;14a EnWG, Solarspitzengesetz &amp; VDE-AR-N 4105</h2>
+        <p>
+          Wird unter <strong>Einstellungen &rarr; Strategie</strong> das Land <strong>Deutschland (<code>DE</code>)</strong> gewählt, schaltet GEMS eine dedizierte deutsche Regulierungs-Engine frei, die strikt auf deutsche Standorte isoliert ist (flämische 2,5-kW-Spitzenlastgrenzen und niederländische Nulleinspeiseregeln werden automatisch deaktiviert):
+        </p>
+        <ul>
+          <li><strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em>:</strong> Setzt Dimmsignale des Netzbetreibers für steuerbare Verbrauchseinrichtungen (<em>SteuVE</em> &gt; 4,2&nbsp;kW) um, empfangen über eine <strong>FNN-Steuerbox / einen Rundsteuerempfänger (<code>fnn_steuerbox</code>)</strong> oder einen manuellen/API-Auslöser. Im Modus <strong><em>EMS-Steuerung</em></strong> berechnet GEMS das gesetzlich garantierte Mindest-Netzbudget mittels des Gleichzeitigkeitsfaktors der Bundesnetzagentur (<code>GZF</code>: <code>P<sub>min</sub> = 4,2&nbsp;kW + (n &minus; 1) &times; GZF &times; 4,2&nbsp;kW</code>, mit Skalierung <code>0,4 &times; P<sub>WP</sub></code> für Wärmepumpen &gt; 11&nbsp;kW), <strong>addiert dynamisch 100&nbsp;% des lokalen PV-Überschusses</strong> hinzu &ndash; sodass EV-Wallboxen (z.&nbsp;B. <strong>Raedian</strong>) und Heimspeicher (z.&nbsp;B. <strong>Solis</strong>) auch während eines Dimmeingriffs mit eigenem Solarstrom weiterladen &ndash; und koordiniert SG-Ready-Wärmepumpen über <strong>SG-Ready Zustand 1</strong> (<em>EVU-Sperre</em> / Dimmung). Die klassische <strong><em>Direktsteuerung</em></strong> (strikt 4,2&nbsp;kW je Gerät) ist ebenfalls auswählbar.</li>
+          <li><strong><em>Solarspitzengesetz</em> (&sect;9 EEG 60&nbsp;%-Einspeisebegrenzung &amp; &sect;51 EEG Abregelung bei Negativpreisen):</strong> Für deutsche PV-Anlagen mit Inbetriebnahme ab Februar 2025 ohne erfolgreich getestete iMSys-Steuerbox begrenzt die aktivierte <strong>&sect;9-EEG-60&nbsp;%-Kappung</strong> die Nettoeinspeisung am Netzanschlusspunkt auf <strong>60&nbsp;% der installierten DC-Nennleistung (kWp)</strong> &ndash; überschüssige Mittagssonne fließt vorrangig in E-Autos, Heimspeicher und SG-Ready-Wärmepumpen, bevor der Wechselrichter sanft abgeregelt wird. Die Option <strong>&sect;51 EEG Nullvergütung bei Negativpreisen</strong> setzt die feste EEG-Einspeisevergütung automatisch auf <code>0,00&nbsp;&euro;/kWh</code>, sobald EPEX Spot DE-LU unter null fällt, und vermeidet unvergütete Einspeisung.</li>
+          <li><strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4,6&nbsp;kVA / 20,0&nbsp;A):</strong> Begrenzt einphasige EV-Wallboxen und einphasige Speicherwechselrichter an dreiphasigen deutschen Hausanschlüssen so, dass die Stromdifferenz gegenüber den Nachbarphasen niemals <strong>20,0&nbsp;A (4,6&nbsp;kVA)</strong> überschreitet.</li>
+        </ul>
+
+        <!-- Dynamic Pricing & Battery Arbitrage -->
+        <h2 id="battery-arbitrage">4. Day-Ahead-EPEX-Spot-Preisarbitrage</h2>
+        <p>
+          GEMS ruft täglich um 14:00&nbsp;Uhr MEZ automatisch die Day-Ahead-Börsenstrompreise für alle unterstützten europäischen Gebotszonen ab (EPEX Spot Deutschland/Luxemburg, Belgien, Niederlande, Frankreich).
+        </p>
+
+        <h3>Strategien für die Batterieladung aus dem Netz (<code>battery_grid_charge_strategy</code>)</h3>
+        <ul>
+          <li><strong><code>price_only</code>:</strong> Lädt aus dem Netz, sobald der Stunden-Spotpreis unter <code>force_charge_below_euro</code> fällt; entlädt ins Netz, wenn der Preis über <code>force_discharge_above_euro</code> steigt.</li>
+          <li><strong><code>super_dal_only</code>:</strong> Beschränkt das Netzladen strikt auf günstige anbieterspezifische Niedertarif-Zeitfenster (z.&nbsp;B. Engie Superdal).</li>
+          <li><strong><code>hybrid</code>:</strong> Kombiniert schwellenwertbasiertes Laden mit vergünstigten Niedertarif-Zeitfenstern des Stromvertrags.</li>
+          <li><strong><code>dynamic_forecast</code>:</strong> Der leistungsstärkste Modus. Berechnet einen optimalen 24-Stunden-Fahrplan durch Kombination von EPEX-Spotpreisen, Open-Meteo-Solarprognosen (<code>solar_forecast_enabled</code>, Standard <code>true</code>) und adaptiver Haushaltsgrundlast (Fallback <code>home_base_load_w</code>) &ndash; reserviert gespeicherte Energie für teure Spitzenstunden, hält morgens gezielt Speicherkapazität frei (<code>solar_hold</code>) vor negativen Nachmittagspreisen, priorisiert kostenlosen PV-Überschuss und deckt den lokalen Bedarf ohne erzwungene Netzeinspeisung.</li>
+          <li><strong><code>min_battery_soc</code> &amp; <code>max_battery_soc</code> (SOC-Schutzgrenzen):</strong> Legt die untere Entladereserve (<code>0&nbsp;%&ndash;80&nbsp;%</code>, Standard <code>10&nbsp;%</code>) sowie die obere Ladegrenze (<code>50&nbsp;%&ndash;100&nbsp;%</code>, Standard <code>100&nbsp;%</code>, mit <code>min_battery_soc &lt; max_battery_soc</code>) zur Zellschonung fest.</li>
+          <li><strong><code>winter_fallback_enabled</code> (Winter- / Schwachlicht-Fallback):</strong> Sinkt der Batterie-SOC im Winter oder bei Schlechtwetter auf oder unter <code>winter_fallback_trigger_soc</code> (Standard <code>25&nbsp;%</code>) und reicht die 24-Stunden-Solarprognose nicht zum Aufladen aus, lädt GEMS den Speicher automatisch in den <code>winter_fallback_cheapest_hours</code> (Standard <code>2</code> Stunden) günstigsten Stunden des Tages bis auf <code>winter_fallback_target_soc</code> (Standard <code>65&nbsp;%</code>).</li>
+          <li><strong>Hauptsicherungs-Topologie &amp; EV-Flottenprioritäten:</strong> Das dynamische Lastmanagement schützt jede einzelne Phase bei <code>1&times;230V</code>, <code>3&times;230V</code> Dreieck und <code>3&times;400V+N</code>, unterstützt wallboxseitige Abfahrtsziele (<code>+kWh</code> bis <code>HH:MM</code>, ohne Fahrzeug-APIs) und priorisiert Flotten-Ladepunkte per <code>Priority Queue</code> in fünf Stufen (<code>VIP &gt; Hoch &gt; Normal &gt; Niedrig &gt; Nur Solar</code>).</li>
+        </ul>
+
+        <div class="alert alert-important">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-battery"></use></svg>
+            <span>Modellierung des Batterieverschleißes</span>
+          </div>
+          <p>
+            Um vorzeitige Zellalterung zu vermeiden, bezieht GEMS Ihre konfigurierten Zykluskosten (z.&nbsp;B. 0,05&nbsp;&euro;/kWh Durchsatz) direkt in die Arbitrage-Spread-Berechnung ein. Ein Lade-/Entladezyklus wird <em>nur</em> dann ausgeführt, wenn die Preisdifferenz zwischen Lade- und Entladestunde die Round-Trip-Verschleißkosten übersteigt.
+          </p>
+        </div>
+
+        <!-- Contracts & Provider Tariffs -->
+        <h2 id="energy-contracts">5. Stromverträge &amp; regionale Anbieterformeln</h2>
+        <p>
+          Zur Berechnung realer Echtzeit-Stromkosten bildet GEMS die exakte Preisformel Ihres Stromanbieters auf Basis des dynamischen EPEX-Spotpreises ab.
+        </p>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_contract.png" alt="Tab Stromvertrag und Tarifeinstellungen mit 24-Stunden-Tarifkurve" loading="lazy">
+            <div class="doc-screenshot-caption">Stromvertrag-Tab: Dynamische Anbieter-Presets, Netzbetreiber-Vorgaben (VNB/DNO) und hinterlegte Vertragsformeln.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_contract_tariffs.png" alt="24-Stunden-Tarifkurven-Visualisierer" loading="lazy">
+            <div class="doc-screenshot-caption">24-Stunden-Tarif-Visualisierer: Interaktive Aufschlüsselung nach EPEX-Spotpreis, Anbieteraufschlag, Netzentgelten, Abgaben, MwSt. und dynamischer Einspeisekurve.</div>
+          </div>
+        </div>
+
+        <h3>Unterstützte regionale Anbieterprofile</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Anbieterprofil</th>
+                <th>Land / Region</th>
+                <th>Konfigurierte Formelparameter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dynamic-DE (&sect;41a EnWG EPEX Spot DE-LU)</strong></td>
+                <td>Deutschland</td>
+                <td>Dedizierter <code>Dynamic-DE</code>-Assistent für Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE sowie E.ON/Vattenfall/EnBW Dynamic DE: <code>15m</code> oder <code>60m</code> EPEX DE-LU Spot + Beschaffungsaufschlag + deutsche Umlagen/Steuern 2026 (<code>0,06656&nbsp;&euro;/kWh</code> netto: <em>Stromsteuer, KWKG, Offshore, &sect;19 StromNEV, Konzessionsabgabe</em>) + pauschale oder <strong>zeitvariable &sect;14a-EnWG-Modul-3-<em>Netzentgelte</em> (<code>NT / ST / HT</code>)</strong> + <strong>19&nbsp;% MwSt.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>TotalEnergies Pixel Dynamic</strong></td>
+                <td>Belgien</td>
+                <td>EPEX Spot BE Durchleitung + Multiplikator (<code>totalenergies_multiplier</code>) + Aufschlag (<code>totalenergies_markup</code>) + jährliche Grundgebühr (<code>totalenergies_base_fee</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Mega Smart / Cosy Dynamic</strong></td>
+                <td>Belgien</td>
+                <td>EPEX Spot BE + Multiplikator (<code>mega_multiplier</code>) + Aufschlag (<code>mega_markup</code>) + Jahresgrundgebühr (<code>mega_base_fee</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Bolt Dynamisch</strong></td>
+                <td>Belgien</td>
+                <td>100&nbsp;% lokaler Ökostrom mit direkter EPEX-Spot-BE-Weitergabe und transparentem Plattformaufschlag.</td>
+              </tr>
+              <tr>
+                <td><strong>Engie Dynamic / Flextime</strong></td>
+                <td>Belgien</td>
+                <td>Direkte EPEX-Day-Ahead-Weitergabe oder zeitvariable Aufschläge (Hoch-, Neben- und Super-Niedertarif).</td>
+              </tr>
+              <tr>
+                <td><strong>Vattenfall Nederland &mdash; FlexPrijs</strong></td>
+                <td>Niederlande</td>
+                <td>EPEX Spot NL Durchleitung (<code>vattenfall_multiplier = 1.00</code>, <code>15m</code> oder <code>60m</code> Abrechnung) + Beschaffungsaufschlag (<code>vattenfall_markup = 0,0211&nbsp;&euro;/kWh</code>) + Jahresgrundgebühr (<code>vattenfall_base_fee = 95,40&nbsp;&euro;/Jahr</code>) + gesetzliche niederländische <em>Energiebelasting</em> netto (2026: <code>0,09161&nbsp;&euro;/kWh</code> / 2027: <code>0,08802&nbsp;&euro;/kWh</code>) + 21&nbsp;% MwSt. (BTW).</td>
+              </tr>
+              <tr>
+                <td><strong>Luminus / Eneco / Frank / Ecopower</strong></td>
+                <td>BE / NL</td>
+                <td>Anpassbare lineare Multiplikatoren, <code>15m</code>- vs. <code>60m</code>-Spot-Granularität, Einspeiseabschläge und monatliche Grundpreise.</td>
+              </tr>
+              <tr>
+                <td><strong>Belgischer Zweitarif &amp; NL Post-2027 Festtarif</strong></td>
+                <td>BE / NL</td>
+                <td>Tag-/Nachttarifpläne kombiniert mit Netzbetreiber-Presets sowie optionale niederländische Einspeisekosten nach Ende des <em>Saldering</em> (<code>fixed_feed_in_cost_kwh</code>) und Hinweis zur <code>&ge; 50&nbsp;%</code>-Untergrenze (2027&ndash;2029).</td>
+              </tr>
+              <tr>
+                <td><strong>Enovos Dynamic</strong></td>
+                <td>Luxemburg</td>
+                <td><code>enovos_markup</code>, <code>enovos_multiplier</code>, <code>enovos_inject_multiplier</code>, Creos-Netzentgelte.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Netzbetreiber- (VNB/DNO) &amp; gesetzliche Steuer-Presets</h3>
+        <p>
+          GEMS enthält Ein-Klick-Netto-Presets für regionale Netzentgelte sowie die gesetzlichen Energiesteuern und Umlagen 2026/2027 pro kWh:
+        </p>
+        <ul>
+          <li><strong>Deutschland (Westnetz / Bayernwerk / Netze BW &mdash; Pauschal oder &sect;14a EnWG Modul 3):</strong> Deutsches Umlagen-/Steuer-Preset 2026 (<code>0,06656&nbsp;&euro;/kWh</code> netto) kombiniert mit pauschalen All-in-<em>Netzentgelten</em> (<code>0,15556&nbsp;&euro;/kWh</code> netto) oder zeitvariablen <strong>&sect;14a-EnWG-Modul-3</strong>-<code>NT / ST / HT</code>-Tariffenstern (z.&nbsp;B. Westnetz <code>NT 1,78 / ST 8,90 / HT 14,95&nbsp;ct/kWh</code>, Bayernwerk <code>NT 1,45 / ST 8,20 / HT 14,20&nbsp;ct/kWh</code>, Netze BW <code>NT 2,10 / ST 9,10 / HT 15,60&nbsp;ct/kWh</code>) + 19&nbsp;% MwSt., damit Speicher und Wallboxen günstige nächtliche <code>NT</code>-Fenster nutzen und abendliche <code>HT</code>-Spitzen überbrücken.</li>
+          <li><strong>Niederlande (Liander / Enexis / Stedin):</strong> Gesetzliche Netto-<em>Energiebelasting</em>-Presets für <strong>2026 (0,09161&nbsp;&euro;/kWh)</strong> und <strong>2027 (0,08802&nbsp;&euro;/kWh)</strong> + 21&nbsp;% BTW.</li>
+          <li><strong>Fluvius (Flandern):</strong> 0,0204&nbsp;&euro;/kWh Verteilnetzentgelt (zzgl. jahresabhängiger belgischer Sonderverbrauchsteuer <code>2026: 0,0422</code> / <code>2027+: 0,0392&nbsp;&euro;/kWh</code> &amp; Kapazitätstarif <code>2026: 53,39</code> / <code>2027+: 57,74&nbsp;&euro;/kW/Jahr</code> netto) + 6&nbsp;% MwSt. (BTW).</li>
+          <li><strong>ORES &amp; RESA (Wallonie &mdash; 7T/7 Bihoraire, Flat oder CWaPE <code>Tarif Impact</code>):</strong> Klassischer 7T/7-Bihoraire-Tarif (Nebentarif <code>22:00&ndash;07:00</code> &amp; <code>11:00&ndash;17:00</code> Mo&ndash;So), Flat-Presets (0,0950 / 0,0920&nbsp;&euro;/kWh + belgische Sonderverbrauchsteuer 2026/2027) oder CWaPE <strong><code>Tarif Impact</code></strong> an 7 Tagen/Woche (<code>ECO</code> 01:00&ndash;07:00 &amp; 11:00&ndash;17:00: RESA 0,0252 / ORES 0,0284; <code>MEDIUM</code> 07:00&ndash;11:00 &amp; 22:00&ndash;01:00: RESA 0,0755 / ORES 0,0812; <code>PIC</code> 17:00&ndash;22:00: RESA 0,1258 / ORES 0,1345&nbsp;&euro;/kWh) + 6&nbsp;% BTW.</li>
+          <li><strong>SIBELGA (Brüssel):</strong> 0,0820&nbsp;&euro;/kWh (zzgl. jahresabhängiger belgischer Sonderverbrauchsteuer <code>2026: 0,0422</code> / <code>2027+: 0,0392&nbsp;&euro;/kWh</code>) + 6&nbsp;% BTW.</li>
+        </ul>
+
+        <!-- Phase Balancing & Safety -->
+        <h2 id="phase-balancing">6. 3-phasiges Lastmanagement &amp; Sicherheit</h2>
+        <p>
+          Um das Auslösen der Hauptsicherung zu verhindern, überwacht GEMS kontinuierlich die einzelnen Phasenströme (L<sub>1</sub>, L<sub>2</sub>, L<sub>3</sub>) über dreiphasige SML-/P1-Smart-Meter oder Modbus-Energiemessgeräte.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter-Schlüssel</th>
+                <th>Typ</th>
+                <th>Standard</th>
+                <th>Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>grid_nominal_current_a</code></td>
+                <td>Integer (A)</td>
+                <td><code>32</code></td>
+                <td>Nennstrom der Hauptsicherung (z.&nbsp;B. 25&nbsp;A, 32&nbsp;A, 40&nbsp;A, 63&nbsp;A). Drosselt EV-Wallboxen, sobald sich die Gesamtlast der Sicherungsgrenze nähert.</td>
+              </tr>
+              <tr>
+                <td><code>phase_limit_amps</code></td>
+                <td>Float (A)</td>
+                <td><code>25.0</code></td>
+                <td>Maximal zulässiger Strom auf einer einzelnen Phase (L<sub>1</sub>, L<sub>2</sub> oder L<sub>3</sub>). Verhindert Schieflast und das Auslösen einzelner Phasen-Sicherungen.</td>
+              </tr>
+              <tr>
+                <td><code>grid_system</code></td>
+                <td>Enum</td>
+                <td><code>three_phase_400v</code></td>
+                <td><code>single_phase_230v</code>, <code>three_phase_400v</code> (mit Neutralleiter) oder <code>three_phase_230v</code> (ohne Neutralleiter / belgisches 3&times;230V-Dreiecknetz).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Relays & SG-Ready Rules -->
+        <h2 id="relay-automation">7. Smarte Relais &amp; SG-Ready-Wärmepumpenautomatisierung</h2>
+        <p>
+          Erstellen Sie autonome Schaltregeln für Shelly-Relais, Modbus-Schütze und Warmwasser-Heizstäbe unter <strong>Einstellungen &rarr; Relais-Automatisierungsregeln</strong>.
+        </p>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_relays.png" alt="Tab Smarte Relais und SG-Ready-Regeln" loading="lazy">
+            <div class="doc-screenshot-caption">Relais &amp; Schalter: Übersicht aller konfigurierten smarten Relais, Schaltaktoren und Schütze.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_relays_rules.png" alt="Editor für Relais-Automatisierungsregeln" loading="lazy">
+            <div class="doc-screenshot-caption">Relais-Automatisierungsregeln: Regelbasierte Auslöser, Mindestlauf-/Sperrzeiten (Hysterese) und SG-Ready-Wärmepumpenzuordnung.</div>
+          </div>
+        </div>
+
+        <h3>Regelparameter</h3>
+        <ul>
+          <li><strong>Bedingungstyp:</strong>
+            <ul>
+              <li><code>solar_export_exceeds</code>: Schaltet EIN, wenn die PV-Einspeisung den Schwellenwert überschreitet (z.&nbsp;B. &gt; 1500&nbsp;W).</li>
+              <li><code>grid_import_below</code>: Schaltet EIN, wenn der Netzbezug unter dem Schwellenwert liegt (z.&nbsp;B. &lt; 200&nbsp;W).</li>
+              <li><code>price_below</code>: Schaltet EIN, wenn der Day-Ahead-Strompreis unter den Schwellenwert fällt (z.&nbsp;B. &lt; 0,05&nbsp;&euro;/kWh).</li>
+            </ul>
+          </li>
+          <li><strong><code>min_run_time_seconds</code> (Standard: 300&nbsp;s):</strong> Hält das Relais mindestens 5 Minuten eingeschaltet, um häufiges Takten und Verschleiß an Kompressoren und Schützen zu verhindern.</li>
+          <li><strong><code>min_off_time_seconds</code> (Standard: 300&nbsp;s):</strong> Erzwingt eine Abkühl-/Sperrzeit von 5 Minuten vor dem erneuten Einschalten.</li>
+        </ul>
+
+        <h3>SG-Ready-Wärmepumpe: 4-Zustands-Belegung</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>SG-Ready-Zustand</th>
+                <th>Relais 1 (K1)</th>
+                <th>Relais 2 (K2)</th>
+                <th>Betriebsverhalten der Wärmepumpe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zustand 1: Sperrbetrieb (EVU-Sperre)</strong></td>
+                <td>Geschlossen</td>
+                <td>Offen</td>
+                <td>Zwangsabschaltung / Dimmung bei extremen Tarifspitzen oder &sect;14a-EnWG-Steuereingriff (max. 2 Stunden am Stück bei reiner Sperre).</td>
+              </tr>
+              <tr>
+                <td><strong>Zustand 2: Normalbetrieb</strong></td>
+                <td>Offen</td>
+                <td>Offen</td>
+                <td>Regelbetrieb gemäß interner Heizkurve bzw. Raumthermostat.</td>
+              </tr>
+              <tr>
+                <td><strong>Zustand 3: Solar-Boost (Einschaltempfehlung)</strong></td>
+                <td>Offen</td>
+                <td>Geschlossen</td>
+                <td>Erhöht Vorlauf- und Warmwasser-Sollwerte, um überschüssigen PV-Strom thermisch zu speichern.</td>
+              </tr>
+              <tr>
+                <td><strong>Zustand 4: Erzwungene Wärmespeicherung</strong></td>
+                <td>Geschlossen</td>
+                <td>Geschlossen</td>
+                <td>Anlaufbefehl mit maximaler Verdichterleistung, z.&nbsp;B. bei negativen Börsenstrompreisen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Alerts & Reporting -->
+        <h2 id="alerts-reporting">8. Webhook-Alarme, E-Mail-Berichte &amp; Diagnoseprotokollierung</h2>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_notifications.png" alt="Tab Benachrichtigungen für Webhooks, E-Mail-Berichte und Logging" loading="lazy">
+            <div class="doc-screenshot-caption">Benachrichtigungen-Tab: Echtzeit-Webhooks (Discord/Slack/Teams), SMTP-Zugangsdaten, geplante wöchentliche PDF-Berichte und Log-Level-Auswahl.</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategorie</th>
+                <th>Parameter-Schlüssel</th>
+                <th>Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alarme</strong></td>
+                <td><code>alert_webhook_url</code></td>
+                <td>HTTP-POST-Endpunkt für automatische Warnmeldungen: Kapazitätsspitze &ge; 90&nbsp;%, 3 aufeinanderfolgende Geräte-Abfragefehler oder Zeitüberschreitung beim Tarifabruf.</td>
+              </tr>
+              <tr>
+                <td><strong>E-Mail-Berichte</strong></td>
+                <td><code>weekly_report_enabled</code></td>
+                <td>Aktiviert die automatische wöchentliche Erstellung und den E-Mail-Versand von PDF-Energieberichten.</td>
+              </tr>
+              <tr>
+                <td><strong>SMTP-Server</strong></td>
+                <td><code>smtp_host</code>, <code>smtp_port</code>, <code>smtp_username</code>, <code>smtp_password</code>, <code>smtp_sender</code>, <code>report_email</code></td>
+                <td>Zugangsdaten des ausgehenden SMTP-Mailservers für den Versand der PDF-Berichte.</td>
+              </tr>
+              <tr>
+                <td><strong>OTA-Updates</strong></td>
+                <td><code>github_token</code></td>
+                <td>Optionales Zugriffstoken für Firmware-Release-Abfragen ohne IP-Ratenbegrenzung.</td>
+              </tr>
+              <tr>
+                <td><strong>Diagnose-Logs</strong></td>
+                <td><code>log_level</code></td>
+                <td>Detailgrad der Systemprotokollierung (<code>INFO</code> für den Regelbetrieb, <code>DEBUG</code> für ausführliche Fehlerdiagnose).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Central Cloud & GRID-EMS-SERVER -->
+        <h2 id="cloud-server">9. Zentrale Cloud &amp; GRID-EMS-SERVER-Integration</h2>
+        <p>
+          Konfigurieren Sie die ausgehende Spiegelung und Flottensynchronisation mit <strong>GRID-EMS-SERVER</strong> unter <strong>Einstellungen &rarr; Cloud-Server</strong>. Ausführliche Informationen zu Kopplung und Sicherheit finden Sie im <a href="cloud-server.html">GRID-EMS-SERVER Verbindungsleitfaden</a>.
+        </p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/settings_cloud.png" alt="Tab Zentraler Cloud-Server" loading="lazy">
+          <div class="doc-screenshot-caption">Cloud-Server-Tab: Live-Edge-Kopplung, Round-Trip-Latenz, Eingabe des Kopplungs-Tokens und Prüfprotokoll ausgeführter Cloud-Befehle.</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter-Schlüssel</th>
+                <th>Typ</th>
+                <th>Standard</th>
+                <th>Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cloud_enabled</code></td>
+                <td>Boolean</td>
+                <td><code>false</code></td>
+                <td>Aktiviert oder deaktiviert die ausgehende Telemetrie-Synchronisation mit GRID-EMS-SERVER.</td>
+              </tr>
+              <tr>
+                <td><code>cloud_server_url</code></td>
+                <td>String (URL)</td>
+                <td><code>https://ems.newenergygrid.com</code></td>
+                <td>Endpunkt des zentralen Cloud-Servers. Kann auf eine kundenspezifische oder selbst gehostete Instanz verweisen.</td>
+              </tr>
+              <tr>
+                <td><code>cloud_pairing_token</code></td>
+                <td>String</td>
+                <td>Leer</td>
+                <td>16-stelliges Hardware-Kopplungs-Token, das im zentralen Flottenportal erzeugt wird.</td>
+              </tr>
+              <tr>
+                <td><code>cloud_serial_number</code></td>
+                <td>String</td>
+                <td>Automatisch erkannt</td>
+                <td>Eindeutige Edge-Hardware-Seriennummer (Format: <code>TCG-EMS-&lt;asset_tag&gt;</code>, z.&nbsp;B. <code>TCG-EMS-83daf13d05f1adad</code>).</td>
+              </tr>
+              <tr>
+                <td><code>cloud_sync_interval_sec</code></td>
+                <td>Integer (s)</td>
+                <td><code>5</code></td>
+                <td>Übertragungsintervall der Live-Telemetrie (2 bis 60 Sekunden).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="page-nav-footer">
+          <a href="installation.html" class="page-nav-card">
+            <span class="page-nav-label">Zurück</span>
+            <span class="page-nav-title">&larr; Installationshandbuch</span>
+          </a>
+          <a href="cloud-server.html" class="page-nav-card" style="text-align:right;">
+            <span class="page-nav-label">Nächster Leitfaden</span>
+            <span class="page-nav-title">Cloud-Server-Kopplung &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- On-This-Page Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">Auf dieser Seite</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#strategy-modes" class="toc-link">Optimierungsstrategien</a></li>
+        <li class="toc-item"><a href="#flanders-peak-shaving" class="toc-link">Flandern Peak Shaving</a></li>
+        <li class="toc-item"><a href="#active-curtailment" class="toc-link">Nulleinspeisung &amp; Abregelung</a></li>
+        <li class="toc-item"><a href="#germany-enwg-eeg" class="toc-link">Deutschland &sect;14a &amp; EEG 2025</a></li>
+        <li class="toc-item"><a href="#battery-arbitrage" class="toc-link">EPEX-Spot-Arbitrage</a></li>
+        <li class="toc-item"><a href="#energy-contracts" class="toc-link">Stromverträge &amp; Tarife</a></li>
+        <li class="toc-item"><a href="#phase-balancing" class="toc-link">Phasen-Lastmanagement</a></li>
+        <li class="toc-item"><a href="#relay-automation" class="toc-link">Smarte Relais &amp; SG-Ready</a></li>
+        <li class="toc-item"><a href="#alerts-reporting" class="toc-link">Alarme &amp; Berichte</a></li>
+        <li class="toc-item"><a href="#cloud-server" class="toc-link">Zentrale Cloud-Integration</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>GEMS (New Energy Grid) Dokumentation &bull; Offizielle Kommerzielle Produkthandbücher</p>
+  </footer>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

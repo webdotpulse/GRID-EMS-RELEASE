@@ -1,6 +1,6 @@
 # GEMS : Manuel de Câblage & de Mise en Service des Onduleurs Hybrides Enerlution & Batteries LiFePO4
 
-> 🌐 **Langue / Taal / Language:** [English](../enerlution_manual.md) | [Nederlands](../nl/enerlution_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../enerlution_manual.md) | [Nederlands](../nl/enerlution_manual.md) | **Français** | [Deutsch](../de/enerlution_manual.md)
 
 Ce guide complet destiné aux électriciens et aux propriétaires couvre **les deux architectures de stockage Enerlution** — **Basse Tension 51,2 V en Parallèle (`LFPWall-5000`, `LFPWall-10K-V2`, `Roller-16K`)** et **Haute Tension Empilable 150–600 V (`GroundHV-2500`, `GH02-5324` + PDU/BCU)** — incluant le câblage de puissance DC, le brochage RJ45 CAN, l'adressage DIP multi-batteries, le raccordement des compteurs externes RS-485 (`CHINT DTSU666` / `DDSU666` / `Eastron SDM630`), les paramètres requis dans l'**application Enerlution** et l'optimisation dans **GRID-EMS (GEMS)**.
 

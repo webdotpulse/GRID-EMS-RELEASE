@@ -1,8 +1,8 @@
-# Manuel Compteur Communicant P1 & Câble GEMS
+# Manuel Compteurs Communicants P1 & Optiques SML/D0 GEMS
 
-> 🌐 **Langue / Taal / Language:** [English](../p1_port_manual.md) | [Nederlands](../nl/p1_port_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../p1_port_manual.md) | [Nederlands](../nl/p1_port_manual.md) | **Français** | [Deutsch](../de/p1_port_manual.md)
 
-Ce manuel fournit toutes les instructions pour raccorder le **Contrôleur GEMS** aux compteurs communicants via le **port P1** (DSMR 5.0.2 / e-MUCS belge v1.4), couvrant les compteurs compatibles, le brochage RJ12, le câble actif P1 officiel, l'activation GRD et la configuration GEMS.
+Ce manuel fournit toutes les instructions pour raccorder le **Contrôleur GEMS** aux compteurs communicants au Benelux et en Allemagne — couvrant à la fois le **port P1** (DSMR 5.0.2 / e-MUCS belge v1.4 RJ12) et les **compteurs optiques IR allemands** (*moderne Messeinrichtung* `mME` & *intelligentes Messsystem* `iMSys` via USB SML v1 / IEC 62056-21 Mode D0), les modèles compatibles, les brochages, l'activation PIN/port et la configuration dans l'interface GEMS.
 
 ---
 
@@ -34,6 +34,7 @@ Le port P1 transmet directement à GEMS les données métrologiques officielles 
 | **ORES / RESA (Wallonie, BE)** | Sagemcom T211 / Landis+Gyr E360 | e-MUCS v1.4 / DSMR 5.0.2 | **115 200 bauds** (8N1) |
 | **Pays-Bas (NL)** | Landis+Gyr E350/E360, Kaifa MA105/MA304, Iskra ME382 | DSMR 5.0.2 / DSMR 4.x | **115 200 bauds** (DSMR 5)<br>**9 600 bauds** (DSMR 4/3/2) |
 | **Creos (Luxembourg)** | Sagemcom T210-D Smarty | e-MUCS / DSMR 5.0 | **115 200 bauds** (8N1) |
+| **Allemagne (`DE` — MSB mME / iMSys)** | Holley DTZ541, ISKRAEMECO MT681/MT175, EMH eHZ/mME4.0, Easymeter Q3A, Landis+Gyr E320, Hager eHZ | Optique IR DIN 43863-5 (**SML v1** binaire & **IEC 62056-21 D0**) | **9 600 bauds** (8N1 ; 7E1 D0 en option) |
 
 ---
 
@@ -93,6 +94,17 @@ En Belgique (Fluvius, ORES, RESA, Sibelga), le port P1 est verrouillé électron
 
 ---
 
+## 5b. Tête Optique IR Allemande mME / iMSys & Déverrouillage PIN (`sml_usb_ir`)
+
+Les compteurs électriques numériques allemands (*moderne Messeinrichtungen* `mME` et *intelligente Messsysteme* `iMSys`) ne disposent pas de prise P1 RJ12 ; ils intègrent en façade une **interface optique infrarouge (IR) magnétique circulaire DIN 43863-5** qui transmet chaque seconde des télégrammes binaires **SML v1** (Smart Message Language) ou ASCII OBIS **IEC 62056-21 Mode D0**.
+
+1. **Demander votre code PIN gratuit à 4 chiffres :** Contactez votre *Messstellenbetreiber (MSB)* / gestionnaire de réseau local pour obtenir le PIN à 4 chiffres du compteur.
+2. **Déverrouiller la télémétrie étendue `INFO` par impulsions lumineuses :** Par défaut, les compteurs allemands n'émettent que les index arrondis en kWh (`1.8.0` / `2.8.0`) et masquent la puissance active instantanée (`16.7.0` / `15.7.0` en watts). Utilisez une lampe de poche sur le capteur optique du compteur pour saisir le code PIN à 4 chiffres, naviguez jusqu'à **`InF`** -> réglez **`InF = On`**, puis réglez **`PIn = OFF`** afin que la télémétrie en watts reste déverrouillée de façon permanente après toute coupure de courant.
+3. **Fixer la tête optique USB IR magnétique :** Positionnez une tête de lecture optique USB IR compatible sur l'anneau métallique circulaire en façade du compteur, câble dirigé verticalement vers le bas (`position 6 heures`), et branchez la fiche USB sur le **Contrôleur GEMS**.
+4. **Sélectionner le modèle `sml_usb_ir` dans GEMS :** Dans **Paramètres &rarr; Appareils &rarr; + Ajouter un appareil &rarr; Compteur intelligent**, sélectionnez **German mME / iMSys Optical IR Head (USB SML & IEC 62056-21 D0)**, choisissez le chemin USB persistant `/dev/serial/by-id/...`, vérifiez le débit **`9600`** (`8N1`) et réglez l'intervalle d'interrogation sur **`1` seconde**. GEMS décode automatiquement la puissance active nette (`16.7.0`, `15.7.0` ou `1.7.0 - 2.7.0`), les cumuls import/export (`1.8.0` / `2.8.0`) et les courants/tensions par phase (`31.7.0`/`51.7.0`/`71.7.0`, `32.7.0`/`52.7.0`/`72.7.0`) pour la régulation temps réel §14a EnWG *EMS-Steuerung*, le plafonnement d'injection à 60 % du *Solarspitzengesetz* et la protection *Schieflast* VDE-AR-N 4105.
+
+---
+
 ## 6. Configurer le Compteur Communicant dans l'Interface GEMS
 
 1. Ouvrez votre navigateur à l'adresse `http://ems.local`.
@@ -115,3 +127,4 @@ En Belgique (Fluvius, ORES, RESA, Sibelga), le port P1 est verrouillé électron
 | **Compteur Hors Ligne / aucune donnée** | Port P1 verrouillé chez le GRD ou fiche mal enclenchée | Vérifiez la disparition du cadenas (🔒) et la présence du triangle (▼) sur l'écran du compteur. Réinsérez le RJ12 et lancez **Scanner &rarr; Scanner les Ports Série**. |
 | **Changement de port après redémarrage** | Plusieurs adaptateurs USB série branchés | Ajoutez toujours via **Scanner &rarr; Scanner les Ports Série** pour enregistrer le lien persistant `/dev/serial/by-id/...`. |
 | **`DSMR CRC mismatch` intermittents** | Interférences EMI ou répartiteur P1 passif | Éloignez le câble P1 des câbles AC et utilisez un répartiteur P1 actif alimenté en cas de partage. |
+| **Le compteur allemand SML/D0 affiche `kWh` mais `0 W` en direct** | Le menu `INFO` du compteur reste verrouillé par PIN (`InF = OFF`) ou la tête IR est décalée | Déverrouillez le PIN MSB à 4 chiffres par impulsions lumineuses (`InF = On`, `PIn = OFF`) et alignez la tête USB IR magnétique câble droit vers le bas (`6 heures`). |

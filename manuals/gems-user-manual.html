@@ -725,6 +725,7 @@
           <a href="gems-user-manual.html" class="active" style="background: #10b981; color: #ffffff;">EN</a>
           <a href="nl/gems-user-manual-nl.html" style="color: #cbd5e1;">NL</a>
           <a href="fr/gems-user-manual-fr.html" style="color: #cbd5e1;">FR</a>
+          <a href="de/gems-user-manual-de.html">DE</a>
         </div>
       </div>
     </div>
@@ -784,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Release</span>
-          <span class="cover-meta-val">GEMS v9.68.0</span>
+          <span class="cover-meta-val">GEMS v9.69.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Who This Guide Is For</span>
@@ -1317,7 +1318,7 @@
     <div class="setting-card emerald">
       <div class="setting-name"><span>Guided Strategy Advisor (Dedicated 1-Click Page)</span> <span class="setting-default-pill">Auto Country &amp; Hardware</span></div>
       <div class="setting-meta-row"><span class="badge-what">How It Works</span> Accessible directly from the main sidebar (<strong>Configuration &rarr; Strategy Advisor</strong>) or the top banner in <strong>Settings &rarr; Strategy</strong>. Automatically detects your <strong>Country</strong>, <strong>Regional DSO Rules</strong>, <strong>Time Zone</strong>, and <strong>Solar Coordinates</strong> from your entered address, asks 4 quick questions about your grid connection, contract, and installed hardware, and applies every optimal setting in a single click.</div>
-      <div class="setting-meta-row"><span class="badge-when">When To Use</span> Open <strong>Strategy Advisor</strong> during initial setup or whenever you change electricity contracts or add new hardware, then click <strong>Apply Strategy in 1 Click</strong>.</div>
+      <div class="setting-meta-row"><span class="badge-when">When To Use</span> Open <strong>Strategy Advisor</strong> during initial setup or whenever you change electricity contracts or add new hardware, then click <strong>Apply Strategy in 1 Click</strong>. On the <strong>very first apply</strong> (when no saved profiles exist yet), GEMS automatically stores a <strong>named, dated backup profile</strong> under <strong>Settings &rarr; Saved Profiles</strong> without creating duplicates on later updates, so you can restore your initial configuration in one click at any time.</div>
     </div>
   </div>
 
@@ -1364,9 +1365,10 @@
         </div>
       </div>
       <div class="decision-item" style="border-top: 3px solid #f59e0b;">
-        <div class="decision-item-title">3. Netherlands (Smart Saldering &amp; 3×25A Guard)</div>
+        <div class="decision-item-title">3. Netherlands &amp; Germany (Country-Isolated Rules)</div>
         <div class="decision-item-desc">
-          <strong>Choose when:</strong> You live in the Netherlands. Protects <code>3×25A</code> residential fuses from €1,000+/yr <code>3×35A</code> DSO upgrades, prioritizes local PV storage/EV sinking against <em>terugleverkosten</em>, curtails negative EPEX NL hours, and strictly disables all Flemish <em>Capaciteitstarief</em> / GSC / Belgian Elia rules.
+          <strong>Netherlands:</strong> Protects <code>3×25A</code> fuses, sinks PV against <em>terugleverkosten</em>, and disables Flemish caps.<br>
+          <strong>Germany (<code>DE</code>):</strong> Enables <strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> (<code>4.2 kW + GZF</code> + local PV surplus offset + SG-Ready State 1 via <code>fnn_steuerbox</code>; keep the <strong>Manual / Test Override</strong> switch in <em>Auto (Standby)</em> during normal operation so dimming follows live EEBUS / Steuerbox signals), <strong><em>Solarspitzengesetz</em></strong> (<code>&sect;9 EEG 60%</code> export cap &amp; <code>&sect;51 EEG</code> negative-spot curtailment), and <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4.6 kVA / 20 A)</strong>.
         </div>
       </div>
     </div>
@@ -1506,7 +1508,7 @@
 
   <!-- ==================== 9. SETTINGS TAB 3: ENERGY CONTRACT ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-tab-contract">9. Settings Tab 3: Energy Contract &amp; The 5 Tariff Wizards</h1>
+  <h1 class="section-title" id="sec-tab-contract">9. Settings Tab 3: Energy Contract &amp; The 6 Tariff Wizards</h1>
   <p>
     <strong>Settings &rarr; Energy Contract</strong> translates raw wholesale electricity prices into your exact <strong>all-in retail price per kWh</strong> (including supplier markups, balancing fees, grid distribution charges, excise taxes, and VAT).
   </p>
@@ -1522,7 +1524,7 @@
     </div>
   </div>
 
-  <h2 class="subsection-title">Step-by-Step: Choosing the Right Contract Wizard (5 Wizards Explained)</h2>
+  <h2 class="subsection-title">Step-by-Step: Choosing the Right Contract Wizard (6 Wizards Explained)</h2>
   <table class="data-table">
     <thead>
       <tr>
@@ -1579,6 +1581,14 @@
           &nbsp;&nbsp;– <code>Inkoopvergoeding Consumption / Injection (€/kWh)</code> (procurement markups)<br>
           &nbsp;&nbsp;– <code>Energiebelasting (€/kWh, excl. 21% BTW)</code> (selectable 2026 <code>0.09161</code> / 2027 <code>0.08802 €/kWh</code> presets)<br>
           &nbsp;&nbsp;– <code>Terugleverkosten (€/kWh)</code> (solar feed-in cost) &amp; <code>Vastrecht (€/yr)</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>6. Dynamic-DE (German 15m / 60m EPEX &amp; &sect;14a Modul 3)</strong></td>
+        <td>German homeowners on a &sect;41a EnWG dynamic tariff (Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE, E.ON/Vattenfall/EnBW).</td>
+        <td>
+          • <strong>EPEX Spot DE-LU (15m / 60m) + 19% MwSt:</strong> Native quarter-hour or hourly spot pass-through plus supplier markup, annual <em>Grundpreis</em> (€/yr), and fixed EEG feed-in tariff.<br>
+          • <strong>2026 German Levies &amp; &sect;14a EnWG Modul 3 <em>Netzentgelte</em>:</strong> One-click preset for 2026 statutory levies (<code>0.06656 €/kWh</code> excl. MwSt: <em>Stromsteuer, KWK, Offshore, &sect;19 StromNEV, Konzessionsabgabe</em>) with either flat all-in <em>Netzentgelte</em> (<code>0.15556 €/kWh</code>) or time-variable <strong>&sect;14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong> DSO schedules (Westnetz, Bayernwerk, Netze BW) so batteries and wallboxes charge in cheap <code>NT</code> windows and bridge evening <code>17:00–21:00 HT</code> peaks.
         </td>
       </tr>
     </tbody>

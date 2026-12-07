@@ -42,6 +42,12 @@
         <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
         <span>Manuel utilisateur</span>
       </a>
+      <nav class="lang-switcher no-print" aria-label="Choisir la langue de la documentation">
+        <a href="../devices.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/devices.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="devices.html" class="active" hreflang="fr" title="Français">FR</a>
+        <a href="../de/devices.html" hreflang="de" title="Deutsch">DE</a>
+      </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Basculer le thème de couleur">
         <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
       </button>
@@ -256,6 +262,16 @@
             </a>
             <a href="gems-supported-hardware-manual-fr.html" class="tab-btn" style="text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm);">Voir le Manuel A4</a>
           </div>
+        </div>
+
+        <div class="alert alert-note" style="margin: 1.25rem 0; border-radius: var(--radius-md);">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-shield"></use></svg>
+            <span>🇩🇪 Suite Matérielle Allemagne &amp; DACH (&sect;14a EnWG, Solarspitzengesetz &amp; mME/iMSys)</span>
+          </div>
+          <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem;">
+            Outre les équipements de référence (<strong>Solis</strong> hybrides/stockage et bornes VE <strong>Raedian</strong>), GEMS intègre les profils vérifiés pour le marché allemand et DACH : <strong>Tête optique IR USB mME/iMSys (<code>sml_usb_ir</code>)</strong> &amp; Tasmota SML / EcoTracker, <strong>FNN Steuerbox / Rundsteuerempf&auml;nger 4 relais (<code>fnn_steuerbox</code>)</strong>, <strong>E3/DC S10 Hauskraftwerk (<code>e3dc_hauskraftwerk</code>)</strong>, <strong>RCT Power Storage (<code>rct_power</code>)</strong>, <strong>SENEC.Home V2.1/V3/P4 (<code>senec_home</code>)</strong>, <strong>KOSTAL Plenticore &amp; KSEM</strong>, <strong>Fronius Gen24 &amp; Smart Meter IP</strong>, <strong>SMA</strong>, <strong>sonnenBatterie</strong>, ainsi que les pompes à chaleur Modbus/SG-Ready <strong>Viessmann Vitocal One Base (<code>viessmann_heatpump</code>)</strong>, <strong>Vaillant aroTHERM plus / Bosch Compress (<code>vaillant_heatpump</code>)</strong> et <strong>Stiebel Eltron / Tecalor ISG (<code>stiebel_eltron</code>)</strong>.
+          </p>
         </div>
 
         <!-- Device Management UI Overview -->

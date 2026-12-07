@@ -1,6 +1,6 @@
 # Comment obtenir un jeton GitHub (GitHub Token)
 
-> 🌐 **Langue / Taal / Language:** [English](../github_token.md) | [Nederlands](../nl/github_token.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../github_token.md) | [Nederlands](../nl/github_token.md) | **Français** | [Deutsch](../de/github_token.md)
 
 Pour permettre à GEMS de rechercher et d'installer des mises à jour logicielles tout en évitant la limitation de débit par adresse IP (*rate limiting*) de l'API GitHub, vous pouvez renseigner un jeton d'accès personnel GitHub (*Personal Access Token (classic)*).
 

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installations- &amp; Verkabelungshandbuch - GEMS</title>
+  <meta name="description" content="Plug-and-Play-Installations- und Verkabelungsanleitung für den GEMS Controller (New Energy Grid): Montage am Zählerschrank, Ethernet, Erstzugriff, RS485 Modbus, optischer SML-IR-Lesekopf, FNN Steuerbox und P1-Smart-Meter.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Installation</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Ctrl+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Installation, RS485, SML-IR, Steuerbox, P1 durchsuchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <a href="user-manual.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+        <span>Benutzerhandbuch</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../installation.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/installation.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/installation.html" hreflang="fr" title="Français">FR</a>
+        <a href="installation.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Erste Schritte</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Installationshandbuch</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="installation.html#controller-overview" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>Controller &amp; Lieferumfang</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html#physical-setup" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Erstzugriff &amp; Cloud-Kopplung</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html#verification" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-check"></use></svg>
+              <span>Systemstatus prüfen</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html#rs485-wiring" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>RS485- &amp; Modbus-Verdrahtung</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html#p1-wiring" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>SML-IR, Steuerbox &amp; P1-RJ12</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="configuration.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Konfigurationsreferenz</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Benutzerhandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Gerätevorlagen</span>
+              <span class="badge">190+</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+          <a href="index.html">Docs</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Installationshandbuch</span>
+        </nav>
+
+        <h1>Installations- &amp; Verkabelungshandbuch</h1>
+        <p class="hero-lead">Praxisanleitung zur Plug-and-Play-Inbetriebnahme des GEMS Controllers von New Energy Grid: Montage am Zählerschrank, Netzwerkanbindung, Browser-Inbetriebnahme sowie RS-485-, optische SML-IR-, FNN-Steuerbox- und P1-Smart-Meter-Verdrahtung.</p>
+
+        <!-- PDF Manual Download Banner -->
+        <div class="alert alert-tip" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
+          <div>
+            <div class="alert-header">
+              <svg width="18" height="18"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Offizielles Druckbares Installateurhandbuch herunterladen (PDF)</span>
+            </div>
+            <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem;">Benötigen Sie ein vollständiges A4-Handbuch für den Zählerschrank oder die Kundenübergabe? Laden Sie das offizielle <strong>GEMS Installations- &amp; Inbetriebnahmehandbuch (PDF)</strong> mit Geräteeinbindung, §14a-EnWG-/Hausanschlussschutz und Prüfprotokoll herunter.</p>
+          </div>
+          <a href="gems-installer-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
+            <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+            <span>Installateurhandbuch PDF</span>
+          </a>
+        </div>
+
+        <!-- 1. Controller Overview -->
+        <h2 id="controller-overview">1. Controller-Übersicht &amp; Lieferumfang</h2>
+        <p>Jeder <strong>GEMS Controller</strong> wird vorkonfiguriert ausgeliefert und kann sofort vor Ort durch die Elektrofachkraft über jeden Webbrowser eingerichtet werden—ohne Softwareinstallation oder Kommandozeile.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Komponente</th>
+                <th>Beschreibung</th>
+                <th>Montagehinweise am Zählerschrank</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>GEMS Controller</strong></td><td>Vorkonfigurierter GEMS Edge Controller (Eigenheim/KMU) oder GEMS Pro Fleet Controller (Gewerbliche Ladeflotten)</td><td>Sicher an einem trockenen, gut belüfteten Ort in unmittelbarer Nähe des Zählerschranks positionieren.</td></tr>
+              <tr><td><strong>27 W USB-C PD Netzteil</strong></td><td>Offizielles mitgeliefertes GEMS-Netzteil (5 V / 5 A)</td><td>Ausschließlich das mitgelieferte Netzteil an einer festen 230-V-Steckdose verwenden (keine Smartphone-Ladegeräte).</td></tr>
+              <tr><td><strong>Kabelgebundenes Ethernet (LAN)</strong></td><td>Standard Cat5e / Cat6 RJ45-Patchkabel</td><td>Mit dem Standort-Router oder Switch im selben lokalen Subnetz wie Wechselrichter, Zähler und Wallboxen verbinden.</td></tr>
+              <tr><td><strong>Zähler- &amp; Feldbuskabel <em>(Optional)</em></strong></td><td>Optischer SML/D0 USB-IR-Lesekopf (mME/iMSys), aktives P1-Kabel (USB-auf-RJ12) und/oder isolierter USB-RS485-Adapter</td><td>Direkt an die USB-Ports des Controllers anschließen für sekündliche Zählerauslesung, Modbus-RTU-Geräte oder 4-DI-Steuerbox-Module.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. Physical Setup & First Access -->
+        <h2 id="physical-setup">2. Physischer Anschluss &amp; Erster Browserzugriff</h2>
+        <ol>
+          <li><strong>Controller positionieren:</strong> Platzieren Sie den GEMS Controller trocken und mit freier Luftzirkulation nahe der Hauptverteilung / dem Zählerschrank.</li>
+          <li><strong>Zähler- &amp; RS-485-Kabel zuerst verbinden (Stromlos):</strong> Setzen Sie den magnetischen USB-IR-Lesekopf (bzw. das P1-Kabel) auf den digitalen Stromzähler, stecken Sie ihn in einen GEMS-USB-Port und klemmen Sie eventuelle RS-485-Busse an, bevor Sie das Netzteil einstecken.</li>
+          <li><strong>Kabelgebundenes Ethernet einstecken:</strong> Verbinden Sie den RJ45-Port des Controllers per Netzwerkkabel mit Router oder LAN-Switch.</li>
+          <li><strong>Stromversorgung zuletzt anschließen:</strong> Stecken Sie das mitgelieferte 27-W-USB-C-Netzteil ein. GEMS startet innerhalb weniger Sekunden automatisch und stellt die lokale Weboberfläche bereit.</li>
+          <li><strong>Weboberfläche öffnen:</strong> Rufen Sie auf einem Laptop, Tablet oder Smartphone im selben lokalen Netzwerk <code>http://ems.local</code> (oder die lokale IPv4-Adresse des Controllers) auf, um den geführten 4-Schritte-Inbetriebnahme-Assistenten zu starten.</li>
+        </ol>
+
+        <div class="alert alert-note">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-info"></use></svg>
+            <span>100 % Lokaler Betrieb &amp; Optionale Cloud-Kopplung</span>
+          </div>
+          <p>Sämtliche Energieregelungen, §14a-EnWG-Dimmungen, das dynamische Lastmanagement und der Hausanschlussschutz laufen lokal auf dem Controller—auch ohne Internetzugang. Für Fernzugriff und Installateur-Flottenmonitoring über <code>https://ems.newenergygrid.com</code> scannen Sie einfach das QR-Typenschild oder koppeln unter <strong>Einstellungen &rarr; Cloud-Server</strong> (rein ausgehendes HTTPS, keine Portweiterleitung im Router).</p>
+        </div>
+
+        <!-- 3. System Health Verification -->
+        <h2 id="verification">3. Systemstatus &amp; Netzwerkverbindung prüfen</h2>
+        <p>Öffnen Sie nach dem Start <code>http://ems.local</code> und prüfen Sie unter <strong>Einstellungen &rarr; Systeminfo</strong> Netzwerkstatus, Firmwareversion und Controller-Identität:</p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/settings_system_info.png" alt="Tab Systeminfo" loading="lazy">
+          <div class="doc-screenshot-caption">Tab Systeminfo: Controller-Identität, kabelgebundener Ethernet-Status, Konfigurations-Backups und signierte Firmware-Updates.</div>
+        </div>
+
+        <!-- 4. RS485 / Modbus Wiring -->
+        <h2 id="rs485-wiring">4. Hardware-Verdrahtung: RS-485 &amp; Modbus RTU</h2>
+        <p>Beachten Sie beim Anschluss von Wechselrichtern (z. B. <strong>Solis</strong>), Hutschienenzählern (z. B. Eastron SDM630), Wallboxen oder 4-DI-Steuerbox-Modulen über RS-485 Modbus RTU folgende Polaritäts- und Terminierungsregeln:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Signal</th>
+                <th>Typische Aderfarbe</th>
+                <th>Funktion &amp; Polarität</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A (D+ / TxD+ / RxD+)</strong></td><td>Weiß / Blau gestreift</td><td>Nicht-invertierende differenzielle Datenleitung (+).</td></tr>
+              <tr><td><strong>B (D- / TxD- / RxD-)</strong></td><td>Blau vollfarbig</td><td>Invertierende differenzielle Datenleitung (-).</td></tr>
+              <tr><td><strong>GND (COM)</strong></td><td>Braun / Signalmasse</td><td>Gemeinsames Bezugspotenzial gegen Gleichtaktverschiebungen. Niemals +5V/+12V anklemmen!</td></tr>
+              <tr><td><strong>Schirm (Shield)</strong></td><td>Blankes Schirmgeflecht</td><td>Nur einseitig erden (ausschließlich auf der Seite des GEMS USB-RS485-Adapters).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-warning">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-alert-triangle"></use></svg>
+            <span>Abschlusswiderstände (120 &Omega;) &amp; Linientopologie</span>
+          </div>
+          <p>Setzen Sie bei RS-485-Leitungslängen über 10 Meter an beiden Busenden (am USB-RS485-Adapter sowie am letzten Busteilnehmer) jeweils einen <strong>120-&Omega;-Abschlusswiderstand (0,25 W)</strong> zwischen <code>A</code> und <code>B</code>. Verdrahten Sie RS-485 immer als durchgehende Linie (Daisy-Chain)—niemals sternförmig.</p>
+        </div>
+
+        <!-- 5. SML IR, FNN Steuerbox & P1 DSMR Wiring -->
+        <h2 id="p1-wiring">5. Optischer SML-IR-Lesekopf (mME/iMSys), FNN Steuerbox &amp; P1-RJ12-Pinbelegung</h2>
+        <p><strong>Deutschland (mME / iMSys &amp; FNN Steuerbox):</strong> Deutsche digitale Haushaltszähler verfügen über eine magnetische optische Infrarot-<strong>INFO</strong>-Schnittstelle. Setzen Sie einen kabelgebundenen optischen USB-IR-Lesekopf auf den Magnetring des Zählers (Vorlage <code>sml_usb_ir</code>, <code>9600 8N1</code>, automatische SML-v1- &amp; IEC-62056-21-Mode-D0-Erkennung) und schalten Sie mit der kostenlosen 4-stelligen Zähler-PIN Ihres Messstellenbetreibers die sekündliche Wirkleistung (<code>OBIS 1-0:16.7.0</code>) frei. Ist im Zählerschrank eine <strong>FNN Steuerbox</strong> oder ein <strong>Rundsteuerempfänger (FRE)</strong> verbaut, führen Sie deren 4 potenzialfreie Relaiskontakte (<code>K1/K2</code> = §9 EEG <code>100 / 60 / 30 / 0 %</code>; <code>K3/K4</code> = §14a EnWG SteuVE-Dimmung) auf ein Hutschienen-Modbus-4-DI-Modul oder einen Shelly Pro/Plus (Vorlage <code>fnn_steuerbox</code>).</p>
+        <p><strong>Benelux / Luxemburg (P1 DSMR RJ12):</strong> Digitale Zähler mit P1-Kundenschnittstelle nutzen eine 6-polige RJ12-Buchse (6P6C) mit folgender Pinbelegung:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>RJ12-Pin</th>
+                <th>Signalname</th>
+                <th>Richtung</th>
+                <th>Funktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pin 1</strong></td><td>+5V Versorgung</td><td>Ausgang Zähler</td><td>Versorgt aktive P1-Adapter (DSMR 5.0+ liefert bis 250 mA).</td></tr>
+              <tr><td><strong>Pin 2</strong></td><td>Data Request (RTS)</td><td>Eingang Zähler</td><td>Wird vom aktiven P1-Kabel auf HIGH (+5V) gezogen, um den Telegrammstrom zu aktivieren.</td></tr>
+              <tr><td><strong>Pin 3</strong></td><td>Data GND</td><td>-</td><td>Bezugsmasse für serielle Daten.</td></tr>
+              <tr><td><strong>Pin 4</strong></td><td>NC</td><td>-</td><td>Nicht belegt.</td></tr>
+              <tr><td><strong>Pin 5</strong></td><td>Data Out (RxD)</td><td>Ausgang Zähler</td><td>Invertierter Open-Collector-Datenstrom (115200 8N1 bei DSMR 5.0; 9600 7E1 bei älteren Zählern).</td></tr>
+              <tr><td><strong>Pin 6</strong></td><td>Power GND</td><td>-</td><td>Versorgungsmasse.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-note">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-info"></use></svg>
+            <span>Freischaltung der Zählerschnittstelle (DE Zähler-PIN / BE P1-Port)</span>
+          </div>
+          <p>In <strong>Deutschland</strong> fordern Sie die kostenlose 4-stellige Zähler-PIN beim zuständigen <em>Messstellenbetreiber (MSB)</em> an und blinken diese per Taschenlampe ein (<code>PIN = Off</code> im Zählermenü dauerhaft speichern). In <strong>Belgien</strong> (Fluvius, Sibelga, ORES, RESA) muss der P1-Port vorab im VNB-Kundenportal aktiviert werden; in den <strong>Niederlanden</strong> ist der P1-Port ab Werk aktiv.</p>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="page-nav-footer">
+          <a href="index.html" class="page-nav-card">
+            <span class="page-nav-label">Zurück</span>
+            <span class="page-nav-title">&larr; Dokumentationsportal</span>
+          </a>
+          <a href="configuration.html" class="page-nav-card" style="text-align:right;">
+            <span class="page-nav-label">Nächster Leitfaden</span>
+            <span class="page-nav-title">Konfigurations- &amp; Einstellungsreferenz &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- On-This-Page Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">Auf dieser Seite</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#controller-overview" class="toc-link">Controller &amp; Lieferumfang</a></li>
+        <li class="toc-item"><a href="#physical-setup" class="toc-link">Erstzugriff &amp; Cloud-Kopplung</a></li>
+        <li class="toc-item"><a href="#verification" class="toc-link">Systemstatus prüfen</a></li>
+        <li class="toc-item"><a href="#rs485-wiring" class="toc-link">RS485- &amp; Modbus-Verdrahtung</a></li>
+        <li class="toc-item"><a href="#p1-wiring" class="toc-link">SML-IR, Steuerbox &amp; P1-RJ12</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Öffnen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>GEMS (New Energy Grid) Dokumentation &bull; Offizielle Kommerzielle Produkthandbücher</p>
+  </footer>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

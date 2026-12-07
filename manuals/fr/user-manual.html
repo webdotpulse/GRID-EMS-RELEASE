@@ -46,6 +46,7 @@
         <a href="../user-manual.html" hreflang="en" title="English">EN</a>
         <a href="../nl/user-manual.html" hreflang="nl" title="Nederlands">NL</a>
         <a href="user-manual.html" class="active" hreflang="fr" title="Français">FR</a>
+        <a href="../de/user-manual.html" hreflang="de" title="Deutsch">DE</a>
       </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Changer le thème de couleur">
         <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
@@ -248,7 +249,7 @@
 
         <h3>Affichage dynamique des nœuds matériels &amp; Alertes Télémétrie Obsolète / Hors Ligne</h3>
         <p>
-          Conformément à nos standards ergonomiques, chaque nœud matériel (Réseau, Onduleurs solaires, Batterie domestique, Bornes VE, Pompe à chaleur, Relais intelligents) n'apparaît <strong>que lorsqu'il est configuré et communique activement</strong>. En cas de données obsolètes ou de perte de connexion d'un équipement, GEMS affiche une bannière d'alerte dédiée, exclut les appareils hors ligne des totaux instantanés et applique des limites sécurisées pour les bornes VE sur <code>1×230V</code>, <code>3×230V</code> Delta et <code>3×400V+N</code>. Un clic sur le nœud Batterie ouvre également la prévision 24h (incluant <code>solar_hold</code>), tandis que les bornes (comme <strong>Raedian</strong>) prennent en charge les objectifs de départ côté borne (<code>+kWh avant HH:MM</code>, sans API véhicule).
+          Conformément à nos standards ergonomiques, chaque nœud matériel (Réseau, Onduleurs solaires, Batterie domestique, Bornes VE, Pompe à chaleur, Relais intelligents) n'apparaît <strong>que lorsqu'il est configuré et communique activement</strong>. En cas de données obsolètes ou de perte de connexion d'un équipement, GEMS affiche une bannière d'alerte dédiée, exclut les appareils hors ligne des totaux instantanés et applique des limites sécurisées pour les bornes VE sur <code>1×230V</code>, <code>3×230V</code> Delta et <code>3×400V+N</code> (incluant en Allemagne la protection <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> &le; 20 A</strong>, l'<strong><em>EMS-Steuerung</em> &sect;14a EnWG BNetzA BK6-22-300</strong> avec compensation du surplus PV local et le <strong><em>Solarspitzengesetz</em> &sect;9 60 % / &sect;51 EEG</strong>). Un clic sur le nœud Batterie ouvre également la prévision 24h (incluant <code>solar_hold</code> et les tranches <code>NT/ST/HT</code> <code>Dynamic-DE</code> &sect;14a Modul 3), tandis que les bornes (comme <strong>Raedian</strong>) prennent en charge les objectifs de départ côté borne (<code>+kWh avant HH:MM</code>, sans API véhicule).
         </p>
 
         <!-- Historical Charts & Overlays -->

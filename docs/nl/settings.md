@@ -1,6 +1,6 @@
 # GEMS: Documentatie Instellingen
 
-> 🌐 **Taal / Langue / Language:** [English](../settings.md) | **Nederlands** | [Français](../fr/settings.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../settings.md) | **Nederlands** | [Français](../fr/settings.md) | [Deutsch](../de/settings.md)
 
 Dit document geeft een compleet en gedetailleerd overzicht van alle configuratieparameters binnen GEMS (Grid Energy Management System). Deze instellingen bepalen hoe GEMS uw residentiële of commerciële energie-installatie beheert, optimaliseert en beveiligt.
 
@@ -33,7 +33,15 @@ Deze groep instellingen bepaalt het kerngedrag van het EMS: hoe het samenwerkt m
 * **`active_inverter_curtailment`**
   * **Beschrijving:** Geeft het EMS toestemming om het actieve uitgangsvermogen van zonne-omvormers via Modbus-registers terug te regelen tot het eigen woningverbruik wanneer de netto terugleververgoeding negatief en onrendabel is. Beschikbaar in alle strategiemodi.
 * **`min_profitable_export_price`**
-  * **Beschrijving:** Basisdrempel voor rendabele teruglevering (€/kWh). Injectie naar het net is toegestaan zolang de realtime vergoeding groter of gelijk is aan deze drempel min eventuele GSC-compensatie. Daaronder wordt overschot opgeslagen in batterij/EV, en worden omvormers teruggeregeld zodra de opslag vol is. Op Nederlandse (`NL`) installaties dwingt `min_profitable_export_price >= 99` (bijv. `999` via het profiel **Nederland Nul-Teruglevering**) met `active_inverter_curtailment: true` strikte `0 W` netto teruglevering af bij zowel vaste/variabele als dynamische contracten.
+  * **Beschrijving:** Basisdrempel voor rendabele teruglevering (€/kWh). Injectie naar het net is toegestaan zolang de realtime vergoeding groter of gelijk is aan deze drempel min eventuele GSC-compensatie. Daaronder wordt overschot opgeslagen in batterij/EV, en worden omvormers teruggeregeld zodra de opslag vol is. Op Nederlandse (`NL`) en Duitse (`DE`) installaties dwingt `min_profitable_export_price >= 99` (bijv. `999` via Nul-Teruglevering / *Nulleinspeisung*) met `active_inverter_curtailment: true` strikte `0 W` netto teruglevering af bij zowel vaste/variabele als dynamische contracten.
+* **`steuve_dimming_active`, `steuve_mode`, `steuve_count`, `steuve_limit_w`** *(Enkel Duitsland `DE`)*
+  * **Beschrijving:** Configureert de vermogensbegrenzing voor stuurbare verbruikers (*SteuVE*) volgens **§14a EnWG BNetzA BK6-22-300**. `steuve_mode` kiest tussen `"ems"` (**EMS-Steuerung**: netto netlimiet `4,2 kW + (n - 1) × GZF × 4,2 kW` over `steuve_count` `1–32` geregistreerde *SteuVE*-eenheden, automatisch verhoogd met realtime lokaal PV-overschot + gecoördineerde **SG-Ready Stand 1** warmtepompdimming) en `"direct"` (**Direktsteuerung**: strikte toestellimiet op `steuve_limit_w`, standaard `4200` W). Wordt tevens automatisch geactiveerd via EEBUS `CS-LPC` of potentiaalvrije contacten van de **FNN Steuerbox** (`K3`/`K4`). Buiten `DE` strikt uitgeschakeld.
+* **`de_eeg_60pct_cap_enabled`** *(Enkel Duitsland `DE`)*
+  * **Beschrijving:** Handhaaft de **`60%` netto terugleverbeperking volgens het *Solarspitzengesetz* §9 EEG** (februari 2025) ten opzichte van het totaal geïnstalleerde PV-piekvermogen (`kWp`), nadat lokaal eigenverbruik in batterij, EV en warmtepomp voorrang heeft gekregen (en activeert automatisch `active_inverter_curtailment`). Buiten `DE` strikt gereset naar `false`.
+* **`de_solarspitzen_neg_curtail`** *(Enkel Duitsland `DE`)*
+  * **Beschrijving:** Implementeert ***Solarspitzengesetz* §51 EEG**: nulvergoeding (`€ 0,00/kWh`) tijdens negatieve EPEX Spot DE-LU-uren en voorrang voor lokale energieopslag en PV-terugregeling. Buiten `DE` strikt gereset naar `false`.
+* **`de_schieflast_limit_enabled`** *(Enkel Duitsland `DE`)*
+  * **Beschrijving:** Handhaaft de **VDE-AR-N 4105 *Schieflastbegrenzung*** (`≤ 4,6 kVA` / `20,0 A`) voor 1-fasige EV-laadpalen en 1-fasige opslagomvormers op 3-fasige aansluitingen. Buiten `DE` strikt gereset naar `false`.
 * **`gsc_value_eur_mwh`**
   * **Beschrijving:** Gegarandeerde waarde van Vlaamse/Belgische Groenestroomcertificaten (GSC) in € per certificaat of €/MWh (bijv. 250, 350, 450). Zonneproductie en injectie blijven rendabel bij negatieve spotprijzen zolang de negatieve prijs niet groter is dan de GSC-waarde. Terugregeling treedt pas op onder `min_profitable_export_price - (gsc_value_eur_mwh / 1000.0)` (bijv. pas bij -251 €/MWh bij een GSC van 250 €/MWh).
 * **`battery_grid_charge_strategy`**
@@ -77,7 +85,7 @@ Instellingen voor de fysieke locatie, tijdsynchronisatie en algemene systeemdiag
 ![Tabblad Systeeminformatie](../../screenshots/settings_system_info.png)
 
 * **`timezone`**
-  * **Beschrijving:** Tijdzone van de installatie (bijv. `Europe/Brussels`, `Europe/Amsterdam`), essentieel voor exacte synchronisatie van day-ahead prijzen en kwartiergrenzen.
+  * **Beschrijving:** Tijdzone van de installatie (bijv. `Europe/Brussels`, `Europe/Amsterdam`, `Europe/Berlin`), essentieel voor exacte synchronisatie van day-ahead prijzen en kwartiergrenzen.
 * **`address`**
   * **Beschrijving:** Straatadres van de installatie.
 * **`latitude`** & **`longitude`**
@@ -85,7 +93,7 @@ Instellingen voor de fysieke locatie, tijdsynchronisatie en algemene systeemdiag
 * **`log_level`**
   * **Beschrijving:** Bepaalt het detailniveau van diagnostische systeemlogboeken (`INFO`, `DEBUG`, `WARN`, `ERROR`).
 * **`language`**
-  * **Beschrijving:** Taal van de gebruikersinterface (`nl`, `fr`, `en`).
+  * **Beschrijving:** Taal van de gebruikersinterface (`nl`, `fr`, `en`, `de`).
 * **`commissioning_completed`**
   * **Beschrijving:** Houdt bij of de begeleide 5-staps **Inbedrijfstellingswizard** is afgerond. Installateurs kunnen de wizard op elk moment opnieuw openen via **Instellingen &rarr; Systeeminformatie**.
 * **Installateurs-toegangscode & Overzichtelijke Gebruikersmodus (`Instellingen -> Systeeminformatie`)**
@@ -114,6 +122,7 @@ Configureert uw leveranciersformule om realtime netto afnamekosten en teruglever
 | ![Tabblad Energiecontract](../../screenshots/settings_contract.png) | ![Tariefvisualisatie](../../screenshots/settings_contract_tariffs.png) |
 
 ### 3.1 Contracttypes (`contract_type`)
+* `dynamic_de`: **Duitse Dynamische Contractwizard (§41a EnWG — EPEX Spot DE-LU)** met presets voor **Tibber Deutschland**, **Ostrom SimplyDynamic**, **Octopus Energy Germany**, **Rabot Charge**, **aWATTar Hourly DE**, **E.ON / Vattenfall / EnBW Dynamic DE** en eigen Duitse dynamische tarieven met `19% MwSt`, Duitse wettelijke heffingen 2026 (`0.15556` €/kWh vlak all-in of `0.06656` €/kWh basisheffingen) en optionele **§14a EnWG Modul 3** tijdvariabele *Netzentgelte*.
 * `vattenfall_dynamic`: **Vattenfall Nederland — FlexPrijs** (Nederland EPEX Spot NL `1,00×` doorgifte + `€ 0,0211/kWh` inkoopvergoeding, `€ 95,40/jr` vastrecht, wettelijke Nederlandse *Energiebelasting* excl. btw voor **2026 (`€ 0,09161/kWh` excl. 21% btw)** en **2027 (`€ 0,08802/kWh` excl. 21% btw)**, `21%` btw en `1,00×` EPEX Spot NL terugleververgoeding).
 * `eneco_dynamic`: Eneco Dynamisch (Nederland / België).
 * `frank_energie_dynamic`: Frank Energie Dynamisch (NL / BE).
@@ -143,8 +152,10 @@ $$\text{Prijs}_{\text{injectie}} = (\text{EPEX} \times \text{InjectMultiplier}) 
 * **`spot_settlement_granularity`**: Kiest tussen `"15m"` (native 15-minuten EPEX SDAC kwartierafrekening, standaard) en `"60m"` (berekent per klokuur het rekenkundig gemiddelde van de vier kwartierprijzen voor leveranciers met uurafrekening). In Nederland haalt `EnergyZeroProvider` standaard kwartiercurves op met automatische terugval op uurcurves.
 * **`tax_kwh`**: Distributienettarieven en wettelijke energieheffingen excl. btw per verbruikte kWh — met selecteerbare Nederlandse *Energiebelasting*-presets voor **2026 (`0.09161` €/kWh)** en **2027 (`0.08802` €/kWh)** excl. 21% btw, jaarbewuste **Belgische bijzondere federale accijns (`2026`: `0.0422` €/kWh; `2027+`: `0.0392` €/kWh = € 39,20/MWh excl. 6% btw)** en selecteerbare 2026- vs. 2027-DNB-presets voor Fluvius Vlaanderen, ORES/RESA Wallonië en SIBELGA Brussel. Eerder opgeslagen maatwerkwaarden blijven bij een update ongewijzigd behouden.
 * **`fixed_feed_in_cost_kwh`** *(Enkel Nederland `NL` Vast/Variabel)*: Optionele *terugleverkosten* per geïnjecteerde kWh die worden afgetrokken van `fixed_inject_price_kwh` bij het berekenen van het netto terugleverrendement en `min_profitable_export_price`-terugregeling na het einde van de *salderingsregeling* op 1 januari 2027, inclusief live controle op de wettelijke ondergrens 2027–2029 (`>= 50%` van het kale leveringstarief excl. belasting en btw).
-* **`dno_tariff_mode`, `dno_impact_eco_kwh`, `dno_impact_medium_kwh`, `dno_impact_pic_kwh`** *(Enkel België `BE` + `wallonia`)*: Configureert het officiële CWaPE **`Tarif Impact`**-distributietarief (`"flat"` standaard | `"wallonia_impact"`, 7 dagen/week): **`ECO`** (`01:00–07:00` & `11:00–17:00`, bijv. RESA `0.0252` / ORES `0.0284` €/kWh), **`MEDIUM`** (`07:00–11:00` & `22:00–01:00`, bijv. RESA `0.0755` / ORES `0.0812` €/kWh) en **`PIC`** (`17:00–22:00`, bijv. RESA `0.1258` / ORES `0.1345` €/kWh).
-* **`vat_rate`**: Btw-tarief ingevoerd als decimaal getal (bijv. `0.21` voor 21% btw in Nederland, `0.06` voor 6% residentiële btw in België).
+* **`dno_tariff_mode`, `dno_impact_eco_kwh`, `dno_impact_medium_kwh`, `dno_impact_pic_kwh`** *(Enkel Wallonië `BE` & Duitsland `DE`)*:
+  * Op **Waalse (`BE` + `wallonia`)** installaties (`"wallonia_impact"`): Configureert het officiële CWaPE **`Tarif Impact`**-distributietarief (7 dagen/week): **`ECO`** (`01:00–07:00` & `11:00–17:00`, bijv. RESA `0.0252` / ORES `0.0284` €/kWh), **`MEDIUM`** (`07:00–11:00` & `22:00–01:00`, bijv. RESA `0.0755` / ORES `0.0812` €/kWh) en **`PIC`** (`17:00–22:00`, bijv. RESA `0.1258` / ORES `0.1345` €/kWh).
+  * Op **Duitse (`DE`)** installaties (`"de_modul3"`): Configureert de **§14a EnWG Modul 3 tijdvariabele *Netzentgelte*** (excl. `19% MwSt`): **`NT` (Niedertarif)** `00:00–06:00` & `11:00–15:00` (`dno_impact_eco_kwh`, standaard `0.0178` €/kWh), **`ST` (Standardtarif)** `06:00–11:00`, `15:00–17:00` & `21:00–00:00` (`dno_impact_medium_kwh`, standaard `0.0890` €/kWh) en **`HT` (Hochtarif)** `17:00–21:00` (`dno_impact_pic_kwh`, standaard `0.1495` €/kWh). Buiten Wallonië en Duitsland strikt teruggezet op `"flat"`.
+* **`vat_rate`**: Btw-tarief ingevoerd als decimaal getal (bijv. `0.19` voor 19% MwSt in Duitsland, `0.21` voor 21% btw in Nederland, `0.06` voor 6% residentiële btw in België).
 * **Leveranciersfactoren & Opslagen**: Specifieke parameters per energieleverancier (bijv. `vattenfall_multiplier`, `vattenfall_markup`, `vattenfall_base_fee`, `vattenfall_inject_multiplier`, `vattenfall_inject_markup`, `totalenergies_multiplier`, `totalenergies_markup`, `totalenergies_base_fee`, `totalenergies_inject_multiplier`, `totalenergies_inject_markup`).
 
 ---

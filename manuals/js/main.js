@@ -1,18 +1,20 @@
 /**
  * GEMS (New Energy Grid) Documentation Site Core JavaScript
- * Handles themes, language switcher (EN/NL/FR), mobile drawer, search modal, tabs, code copying, and scrollspy.
+ * Handles themes, language switcher (EN/NL/FR/DE), mobile drawer, search modal, tabs, code copying, and scrollspy.
  */
 
 const DOC_LANG = (() => {
   const raw = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
   if (raw.startsWith('nl')) return 'nl';
   if (raw.startsWith('fr')) return 'fr';
+  if (raw.startsWith('de')) return 'de';
   if (/\/nl\/[^/]*$/.test(window.location.pathname)) return 'nl';
   if (/\/fr\/[^/]*$/.test(window.location.pathname)) return 'fr';
+  if (/\/de\/[^/]*$/.test(window.location.pathname)) return 'de';
   return 'en';
 })();
 
-const IN_LANG_SUBDIR = DOC_LANG === 'nl' || DOC_LANG === 'fr' || /\/(nl|fr)\/[^/]*$/.test(window.location.pathname);
+const IN_LANG_SUBDIR = DOC_LANG === 'nl' || DOC_LANG === 'fr' || DOC_LANG === 'de' || /\/(nl|fr|de)\/[^/]*$/.test(window.location.pathname);
 const ASSETS_PREFIX = IN_LANG_SUBDIR ? '../assets' : 'assets';
 
 const UI_I18N = {
@@ -33,6 +35,12 @@ const UI_I18N = {
     noMatches: 'Aucun résultat trouvé pour',
     copied: 'Copié !',
     switchLangLabel: 'Choisir la langue de la documentation'
+  },
+  de: {
+    loadingSearch: 'Suchindex wird geladen...',
+    noMatches: 'Keine Dokumentationstreffer gefunden für',
+    copied: 'Kopiert!',
+    switchLangLabel: 'Dokumentationssprache wählen'
   }
 }[DOC_LANG];
 
@@ -46,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollspy();
 });
 
-/* --- Language Switcher (EN / NL / FR) --- */
+/* --- Language Switcher (EN / NL / FR / DE) --- */
 function initLangSwitcher() {
   if (document.querySelector('.lang-switcher')) return;
 
@@ -54,16 +62,18 @@ function initLangSwitcher() {
   const filename = rawFile.endsWith('.html') ? rawFile : 'index.html';
   const hash = window.location.hash || '';
 
-  let enHref, nlHref, frHref;
+  let enHref, nlHref, frHref, deHref;
   if (filename.startsWith('gems-') && filename.includes('-manual')) {
-    const stem = filename.replace(/-(en|nl|fr)\.html$/, '').replace(/\.html$/, '');
+    const stem = filename.replace(/-(en|nl|fr|de)\.html$/, '').replace(/\.html$/, '');
     enHref = (IN_LANG_SUBDIR ? `../${stem}.html` : `${stem}.html`) + hash;
     nlHref = (DOC_LANG === 'nl' ? `${stem}-nl.html` : (IN_LANG_SUBDIR ? `../nl/${stem}-nl.html` : `nl/${stem}-nl.html`)) + hash;
     frHref = (DOC_LANG === 'fr' ? `${stem}-fr.html` : (IN_LANG_SUBDIR ? `../fr/${stem}-fr.html` : `fr/${stem}-fr.html`)) + hash;
+    deHref = (DOC_LANG === 'de' ? `${stem}-de.html` : (IN_LANG_SUBDIR ? `../de/${stem}-de.html` : `de/${stem}-de.html`)) + hash;
   } else {
     enHref = (IN_LANG_SUBDIR ? `../${filename}` : filename) + hash;
     nlHref = (DOC_LANG === 'nl' ? filename : (IN_LANG_SUBDIR ? `../nl/${filename}` : `nl/${filename}`)) + hash;
     frHref = (DOC_LANG === 'fr' ? filename : (IN_LANG_SUBDIR ? `../fr/${filename}` : `fr/${filename}`)) + hash;
+    deHref = (DOC_LANG === 'de' ? filename : (IN_LANG_SUBDIR ? `../de/${filename}` : `de/${filename}`)) + hash;
   }
 
   const switcher = document.createElement('nav');
@@ -73,6 +83,7 @@ function initLangSwitcher() {
     <a href="${enHref}" class="${DOC_LANG === 'en' ? 'active' : ''}" hreflang="en" title="English">EN</a>
     <a href="${nlHref}" class="${DOC_LANG === 'nl' ? 'active' : ''}" hreflang="nl" title="Nederlands">NL</a>
     <a href="${frHref}" class="${DOC_LANG === 'fr' ? 'active' : ''}" hreflang="fr" title="Français">FR</a>
+    <a href="${deHref}" class="${DOC_LANG === 'de' ? 'active' : ''}" hreflang="de" title="Deutsch">DE</a>
   `;
 
   const headerRight = document.querySelector('.header-right');

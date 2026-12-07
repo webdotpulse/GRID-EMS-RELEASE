@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS P1 Smart-Meter- &amp; Kabelhandbuch</title>
+  <meta name="description" content="Offizielle Anleitung zum Anschluss des GEMS Controllers an digitale Stromzähler über den P1-Port, zur Freischaltung beim Netzbetreiber sowie für DSMR-, Fluvius-e-MUCS- und deutsche SML/D0-Telemetrie.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.55;
+    }
+
+    .manual-page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 960px;
+      padding: 36px 20px 20px 20px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 30pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #475569;
+      margin: 0 0 24px 0;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .cover-meta-val {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      margin: 16px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 8pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Headings */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 6px;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+      font-size: 9pt;
+    }
+
+    .callout-info {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      color: #0369a1;
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #15803d;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #b45309;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Code Blocks */
+    .terminal-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Fira Code', monospace;
+      font-size: 8.5pt;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    .terminal-box code {
+      color: #38bdf8;
+    }
+
+    /* Schematics / Diagram Box */
+    .schematic-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+      font-family: 'Fira Code', monospace;
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #1e293b;
+      page-break-inside: avoid;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .pinout-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .toc-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 26px;
+      page-break-inside: avoid;
+    }
+
+    .toc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12pt;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      column-count: 2;
+      column-gap: 24px;
+    }
+
+    .toc-list li {
+      margin-bottom: 5px;
+      font-size: 8.5pt;
+      color: #334155;
+    }
+
+    .toc-list a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="manual-page">
+
+  <div class="no-print" style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+    <nav class="lang-switcher" aria-label="Sprachauswahl">
+      <a href="../gems-p1-meter-manual.html">EN</a>
+      <a href="../nl/gems-p1-meter-manual-nl.html">NL</a>
+      <a href="../fr/gems-p1-meter-manual-fr.html">FR</a>
+      <a href="gems-p1-meter-manual-de.html" class="active" aria-current="page">DE</a>
+    </nav>
+  </div>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover-page">
+    <div>
+      <div class="cover-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid" style="height: 40px; width: auto; object-fit: contain;">
+        <div class="cover-badge" style="margin-bottom: 0;">⚡ P1 SMART-METER-ANSCHLUSSHANDBUCH</div>
+      </div>
+      <h1 class="cover-title">GEMS P1 Smart-Meter- &amp; Kabelhandbuch</h1>
+      <div class="cover-subtitle">Anschluss des GEMS Controllers an belgische (Fluvius, Sibelga, ORES, RESA) und niederländische digitale DSMR-Stromzähler über das offizielle aktive P1-Kabel sowie deutsche <em>mME / iMSys</em>-Zähler über optischen SML/D0-USB-IR-Lesekopf</div>
+
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">System-Firmware</span>
+          <span class="cover-meta-val">v9.69.0-release (Offizielles Release)</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Unterstützte Standards</span>
+          <span class="cover-meta-val">DSMR 5.0.2 / Belgisches e-MUCS v1.4 / SMR 5.0 / SML v1.04 &amp; D0</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Physische Schnittstelle</span>
+          <span class="cover-meta-val">RJ12 (6P6C) oder RJ11 (6P4C) auf USB-UART / USB-IR</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Zielgruppe</span>
+          <span class="cover-meta-val">Elektrofachkräfte, Installateure &amp; Hausbesitzer</span>
+        </div>
+      </div>
+
+      <div class="cover-hero-img">
+        <img src="../assets/screenshots/settings_devices_meter_form.png" alt="GEMS Smart-Meter-Konfiguration">
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>GEMS Energiemanagementsystem (GRID-EMS)</span>
+      <span>Offizielles Hardware-Handbuch • P1- &amp; Smart-Meter-Schnittstelle</span>
+    </div>
+  </div>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+    <div class="toc-box">
+    <div class="toc-title">Inhaltsverzeichnis</div>
+    <ul class="toc-list">
+      <li><strong>1.</strong> <a href="#sec-intro">Die P1-Kundenschnittstelle verstehen</a></li>
+      <li><strong>2.</strong> <a href="#sec-meters">Unterstützte Smart Meter &amp; Netzbetreiber</a></li>
+      <li><strong>3.</strong> <a href="#sec-pinout">RJ12-Pinbelegung &amp; elektrische Spezifikationen</a></li>
+      <li><strong>4.</strong> <a href="#sec-cable">Anschluss des offiziellen aktiven P1-Kabels</a></li>
+      <li><strong>5.</strong> <a href="#sec-activation">Freischaltung des P1-Ports (Mijn Fluvius / VNB)</a></li>
+      <li><strong>6.</strong> <a href="#sec-ui">Konfiguration des P1-Zählers in der GEMS-Oberfläche</a></li>
+      <li><strong>7.</strong> <a href="#sec-obis">OBIS-Telegramm-Dekodierung &amp; Leistungsspitzen</a></li>
+      <li><strong>8.</strong> <a href="#sec-troubleshoot">Fehlerbehebung &amp; Installations-Checkliste</a></li>
+    </ul>
+  </div>
+
+  <!-- ==================== 1. UNDERSTANDING THE P1 USER PORT ==================== -->
+  <h1 class="section-title" id="sec-intro">1. Die P1-Kundenschnittstelle verstehen</h1>
+  <p>
+    Jeder moderne digitale Stromzähler, der von Verteilnetzbetreibern in Belgien (Fluvius, Sibelga, ORES, RESA), den Niederlanden (Liander, Enexis, Stedin) und Luxemburg (Creos Smarty) installiert wird, verfügt über eine physische Kundenschnittstelle mit der Bezeichnung <strong>P1</strong>. (In Deutschland stellen <em>moderne Messeinrichtungen / intelligente Messsysteme</em> stattdessen eine optische Infrarot-<strong>INFO</strong>-Schnittstelle bereit &mdash; siehe Kapitel 2.)
+  </p>
+  <p>
+    Der P1-Port ist eine standardisierte serielle Kommunikationsschnittstelle, die speziell für Hausbesitzer und Energiemanagementsysteme entwickelt wurde. Im Gegensatz zu gesperrten Service-Ports des Netzbetreibers liefert der P1-Port einen unidirektionalen Echtzeit-Datenstrom direkt vom geeichten Abrechnungszähler an GEMS.
+  </p>
+
+  <h2 class="subsection-title">Welche Daten liest GEMS über den P1-Port aus?</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Telemetrie-Messwert</th>
+        <th>Intervall</th>
+        <th>Rolle in der GEMS-Optimierung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aktuelle Bezugsleistung (Watt)</strong></td>
+        <td>Jede Sekunde</td>
+        <td>Momentaner Netzbezug. Wird vom Spitzenlastregler (Peak Shaving) genutzt, um plötzliche Lastspitzen (z.&nbsp;B. Induktionskochfeld, Wäschetrockner) zu erkennen und sofort den Heimspeicher zu entladen oder die Wallbox zu drosseln.</td>
+      </tr>
+      <tr>
+        <td><strong>Aktuelle Einspeiseleistung (Watt)</strong></td>
+        <td>Jede Sekunde</td>
+        <td>Ins Netz eingespeister PV-Überschuss. GEMS moduliert den Ladestrom der Wallbox (6&nbsp;A&ndash;32&nbsp;A) und schaltet smarte Relais (z.&nbsp;B. SG-Ready-Wärmepumpen), um 100&nbsp;% dieses Überschusses lokal zu nutzen.</td>
+      </tr>
+      <tr>
+        <td><strong>Phasenstrom (A) &amp; -spannung (V)</strong></td>
+        <td>Jede Sekunde</td>
+        <td>Überwacht die Phasen L1, L2 und L3, um das Auslösen der Hausanschlusssicherung zu verhindern und unsymmetrische Phasenlasten (Schieflast) präzise zu berechnen.</td>
+      </tr>
+      <tr>
+        <td><strong>Abrechnungsrelevante Monatsspitze (kW)</strong><br><code>OBIS 1-0:1.6.0</code></td>
+        <td>Jedes Telegramm</td>
+        <td>Maßgeblicher maximaler 15-Minuten-Leistungsmittelwert des laufenden Kalendermonats laut Netzbetreiber. GEMS verwendet diesen Wert für die <strong>intelligente adaptive Leistungsobergrenze</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Energiezählwerke (kWh)</strong><br>Bezug T1, T2 &amp; Einspeisung T1, T2</td>
+        <td>Kumulativ</td>
+        <td>Offizielle Abrechnungsregister des Messstellenbetreibers. Werden in der GEMS-Verlaufsdatenbank gespeichert, um präzise Energieberichte passend zur Stromrechnung zu erstellen.</td>
+      </tr>
+      <tr>
+        <td><strong>Gaszähler-Verbrauch (m&sup3;)</strong><br><code>0-n:24.1.0(003)</code></td>
+        <td>Alle 5&ndash;60 Min.</td>
+        <td>Erdgasverbrauch des Unterzählers, drahtlos über M-Bus (Kanal <code>1&ndash;4</code>) vom digitalen Gaszähler an den Stromzähler übertragen (unterstützt DSMR <code>24.2.1</code> und belgische temperaturkompensierte Werte <code>24.2.3</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Wasserzähler-Verbrauch (m&sup3; / L)</strong><br><code>0-n:24.1.0(007)</code></td>
+        <td>Alle 5&ndash;60 Min.</td>
+        <td>Trinkwasserverbrauch des Unterzählers über M-Bus, wenn ein digitaler Wasserzähler mit dem Stromzähler gekoppelt ist (z.&nbsp;B. Fluvius + Pidpa / De Watergroep / Farys / Water-link; eigenständige HomeWizard-, YouLess-, ESPHome- und benutzerdefinierte Modbus-Wasserzähler werden ebenfalls unterstützt).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 2. SUPPORTED SMART METERS ==================== -->
+  <h1 class="section-title" id="sec-meters">2. Unterstützte Smart Meter &amp; Netzbetreiber</h1>
+  <p>
+    GEMS unterstützt alle digitalen Stromzählermodelle gemäß den niederländischen Smart-Meter-Anforderungen (DSMR 4.0, 4.2, 5.0.2), den belgischen Begleitspezifikationen (e-MUCS v1.4) sowie deutsche <em>mME / iMSys</em>-Zähler mit optischer SML/D0-Schnittstelle:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Netzbetreiber / Region</th>
+        <th>Zählerhersteller &amp; Modelle</th>
+        <th>Standard</th>
+        <th>Baudrate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fluvius (Flandern, Belgien)</strong></td>
+        <td>Sagemcom T211 (3-phasig), S211 (1-phasig)<br>Landis+Gyr E360</td>
+        <td>e-MUCS v1.4 / DSMR 5.0.2</td>
+        <td><strong>115.200 Baud</strong> (8N1)</td>
+      </tr>
+      <tr>
+        <td><strong>Sibelga (Brüssel, Belgien)</strong></td>
+        <td>Sagemcom T211 / S211</td>
+        <td>e-MUCS v1.4 / DSMR 5.0.2</td>
+        <td><strong>115.200 Baud</strong> (8N1)</td>
+      </tr>
+      <tr>
+        <td><strong>ORES &amp; RESA (Wallonien, Belgien)</strong></td>
+        <td>Sagemcom T211 / Landis+Gyr E360</td>
+        <td>e-MUCS v1.4 / DSMR 5.0.2</td>
+        <td><strong>115.200 Baud</strong> (8N1)</td>
+      </tr>
+      <tr>
+        <td><strong>Liander, Enexis, Stedin (Niederlande)</strong></td>
+        <td>Landis+Gyr (E350, E360), Kaifa (MA105, MA304), Iskra (ME382, MT382), Kamstrup</td>
+        <td>DSMR 5.0.2<br>DSMR 4.0 / 4.2</td>
+        <td><strong>115.200 Baud</strong> (DSMR 5)<br><strong>9.600 Baud</strong> (DSMR 4 / älter)</td>
+      </tr>
+      <tr>
+        <td><strong>Creos (Luxemburg)</strong></td>
+        <td>Smarty (Sagemcom T210-D)</td>
+        <td>e-MUCS / DSMR 5.0</td>
+        <td><strong>115.200 Baud</strong> (8N1)</td>
+      </tr>
+      <tr>
+        <td><strong>Deutsche VNB / MSB (Deutschland)</strong></td>
+        <td><em>mME / iMSys</em>: Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320</td>
+        <td>Binäres SML v1.04 / IEC 62056-21 Modus D0 (Optisch IR)</td>
+        <td><strong>9.600 Baud</strong> (8N1, Vorlage <code>sml_usb_ir</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">🇩🇪 Deutscher <em>mME / iMSys</em> Optischer SML/D0-USB-IR-Lesekopf (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>)</div>
+    <p>
+      In Deutschland verfügen Stromzähler (<em>moderne Messeinrichtung / intelligentes Messsystem</em>) anstelle einer RJ12-P1-Buchse über eine magnetische optische Infrarot-<strong>INFO</strong>-Schnittstelle. Schließen Sie einen kabelgebundenen optischen USB-IR-Lesekopf (Weidmann Elektronik, Hichi USB IR, Volksz&auml;hler USB) an einen beliebigen USB-Port des GEMS Controllers an und wählen Sie die Vorlage <strong><code>sml_usb_ir</code></strong> (<code>9600 8N1</code>, automatische Dekodierung von binärem SML v1 und IEC 62056-21 Modus D0 ASCII-OBIS; LAN-Lesegeräte mit Tasmota SML / EcoTracker werden ebenfalls unterstützt). Schalten Sie die erweiterte Telemetrie mit der kostenlosen 4-stelligen Zähler-PIN Ihres Messstellenbetreibers (MSB) per Taschenlampe frei, damit GEMS die vorzeichenbehaftete Momentanleistung im Sekundentakt (<code>OBIS 1-0:16.7.0</code>) und die Phasenströme erhält. Ist im Zählerschrank eine <strong>FNN Steuerbox / ein Rundsteuerempf&auml;nger</strong> des Verteilnetzbetreibers installiert, fügen Sie die Vorlage <strong><code>fnn_steuerbox</code></strong> hinzu (4-Relais-Digitaleingang über ein Modbus-TCP/RTU-4-DI-Modul oder Shelly Pro/Plus HTTP-RPC), um &sect;9 EEG (<code>100&nbsp;% / 60&nbsp;% / 30&nbsp;% / 0&nbsp;%</code>) sowie &sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em> (<code>4,2&nbsp;kW + GZF</code> + Verrechnung mit lokalem PV-Überschuss) normkonform umzusetzen.
+    </p>
+  </div>
+
+  <!-- ==================== 3. RJ12 VS RJ11 PINOUT & ELECTRICAL SPECS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-pinout">3. RJ12- vs. RJ11-Pinbelegung &amp; elektrische Spezifikationen</h1>
+  <p>
+    Die physische P1-Buchse am Smart Meter ist eine standardisierte <strong>6-polige Modularbuchse mit 6 Kontakten (6P6C)</strong>, allgemein bekannt als <strong>RJ12</strong>-Buchse.
+  </p>
+
+  <div class="callout callout-info">
+    <div class="callout-title">💡 Kann ein RJ11-Kabel (6P4C) verwendet werden?</div>
+    <p>
+      <strong>Ja!</strong> Ein Standard-Telefonstecker ist physisch ein <strong>RJ11-Stecker (6P4C)</strong>. Er besitzt 6 Kunststoff-Steckplätze, von denen nur die mittleren 4 mit Metallkontakten bestückt sind (entsprechend den Pins 2, 3, 4 und 5 der RJ12-Buchse).
+    </p>
+    <p>
+      Da Pin 2 (RTS / Datenanforderung), Pin 5 (Daten) und Pin 3 (GND) allesamt auf den mittleren Pins liegen, <strong>funktioniert ein 4-adriges RJ11-Kabel problemlos</strong> für die Telemetrie-Übertragung an GEMS. Der einzige fehlende Pin bei RJ11 ist Pin 1 (+5&nbsp;V Stromversorgung). Bei Verwendung eines aktiven USB-P1-Kabels am USB-Port des GEMS Controllers wird das Kabel direkt vom Controller versorgt, sodass Pin 1 optional ist.
+    </p>
+  </div>
+
+  <h2 class="subsection-title">Offizielle Pinbelegung der P1-Schnittstelle (DSMR 5.0 / e-MUCS)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Pin-Nr.</th>
+        <th>Signalname</th>
+        <th>Elektrische Beschreibung</th>
+        <th>RJ12 (6P6C)</th>
+        <th>RJ11 (6P4C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pin 1</strong></td>
+        <td><strong>+5V Spannung</strong></td>
+        <td>+5&nbsp;VDC Ausgang (bis zu 250&nbsp;mA bei DSMR-5.0-Zählern). Versorgt externe Dongles.</td>
+        <td>Belegt</td>
+        <td><em>Nicht vorhanden</em> (nicht erforderlich)</td>
+      </tr>
+      <tr>
+        <td><strong>Pin 2</strong></td>
+        <td><strong>Data Request (RTS)</strong></td>
+        <td>Steuereingang. <strong>Muss auf HIGH (+5&nbsp;V) gezogen werden</strong>, um den Telegramm-Stream zu starten.</td>
+        <td>Belegt</td>
+        <td>Belegt (Pin 1 bei 4-adrig)</td>
+      </tr>
+      <tr>
+        <td><strong>Pin 3</strong></td>
+        <td><strong>Data Ground (GND)</strong></td>
+        <td>Bezugsmasse für Datensignal.</td>
+        <td>Belegt</td>
+        <td>Belegt (Pin 2 bei 4-adrig)</td>
+      </tr>
+      <tr>
+        <td><strong>Pin 4</strong></td>
+        <td><strong>Reserviert (NC)</strong></td>
+        <td>Nicht belegt / reserviert.</td>
+        <td>Belegt / NC</td>
+        <td>Belegt / NC</td>
+      </tr>
+      <tr>
+        <td><strong>Pin 5</strong></td>
+        <td><strong>Data Output (TxD)</strong></td>
+        <td>Open-Collector-Datenausgang (invertiertes UART, 0&nbsp;V = Mark, 5&nbsp;V = Space).</td>
+        <td>Belegt</td>
+        <td>Belegt (Pin 4 bei 4-adrig)</td>
+      </tr>
+      <tr>
+        <td><strong>Pin 6</strong></td>
+        <td><strong>Power Ground (GND)</strong></td>
+        <td>Versorgungsmasse (im Zähler intern mit Pin 3 verbunden).</td>
+        <td>Belegt</td>
+        <td><em>Nicht vorhanden</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pinout-card">
+    <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">Physische Pin-Ausrichtung (Blick auf die Goldkontakte des Steckers, Kabel zeigt nach unten):</div>
+    <div class="schematic-box">
+       RJ12 (6P6C) Modularstecker              RJ11 (6P4C) Modularstecker
+      ┌─────────────────────────┐             ┌─────────────────────────┐
+      │  [1] [2] [3] [4] [5] [6]│             │  [ ] [1] [2] [3] [4] [ ]│
+      │   │   │   │   │   │   │ │             │       │   │   │   │     │
+      │  +5V RTS GND  NC TXD GND│             │      RTS GND  NC TXD    │
+      │                         │             │                         │
+      │        Rastnase         │             │        Rastnase         │
+      │      (Rückseite)        │             │      (Rückseite)        │
+      └───────────┬─┬───────────┘             └───────────┬─┬───────────┘
+                  │ │                                     │ │
+             Flachkabel                              Flachkabel
+    </div>
+  </div>
+
+  <!-- ==================== 4. OFFICIAL ACTIVE P1 CABLE ==================== -->
+  <h1 class="section-title" id="sec-cable">4. Anschluss des offiziellen aktiven P1-Kabels</h1>
+  <p>
+    Digitale Stromzähler geben auf Pin 5 ein <strong>invertiertes serielles Open-Collector-Signal</strong> aus und erfordern, dass Pin 2 (Data Request / RTS) aktiv gehalten wird, bevor Telegramme gesendet werden. Handelsübliche passive Telefonkabel oder einfache USB-Seriell-Adapter können P1-Telegramme nicht direkt auslesen.
+  </p>
+  <p>
+    Für einen zuverlässigen Plug-and-Play-Betrieb ohne Verdrahtungs- oder Konfigurationsaufwand verwenden Sie stets das <strong>offizielle aktive GEMS P1-Kabel</strong> (USB-auf-RJ12 mit integrierter Signalinvertierung) oder eine unterstützte lokale WLAN-P1-Bridge.
+  </p>
+  <div class="callout callout-tip">
+    <div class="callout-title">⚡ Plug-and-Play-Anschluss in 3 Schritten</div>
+    <ol style="margin: 6px 0 0 18px; padding: 0;">
+      <li><strong>Mit dem digitalen Zähler verbinden:</strong> Stecken Sie den RJ12-Stecker (6P6C) fest in die <strong>P1</strong>-Buchse Ihres digitalen Stromzählers (meist hinter einer kleinen Schutzklappe).</li>
+      <li><strong>Mit dem GEMS Controller verbinden:</strong> Stecken Sie den USB-Stecker in einen freien USB-Port am <strong>GEMS Controller</strong>.</li>
+      <li><strong>Sauber verlegen:</strong> Verlegen Sie das P1-Kabel räumlich getrennt von hochstromführenden AC-Leitungen des Wechselrichters oder der Wallbox, um elektromagnetische Störungen (EMV) zu vermeiden.</li>
+    </ol>
+  </div>
+
+  <!-- ==================== 5. ACTIVATING THE P1 PORT ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-activation">5. Freischaltung des P1-Ports beim Netzbetreiber</h1>
+  <p>
+    In Belgien (Fluvius) ist der P1-Kundenport aus Datenschutzgründen <strong>werkseitig elektronisch gesperrt</strong>. Bevor der Zähler Daten überträgt, müssen Sie die Freischaltung über das Online-Portal beantragen.
+  </p>
+
+  <h2 class="subsection-title">Freischaltung bei Fluvius (Flandern, Belgien)</h2>
+  <ol style="margin: 6px 0 14px 18px; padding: 0;">
+    <li>Öffnen Sie <strong><a href="https://www.fluvius.be" target="_blank">www.fluvius.be</a></strong> und melden Sie sich in Ihrem persönlichen Portal <strong>&bdquo;Mijn Fluvius&ldquo;</strong> an.</li>
+    <li>Navigieren Sie zu <strong>Meters &amp; Aansluitingen</strong> &rarr; wählen Sie Ihren digitalen Stromzähler (EAN-Code).</li>
+    <li>Suchen Sie den Abschnitt <strong>&bdquo;Poorten digitaal beheer (P1 en S1)&ldquo;</strong>.</li>
+    <li>Klicken Sie auf <strong>&bdquo;Activeer gebruikerspoorten&ldquo;</strong> und akzeptieren Sie die Datenschutzbedingungen.</li>
+    <li><strong>Aktivierungsdauer:</strong> Das Mobilfunknetz des Netzbetreibers überträgt den Freischaltbefehl per Funk an Ihren Zähler. Dies dauert in der Regel zwischen <strong>15 Minuten und 72 Stunden</strong>.</li>
+    <li><strong>Sichtprüfung am Zähler-Display (LCD):</strong> Prüfen Sie die Digitalanzeige Ihres Stromzählers:
+      <ul style="margin: 4px 0 0 16px; padding: 0;">
+        <li>Wenn <strong>GESPERRT</strong>: Über &bdquo;P1&ldquo; erscheint ein geschlossenes <strong>Vorhängeschloss-Symbol (🔒)</strong>.</li>
+        <li>Wenn <strong>AKTIV</strong>: Das Schloss-Symbol verschwindet und über &bdquo;P1&ldquo; erscheint ein kleines <strong>nach unten zeigendes Dreieck (▼)</strong> &mdash; der Port ist offen und sendet Daten!</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="callout callout-info">
+    <div class="callout-title">💡 Niederländische Smart Meter (Liander, Enexis, Stedin) &amp; deutsche <em>mME / iMSys</em></div>
+    <p>
+      In den Niederlanden sind die P1-Ports von DSMR-4- und DSMR-5-Zählern <strong>ab Werk offen und aktiv</strong> &mdash; eine Online-Freischaltung ist nicht erforderlich. In Deutschland ist die optische INFO-Schnittstelle hardwareseitig aktiv; für die volle Momentanleistung (<code>1-0:16.7.0</code>) und Nachkommastellen wird lediglich die kostenlose 4-stellige Zähler-PIN Ihres Messstellenbetreibers per Taschenlampe eingegeben (<code>INF = ON</code>).
+    </p>
+  </div>
+
+  <!-- ==================== 6. UI CONFIGURATION IN GEMS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-ui">6. Konfiguration des P1-Zählers in der GEMS-Oberfläche</h1>
+  <p>
+    Sobald das Kabel angeschlossen und geprüft ist, lässt sich der Smart Meter ganz ohne Programmierung in GEMS einrichten:
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_devices_meter_form.png" alt="Smart-Meter-Gerätekonfiguration in GEMS">
+    <div class="manual-screenshot-caption">Abbildung 6.1: Konfiguration des DSMR-P1-Smart-Meters unter GEMS Einstellungen &rarr; Geräte.</div>
+  </div>
+
+  <h2 class="subsection-title">Schritt-für-Schritt-Einrichtung</h2>
+  <ol style="margin: 6px 0 14px 18px; padding: 0;">
+    <li>Öffnen Sie Ihren Webbrowser und rufen Sie <strong><code>http://ems.local</code></strong> auf.</li>
+    <li>Klicken Sie in der Seitenleiste auf <strong>Einstellungen</strong> (entsperren Sie den <strong>Zertifizierten Installateurmodus</strong> über das Schloss-Symbol) und öffnen Sie den Tab <strong>Geräte</strong>.</li>
+    <li><em>Schnellste Methode (Ein-Klick-Autoerkennung):</em> Klicken Sie in der Kopfzeile &bdquo;Gerät hinzufügen&ldquo; auf <strong>Serielle Geräte automatisch erkennen</strong> (oder nutzen Sie <strong>Scanner &rarr; Serielle Ports scannen &rarr; + Konfigurieren</strong>). GEMS erkennt Ihren DSMR-/e-MUCS-P1-Zähler (oder SML/D0-USB-IR-Lesekopf), den dauerhaften <code>/dev/serial/by-id/*</code>-Kabelpfad sowie die Baudrate (<code>115200</code> oder <code>9600</code>) automatisch und füllt das Formular vor.</li>
+    <li><em>Manuelle Auswahl:</em> Wählen Sie alternativ die Kategorie <strong>Smart Meter</strong> und anschließend:
+      <ul style="margin: 4px 0 4px 16px; padding: 0;">
+        <li><strong>DSMR P1 RJ12 Serial Dongle (/dev/serial/by-id)</strong> &mdash; für den direkten USB-Kabelanschluss (neben dem Feld &bdquo;Serieller Port&ldquo; steht ebenfalls <strong>Gerät automatisch erkennen</strong> bereit).</li>
+        <li><em>(Oder &bdquo;Fluvius / DSMR P1 Smart Meter (Wi-Fi/USB)&ldquo; bei einem lokalen WLAN-P1-Dongle bzw. <code>sml_usb_ir</code> für einen deutschen optischen USB-IR-Lesekopf.)</em></li>
+      </ul>
+    </li>
+    <li>Konfigurieren Sie die Verbindungsfelder:
+      <table class="data-table" style="margin-top: 8px;">
+        <thead>
+          <tr>
+            <th>Einstellung</th>
+            <th>Empfohlener Wert</th>
+            <th>Hinweis für Elektrofachkräfte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gerätename</strong></td>
+            <td><code>Hausanschluss-Smart-Meter</code></td>
+            <td>Aussagekräftige Bezeichnung für das Dashboard und die Geräteliste.</td>
+          </tr>
+          <tr>
+            <td><strong>Serieller Port-Pfad</strong></td>
+            <td><code>/dev/serial/by-id/usb-FTDI_...</code><br><em>(oder <code>/dev/ttyUSB0</code>)</em></td>
+            <td>GEMS erkennt angeschlossene USB-Seriell-Adapter automatisch und zeigt anklickbare, <strong>dauerhafte <code>/dev/serial/by-id/*</code>-Schnellauswahl-Buttons</strong> an, damit Ihr P1-Kabel nach einem Neustart niemals den Port mit USB-RS485-Adaptern tauscht.</td>
+          </tr>
+          <tr>
+            <td><strong>Baudrate</strong></td>
+            <td><code>115200</code></td>
+            <td>Wählen Sie <strong>115200</strong> für Fluvius (Belgien) und DSMR 5.0 (Niederlande). Wählen Sie <strong>9600</strong> für ältere niederländische DSMR-2/3/4-Zähler oder deutsche optische SML/D0-IR-Leseköpfe (<code>sml_usb_ir</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Abfrageintervall</strong></td>
+            <td><code>1</code> (oder <code>2</code> Sekunden)</td>
+            <td>Häufigkeit, mit der GEMS eingehende Telegramme auswertet. Ein 1-Sekunden-Intervall ermöglicht blitzschnelle Reaktionen für Spitzenlastkappung (Peak Shaving) und Lastmanagement.</td>
+          </tr>
+        </tbody>
+      </table>
+    </li>
+    <li>Klicken Sie auf <strong>Gerät hinzufügen</strong>. Die Gerätekarte erscheint sofort mit einem grünen Status <span style="color:#10b981; font-weight:bold;">● Online</span>, und die Live-Netzleistung wird im Dashboard angezeigt!</li>
+  </ol>
+
+  <!-- ==================== 7. OBIS TELEGRAM DECODING ==================== -->
+  <h1 class="section-title" id="sec-obis">7. OBIS-Telegramm-Dekodierung &amp; Leistungsspitzen</h1>
+  <p>
+    Der P1-Datenstrom (sowie deutsche SML/D0-Telegramme) folgt dem internationalen <strong>OBIS-Standard (Object Identification System)</strong>. GEMS wertet jedes Telegramm aus und liest folgende Schlüsselregister aus:
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>OBIS-Code</th>
+        <th>Feldbeschreibung</th>
+        <th>Beispielwert</th>
+        <th>Verwendung in GEMS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>1-0:1.7.0</code></strong></td>
+        <td>Aktuelle Wirkleistung Netzbezug (+P)</td>
+        <td><code>01.850*kW</code> (1.850&nbsp;W)</td>
+        <td>Momentaner Netzbezug in Echtzeit. Wird im Dashboard dargestellt und für Spitzenlastkappung überwacht.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:2.7.0</code></strong></td>
+        <td>Aktuelle Wirkleistung Netzeinspeisung (&minus;P)</td>
+        <td><code>00.000*kW</code> (0&nbsp;W)</td>
+        <td>Momentaner PV-Überschuss. Steuert dynamisches Überschussladen der Wallbox und smarte Relais.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:1.6.0</code></strong></td>
+        <td><strong>Maximale monatliche Leistungsspitze</strong></td>
+        <td><code>(260908183000S)(02.450*kW)</code></td>
+        <td><strong>Maßgebliche Fluvius-Monatsspitze</strong> (z.&nbsp;B. am 08.09.2026 um 18:30 Uhr). GEMS extrahiert sowohl den exakten Zeitstempel als auch die Leistung für die intelligente adaptive Obergrenze!</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:1.4.0</code></strong></td>
+        <td>Aktueller Viertelstunden-Mittelwert</td>
+        <td><code>01.920*kW</code> (1.920&nbsp;W)</td>
+        <td>Laufende Durchschnittsleistung des aktiven 15-Minuten-Abrechnungsintervalls.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:1.8.1</code></strong></td>
+        <td>Energiebezug Tarif 1 (Tag / HT)</td>
+        <td><code>004218.412*kWh</code></td>
+        <td>Geeichtes Tagstrom-Bezugszählwerk für die Abrechnungskontrolle.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:1.8.2</code></strong></td>
+        <td>Energiebezug Tarif 2 (Nacht / NT)</td>
+        <td><code>003189.102*kWh</code></td>
+        <td>Geeichtes Nacht-/Wochenend-Bezugszählwerk.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:2.8.1</code></strong></td>
+        <td>Energieeinspeisung Tarif 1 (Tag / HT)</td>
+        <td><code>001890.871*kWh</code></td>
+        <td>Tagsüber ins öffentliche Netz eingespeiste Solarenergie.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:2.8.2</code></strong></td>
+        <td>Energieeinspeisung Tarif 2 (Nacht / NT)</td>
+        <td><code>000652.319*kWh</code></td>
+        <td>In der Nebenzeit ins Netz eingespeiste Energie.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:31.7.0</code></strong></td>
+        <td>Momentanstrom Phase L1</td>
+        <td><code>008.2*A</code></td>
+        <td>Stromaufnahme auf Phase 1 für Hausanschluss-Überlastschutz und Schieflastbegrenzung.</td>
+      </tr>
+      <tr>
+        <td><strong><code>1-0:32.7.0</code></strong></td>
+        <td>Momentanspannung Phase L1</td>
+        <td><code>231.4*V</code></td>
+        <td>Netzspannungsüberwachung (erkennt PV-Überspannung &gt; 253&nbsp;V).</td>
+      </tr>
+      <tr>
+        <td><strong><code>0-n:24.1.0(003)</code><br><code>0-n:24.2.1</code> / <code>24.2.3</code></strong></td>
+        <td>M-Bus-Kanal <code>n</code> Erdgaszähler</td>
+        <td><code>(261119120000W)(01482.345*m3)</code></td>
+        <td>Automatische Gas-Unterzählerkarte im Dashboard &amp; Netz-Modal, stündliche/tägliche/monatliche m&sup3;-Summen, PDF-Berichte und MQTT-/Modbus-Export.</td>
+      </tr>
+      <tr>
+        <td><strong><code>0-n:24.1.0(007)</code><br><code>0-n:24.2.1</code></strong></td>
+        <td>M-Bus-Kanal <code>n</code> Trinkwasserzähler</td>
+        <td><code>(261119120500W)(00214.650*m3)</code></td>
+        <td>Automatische Wasser-Unterzählerkarte im Dashboard &amp; Netz-Modal (m&sup3; &amp; Liter), stündliche/tägliche/monatliche Summen, PDF-Berichte und MQTT-/Modbus-Export.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 8. TROUBLESHOOTING & CHECKLIST ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-troubleshoot">8. Fehlerbehebung &amp; Installations-Checkliste</h1>
+
+  <h2 class="subsection-title">Problem 1: Unleserliche Zeichen oder ungültige Telegramme im GEMS-Protokoll</h2>
+  <p><strong>Ursache:</strong> Passives Kabel ohne Signalinvertierung oder falsch eingestellte Baudrate.</p>
+  <ul style="margin: 4px 0 10px 18px; padding: 0;">
+    <li><strong>Aktives P1-Kabel prüfen:</strong> Stellen Sie sicher, dass ein offizielles aktives P1-Kabel mit integrierter Signalinvertierung und kein einfaches passives Telefonkabel verwendet wird.</li>
+    <li><strong>Baudrate prüfen:</strong> Verwenden Sie <code>115200</code> (8N1) für Fluvius-/DSMR-5.0-Zähler oder <code>9600</code> (7E1) für ältere DSMR-2/3/4-Zähler (bzw. <code>9600</code> 8N1 für deutsche SML/D0-Leseköpfe).</li>
+  </ul>
+
+  <h2 class="subsection-title">Problem 2: Zähler wird als &bdquo;Offline&ldquo; angezeigt oder sendet keine Daten</h2>
+  <p><strong>Ursache:</strong> Der P1-Kundenport ist noch elektronisch vom Netzbetreiber gesperrt oder der Stecker sitzt nicht vollständig.</p>
+  <ul style="margin: 4px 0 10px 18px; padding: 0;">
+    <li><strong>Zähler-LCD prüfen:</strong> Vergewissern Sie sich bei belgischen Zählern (Fluvius, Sibelga, ORES, RESA), dass das Schloss-Symbol (&#128274;) über &bdquo;P1&ldquo; verschwunden und das Aktiv-Dreieck (&#9660;) sichtbar ist. Prüfen Sie bei deutschen <em>mME/iMSys</em>-Zählern die magnetische Ausrichtung des USB-IR-Lesekopfs und den PIN-Status (<code>INF = ON</code>).</li>
+    <li><strong>USB-Verbindung prüfen:</strong> Stecken Sie den RJ12-Stecker am Zähler neu ein, testen Sie einen anderen USB-Port am GEMS Controller und starten Sie anschließend <strong>Scanner &rarr; Serielle Ports scannen</strong>.</li>
+  </ul>
+
+  <h2 class="subsection-title">Problem 3: USB-Port ändert sich bei mehreren angeschlossenen USB-Adaptern</h2>
+  <p><strong>Ursache:</strong> Generische Portnamen (<code>/dev/ttyUSB0</code>) können sich nach einem Neustart verschieben, wenn sowohl ein P1-Kabel als auch ein USB-RS485-Adapter angeschlossen sind.</p>
+  <ul style="margin: 4px 0 10px 18px; padding: 0;">
+    <li><strong>Lösung:</strong> Richten Sie den Zähler stets über <strong>Scanner &rarr; Serielle Ports scannen &rarr; + Konfigurieren</strong> (oder <strong>Serielle Geräte automatisch erkennen</strong>) ein, damit GEMS automatisch die dauerhafte Hardware-Seriennummer des Kabels (<code>/dev/serial/by-id/...</code>) bindet.</li>
+  </ul>
+
+  <h2 class="subsection-title">Problem 4: Sporadische <code>DSMR CRC mismatch</code>-Warnungen</h2>
+  <p><strong>Ursache:</strong> Elektromagnetische Störungen (EMV) auf langen ungeschirmten Leitungen oder ein unversorgter passiver P1-Splitter.</p>
+  <ul style="margin: 4px 0 10px 18px; padding: 0;">
+    <li><strong>Integrierte GEMS-Fehlertoleranz:</strong> GEMS liest den 1-Sekunden-P1-Datenstrom kontinuierlich aus und wiederholt verrauschte Telegramme automatisch, bevor ein Fehler gemeldet wird.</li>
+    <li><strong>Physische Abhilfe:</strong> Verlegen Sie das P1-Kabel entfernt von AC-Leistungsleitungen und nutzen Sie einen <strong>aktiven P1-Splitter mit eigener Stromversorgung</strong>, wenn der Zählerport mit einem weiteren Gerät geteilt wird.</li>
+  </ul>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">🛠️ Checkliste zur Installationsabnahme</div>
+    <ul style="margin: 4px 0 0 16px; padding: 0;">
+      <li>[✓] P1-Kundenport beim Netzbetreiber freigeschaltet (Schloss verschwunden, Dreieck bei belgischen Zählern sichtbar; bzw. MSB-PIN bei deutschen <em>mME/iMSys</em>-Zählern aktiviert).</li>
+      <li>[✓] Offizielles aktives USB-auf-RJ12-P1-Kabel (oder optischer USB-IR-Lesekopf) sicher am Zähler und am GEMS Controller angeschlossen.</li>
+      <li>[✓] Zähler über <strong>Scanner &rarr; Serielle Ports scannen</strong> mit dauerhafter serieller Bindung und 1-Sekunden-Abfrageintervall erkannt.</li>
+      <li>[✓] Live-Bezugs- und Einspeiseleistung im GEMS-Dashboard stimmen mit der Anzeige des digitalen Stromzählers überein.</li>
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>

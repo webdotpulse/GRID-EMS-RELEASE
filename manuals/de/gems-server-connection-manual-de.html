@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS - GRID-EMS-SERVER Verbindungs- &amp; Flottenhandbuch</title>
+  <meta name="description" content="Offizielles Verbindungs- und Cloud-Integrationshandbuch für die Anbindung von GEMS (Grid Energy Management System) an GRID-EMS-SERVER.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 12mm 16mm 12mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.55;
+    }
+
+    .manual-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 960px;
+      padding: 30px 16px 16px 16px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.25);
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 30pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #475569;
+      margin: 0 0 22px 0;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-val {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px -4px rgba(0,0,0,0.1);
+      margin: 16px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 8pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Section Styles */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 6px;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    /* Screenshot Container */
+    .manual-screenshot {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manual-screenshot img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+
+    .manual-screenshot-caption {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      font-size: 9pt;
+    }
+
+    .callout-info {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      color: #0369a1;
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #15803d;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #b45309;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 9px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Code Blocks */
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 8pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Arch Diagram */
+    .arch-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+      line-height: 1.35;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manual-page">
+
+    <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
+      <div style="display: flex; align-items: center; gap: 12px; font-size: 8.5pt;">
+        <a href="index.html" style="font-weight: 700; color: #0284c7; text-decoration: none;">&larr; GEMS Dokumentationsportal</a>
+        <span style="color: #cbd5e1;">|</span>
+        <a href="gems-server-connection-manual-de.pdf" style="font-weight: 600; color: #475569; text-decoration: none;">📄 PDF herunterladen</a>
+      </div>
+      <nav class="lang-switcher" aria-label="Sprachauswahl">
+        <a href="../gems-server-connection-manual.html">EN</a>
+        <a href="../nl/gems-server-connection-manual-nl.html">NL</a>
+        <a href="../fr/gems-server-connection-manual-fr.html">FR</a>
+        <a href="gems-server-connection-manual-de.html" class="active" aria-current="page">DE</a>
+      </nav>
+    </div>
+
+    <!-- ==================== COVER PAGE ==================== -->
+    <div class="cover-page">
+      <div>
+        <div class="cover-badge">
+          <span>☁️ Zentrales Cloud- &amp; Flottenhandbuch</span>
+        </div>
+        <h1 class="cover-title">GRID-EMS-SERVER<br>Verbindungs- &amp; Flottenhandbuch</h1>
+        <div class="cover-subtitle">
+          Technisches Referenzhandbuch für die Kopplung lokaler GEMS-Edge-Controller an den zentralen Cloud-Server, hochfrequente Telemetrieübertragung und standortübergreifende Flottensteuerung.
+        </div>
+
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Dokumentreferenz</span>
+            <span class="cover-meta-val">GEMS-MAN-SRV-2026</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Gültige Systemversion</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Offizielle Ausgabe)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Zentraler Cloud-Dienst</span>
+            <span class="cover-meta-val">GRID-EMS-SERVER (v2.x Cloud Fleet API)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Standard-Serverendpunkt</span>
+            <span class="cover-meta-val">https://ems.newenergygrid.com</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Sicherheitsarchitektur</span>
+            <span class="cover-meta-val">Rein ausgehendes TLS 1.3 • Keine Router-Portweiterleitung</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Edge-Zielplattform</span>
+            <span class="cover-meta-val">GEMS Edge / Pro Fleet Controller</span>
+          </div>
+        </div>
+
+        <div class="cover-hero-img">
+          <img src="../assets/screenshots/settings_cloud.png" alt="GEMS Zentrale Cloud-Verwaltungsoberfläche">
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>© 2026 New Energy Grid • Vertrauliche Fachreferenz</span>
+        <span>Dokumentation v9.69.0</span>
+      </div>
+    </div>
+
+    <!-- ==================== TABLE OF CONTENTS ==================== -->
+    <h1 class="section-title" id="sec-toc">Handbuchübersicht &amp; Inhaltsverzeichnis</h1>
+    <p>Dieses Handbuch vermittelt Elektrofachkräften, Photovoltaik- und Speicherinstallateuren, Flottenbetreibern sowie Systemintegratoren alle technischen Spezifikationen und Praxisabläufe für die Kopplung lokaler GEMS-Edge-Installationen mit <strong>GRID-EMS-SERVER</strong>.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">Kapitel</th>
+          <th style="width: 45%;">Thema</th>
+          <th style="width: 40%;">Primäre Zielgruppe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kapitel 1</strong></td>
+          <td>Architektur &amp; Kommunikationstopologie</td>
+          <td>Systemingenieure, Netzwerkarchitekten</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 2</strong></td>
+          <td>Netzwerk- &amp; Firewall-Voraussetzungen</td>
+          <td>IT-Administratoren, Elektrofachkräfte vor Ort</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 3</strong></td>
+          <td>Kopplungs- &amp; Kryptografisches Handshake-Protokoll</td>
+          <td>Inbetriebnahmetechniker</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 4</strong></td>
+          <td>Echtzeit-Telemetrieübertragung &amp; Messwert-Schema</td>
+          <td>Flottenintegratoren, Softwareentwickler</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 5</strong></td>
+          <td>Fernbefehlsübermittlung &amp; Ausführungs-Engine</td>
+          <td>Ladepunktbetreiber, VPP-/Netz-Aggregatoren</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 6</strong></td>
+          <td>Bedienung der Web-UI: Einstellungen &rarr; Cloud-Server</td>
+          <td>Inbetriebnehmer, Technischer Support</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 7</strong></td>
+          <td>Sicherheit, Datenschutz (DSGVO) &amp; Edge-Autonomiegarantie</td>
+          <td>Datenschutzbeauftragte, IT-Sicherheitsteams</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 8</strong></td>
+          <td>Fehlerbehebung, Statuscodes &amp; Felddiagnose</td>
+          <td>Servicetechniker, Second-Level-Support</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>💡 Edge-Autonomie &amp; 100 % Optionale Cloud-Anbindung</span>
+      </div>
+      <div>
+        <strong>Local-First-Garantie &amp; Optionale Integration:</strong> GEMS ist von Grund auf als dezentraler Edge-Controller konzipiert. Die Verbindung mit <strong>GRID-EMS-SERVER</strong> ist <strong>jederzeit möglich und zu 100 % optional</strong>. Sämtliche lokalen Regelkreise — darunter die sekundenschnelle Modbus-Drosselung von Wallboxen, PV-Überschussladen, §14a-EnWG-SteuVE-Steuerung, <em>Solarspitzengesetz</em>-Einspeisebegrenzung, flämische Spitzenlastkappung, niederländische Post-Saldering-Regelung, Heimspeicher-Arbitrage und Wärmepumpen-/Relaisautomatisierung — laufen völlig autark vor Ort ohne jegliche Cloud- oder Internetabhängigkeit. Bei aktiver Kopplung ergänzt die Cloud-Plattform verschlüsselten Fernzugriff, standortübergreifendes Flottenmanagement und automatisierte Überwachung.
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1: ARCHITECTURE ==================== -->
+    <div class="page-break"></div>
+    <h1 class="section-title" id="sec-arch">1. Architektur &amp; Kommunikationstopologie</h1>
+
+    <p>GEMS kommuniziert mit <strong>GRID-EMS-SERVER</strong> ausschließlich über eine ausgehende HTTPS-Telemetrie- und Abfrage-Pipeline. Bei dieser Architektur baut stets der lokale Edge-Controller die Verbindung über HTTPS auf. Eingehende Router-Portweiterleitungen, Dynamic-DNS-Dienste oder feste öffentliche IP-Adressen am Kundenstandort entfallen vollständig.</p>
+
+    <div class="arch-box">┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                                ZENTRALE CLOUD-INFRASTRUKTUR                            │
+│                             https://ems.newenergygrid.com                              │
+│                                                                                        │
+│   ┌─────────────────────┐      ┌─────────────────────┐      ┌──────────────────────┐   │
+│   │ Flotten-Adminportal │      │ REST-Telemetrie-API │      │ Fernbefehl-Warteschl.│   │
+│   │ Multi-Site-Monitor  │      │ /api/v1/device/...  │      │ Geplante Aktionen    │   │
+│   └──────────▲──────────┘      └──────────▲──────────┘      └──────────▲───────────┘   │
+└──────────────┼────────────────────────────┼────────────────────────────┼───────────────┘
+               │                            │                            │
+               │ Ausgehendes HTTPS (TLS1.3) │ Periodischer HTTPS-Push    │ Huckepack in
+               │ Einmaliges /register       │ /api/v1/device/telemetry   │ Telemetrie-Antwort
+               │                            │ (2–5 s Intervall)          │ Offene Befehle
+               ▼                            ▼                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                        GEMS EDGE CONTROLLER (LOKALES STEUERGERÄT)                      │
+│                                                                                        │
+│   ┌────────────────────────────────────────────────────────────────────────────────┐   │
+│   │ Lokale GEMS-Regelungs- &amp; Synchronisierungs-Engine                              │   │
+│   │ • CloudManager Singleton-Worker           • Zustandsautomaten-Cache            │   │
+│   │ • Verschlüsseltes lokales Device-Secret   • Audit-Protokoll ausgef. Befehle    │   │
+│   └──────▲───────────────────────────▲───────────────────────────────▲─────────────┘   │
+│          │                           │                               │                 │
+│   ┌──────▼──────────┐         ┌──────▼──────────┐             ┌──────▼──────────┐      │
+│   │ WR &amp; Heimspeich.│         ┌──────▼──────────┐             │ Wallboxen/Relais│      │
+│   │ (Modbus TCP/RTU)│         │ Smart Meter     │             │ (Modbus / OCPP) │      │
+│   └─────────────────┘         │ (P1/SML/Modbus) │             └─────────────────┘      │
+│                               └─────────────────┘                                      │
+└────────────────────────────────────────────────────────────────────────────────────────┘</div>
+
+    <h2 class="subsection-title">1.1 Zentrale Architekturprinzipien</h2>
+    <ul>
+      <li><strong>Keine eingehende Firewall-Angriffsfläche:</strong> Weder private Heimrouter noch gewerbliche Firewalls benötigen Portweiterleitungen (Port Forwarding), DMZ-Freigaben oder UPnP. Die gesamte Kommunikation erfolgt rein ausgehend über HTTPS auf TCP-Port 443.</li>
+      <li><strong>Gebündelte Telemetrie-Aggregation:</strong> In jedem Synchronisationszyklus (einstellbar zwischen 2 s und 60 s, Standard 2–5 s) bündelt die Edge-Engine alle Echtzeit-Messwerte von Wechselrichtern, Heimspeichern, Netzzählern, Wallboxen, Wärmepumpen und Stromtarifen in einem kompakten JSON-Datenpaket.</li>
+      <li><strong>Huckepack-Fernbefehle (Piggybacked Commands):</strong> Anstatt dauerhaft offene eingehende Verbindungen oder komplexe VPN-Tunnel zu erzwingen, hängt der Cloud-Server anstehende Steuerbefehle direkt an die <code>HTTP 200 OK</code>-Antwort des regulären Telemetrie-Pushs an. Der Edge-Controller führt den Befehl lokal aus und bestätigt das Ergebnis im nächsten Zyklus.</li>
+      <li><strong>Strikte Entkopplung der Echtzeit-Hardwaresteuerung:</strong> Der <code>CloudManager</code>-Hintergrunddienst arbeitet vollständig entkoppelt von den lokalen Hardware-Abfrageprozessen. Eine langsame Mobilfunkverbindung oder ein temporärer Internetausfall verursacht niemals Modbus-Jitters und verzögert weder den Hauptsicherungsschutz noch die §14a-EnWG- oder Spitzenlastregelung.</li>
+    </ul>
+
+    <!-- ==================== SECTION 2: NETWORK PREREQUISITES ==================== -->
+    <h1 class="section-title" id="sec-network">2. Netzwerk- &amp; Firewall-Voraussetzungen</h1>
+    <p>Prüfen Sie vor der Inbetriebnahme der Cloud-Verbindung vor Ort, ob das lokale Kundennetzwerk die folgenden ausgehenden Verbindungen zulässt:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Zielhost</th>
+          <th>Protokoll</th>
+          <th>Port</th>
+          <th>Richtung</th>
+          <th>Verwendungszweck</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ems.newenergygrid.com</code> (oder eigener Server-Host)</td>
+          <td>HTTPS (TLS 1.2/1.3)</td>
+          <td>TCP 443</td>
+          <td>Ausgehend</td>
+          <td>Geräteregistrierung, Telemetrieübertragung, Befehlsbestätigung (ACK)</td>
+        </tr>
+        <tr>
+          <td>Lokaler DNS-Server (z. B. <code>1.1.1.1</code>, <code>8.8.8.8</code>, Router-Gateway)</td>
+          <td>DNS</td>
+          <td>UDP/TCP 53</td>
+          <td>Ausgehend</td>
+          <td>Namensauflösung der Cloud-Server-Domain</td>
+        </tr>
+        <tr>
+          <td>NTP-Zeitserver (z. B. <code>pool.ntp.org</code>)</td>
+          <td>NTP</td>
+          <td>UDP 123</td>
+          <td>Ausgehend</td>
+          <td>Exakte Systemuhrzeit (zwingend für TLS-Zertifikatsprüfung &amp; Zeitstempel)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">
+        <span>⚠️ Hinweise für Unternehmensnetzwerke &amp; restriktive Gäste-/IoT-VLANs</span>
+      </div>
+      <div>
+        Wird GEMS hinter einer Unternehmens-Firewall mit aktiver SSL-Aufbrechung betrieben, stellen Sie sicher, dass ausgehender HTTPS-Verkehr zu <code>ems.newenergygrid.com</code> keiner Deep-Packet-SSL-Inspektion (MITM-Proxy) unterliegt, bzw. richten Sie eine SSL-Ausnahmeregel für <code>ems.newenergygrid.com</code> ein.
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 3: PAIRING WORKFLOW ==================== -->
+    <div class="page-break"></div>
+    <h1 class="section-title" id="sec-pairing">3. Kopplungs- &amp; Authentifizierungsablauf</h1>
+    <p>Durch die Kopplung (Pairing) wird ein physischer GEMS-Edge-Controller autorisiert, Messdaten an ein bestimmtes Mandanten- bzw. Anlagenkonto auf <strong>GRID-EMS-SERVER</strong> zu übermitteln. Die Kopplung nutzt einen kryptografisch abgesicherten Zwei-Phasen-Handshake.</p>
+
+    <h2 class="subsection-title">3.1 Schritt-für-Schritt-Kopplungsablauf</h2>
+    <ol>
+      <li><strong>Kopplungs-Token abrufen:</strong> Melden Sie sich im zentralen Flottenportal unter <code>https://ems.newenergygrid.com</code> an. Navigieren Sie zu <strong>Standorte &rarr; Neuen EMS-Knoten hinzufügen</strong> und kopieren Sie das generierte 16-stellige Hardware-Kopplungs-Token (z. B. <code>PAIR-8821-X9K2</code>).</li>
+      <li><strong>Seriennummer prüfen:</strong> GEMS liest die eindeutige Hardware-Seriennummer automatisch aus der Prozessor-Hardwareidentität (<code>/proc/cpuinfo</code>) des GEMS-Controllers aus und versieht sie mit dem Präfix <code>TCG-EMS-</code> (z. B. <code>TCG-EMS-83daf13d05f1adad</code> bei Hardware-Kennung <code>83daf13d05f1adad</code>). Diese Seriennummer ist fest an die Hardware gebunden und gewährleistet eine fälschungssichere Geräteidentität.</li>
+      <li><strong>Zugangsdaten in der GEMS-Oberfläche eintragen:</strong> Öffnen Sie in GEMS <strong>Einstellungen &rarr; Cloud-Server</strong> und fügen Sie das Kopplungs-Token in das Eingabefeld ein.</li>
+      <li><strong>Handshake starten:</strong> Klicken Sie auf <strong>Jetzt koppeln &amp; verbinden</strong> (<em>Pair &amp; Connect Now</em>). Das Backend sendet sofort das Registrierungspaket:</li>
+    </ol>
+
+    <pre class="code-block">
+POST /api/v1/device/register HTTP/1.1
+Host: ems.newenergygrid.com
+Content-Type: application/json
+User-Agent: GEMS-Controller
+
+{
+  "serial_number": "TCG-EMS-83daf13d05f1adad",
+  "pairing_token": "PAIR-8821-X9K2",
+  "model": "GEMS v9.4 Pro",
+  "firmware_version": "v9.4.2",
+  "ip_local": "192.168.1.150"
+}
+    </pre>
+
+    <p>Nach Prüfung auf Gültigkeit und Einmaligkeit des Kopplungs-Tokens vergibt der Server eine permanente <code>device_id</code> sowie ein hochgradig zufälliges 256-Bit-<code>device_secret</code>:</p>
+
+    <pre class="code-block">
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "status": "ok",
+  "device_id": 1042,
+  "device_secret": "&lt;YOUR_DEVICE_SECRET&gt;",
+  "message": "Device paired successfully"
+}
+    </pre>
+
+    <p>Die GEMS-Engine speichert die empfangene <code>device_id</code> und das <code>device_secret</code> verschlüsselt im lokalen Systemspeicher. Ab diesem Zeitpunkt wird das Einmal-Kopplungs-Token ungültig, und die gesamte weitere Kommunikation wird über das kryptografische Gerätegeheimnis authentifiziert.</p>
+
+    <!-- ==================== SECTION 4: TELEMETRY SCHEMA ==================== -->
+    <h1 class="section-title" id="sec-telemetry">4. Echtzeit-Telemetrie &amp; Offline-Zwischenspeicher (Store-and-Forward)</h1>
+    <p>Nach erfolgreicher Kopplung überträgt der Hintergrunddienst im eingestellten Intervall (Standard <code>2 s</code>) laufend Echtzeit-Telemetriedaten. Fällt die Internetverbindung vorübergehend aus, puffert GEMS die Messreihen lokal in einem begrenzten Ringpuffer (Store-and-Forward-Puffer für bis zu 10.000 Zeitpunkte im 60-Sekunden-Raster) und überträgt sie nach Wiederherstellung der Verbindung automatisch nach. Jedes Datenpaket entspricht dem standardisierten JSON-Schema von GRID-EMS-SERVER:</p>
+
+    <pre class="code-block">
+POST /api/v1/device/telemetry HTTP/1.1
+Host: ems.newenergygrid.com
+Content-Type: application/json
+X-Device-Secret: &lt;YOUR_DEVICE_SECRET&gt;
+X-Device-Serial: TCG-EMS-83daf13d05f1adad
+User-Agent: GEMS-Controller
+
+{
+  "solar_power_watts": 4800,
+  "grid_power_watts": -1450,
+  "battery_power_watts": -1200,
+  "battery_soc": 78.5,
+  "battery_temperature": 24.2,
+  "battery_health": 99.0,
+  "home_consumption_watts": 850,
+  "ev_power_watts": 1300,
+  "ev_charging_mode": "eco",
+  "ev_connected": 1,
+  "ev_soc": 0.0,
+  "heat_pump_watts": 1200,
+  "heat_pump_state": "boost",
+  "relay1_state": 1,
+  "relay2_state": 0,
+  "current_tariff_eur_kwh": 0.1245,
+  "spot_price_eur_mwh": 80.0,
+  "l1_current_amps": 6.3,
+  "l2_current_amps": 0.0,
+  "l3_current_amps": 0.0,
+  "frequency_hz": 50.01,
+  "voltage_v": 231.4,
+  "solar_energy_today_kwh": 24.6,
+  "grid_import_today_kwh": 2.1,
+  "grid_export_today_kwh": 14.8,
+  "home_energy_today_kwh": 11.4,
+  "ev_energy_today_kwh": 6.8,
+  "estimated_savings_today_eur": 4.82,
+  "estimated_savings_month_eur": 68.40,
+  "firmware_version": "v9.36.7"
+}
+    </pre>
+
+    <!-- ==================== SECTION 5: REMOTE COMMAND DISPATCH ==================== -->
+    <div class="page-break"></div>
+    <h1 class="section-title" id="sec-commands">5. Fernbefehlsübermittlung &amp; Ausführung</h1>
+    <p>Zentrale Anlagenbetreiber, Elektrofachkräfte oder VPP-Aggregatoren können über <strong>GRID-EMS-SERVER</strong> Steuerbefehle an jeden gekoppelten Edge-Controller senden. Beim Empfang eines Telemetrie-Pushs fügt der Server offene Befehle direkt in die JSON-Antwort ein:</p>
+
+    <pre class="code-block">
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "status": "ok",
+  "device_id": 1042,
+  "server_time": "2026-09-07T17:19:55Z",
+  "pending_commands": [
+    {
+      "id": 101,
+      "command": "set_strategy_mode",
+      "payload": {
+        "mode": "flanders",
+        "peak_limit_kw": 2.5
+      }
+    }
+  ]
+}
+    </pre>
+
+    <h2 class="subsection-title">5.1 Katalog unterstützter Fernbefehle</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Befehlsname</th>
+          <th style="width: 35%;">Payload-Parameter</th>
+          <th style="width: 40%;">Ausgeführte Aktion am Edge-Controller</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>SET_OPERATING_MODE</code> / <code>set_strategy_mode</code></td>
+          <td><code>mode</code>: String (<code>"eco"</code>, <code>"flanders"</code>, <code>"netherlands"</code>), <code>peak_limit_kw</code>: Float</td>
+          <td>Aktualisiert die aktive Optimierungsstrategie unter strikter Länderisolierung (flämische <code>peak_limit_kw</code>-Werte werden nur bei Standorten in Flandern angewendet, ausländische Regionalregeln werden in Deutschland/NL automatisch ausgeblendet).</td>
+        </tr>
+        <tr>
+          <td><code>SET_BATTERY_MODE</code></td>
+          <td><code>device_id</code>: Int, <code>mode</code>: String (<code>"auto"</code>, <code>"hold"</code>, <code>"force_charge"</code>, <code>"force_discharge"</code>), <code>target_power_w</code>: Float</td>
+          <td>Setzt den Betriebsmodus und Leistungssollwert eines Hybrid-Wechselrichters oder Heimspeichers inklusive automatischer Sicherheitsbegrenzung.</td>
+        </tr>
+        <tr>
+          <td><code>SET_EV_CHARGE_MODE</code> / <code>SET_EV_CURRENT</code></td>
+          <td><code>device_id</code>: Int, <code>charge_mode</code>: String (<code>"now"</code>, <code>"eco"</code>, <code>"pv_only"</code>, <code>"off"</code>), <code>max_current_a</code>: Float (6–32)</td>
+          <td>Wechselt den Wallbox-Lademodus oder regelt den maximalen Ladestrom dynamisch per Modbus TCP bzw. OCPP 1.6-J <code>SetChargingProfile</code>.</td>
+        </tr>
+        <tr>
+          <td><code>TOGGLE_RELAY</code> / <code>set_relay</code></td>
+          <td><code>device_id</code>: Int, <code>state</code>: Bool / Int (0 oder 1)</td>
+          <td>Schaltet intelligente Relais oder potenzialfreie Schütze für SG-Ready-Betriebszustände von Wärmepumpen oder Heizstäbe zur Warmwasserbereitung.</td>
+        </tr>
+        <tr>
+          <td><code>UPDATE_SETTINGS</code> / <code>SET_FLEET_SETTINGS</code> / <code>SYNC_SETTINGS</code></td>
+          <td>Validierte Standort-, Tarif-, §14a-/Spitzenlast-, Relais- oder Ladeflotten-Parameter (bzw. leerer Payload bei <code>SYNC_SETTINGS</code>)</td>
+          <td>Übernimmt geprüfte Tarif-, Netzanschluss-, Relais- oder Ladeflotten-DLB-Parameter in die lokale Datenbank oder löst sofort einen bereinigten Konfigurations-Snapshot (<code>POST /api/v1/device/settings</code> ohne lokale Passwörter/Tokens) an die Cloud aus.</td>
+        </tr>
+        <tr>
+          <td><code>ADD_HARDWARE_DEVICE</code> / <code>UPDATE_HARDWARE_DEVICE</code> / <code>DELETE_HARDWARE_DEVICE</code></td>
+          <td><code>id</code>: Int (für Update/Löschen), <code>template</code>: String, <code>host</code>: String, <code>port</code> / <code>modbus_id</code> / Treiberparameter</td>
+          <td>Fügt Feldgeräte (wie <strong>Solis</strong> Hybrid-/Retrofit-Wechselrichter, <strong>Raedian</strong> Wallboxen, Smart Meter und Relais) lokal hinzu, bearbeitet oder entfernt sie, lädt aktive Abfrage-Worker verlustfrei neu, bewahrt maskierte Vor-Ort-Zugangsdaten und synchronisiert den aktualisierten Gerätebestand zurück in die Cloud.</td>
+        </tr>
+        <tr>
+          <td><code>OTA_UPDATE</code> / <code>REBOOT</code></td>
+          <td><code>target_tag</code>: String (optional, neueste Version)<br><code>delay_sec</code>: Int (Standard 5)</td>
+          <td>Startet ein kryptografisch signiertes Over-the-Air-Firmware-Update sicher über <strong>GRID-EMS-SERVER</strong> oder führt einen kontrollierten Neustart des Controllers aus.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">5.2 Befehlsbestätigung (ACK) &amp; Audit-Protokoll</h2>
+    <p>Unmittelbar nach der lokalen Ausführung meldet GEMS das Ergebnis an <code>/api/v1/device/commands/{id}/ack</code> mit dem Status (<code>executed</code> oder <code>failed</code>) sowie Ausführungsdetails zurück. Ein lückenloses Audit-Protokoll aller ausgeführten Fernbefehle wird in Echtzeit im Reiter <strong>Cloud-Server</strong> angezeigt.</p>
+
+    <h2 class="subsection-title">5.3 Sub-Geräte-Watchdog, Wettergeführte Wärmepumpen-Vorheizung &amp; Energy Sharing</h2>
+    <ul>
+      <li><strong>Sub-Geräte- &amp; Zähler-Failsafe-Watchdog:</strong> Jedes Telemetriepaket enthält <code>meter_failsafe_active</code>, <code>faulted_hardware_count</code> und <code>faulted_hardware_names</code>. Dadurch erkennt und schließt <strong>GRID-EMS-SERVER</strong> gezielte Störungsmeldungen einzelner Feldgeräte (inklusive verschlüsselter mobiler Web-Push-Benachrichtigungen), selbst wenn der GEMS-Controller selbst durchgehend online bleibt.</li>
+      <li><strong>Wetterprognosegeführte thermische SG-Ready-Vorheizung:</strong> Die bidirektionale <code>SiteSettings</code>-Synchronisierung umfasst <code>thermal_weather_aware_enabled</code> und <code>thermal_cold_snap_threshold_c</code> (<code>-15 &deg;C</code> bis <code>+15 &deg;C</code>). Damit heizen 4-Stufen-SG-Ready-Wärmepumpen (<code>Zustand 3</code>) bei PV-Überschuss oder günstigen dynamischen Börsenstromstunden vorausschauend vor angekündigten Open-Meteo-<code>temperature_2m</code>-Kälteeinbrüchen vor.</li>
+      <li><strong>Standortübergreifendes physisches Energy Sharing:</strong> Telemetrieantworten enthalten optional <code>cluster_id</code>, <code>cluster_name</code> und <code>cluster_participating</code>, wenn eine Anlage an einem organisationsweiten Energy-Sharing-Cluster innerhalb derselben Gebotszone teilnimmt (rein physische <code>Wh</code>-Bilanzkoordination ohne Abrechnungs- oder Zahlungsfunktionen).</li>
+      <li><strong>Änderungsverfolgung lokaler Eingriffe &amp; 1-Klick-Cloud-Rollback:</strong> Sobald technische Standorteinstellungen, Tarife, Speicher-/Relaisregeln, Flottenlimits oder angebundene Hardware (z. B. <strong>Solis</strong>-Wechselrichter/Speicher oder <strong>Raedian</strong>-Wallboxen) manuell über die lokale GEMS-Weboberfläche geändert werden, markiert der Controller den Konfigurations-Snapshot als lokale Änderung. <strong>GRID-EMS-SERVER</strong> protokolliert den exakten Parameter-Diff, informiert autorisierte Elektrofachkräfte/Administratoren und ermöglicht ein 1-Klick-Rollback auf einen früheren Snapshot oder die geprüfte Referenzkonfiguration (<em>Known-Good Baseline</em>) — ohne Fehlalarme bei alltäglichen Lademodus-Umschaltungen durch den Endkunden.</li>
+    </ul>
+
+    <!-- ==================== SECTION 6: UI COMMISSIONING GUIDE ==================== -->
+    <h1 class="section-title" id="sec-ui">6. Schritt-für-Schritt-Inbetriebnahme über die Weboberfläche</h1>
+    <p>Die Einrichtung der Cloud-Anbindung vor Ort dauert in der GEMS-Weboberfläche weniger als zwei Minuten (oder erfolgt sofort per Smartphone-Kamera über das druckbare <strong>QR-Code-Inbetriebnahmeetikett</strong> unter <code>/commission/qr</code>, bei dem das Kopplungs-Token ausschließlich lokal im Browser-Fragment <code>#token=...</code> verbleibt):</p>
+
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_cloud.png" alt="GEMS Cloud-Server-Einstellungen">
+      <div class="manual-screenshot-caption">Abbildung 6.1: Zentrale Cloud-Einstellungen in GEMS — Aktiver Synchronisationsstatus, Latenzmessung, Kopplungsfelder und Befehlsprotokoll.</div>
+    </div>
+
+    <h3 class="step-title">Schritt 1: Einstellungen &rarr; Cloud-Server öffnen</h3>
+    <p>Öffnen Sie das GEMS-Dashboard in Ihrem Browser (<code>http://ems.local</code> oder <code>http://&lt;lokale-Controller-IP&gt;</code>) und klicken Sie in der linken Seitenleiste auf <strong>Einstellungen</strong> (entsperren Sie den <strong>Installateurmodus</strong> über das Schloss-Symbol). Wählen Sie in der oberen Registerleiste den Reiter <strong>Cloud-Server</strong>.</p>
+
+    <h3 class="step-title">Schritt 2: Kopplungsdaten eintragen</h3>
+    <p>Prüfen Sie, ob als <strong>URL des zentralen Cloud-Servers</strong> <code>https://ems.newenergygrid.com</code> eingetragen ist (oder geben Sie Ihren Mandanten-Endpunkt ein). Fügen Sie Ihr 16-stelliges Kopplungs-Token in das Feld <strong>Kopplungs-Token</strong> (<em>Pairing Token</em>) ein.</p>
+
+    <h3 class="step-title">Schritt 3: Koppeln und Verbindung testen</h3>
+    <p>Klicken Sie auf <strong>Jetzt koppeln &amp; verbinden</strong> (<em>Pair &amp; Connect Now</em>). Sobald die Statuskarte <span style="color:#10b981; font-weight:bold;">● ONLINE &amp; SYNCHRONISIERT</span> mit grünem Indikator anzeigt, klicken Sie auf <strong>Telemetrie-Push testen</strong> (<em>Test Telemetry Push</em>), um die Ende-zu-Ende-Übertragung zu bestätigen. Die gemessene Antwortzeit (Round-Trip-Latenz) wird sofort angezeigt (typischerweise 15–30 ms).</p>
+
+    <!-- ==================== SECTION 7: SECURITY & COMPLIANCE ==================== -->
+    <div class="page-break"></div>
+    <h1 class="section-title" id="sec-security">7. Sicherheit, Datenschutz &amp; Edge-Autonomiegarantie</h1>
+
+    <h2 class="subsection-title">7.1 Sicherheitsarchitektur</h2>
+    <ul>
+      <li><strong>Kryptografische Geheimnis-Authentifizierung:</strong> Jedes Telemetriepaket wird über den eindeutigen Header <code>X-Device-Secret</code> authentifiziert, der bei der Erstkopplung ausgehandelt wurde. Serverseitige Zeitstempelprüfungen verhindern Replay-Angriffe und Spoofing zuverlässig.</li>
+      <li><strong>Transportverschlüsselung nach Stand der Technik:</strong> Sämtlicher Datenverkehr erzwingt strikt TLS 1.3. Unverschlüsselte HTTP-Anfragen werden vom Server abgewiesen.</li>
+      <li><strong>Keine offenen eingehenden Ports:</strong> Da GEMS niemals eingehende öffentliche Ports im Kundenrouter öffnet, ist das Steuergerät für Internet-Portscanner (z. B. Shodan) aus dem öffentlichen Netz vollständig unsichtbar.</li>
+    </ul>
+
+    <h2 class="subsection-title">7.2 DSGVO-Konformität &amp; Datenschutz für Anlagenbetreiber</h2>
+    <p>Im Einklang mit der Europäischen Datenschutz-Grundverordnung (DSGVO) und dem Prinzip der Datenminimierung gilt:</p>
+    <ul>
+      <li><strong>Keine Fahrzeug- oder Fahrer-Telematik:</strong> GEMS verzichtet strikt auf Fahrzeug-APIs, das Auslesen von Fahrzeug-Identifikationsnummern (FIN/VIN) sowie auf RFID-Nutzerprofile. Es werden ausschließlich elektrische Leistungswerte (Ladeleistung in Watt und CP-Pilotstatus) verarbeitet.</li>
+      <li><strong>Jederzeitige Trennung durch den Eigentümer:</strong> Der Anlagenbetreiber kann die Cloud-Verbindung in der Weboberfläche jederzeit per Klick auf <strong>Einheit trennen</strong> (<em>Disconnect Unit</em>) beenden; dabei wird die Übertragung sofort gestoppt und das lokale Gerätegeheimnis gelöscht.</li>
+      <li><strong>Abgestufte Fernwartungs-Freigabe &amp; Hardware-Steuerungstest:</strong> Erteilt der Anlagenbetreiber die Freigabe <em>Vollständige Inbetriebnahme &amp; Support</em>, können zertifizierte Elektrofachkräfte aus der Ferne den 5-stufigen <strong>Inbetriebnahme- &amp; Hardware-Steuerungstest</strong> ausführen (Überprüfung von <strong>Solis</strong>-Wechselrichter/Heimspeicher sowie <strong>Raedian</strong>-Wallbox inklusive aktiver Sollwertmodulation), geführte Konfigurationskorrekturen anwenden und ein offizielles DIN-A4-Abnahmeprotokoll direkt aus <strong>GRID-EMS-SERVER</strong> drucken. Im Modus <em>Nur-Lese-Diagnose</em> sind aktive Schreib- und Testbefehle aus der Ferne automatisch gesperrt.</li>
+    </ul>
+
+    <!-- ==================== SECTION 8: TROUBLESHOOTING ==================== -->
+    <h1 class="section-title" id="sec-troubleshoot">8. Fehlerbehebung &amp; Felddiagnose</h1>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Angezeigter Status / Fehler</th>
+          <th style="width: 35%;">Wahrscheinliche Ursache</th>
+          <th style="width: 40%;">Empfohlene Abhilfe vor Ort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="color:#ef4444; font-weight:bold;">Getrennt / Grau</span></td>
+          <td>Der Schalter für die Cloud-Synchronisierung ist deaktiviert oder das Gerät wurde noch nicht gekoppelt.</td>
+          <td>Aktivieren Sie den Schalter <strong>Cloud-Sync</strong> und klicken Sie auf <strong>Jetzt koppeln &amp; verbinden</strong>.</td>
+        </tr>
+        <tr>
+          <td><code>Handshake failed: dial tcp: lookup...</code></td>
+          <td>DNS-Namensauflösung im lokalen Netzwerk des Controllers fehlgeschlagen.</td>
+          <td>Prüfen Sie Gateway- und DNS-Server unter <strong>Einstellungen &rarr; Netzwerk</strong> sowie die Internetverbindung des Standortrouters.</td>
+        </tr>
+        <tr>
+          <td><code>HTTP 401 Unauthorized</code></td>
+          <td>Das Gerätegeheimnis wurde im zentralen Portal widerrufen oder der Standort gelöscht.</td>
+          <td>GEMS versucht automatisch eine Neuregistrierung. Ist das alte Token abgelaufen, erzeugen Sie im Portal ein neues Kopplungs-Token und koppeln Sie das Gerät erneut.</td>
+        </tr>
+        <tr>
+          <td><code>Telemetry push network error: timeout</code></td>
+          <td>Die lokale Firewall blockiert ausgehenden TCP-Port 443 oder die Internetverbindung ist ausgelastet.</td>
+          <td>Prüfen Sie die Firewall-Regeln des Routers und geben Sie ausgehende HTTPS-Verbindungen (TCP 443) frei.</td>
+        </tr>
+        <tr>
+          <td>Hohe Latenz (&gt; 500 ms)</td>
+          <td>Schwaches Signal an einer WLAN-Brücke oder ausgelasteter 4G/5G-Mobilfunkrouter.</td>
+          <td>Verbinden Sie den GEMS-Controller direkt über ein geschirmtes Cat5e-/Cat6-Ethernet-Kabel mit dem Router oder Switch.</td>
+        </tr>
+        <tr>
+          <td><code>OTA_UPDATE</code> bestätigt ohne Versionswechsel</td>
+          <td>Der Controller läuft bereits auf der aktuellsten Firmware oder der HTTPS-Download wurde kurzzeitig unterbrochen.</td>
+          <td>Prüfen Sie die <code>updater</code>-Einträge im Portal unter <em>Remote Logs</em>, kontrollieren Sie TCP-Port 443 oder spielen Sie unter <strong>Einstellungen &rarr; Systeminfo</strong> manuell ein signiertes Update ein.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">8.1 Live-Diagnose der Cloud-Synchronisierung</h2>
+    <p>Elektrofachkräfte können den aktuellen Kopplungsstatus, Bestätigungen der Telemetrie-Pushs sowie alle ausgeführten Fernbefehle direkt in der lokalen GEMS-Weboberfläche unter <strong>Einstellungen &rarr; Cloud-Server</strong> und im Echtzeit-Reiter <strong>Protokolle</strong> einsehen — ganz ohne Kommandozeile.</p>
+
+    <h2 class="subsection-title">8.2 Vorab-Hardware-Check-In &amp; Ferngesteuerte Autorisierungssperre</h2>
+    <p>Sobald ein <strong>GEMS</strong>-Controller mit dem Internet verbunden ist — noch bevor die eigentliche Cloud-Kopplung durchgeführt wird — sendet er regelmäßig einen datenschutzkonformen, schlanken Hardware-Check-In an <strong>GRID-EMS-SERVER</strong>. Dieser enthält lediglich die Hardware-Seriennummer, die Firmware-Version und die anonymisierte Anzahl konfigurierter Gerätekategorien (etwa <strong>Solis</strong>-Wechselrichter/Heimspeicher und <strong>Raedian</strong>-Wallboxen). Vor der aktiven Kopplung werden keinerlei personenbezogene Kundendaten, Standortadressen oder lokale Zugangsdaten übertragen.</p>
+    <ul>
+      <li><strong>Vorab-Status &amp; Sofortprüfung:</strong> Unter <strong>Einstellungen &rarr; Cloud-Server</strong> sehen Installateure jederzeit den aktuellen Status des <strong>Vorab-Hardware-Check-Ins</strong> (<em>Autorisiert</em> oder <em>Optimierung gesperrt</em>) und können die Autorisierung per Klick auf <strong>Jetzt prüfen</strong> sofort abfragen.</li>
+      <li><strong>Ferngesteuerte Optimierungssperre:</strong> Wird ein nicht registriertes, geklontes oder gesperrtes Gerät durch einen Superadmin deaktiviert, zeigt ein rotes Banner <strong>Optimierung gesperrt</strong> die Hardware-Seriennummer samt Sperrgrund an und hält alle verbundenen Energiegeräte in einem sicheren passiven Überwachungsmodus. Sobald der Superadmin die Einheit in <strong>GRID-EMS-SERVER</strong> freigibt, stellt ein Klick auf <strong>Autorisierung erneut prüfen</strong> (oder maximal 2 Minuten Wartezeit) die volle autonome Regelung sofort wieder her.</li>
+    </ul>
+
+    <h2 class="subsection-title">8.3 Cloud-synchronisierte Endkunden-Ansicht &amp; Lokaler Installateurzugriff</h2>
+    <p>Sind für eine gekoppelte Anlage in <strong>GRID-EMS-SERVER</strong> angepasste Sichtbarkeitsregeln für die Rolle <strong>Endkunde (Client)</strong> hinterlegt (<strong>Verwaltung &rarr; Rollensichtbarkeit</strong>), werden alle mit <em>Edge Sync</em> gekennzeichneten Schalter automatisch auf den lokalen <strong>GEMS</strong>-Controller übertragen:</p>
+    <ul>
+      <li><strong>Aufgeräumte Oberfläche für Anlagenbetreiber:</strong> Solange der lokale <strong>Installateurmodus</strong> gesperrt ist, werden deaktivierte Menüpunkte (wie <strong>Strategieberater</strong>, <strong>Ladeflotte</strong>, <strong>Protokolle</strong>, <strong>Einstellungen</strong> oder einzelne Unterreiter wie <strong>Geräte</strong> / <strong>Systeminfo</strong>) auf Desktop und Smartphone ausgeblendet, während das Live-<strong>Energiefluss-Dashboard</strong> jederzeit zugänglich bleibt.</li>
+      <li><strong>Voller Vor-Ort-Zugriff für Elektrofachkräfte:</strong> Das lokale Entsperren des <strong>Installateurmodus</strong> mit der Standort-Installateur-PIN schaltet sofort sämtliche Ansichten und Diagnosewerkzeuge vor Ort frei (auch über ein dezentes Schloss-Symbol in der oberen Kopfzeile, falls das Menü <strong>Einstellungen</strong> für den Endkunden ausgeblendet wurde).</li>
+      <li><strong>Schonung des Flash-Speichers:</strong> Das synchronisierte Sichtbarkeitsprofil wird im Arbeitsspeicher vorgehalten und nur bei tatsächlichen Richtlinienänderungen durch einen Superadmin lokal geschrieben; beim Entkoppeln von der Cloud kehrt der Controller automatisch zur vollständigen Standardansicht zurück.</li>
+    </ul>
+
+    <div style="margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 8pt; color: #94a3b8;">
+      GEMS (New Energy Grid) • Offizielles GRID-EMS-SERVER Verbindungs- &amp; Flottenhandbuch • Version v9.69.0
+    </div>
+
+  </div>
+</body>
+</html>

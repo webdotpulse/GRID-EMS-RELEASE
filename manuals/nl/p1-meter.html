@@ -42,6 +42,12 @@
         <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
         <span>Configuratie</span>
       </a>
+      <nav class="lang-switcher no-print" aria-label="Kies documentatietaal">
+        <a href="../p1-meter.html" hreflang="en" title="English">EN</a>
+        <a href="p1-meter.html" class="active" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/p1-meter.html" hreflang="fr" title="Français">FR</a>
+        <a href="../de/p1-meter.html" hreflang="de" title="Deutsch">DE</a>
+      </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Kleurthema wisselen">
         <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
       </button>
@@ -215,8 +221,21 @@
                 <td>DSMR 5.0.2 (recent)<br>DSMR 4.0 / 4.2 (ouder)</td>
                 <td><strong>115.200 baud</strong> (DSMR 5)<br><strong>9.600 baud</strong> (DSMR 4/3/2)</td>
               </tr>
+              <tr>
+                <td><strong>Duitse VNB / MSB (Westnetz, Bayernwerk, Netze BW, e.a.)</strong></td>
+                <td><em>moderne Messeinrichtung</em> (mME) &amp; <em>intelligentes Messsystem</em> (iMSys): Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320</td>
+                <td>Binair SML v1.04 / IEC 62056-21 Mode D0 (Optische INFO IR-poort)</td>
+                <td><strong>9.600 baud</strong> (8N1) via magnetische USB-IR-leeskop (<code>sml_usb_ir</code>) of Tasmota SML / EcoTracker</td>
+              </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="callout callout-info" id="german-sml-ir" style="margin-bottom: 1.5rem;">
+          <div class="callout-title">🇩🇪 Duitse <em>mME / iMSys</em> Optische SML/D0 USB-IR-Leeskop (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>)</div>
+          <p>
+            Duitse digitale meters beschikken over een magnetische optische infrarood-<strong>INFO</strong>-poort in plaats van een RJ12 P1-bus. Plaats een bedrade USB-IR-leeskop (bijv. Weidmann, Hichi USB IR of Volksz&auml;hler) en kies template <strong><code>sml_usb_ir</code></strong> (<code>9600 8N1</code>, decodeert automatisch binair SML v1 &amp; IEC 62056-21 Mode D0 ASCII OBIS; ook Tasmota SML / EcoTracker op LAN wordt ondersteund). Vraag de gratis 4-cijferige meter-PIN aan bij de <em>Messstellenbetreiber (MSB)</em> en voer deze met een zaklamp in om het 1-seconde vermogen (<code>OBIS 1-0:16.7.0</code>) en fasestromen vrij te geven. Combineer met template <strong><code>fnn_steuerbox</code></strong> (4-relais digitale ingang) voor &sect;9 EEG (<code>100/60/30/0%</code>) en &sect;14a EnWG BK6-22-300 <em>SteuVE</em>-dimsignalen.
+          </p>
         </div>
 
         <!-- Section 3: Pinouts -->

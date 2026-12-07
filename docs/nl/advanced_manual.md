@@ -1,6 +1,6 @@
 # 📖 GEMS - Geavanceerde Operationele Handleiding
 
-> 🌐 **Taal / Langue / Language:** [English](../advanced_manual.md) | **Nederlands** | [Français](../fr/advanced_manual.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../advanced_manual.md) | **Nederlands** | [Français](../fr/advanced_manual.md) | [Deutsch](../de/advanced_manual.md)
 
 Welkom bij de **GEMS Geavanceerde Operationele Handleiding**. Dit document biedt een diepgaande, stapsgewijze uitleg van de werking van elke functie, configuratie-instelling, regionale strategie, automatiseringsregel, dynamische contractformule en diagnostische tool binnen GEMS.
 
@@ -40,7 +40,7 @@ graph TD
     end
 
     subgraph Controller ["GEMS Lokale Edge-controller"]
-        Poller["Toestelcoördinator (180 Geregistreerde Templates)"]
+        Poller["Toestelcoördinator (194 Geregistreerde Templates)"]
         Strategy["Regionale Optimalisatie-engine"]
         Pricing["EPEX Spot & Regionale Contracten"]
         Storage["Lokale Tijdreeksopslag"]
@@ -124,15 +124,20 @@ flowchart TD
 
 ### 3.3 Nederlandse Slim Salderen & Zero-Export Strategie (`netherlands`)
 * Ontworpen voor het Nederlandse elektriciteitsnet, `3×25A` hoofdzekeringbewaking en het vermijden van *terugleverkosten*.
-* **Slim Salderen-instelling:** Toetst de realtime EPEX-spotprijs aan `min_profitable_export_price`.
+* **Slim Salderen-instelling:** Toetst de realtime EPEX-spotprijs aan `min_profitable_export_price` (en optionele jaarlijkse terugleverplafonds *Terugleverstaffel*).
 * Wanneer de terugleververgoeding onder de drempel zakt (of negatief wordt), regelt de strategie het actieve vermogen van de zonne-omvormer terug tot het actuele woningverbruik, zodat onrendabele teruglevering volledig wordt voorkomen.
 
-### 3.4 Dynamische Tariefsturing & Batterijslijtagemodel
+### 3.4 Duitse Netcode, §14a EnWG, *Solarspitzengesetz* & VDE-AR-N 4105 (`country: DE`)
+* **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung* (`steuve_mode: "ems"` vs `"direct"`):** Garandeert een minimale netafname van `4,2 kW`, geschaald met de wettelijke BNetzA-gelijktijdigheidsfactor (*Gleichzeitigkeitsfaktor*, `GZF`) over `n` geregistreerde stuurbare verbruikers (*SteuVE*), compenseert de netlimiet in realtime met lokaal PV-dakoverschot zodat zonnestroom EV's en thuisbatterijen ongehinderd blijft laden, en schakelt SG-Ready warmtepompen naar **Stand 1 (*EVU-Sperre*)** bij dimsignalen via EEBUS `CS-LPC` of **FNN Steuerbox** (`fnn_steuerbox`).
+* **Februari 2025 *Solarspitzengesetz* (§9 & §51 EEG):** Begrenst de netto netinjectie tot `60%` van het geïnstalleerde PV-vermogen in `kWp` (`de_eeg_60pct_cap_enabled`) nadat overschot eerst naar lokale batterijen, EV's en warmtepompen is gestuurd, en waardeert terugleververgoeding tijdens negatieve EPEX Spot DE-LU-uren op `€ 0,00/kWh` met automatische lokale opslag en terugregeling (`de_solarspitzen_neg_curtail`).
+* **VDE-AR-N 4105 *Schieflastbegrenzung* (`de_schieflast_limit_enabled`):** Begrenst 1-fasige EV-laadpalen en 1-fasige opslagomvormers tot `≤ 4,6 kVA` (`20,0 A`) asymmetrische fase-onbalans op 3-fasige aansluitingen.
+
+### 3.5 Dynamische Tariefsturing & Batterijslijtagemodel
 * Berekent de meest gunstige laadvensters op basis van Day-Ahead EPEX-spotprijzen.
 * **Batterijslijtagekost:** Neemt de ingestelde cyclusslijtagekost ($€/\text{kWh}$) mee in de arbitrageberekening, zodat een laad-/ontlaadcyclus alleen wordt uitgevoerd wanneer het prijsverschil ruimschoots opweegt tegen de batterijdegradatie en omzettingsverliezen.
 
-### 3.5 Fasebewuste 3-Fasen Load Balancing
-* Bewaakt continu de stromen per fase ($L_1, L_2, L_3$) vanuit 3-fasige P1-/Modbus-slimme meters.
+### 3.6 Fasebewuste 3-Fasen Load Balancing
+* Bewaakt continu de stromen per fase ($L_1, L_2, L_3$) vanuit 3-fasige P1-, Duitse SML/D0 IR- of Modbus-slimme meters.
 * Handhaaft `phase_limit_amps` (bijv. $25\text{ A}$ per fase). Zodra één enkele fase de limiet van de hoofdzekering nadert, worden EV-laadpalen direct teruggeregeld — ongeacht het totale 3-fasenvermogen.
 
 ---
@@ -172,20 +177,22 @@ GEMS berekent realtime de effectieve elektriciteitsprijs door regionale nettarie
 | ![Tabblad Energiecontract](../../screenshots/settings_contract.png) | ![Tariefvisualisatie](../../screenshots/settings_contract_tariffs.png) |
 
 ### 5.1 Ondersteunde Regionale Leveranciersprofielen
+* **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU — Duitsland):** Presets voor Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE en E.ON / Vattenfall / EnBW Dynamic DE met wettelijke heffingen 2026, **`19% MwSt`**, en vlakke of **§14a EnWG Modul 3 tijdvariabele *Netzentgelte*** (`NT` `00:00–06:00` & `11:00–15:00`, `ST`, `HT` `17:00–21:00`).
+* **Vattenfall Nederland FlexPrijs, Eneco Dynamisch & Frank Energie (NL):** EPEX Spot NL (`15m`/`60m`) + wettelijke 2026/2027 *Energiebelasting* + `21%` btw.
 * **TotalEnergies Pixel Dynamic (BE):** EPEX Spot BE + vermenigvuldigingsfactor + opslag + vaste abonnementskost.
 * **Mega Smart / Cosy Dynamic (BE):** Instelbare afnamefactor, leveranciersopslag en injectievergoeding.
 * **Bolt Dynamisch (BE):** 100% lokaal groen dynamisch contract met zuivere spotdoorgifte.
 * **Engie Dynamic & Flextime (BE):** Spotdoorgifte en meertrapstarieven op basis van tijdsblokken.
-* **Luminus, Eneco, Frank Energie, Ecopower, Dats 24, Octa+, Trevion, Aspiravi, Vattenfall FlexPrijs (NL):** Regionale Belgische en Nederlandse contractformules.
-* **Belgisch Tweevoudig Tarief (Piek/Dal):** Standaard dag-/nachttarieven met 6% btw en netbeheerderspresets.
+* **Luminus, Eneco, Frank Energie, Ecopower, Dats 24, Octa+, Trevion, Aspiravi:** Regionale Belgische contractformules.
+* **Belgisch Tweevoudig Tarief (Piek/Dal):** Standaard dag-/nachttarieven (inclusief verplicht 7d/7 Waals Classic Bihoraire) met 6% btw en netbeheerderspresets.
 * **Enovos (Luxemburg):** Dynamische tariefstructuur inclusief Creos-distributiekosten.
 
 ### 5.2 Live 24-uurs Effectieve Tariefcurve
-De ingebouwde grafiek splitst de uurprijs van elektriciteit op in 4 gestapelde componenten:
+De ingebouwde grafiek splitst de elektriciteitsprijs per kwartier / uur op in 4 gestapelde componenten:
 1. **Kale EPEX Spot-groothandelsprijs**
 2. **Leveranciersopslag & Vaste Vergoeding**
-3. **Netbeheer & Transmissie (Fluvius / ORES / RESA / SIBELGA / Energiebelasting)**
-4. **Heffingen & Btw (6% BE / 21% NL)**
+3. **Netbeheer & Transmissie (Fluvius / ORES / RESA / SIBELGA / Duitse *Netzentgelte* incl. §14a Modul 3 `NT`/`ST`/`HT`)**
+4. **Wettelijke Heffingen & Regionale Btw (`6%` BE / `21%` NL / `19%` DE)**
 Met daarbovenop een getrapte lijn voor de **Netto Terugleververgoeding** inclusief automatische **Waarschuwingen voor Terugregeling bij Negatieve Prijzen**.
 
 ---
@@ -200,7 +207,7 @@ Beheer alle gekoppelde energie-apparatuur via **Instellingen &rarr; Toestellen**
 
 ### 6.1 Seriële Bus- & Lokale Netwerkscanner
 * Klik op **Scanner** in de zijbalk om zowel fysieke USB-/RS-485-adapters als netwerktoestellen op uw lokale subnet te ontdekken.
-* **Seriële Poort & RS-485 Busscanner:** Herkent automatisch DSMR / e-MUCS P1-slimme meters en RS-485 Modbus RTU-omvormers, laadpalen en energiemeters (inclusief baudrate, pariteit, Slave ID en vaste `/dev/serial/by-id/*`-paden), met één klik op **Configureren** en een **Geavanceerde RS-485 busscan** voor multi-drop Slave ID-bereiken.
+* **Seriële Poort & RS-485 Busscanner:** Herkent automatisch DSMR / e-MUCS P1-slimme meters, Duitse mME / iMSys optische USB SML/D0 IR-leeskoppen (`sml_usb_ir`) en RS-485 Modbus RTU-omvormers, laadpalen en energiemeters (inclusief baudrate, pariteit, Slave ID en vaste `/dev/serial/by-id/*`-paden), met één klik op **Configureren** en een **Geavanceerde RS-485 busscan** voor multi-drop Slave ID-bereiken.
 * **Lokale Netwerkscanner:** Herkent automatisch de GEMS-controller zelf (`THIS GEMS CONTROLLER`) en vindt zonne-omvormers, thuisbatterijen, slimme meters, relais en EV-laadpalen op het netwerk — zelfs achter generieke Wi-Fi/Ethernet-dongles.
 
 ![Hardwarescanner](../../screenshots/scanner.png)

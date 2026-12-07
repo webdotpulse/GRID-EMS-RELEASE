@@ -1,6 +1,6 @@
 # How to get a GitHub Token
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/github_token.md) | [Français](fr/github_token.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/github_token.md) | [Français](fr/github_token.md) | [Deutsch](de/github_token.md)
 
 To configure GEMS to check for and install updates and avoid IP rate limiting from GitHub's API during update checks, you can provide a GitHub Personal Access Token (classic).
 1. Go to your GitHub account settings.

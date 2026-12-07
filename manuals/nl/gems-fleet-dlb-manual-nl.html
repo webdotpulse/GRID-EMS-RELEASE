@@ -389,6 +389,7 @@
         <a href="../gems-fleet-dlb-manual.html">EN</a>
         <a href="gems-fleet-dlb-manual-nl.html" class="active" aria-current="page">NL</a>
         <a href="../fr/gems-fleet-dlb-manual-fr.html">FR</a>
+        <a href="../de/gems-fleet-dlb-manual-de.html">DE</a>
       </nav>
     </div>
 
@@ -414,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balanceringscyclus</span>
@@ -441,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.68.0</span>
+        <span>Documentatie v9.69.0</span>
       </div>
     </div>
 
@@ -699,6 +700,7 @@
       <li>GEMS bewaakt continu de netto teruglevering op de P1-/Modbus-meter. Zodra de injectie boven <strong>1.400 Watt</strong> uitkomt (het 1-fasige minimum van 6A), wijst de DLB-engine het beschikbare zonne-overschot toe aan de laadpunten.</li>
       <li>Neemt het zonne-overschot toe (bijv. wanneer bewolking wegtrekt), dan schaalt de laadstroom onmiddellijk op. Zakt het overschot onder 1.400 W, dan worden niet-VIP-laadpunten gepauzeerd.</li>
       <li><strong>VIP-voorrang:</strong> Laadpunten met <strong>VIP-prioriteit</strong> behouden ook in de modus Solar First volledige toegang tot netstroom, zodat kritische voertuigen ongeacht het weer altijd opgeladen zijn.</li>
+      <li><strong>🇩🇪 Duitse &sect;14a EnWG BNetzA BK6-22-300 Multi-SteuVE GZF &amp; VDE-AR-N 4105 Schieflast:</strong> Op Duitse laadpleinen schaalt GEMS automatisch het gegarandeerde &sect;14a-netvermogen over <code>n</code> geregistreerde stuurbare laadpalen/warmtepompen via de wettelijke gelijktijdigheidsfactor (<code>P<sub>min</sub> = 4,2 kW + (n - 1) &times; GZF &times; 4,2 kW</code>) op signaal van een <strong>FNN Steuerbox (<code>fnn_steuerbox</code>)</strong>, telt lokaal PV-vermogen daar dynamisch bovenop in <em>EMS-Steuerung</em> en bewaakt de VDE-AR-N 4105 fase-onbalanslimiet (<code>&le; 20,0 A / 4,6 kVA</code>).</li>
     </ul>
 
     <div class="manual-screenshot">

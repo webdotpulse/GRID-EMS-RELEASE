@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS Installations- &amp; Inbetriebnahmehandbuch</title>
+  <meta name="description" content="Offizielles Installations- &amp; Inbetriebnahmehandbuch für den GEMS (Grid Energy Management System) Controller.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.55;
+    }
+
+    .manual-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 980px;
+      padding: 40px 20px 20px 20px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 30px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 13.5pt;
+      color: #475569;
+      margin: 0 0 26px 0;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .cover-meta-val {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+      margin: 18px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 8.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Section Headings */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 6px;
+      margin-top: 36px;
+      margin-bottom: 14px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    /* Decision Box: When to Choose This Option */
+    .decision-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #3b82f6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .decision-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e40af;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 8.5pt;
+      margin-top: 6px;
+    }
+
+    .decision-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .decision-item-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .decision-item-desc {
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Screenshots */
+    .manual-screenshot {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manual-screenshot img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+
+    .manual-screenshot-caption {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .manual-screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      font-size: 9pt;
+    }
+
+    .callout-info {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      color: #0369a1;
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #15803d;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #b45309;
+    }
+
+    .callout-danger {
+      background: #fef2f2;
+      border-left: 4px solid #ef4444;
+      color: #b91c1c;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Terminal Box */
+    .terminal-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Fira Code', monospace;
+      font-size: 8pt;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    .terminal-box code {
+      color: #38bdf8;
+    }
+
+    .toc-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      page-break-inside: avoid;
+    }
+
+    .toc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13pt;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      column-count: 2;
+      column-gap: 24px;
+    }
+
+    .toc-list li {
+      margin-bottom: 6px;
+      font-size: 8.5pt;
+      color: #334155;
+    }
+
+    .toc-list a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+      .manual-page {
+        max-width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="manual-page">
+
+  <!-- ==================== SCREEN-ONLY LANGUAGE SWITCHER ==================== -->
+  <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 8.5pt;">
+      <a href="index.html" style="font-weight: 700; color: #0284c7; text-decoration: none;">&larr; GEMS Dokumentationsportal</a>
+      <span style="color: #cbd5e1;">|</span>
+      <a href="gems-installer-manual-de.pdf" style="font-weight: 600; color: #475569; text-decoration: none;">📄 PDF herunterladen</a>
+    </div>
+    <nav class="lang-switcher no-print" aria-label="Sprachauswahl">
+      <a href="../gems-installer-manual.html">EN</a>
+      <a href="../nl/gems-installer-manual-nl.html">NL</a>
+      <a href="../fr/gems-installer-manual-fr.html">FR</a>
+      <a href="gems-installer-manual-de.html" class="active" aria-current="page">DE</a>
+    </nav>
+  </div>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover-page">
+    <div>
+      <div class="cover-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px;">
+        <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid" style="height: 42px; width: auto; object-fit: contain;">
+        <div class="cover-badge" style="margin-bottom: 0;">⚡ INSTALLATIONS- &amp; INBETRIEBNAHMEHANDBUCH</div>
+      </div>
+      <h1 class="cover-title">GEMS Installateurhandbuch</h1>
+      <div class="cover-subtitle">Vollständiger Leitfaden für die Inbetriebnahme vor Ort: Plug-and-Play-Controller-Setup, lokale Netzwerk- &amp; serielle Geräteerkennung, 194 unterstützte Hardware-Vorlagen, mehrphasige Hausanschlussgrenzen, dynamische Tarif-Assistenten und Optimierungsstrategien</div>
+
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">System-Firmware / Build</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.69.0-release</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Produktplattform</span>
+          <span class="cover-meta-val">GEMS Edge Controller / GEMS Pro Fleet Controller</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Zielgruppe</span>
+          <span class="cover-meta-val">Zertifizierte Elektrofachkräfte, PV-, Speicher- &amp; Wallbox-Installateure</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Dokumentationsstand</span>
+          <span class="cover-meta-val">November 2026 • Ausgabe 194 Vorlagen</span>
+        </div>
+      </div>
+
+      <div class="cover-hero-img">
+        <img src="../assets/screenshots/dashboard.png" alt="GEMS Dashboard Desktop-Ansicht">
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>GEMS Energiemanagementsystem (GRID-EMS)</span>
+      <span>Offizielle Inbetriebnahme-Referenz • New Energy Grid</span>
+    </div>
+  </div>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <div class="toc-box">
+    <div class="toc-title">Inhaltsverzeichnis</div>
+    <ul class="toc-list">
+      <li><strong>1.</strong> <a href="#sec-overview">Controller-Übersicht &amp; Montage vor Ort</a></li>
+      <li><strong>2.</strong> <a href="#sec-access">Lokale Weboberfläche &amp; Cloud-Portal-Zugang</a></li>
+      <li><strong>3.</strong> <a href="#sec-scanner">Subnetz- &amp; serielle Geräteerkennung (Scanner)</a></li>
+      <li><strong>4.</strong> <a href="#sec-devices">Geräteeinbindung &amp; die 194 Hardware-Vorlagen</a></li>
+      <li><strong>5.</strong> <a href="#sec-grid">Hausanschluss, Phasengrenzen &amp; Netzform</a></li>
+      <li><strong>6.</strong> <a href="#sec-contracts">Stromverträge &amp; die 6 Tarif-Assistenten (inkl. Dynamic-DE)</a></li>
+      <li><strong>7.</strong> <a href="#sec-strategy">Optimierungsstrategie &amp; Spitzenlastkappung (Flandern)</a></li>
+      <li><strong>8.</strong> <a href="#sec-gsc">Flämischer GSC-Förderschutz</a></li>
+      <li><strong>9.</strong> <a href="#sec-iec104">Belgische IEC-104-Fernwirktechnik &amp; deutsches &sect;14a EnWG / EEG</a></li>
+      <li><strong>10.</strong> <a href="#sec-battery-rules">Heimspeicher-Arbitrage &amp; Prioritätsregeln</a></li>
+      <li><strong>11.</strong> <a href="#sec-ev">E-Mobilität / Wallbox: Modbus TCP vs. natives OCPP</a></li>
+      <li><strong>12.</strong> <a href="#sec-relays">Smarte Relais &amp; SG-Ready-Wärmepumpensteuerung</a></li>
+      <li><strong>13.</strong> <a href="#sec-alerts">Warnmeldungen, Webhooks &amp; automatische PDF-Berichte</a></li>
+      <li><strong>14.</strong> <a href="#sec-maint">Inbetriebnahme-Assistent, signierte Updates &amp; Abnahme</a></li>
+    </ul>
+  </div>
+
+  <!-- ==================== 1. CONTROLLER OVERVIEW & ON-SITE SETUP ==================== -->
+  <h1 class="section-title" id="sec-overview">1. Controller-Übersicht &amp; Montage vor Ort</h1>
+  <p>
+    Der <strong>GEMS Controller</strong> ist ein dediziertes, vorkonfiguriertes lokales Energiemanagementsystem von <strong>New Energy Grid</strong>. Er wird einsatzbereit geliefert und lässt sich über jeden modernen Webbrowser in Betrieb nehmen &mdash; ohne Softwareinstallation, ohne Image-Flashen und ohne Kommandozeile. Sämtliche Echtzeit-Energieflüsse, der Phasenschutz, die Heimspeicher-Optimierung und das dynamische Lastmanagement (DLB) für Wallboxen laufen vollständig lokal ohne Cloud-Abhängigkeit.
+  </p>
+
+  <h2 class="subsection-title">Lieferumfang &amp; erforderliche Anschlüsse vor Ort</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Komponente</th>
+        <th style="width: 38%;">Beschreibung</th>
+        <th style="width: 38%;">Montagehinweise vor Ort</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>GEMS Controller</strong></td>
+        <td>Vorkonfigurierter GEMS Edge Controller (Wohngebäude/KMU) oder GEMS Pro Fleet Controller (gewerbliche EV-Ladecluster)</td>
+        <td>Sicher an einem trockenen, gut belüfteten Ort in der Nähe des Zählerschranks bzw. der Unterverteilung montieren. Freie Luftzirkulation rund um das Gehäuse sicherstellen.</td>
+      </tr>
+      <tr>
+        <td><strong>Netzteil</strong></td>
+        <td>Mitgeliefertes offizielles GEMS-Netzteil</td>
+        <td><strong>Wichtig:</strong> Verwenden Sie stets das mitgelieferte Original-Netzteil an einer eigenen Steckdose oder Hutschienen-Servicesteckdose. Keine fremden Smartphone-Ladegeräte verwenden.</td>
+      </tr>
+      <tr>
+        <td><strong>Kabelgebundenes Ethernet (LAN)</strong></td>
+        <td>Standard Cat5e/Cat6 RJ45-Patchkabel</td>
+        <td>Direkt mit dem Router oder Switch vor Ort verbinden, damit GEMS im selben lokalen Netzwerk wie Wechselrichter, Wallboxen und smarte Relais kommuniziert.</td>
+      </tr>
+      <tr>
+        <td><strong>Feldbus-Schnittstellen</strong> <em>(Optional)</em></td>
+        <td>Aktives P1-Smart-Meter-Kabel (USB-auf-RJ12), optischer USB-IR-Lesekopf (SML/D0) und/oder galvanisch getrennter USB-auf-RS485-Adapter</td>
+        <td>An den USB-Ports des Controllers anschließen für direkte 1-Sekunden-Zählerauslesung oder Modbus-RTU-Kommunikation mit Wechselrichtern, Unterzählern und Wallboxen.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-tip">
+    <div class="callout-title">⚡ Physische Anschlussreihenfolge in 4 Schritten</div>
+    <ol style="margin: 6px 0 0 18px; padding: 0;">
+      <li><strong>Controller positionieren:</strong> GEMS Controller in der Nähe des Zählerschranks an einem trockenen, belüfteten Ort platzieren oder montieren.</li>
+      <li><strong>Zähler- &amp; RS-485-Leitungen anschließen (spannungsfrei):</strong> P1-Kabel in den P1-Port des Stromzählers (bzw. optischen USB-IR-Lesekopf auf die INFO-Schnittstelle) und in einen USB-Port von GEMS stecken. Bei RS-485 Modbus RTU die Adern <code>A+</code>, <code>B-</code> und <code>GND</code> vor dem Einschalten sicher verdrahten.</li>
+      <li><strong>Ethernet (LAN) verbinden:</strong> Ein Cat5e/Cat6-Netzwerkkabel zwischen der RJ45-Buchse des Controllers und dem lokalen Router oder Switch einstecken.</li>
+      <li><strong>Stromversorgung zuletzt anschließen:</strong> Das mitgelieferte Netzteil einstecken. Der Controller startet in wenigen Sekunden automatisch und stellt seine lokale Weboberfläche im Netzwerk bereit.</li>
+    </ol>
+  </div>
+
+  <!-- ==================== 2. LOCAL WEB INTERFACE & CLOUD PORTAL ACCESS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-access">2. Lokale Weboberfläche &amp; Cloud-Portal-Zugang</h1>
+  <p>
+    GEMS wird zu 100&nbsp;% über den Browser bedient. Sobald Stromversorgung und Ethernet verbunden sind, öffnen Sie auf einem Laptop, Tablet oder Smartphone im selben lokalen Netzwerk den Browser, um den geführten Inbetriebnahme-Assistenten zu starten und alle Geräte visuell zu konfigurieren.
+  </p>
+
+  <div class="manual-screenshot-grid">
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/dashboard.png" alt="GEMS Dashboard Desktop-Ansicht">
+      <div class="manual-screenshot-caption">Abbildung 2.1: Lokale Weboberfläche (Live-Energiefluss-Dashboard).</div>
+    </div>
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_system_info.png" alt="Systeminformationen-Konsole">
+      <div class="manual-screenshot-caption">Abbildung 2.2: Systemidentität, Netzwerkkonfiguration &amp; Firmware-Version.</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Zugangsart</th>
+        <th style="width: 28%;">Adresse</th>
+        <th style="width: 22%;">Zugriffsschutz</th>
+        <th style="width: 26%;">Hauptzweck</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lokale Weboberfläche</strong></td>
+        <td><code>https://ems.local</code> oder <code>http://ems.local</code> (bzw. lokale IP)</td>
+        <td>Offene Ansicht für Dashboard &amp; Lademodus; <strong>Installateur-PIN</strong> für Einstellungen</td>
+        <td>Inbetriebnahme vor Ort, Geräteerkennung, Hausanschlussgrenzen, Tarife, Strategieregeln und Live-Diagnose.</td>
+      </tr>
+      <tr>
+        <td><strong>GEMS Cloud-Portal</strong> <em>(Optional)</em></td>
+        <td><code>https://ems.newenergygrid.com</code></td>
+        <td>Konto-Login + QR-Code / Kopplungstoken</td>
+        <td>Fernüberwachung für Anlagenbetreiber, standortübergreifendes Flottenmanagement für Elektrofachkräfte, Ferndiagnose und PDF-Inbetriebnahmeprotokolle.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">2.1 Optionale Cloud-Synchronisierung (GRID-EMS-SERVER)</h2>
+  <p>
+    Installateure können Kundenanlagen optional mit der zentralen Cloud-Plattform <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) oder einem White-Label-Partnerportal verknüpfen.
+  </p>
+  <div class="callout callout-info">
+    <div class="callout-title">💡 Local-First-Autonomie &amp; 100&nbsp;% optionale Cloud-Anbindung</div>
+    <p>
+      GEMS arbeitet nach dem <strong>Local-First-Prinzip</strong>. Die Cloud-Anbindung ist <strong>100&nbsp;% optional</strong>: Der Controller läuft vollkommen autonom vor Ort und führt dynamisches Lastmanagement (DLB), Wechselrichter-Abregelung, Speicheroptimierung und Relaisautomatisierung im Sekundentakt selbst bei einem Internetausfall weiter. Bei aktivierter Kopplung bietet er verschlüsselte Fernüberwachung und Installateur-Support ohne offene Router-Ports.
+    </p>
+  </div>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>Schnelle QR- oder Token-Kopplung:</strong> Scannen Sie das QR-Etikett des Controllers per Smartphone oder öffnen Sie <strong>Einstellungen &rarr; Cloud-Server</strong>, geben Sie das 16-stellige Kopplungstoken ein und klicken Sie auf <em>Jetzt koppeln &amp; verbinden</em>. Die Registrierung dauert weniger als 15 Sekunden.</li>
+    <li><strong>Ausschließlich ausgehendes HTTPS (TLS 1.3):</strong> Der Controller baut nur sichere ausgehende Verbindungen auf. Eingehende Portweiterleitungen, statische öffentliche IP-Adressen oder DDNS sind nicht erforderlich.</li>
+    <li><strong>Remote-Flottensupport:</strong> Autorisierte Elektrofachkräfte überwachen 3-Phasen-Telemetrie, prüfen den Gerätezustand, passen Strategieparameter an und führen Fern-Inbetriebnahmetests zentral in einem Portal aus.</li>
+  </ul>
+
+  <h2 class="subsection-title">2.2 Lokales HTTPS &amp; vertrauenswürdiges Browser-Zertifikat</h2>
+  <p>
+    Für verschlüsselten lokalen Browserzugriff über <code>https://ems.local</code> oder einen eigenen lokalen Hostnamen (z.&nbsp;B. <code>myems.lan</code>) ohne Sicherheitswarnung enthält GEMS eine integrierte <strong>lokale Zertifizierungsstelle (CA)</strong>, die direkt in der Weboberfläche verwaltet wird.
+  </p>
+  <table class="data-table" style="margin-top: 12px;">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Aufgabe</th>
+        <th style="width: 36%;">Pfad in der GEMS-Oberfläche</th>
+        <th style="width: 36%;">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lokales Stammzertifikat herunterladen</strong></td>
+        <td><strong>Einstellungen &rarr; Systeminformationen &rarr; Lokale CA &amp; SSL</strong></td>
+        <td>Laden Sie die öffentliche Zertifikatsdatei auf Laptop, Tablet oder Smartphone herunter, um ein grünes Schloss-Symbol für <code>https://ems.local</code> zu erhalten.</td>
+      </tr>
+      <tr>
+        <td><strong>Eigene lokale Domains hinzufügen</strong></td>
+        <td><strong>Einstellungen &rarr; Systeminformationen &rarr; Lokale CA &amp; SSL</strong> <em>(Installateurmodus)</em></td>
+        <td>Entsperren Sie den Zertifizierten Installateurmodus, tragen Sie optionale lokale Hostnamen ein und klicken Sie auf <em>Speichern &amp; Zertifikat neu erzeugen</em>. Änderungen gelten sofort ohne Unterbrechung.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 3. SUBNET & SERIAL HARDWARE DISCOVERY ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-scanner">3. Subnetz- &amp; serielle Geräteerkennung (Scanner)</h1>
+  <p>
+    Anstatt Router-IP-Adressen, USB-Seriell-Pfade, RS-485-Baudraten oder Modbus-Slave-IDs manuell zu erraten, nutzen Sie den integrierten <strong>Scanner</strong> in der Hauptnavigation (verfügbar im <strong>Zertifizierten Installateurmodus</strong>).
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/scanner.png" alt="Serieller Bus- und Subnetz-Hardware-Scanner">
+    <div class="manual-screenshot-caption">Abbildung 3.1: Hardware-Scanner bei der automatischen Erkennung von RS-485-Modbus-RTU-Geräten (Solis Hybrid-Wechselrichter, RAEDIAN Wallbox), DSMR-P1-Smart-Metern und lokalen /24-LAN-Endpunkten.</div>
+  </div>
+
+  <h2 class="subsection-title">Serielle Ports &amp; RS-485-Buserkennung</h2>
+  <p>
+    Ein Klick auf <strong>&bdquo;Serielle Ports scannen&ldquo;</strong> prüft alle angeschlossenen USB-P1-Kabel, optischen USB-IR-Leseköpfe, USB-RS485-Adapter (dauerhafte <code>/dev/serial/by-id/*</code>-Pfade) sowie Onboard-UART-Schnittstellen, ohne aktive Geräteabfragen zu unterbrechen:
+  </p>
+  <ol style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>DSMR / e-MUCS P1- &amp; SML/D0-Smart-Meter:</strong> Lauscht automatisch auf Live-Zählertelegramme mit <code>115200 8N1</code> und <code>9600 7E1</code> (sowie <code>9600 8N1</code> für SML/D0) inklusive CRC-16-Prüfung.</li>
+    <li><strong>RS-485-Modbus-RTU-Energiegeräte:</strong> Erkennt automatisch angeschlossene Wechselrichter (z.&nbsp;B. <strong>Solis</strong> S5/S6 Hybrid), Wallboxen (z.&nbsp;B. <strong>RAEDIAN</strong> NEO / NEX) und Hutschienen-Energiezähler über alle Standard-Baudraten und Paritäten hinweg, ergänzt um einen optionalen <strong>erweiterten RS-485-Bus-Sweep</strong> für benutzerdefinierte Multi-Drop-Slave-ID-Bereiche (<code>1&ndash;247</code>).</li>
+    <li><strong>Ein-Klick-Einrichtung:</strong> Ein Klick auf <strong>&bdquo;+ Konfigurieren&ldquo;</strong> neben einem erkannten seriellen Gerät öffnet <strong>Einstellungen &rarr; Geräte</strong> und trägt Hardware-Kategorie, verifizierte Vorlage, dauerhaften seriellen Pfad, Modbus-Slave-ID, Baudrate und Parität automatisch ein. Sie können außerdem direkt im Formular &bdquo;Gerät hinzufügen&ldquo; auf <strong>&bdquo;Serielle Geräte automatisch erkennen&ldquo;</strong> oder <strong>&bdquo;Gerät automatisch erkennen&ldquo;</strong> klicken.</li>
+  </ol>
+
+  <h2 class="subsection-title">Lokale Subnetz-LAN-Erkennung</h2>
+  <p>
+    Beim Klick auf <strong>&bdquo;Subnetz scannen&ldquo;</strong> führt GEMS einen mehrstufigen Suchlauf über das gesamte lokale <code>/24</code>-Subnetz (254 Host-Adressen) durch:
+  </p>
+  <ol style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>Automatische Selbsterkennung des GEMS Controllers:</strong> GEMS identifiziert automatisch seine eigene lokale IPv4- und Hardware-MAC-Adresse im Netzwerk und markiert die Zeile mit <code>DIESER GEMS CONTROLLER</code> (<em>New Energy Grid &mdash; GEMS Edge Energy Controller</em>).</li>
+    <li><strong>Multicast- &amp; Nachbarschafts-Scan:</strong> Kombiniert lokale ARP-/Nachbarschaftstabellen mit mDNS- und UPnP/SSDP-Erkennung, um Hostnamen und Modellbezeichnungen aufzulösen.</li>
+    <li><strong>Multi-Mask IEEE-OUI-Auflösung (24-, 28- und 36-Bit):</strong> Gleicht Hardware-MAC-Adressen mit kuratierten Energieregistern und der vollständigen IEEE MA-L / MA-M / MA-S Datenbank ab (z.&nbsp;B. <em>Solis</em>, <em>RAEDIAN</em>, <em>SMA</em>, <em>Shelly</em>).</li>
+    <li><strong>Protokoll- &amp; OEM-Fingerprinting:</strong> Bei Geräten mit generischen eingebetteten WLAN-/Ethernet-Kommunikationsmodulen prüft GEMS offene Energie-Ports (<code>502</code>/<code>1502</code> Modbus TCP &amp; SunSpec Model 1 / Geräte-ID, <code>80</code>/<code>443</code>/<code>8080</code> HTTP/TLS-Endpunkte sowie <code>8887</code> OCPP), um den tatsächlichen Hersteller und das Modell anzuzeigen &mdash; unter strikter Schonung von Single-Socket-Modbus-TCP-Dongles.</li>
+  </ol>
+
+  <!-- ==================== 4. ADDING & CONFIGURING DEVICES ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-devices">4. Geräteeinbindung &amp; die 194 Hardware-Vorlagen</h1>
+  <p>
+    GEMS enthält eine integrierte Bibliothek mit <strong>194 nativen Hardware-Vorlagen</strong> für alle führenden europäischen PV-Wechselrichter, Heimspeicher, Smart Meter, Wallboxen, stufenlosen PV-Heizstäbe, SG-Ready-Wärmepumpen und smarten Relais. Die Konfiguration erfolgt zu 100&nbsp;% über die Benutzeroberfläche &mdash; ganz ohne Konfigurationsdateien.
+  </p>
+
+  <div class="manual-screenshot-grid">
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_devices.png" alt="Liste konfigurierter Geräte">
+      <div class="manual-screenshot-caption">Abbildung 4.1: Liste aktiver Geräte mit Live-Status-Badges und Abfragezustand.</div>
+    </div>
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_devices_add_modal.png" alt="Kategorieauswahl-Dialog">
+      <div class="manual-screenshot-caption">Abbildung 4.2: Assistent zur Auswahl der Gerätekategorie.</div>
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Schritt-für-Schritt-Einbindung eines Geräts</h2>
+  <ol style="margin: 6px 0 14px 18px; padding: 0;">
+    <li>Navigieren Sie zu <strong>Einstellungen &rarr; Geräte</strong>.</li>
+    <li>Klicken Sie auf <strong>&bdquo;+ Neues Energiegerät hinzufügen&ldquo;</strong>.</li>
+    <li>Wählen Sie die Hardware-Kategorie (<em>Wechselrichter &amp; Solar</em>, <em>Smart Meter</em>, <em>Wallboxen / Ladestationen</em> oder <em>Smarte Relais</em>).</li>
+    <li>Wählen Sie die passende Hardware-Vorlage aus der Auswahlliste.</li>
+    <li>Tragen Sie die Kommunikationsparameter gemäß den nachstehenden Tabellen ein.</li>
+    <li>Klicken Sie auf <strong>&bdquo;Gerät speichern&ldquo;</strong>. Das Backend startet sofort die Abfrage und aktualisiert den Status auf <strong>● Online</strong>.</li>
+  </ol>
+
+  <div class="callout callout-tip" style="margin: 10px 0 16px 0;">
+    <div class="callout-title">Test &amp; Simulation: 1-Klick-Demogeräte</div>
+    <div class="callout-body">
+      Um den EMS-Regelkreis zu testen, dynamisches Lastmanagement zu prüfen oder das Energiefluss-Diagramm vor Anschluss physischer Hardware zu demonstrieren, klicken Sie im Tab &bdquo;Geräte&ldquo; auf <strong>&bdquo;🧪 Demo-Kit schnell hinzufügen&ldquo;</strong>. Dadurch wird ein abgestimmtes 4-Geräte-Testset (Smart Meter, PV-Wechselrichter, Heimspeicher und Wallbox) mit realistischer Physiksimulation eingerichtet. Einzelne Demo-Vorlagen (<code>demo_meter</code>, <code>demo_solar</code>, <code>demo_battery</code>, <code>demo_charger</code>, <code>demo_relay</code>) stehen auch direkt in jeder Kategorie bereit.
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Optimales Verbindungsprotokoll &amp; empfohlene Abfrageintervalle</h2>
+  <p style="margin-bottom: 10px;">
+    <strong>Kürzere Abfrageintervalle verbessern die Reaktionszeit nur dann, wenn die physische Verbindung und die Geräte-Hardware Schritt halten können.</strong> GEMS berechnet Energiesteuerungs-Entscheidungen alle <strong>2 Sekunden</strong>; daher verbessern schnelle <strong>1&ndash;2&nbsp;s</strong>-Messwerte vom <strong>Haupt-Netzzähler</strong> unmittelbar den Hausanschluss-Überlastschutz, die Nulleinspeisung und die 15-Minuten-Spitzenlastkappung. Wird jedoch ein Single-Socket-WLAN-Dongle oder ein ausgelasteter RS-485-Bus schneller abgefragt als er antworten kann, entstehen Warteschlangen und Timeouts, die automatische Backoff-Pausen auslösen &mdash; die Kommunikation wird dann <em>langsamer</em> als bei stabilen 5&ndash;10&nbsp;s. Wählen Sie stets zuerst die höchstbewertete kabelgebundene oder lokale Push-Verbindung und halten Sie das empfohlene Abfrageintervall ein.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">Stufe</th>
+        <th style="width:28%;">Protokoll / Physischer Link</th>
+        <th style="width:18%;">Empfohlenes Intervall</th>
+        <th style="width:12%;">Sicheres Min.</th>
+        <th style="width:28%;">Praxishinweise &amp; Beispiele</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Stufe 1 &bull; Optimal</strong><br><span style="font-size:8pt;color:#059669;">Echtzeit-Push</span></td>
+        <td><strong>P1 Seriell (USB&ndash;RJ12) / SML USB-IR</strong><br>DSMR 5.0 / e-MUCS / SML v1.04</td>
+        <td><strong>1&nbsp;s</strong> (automatisch gesperrt)</td>
+        <td>1&nbsp;s</td>
+        <td>Goldstandard für den Haupt-Netzzähler. Der Zähler sendet 1-Hz-Telegramme direkt ohne WLAN-Jitter.</td>
+      </tr>
+      <tr>
+        <td><strong>Stufe 1 &bull; Optimal</strong><br><span style="font-size:8pt;color:#059669;">Echtzeit-Push</span></td>
+        <td><strong>OCPP 1.6-J / 2.0.1 WebSocket</strong><br>(Kabelgebundenes Ethernet LAN)</td>
+        <td><strong>5&nbsp;s</strong> Status<br>(Sofortbefehle)</td>
+        <td>2&nbsp;s</td>
+        <td>Dauerhafte bidirektionale Verbindung (z.&nbsp;B. <strong>Raedian</strong> Wallboxen per Ethernet). Stromgrenzen greifen sofort ohne Abfrageverzögerung.</td>
+      </tr>
+      <tr>
+        <td><strong>Stufe 1 &bull; Optimal</strong><br><span style="font-size:8pt;color:#059669;">Echtzeit-Push</span></td>
+        <td><strong>EEBUS (SHIP / SPINE)</strong><br>Lokales TLS über LAN</td>
+        <td><strong>2&nbsp;s</strong> (Zähler) / <strong>5&nbsp;s</strong> (Verbraucher)</td>
+        <td>1&nbsp;s</td>
+        <td>Ereignisgesteuerter lokaler Smart-Grid-Push für Wärmepumpen, Wallboxen und Smart Meter Gateways (iMSys).</td>
+      </tr>
+      <tr>
+        <td><strong>Stufe 2 &bull; Sehr gut</strong><br><span style="font-size:8pt;color:#0284c7;">Kabel lokal</span></td>
+        <td><strong>Modbus RTU (RS-485)</strong> &amp; <strong>Modbus TCP / Lokales REST (Ethernet RJ45)</strong></td>
+        <td><strong>1&ndash;2&nbsp;s</strong> (Netzzähler)<br><strong>2&ndash;5&nbsp;s</strong> (Geräte)</td>
+        <td>1&nbsp;s (Zähler)<br>2&nbsp;s (Geräte)</td>
+        <td>Deterministische, offline-sichere Lokalverbindung. Ideal für <strong>Solis</strong> Hybrid-Wechselrichter/Heimspeicher, <strong>Raedian</strong> Modbus-Wallboxen und Hutschienen-Zähler. Bei mehreren Geräten an einem RS-485-Bus 3&ndash;5&nbsp;s wählen.</td>
+      </tr>
+      <tr>
+        <td><strong>Stufe 3 &bull; Vorsicht</strong><br><span style="font-size:8pt;color:#d97706;">WLAN / Dongle</span></td>
+        <td><strong>WLAN P1 / Lokales WLAN-REST</strong> &amp; <strong>WLAN-Modbus-Dongles</strong></td>
+        <td><strong>2&ndash;3&nbsp;s</strong> (WLAN P1)<br><strong>5&ndash;10&nbsp;s</strong> (Dongles)</td>
+        <td>2&ndash;3&nbsp;s (REST)<br>8&ndash;10&nbsp;s (Single-Socket-Dongle)</td>
+        <td>Praktische Nachrüstlösung, jedoch anfällig für WLAN-Jitter und Socket-Limits. Single-Socket-Wechselrichter-Dongles niemals schneller als 8&ndash;10&nbsp;s abfragen; kabelgebundenes RS-485 oder Ethernet nach Möglichkeit bevorzugen.</td>
+      </tr>
+      <tr>
+        <td><strong>Stufe 4 &bull; Notlösung</strong><br><span style="font-size:8pt;color:#dc2626;">Cloud-API</span></td>
+        <td><strong>Hersteller-Cloud-REST-API</strong></td>
+        <td><strong>20&ndash;60&nbsp;s</strong></td>
+        <td>15&nbsp;s (erzwungen)</td>
+        <td>Hohe Internet-Latenz, Risiko von Rate-Limits und Ausfall bei WAN-Störung. Niemals als primären Netzzähler für den Hausanschlussschutz verwenden.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info" style="margin: 10px 0 18px 0;">
+    <div class="callout-title">Integrierte Standardwerte, Schutzgrenzen &amp; Live-Verbindungsratgeber</div>
+    <div class="callout-body">
+      Bei Auswahl einer Vorlage unter <strong>Einstellungen &rarr; Geräte</strong> (oder remote in <strong>GRID-EMS-SERVER</strong>) zeigt GEMS automatisch das <strong>Verbindungsstufen-Badge</strong> an, trägt das optimale Abfrageintervall ein und warnt inline, wenn ein Netzzähler langsamer als <code>5&nbsp;s</code> oder ein Gerät unterhalb seines sicheren Minimums eingestellt ist. Sobald das Gerät online ist, überwachen jede Gerätekarte sowie die Ansichten <strong>Debug / Inbetriebnahmetest</strong> laufend Antwortzeit (ms), Erfolgsquote und Timeouts und geben bei instabilen Verbindungen konkrete Intervall- oder Verkabelungsempfehlungen.
+    </div>
+  </div>
+
+  <!-- Inverters -->
+  <h2 class="subsection-title">Kategorie A: PV- &amp; Hybrid-Wechselrichter (Modbus TCP / RTU)</h2>
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="Konfigurationsformular für PV-Wechselrichter">
+    <div class="manual-screenshot-caption">Abbildung 4.3: Wechselrichter-Konfigurationsdialog mit Modbus TCP, Slave-ID, Nennleistung und Speicher-Optionen.</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Feldname</th>
+        <th>Feldtyp</th>
+        <th>Erläuterung für Elektrofachkräfte &amp; Auswahlhilfe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Gerätename</code></td>
+        <td>Text</td>
+        <td>Aussagekräftige Bezeichnung auf dem Dashboard (z.&nbsp;B. <em>&bdquo;Solis S6-EH3P10K Hybrid&ldquo;</em>).</td>
+      </tr>
+      <tr>
+        <td><code>Gerätevorlage</code></td>
+        <td>Dropdown</td>
+        <td>
+          Hersteller auswählen (primäre Referenzvorlage: <strong>Solis 5G/S6 Hybrid</strong>; unterstützt u.&nbsp;a. auch Huawei, SMA, Enerlution, Fronius, SolarEdge, Sungrow, GoodWe, Victron, KOSTAL, E3/DC, RCT Power, SENEC oder Generic SunSpec). Badges kennzeichnen <code>✓ Verifiziert</code>, <code>1P..3P</code> oder <code>Nur Überwachung</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Host-IP / Serieller Port</code></td>
+        <td>IPv4 oder <code>/dev/serial/by-id/*</code></td>
+        <td>Lokale IP des Ethernet-/LAN-Dongles (z.&nbsp;B. <code>192.168.1.120</code>) oder dauerhafter USB-RS485-Pfad (<code>/dev/serial/by-id/*</code> mit Baudrate <code>9600</code>/<code>115200</code> und Parität <code>8N1</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Modbus-Port</code></td>
+        <td>Ganzzahl</td>
+        <td>Standard-Modbus-TCP-Port ist <strong>502</strong> (oder <strong>1502</strong> / <strong>8899</strong> bei speziellen Gateways).</td>
+      </tr>
+      <tr>
+        <td><code>Modbus-Slave-ID</code></td>
+        <td>Ganzzahl (1&ndash;247)</td>
+        <td>Geräteadresse auf dem RS-485-/TCP-Bus. <strong>Solis</strong> nutzt standardmäßig <strong>1</strong>. Vergeben Sie eindeutige Slave-IDs (<code>1</code>, <code>2</code>, <code>3</code>), wenn mehrere Geräte an einem RS-485-Bus in Reihe geschaltet sind.</td>
+      </tr>
+      <tr>
+        <td><code>Nennleistung (kW)</code></td>
+        <td>Dezimal (kW)</td>
+        <td>
+          <strong>Entscheidend:</strong> Geben Sie die AC-Nennleistung des Wechselrichters ein (z.&nbsp;B. <code>10.0</code> für einen 10-kW-Solis-Wechselrichter). GEMS nutzt diesen Wert zur Skalierung prozentualer Wirkleistungs-Abregelbefehle.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Phasenverdrahtung</code></td>
+        <td>Dropdown</td>
+        <td>
+          Ordnet die physische Phasenlage zu: <code>Auto</code>, einphasig (<code>L1</code>, <code>L2</code>, <code>L3</code>) oder dreiphasige Rotation (<code>L1-L2-L3</code>, <code>L2-L3-L1</code>, <code>L3-L1-L2</code>) für präzisen phasenweisen Leitungsschutz und Schieflastbegrenzung.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Abregelung erlauben</code></td>
+        <td>Checkbox</td>
+        <td>
+          <strong>Wann aktivieren:</strong> Bei dynamischen Stromverträgen, <strong>&sect;51 EEG</strong> (negative Börsenpreise), <strong>&sect;9 EEG</strong> (60-%-Grenze / FNN Steuerbox) oder Nulleinspeisung, damit GEMS die Wechselrichterleistung gezielt drosseln kann.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Netzzähler angeschlossen?</code></td>
+        <td>Checkbox</td>
+        <td>
+          <strong>Aktivieren:</strong> Wenn ein eigener CT-/Modbus-Zähler direkt am Hybrid-Wechselrichter verdrahtet ist. <strong>Deaktivieren:</strong> Wenn kein eigener Wechselrichterzähler vorhanden ist &mdash; GEMS regelt den Eigenverbrauch des Heimspeichers dann automatisch über den zentralen Smart Meter!
+        </td>
+      </tr>
+      <tr>
+        <td><code>Batterie angeschlossen? &amp; Kapazität (kWh)</code></td>
+        <td>Checkbox + Dezimal</td>
+        <td>
+          <strong>Aktivieren:</strong> Wenn ein DC-gekoppelter Heimspeicher am Hybrid-Wechselrichter angeschlossen ist, und die nutzbare Speicherkapazität in kWh eingeben (z.&nbsp;B. <code>10.0 kWh</code>) für präzise PV-Prognose- und Vorlademodelle.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Abfrageintervall (s)</code></td>
+        <td>Ganzzahl (Sekunden)</td>
+        <td>
+          Standard ist <strong>2 Sekunden</strong> für schnelle Regelung ohne Überlastung serieller oder TCP-Schnittstellen.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Smart Meters -->
+  <div class="page-break"></div>
+  <h2 class="subsection-title">Kategorie B: Netz-Smart-Meter (P1 seriell, SML/D0 USB-IR, WLAN-Bridges &amp; Modbus)</h2>
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_devices_meter_form.png" alt="Smart-Meter-Konfigurationsdialog">
+    <div class="manual-screenshot-caption">Abbildung 4.4: Smart-Meter-Konfigurationsdialog für P1-Kabel, optische SML/D0-USB-IR-Leseköpfe, WLAN-Dongles und Modbus-Hutschienenzähler.</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Anschlussart</th>
+        <th>Unterstützte Vorlagen</th>
+        <th>Feldwerte &amp; Einrichtungshinweise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Direktes P1-Seriellkabel</strong></td>
+        <td>Fluvius / DSMR P1 Seriell (Belgien &amp; Niederlande)</td>
+        <td>
+          Seriellen Port auf <code>/dev/serial/by-id/...</code> (oder <code>/dev/ttyUSB0</code>) setzen. Baudrate: <code>115200</code> (DSMR 5.0.2 / e-MUCS v1.4) oder <code>9600</code> (DSMR 4.2). GEMS prüft Telegramm-CRC-Prüfsummen automatisch.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Optischer SML/D0 USB-IR-Lesekopf (DE)</strong></td>
+        <td>Deutscher <em>mME / iMSys</em> USB-IR-Lesekopf (<code>sml_usb_ir</code>)</td>
+        <td>
+          Magnetischer USB-IR-Lesekopf auf der INFO-Schnittstelle (Weidmann, Hichi USB IR, Volkszähler) mit <code>9600 8N1</code>. Dekodiert binäres SML v1.04 und IEC 62056-21 Modus D0 automatisch; 4-stellige MSB-PIN schaltet <code>1-0:16.7.0</code> (1&nbsp;s) frei.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>P1 / SML WLAN-Dongle (REST/TCP)</strong></td>
+        <td>HomeWizard P1 Meter, ESP8266/ESP32 P1 Bridge, Tasmota SML / EcoTracker</td>
+        <td>
+          IP-Adresse des Dongles eingeben (z.&nbsp;B. <code>192.168.1.121</code>). Port <code>80</code> (REST-API) oder Port <code>8234</code> (TCP-Seriell-Stream). Keine direkte Verkabelung zum GEMS Controller erforderlich.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Modbus RTU / TCP Hutschienenzähler</strong></td>
+        <td>Eastron SDM72D-M / SDM630 3-phasig, Carlo Gavazzi EM24, Schneider iEM3000, Shelly 3EM / Pro 3EM</td>
+        <td>
+          Modbus RTU: USB-auf-RS485-Adapter mit 9600 Baud, 8N1, Slave-ID <code>1</code>. Modbus TCP: Bridge-IP und Port <code>502</code>. Shelly Pro 3EM: Geräte-IP und Port <code>80</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>PV-Erzeugungs-Unterzähler (Bestands-PV ohne Bus)</strong></td>
+        <td>Eastron SDM72D-M (<code>eastron_sdm72_x96</code>), Eastron SDM630 / SDM120 / SDM230, Carlo Gavazzi EM24, Shelly Pro 3EM</td>
+        <td>
+          Am AC-Sicherungsabgang älterer PV-Wechselrichter ohne Modbus-/LAN-Schnittstelle installieren. Unter <strong>Wechselrichter / Solar &rarr; PV-Erzeugungszähler</strong> hinzufügen (oder <strong>Messrolle</strong> auf <em>Solar-/PV-Erzeugungszähler</em> stellen). Bei gemeinsamem RS-485-Bus eine eindeutige Slave-ID (z.&nbsp;B. <code>ID 2</code>) vergeben; CT-/Klemmenpolarität und nächtlicher Standby-Verbrauch werden automatisch korrigiert.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- EV Chargers -->
+  <h2 class="subsection-title">Kategorie C: Wallboxen &amp; Ladestationen (Modbus TCP vs. natives OCPP)</h2>
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_devices_charger_form.png" alt="Wallbox-Konfigurationsdialog">
+    <div class="manual-screenshot-caption">Abbildung 4.5: Wallbox-Konfigurationsdialog für bevorzugtes Modbus TCP sowie natives OCPP 1.6-J.</div>
+  </div>
+
+  <div class="decision-box">
+    <div class="decision-title">⚡ Entscheidungshilfe: Modbus TCP vs. OCPP für Wallboxen (Referenz: RAEDIAN NEO / NEX)</div>
+    <div class="decision-grid">
+      <div class="decision-item" style="border-left: 3px solid #10b981;">
+        <div class="decision-item-title">Modbus TCP / RTU (Empfohlen &amp; bevorzugt)</div>
+        <div class="decision-item-desc">
+          <strong>Reaktion unter einer Sekunde:</strong> Regelt von 6&nbsp;A bis 32&nbsp;A in unter 200&nbsp;ms.<br>
+          <strong>Koexistenz mit Arbeitgeber-Abrechnung:</strong> Beeinträchtigt die Cloud-OCPP-Verbindung der Wallbox <strong>nicht</strong> (externe CPO-Abrechnungsplattformen oder Arbeitgeber-Erstattungsdienste). Beides läuft parallel!<br>
+          <strong>Hinweis zu RAEDIAN Gemini:</strong> Aktivieren Sie in der lokalen Gemini-WebConfig <em>Load management with EMS</em>, um die Modbus-TCP-Steuerung auf Port <code>502</code> freizuschalten (sonst verbleibt Gemini im schreibgeschützten HTTPS-Telemetriemodus).
+        </div>
+      </div>
+      <div class="decision-item" style="border-left: 3px solid #0284c7;">
+        <div class="decision-item-title">Natives OCPP 1.6-J (Alternative / Proxy)</div>
+        <div class="decision-item-desc">
+          Verwenden, wenn die Wallbox über OCPP-WebSocket angebunden wird oder der <strong>Straight-Through OCPP Smart Forwarder</strong> genutzt wird. Tragen Sie als Endpunkt <code>ws://&lt;GEMS-IP&gt;:8887/&lt;ID&gt;</code> (oder <code>ws://ems.local/ocpp/&lt;ID&gt;</code>) ein.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%;">Wallbox- &amp; Flotten-DLB-Einstellung</th>
+        <th style="width:22%;">Optionen / Standard</th>
+        <th style="width:52%;">Erläuterung für Elektrofachkräfte &amp; Einsatzfall</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Stellplatznummer &amp; Flotten-Priorität</code></td>
+        <td>Stellplatz <code>1&ndash;256</code> • <code>VIP</code>, <code>Hoch</code>, <code>Normal</code>, <code>Niedrig</code>, <code>Nur Solar</code></td>
+        <td>Weist den physischen Stellplatz sowie den strikten Rang in der Prioritätswarteschlange zu (<code>VIP &gt; Hoch &gt; Normal &gt; Niedrig &gt; Nur Solar</code>): <strong>Niedrig</strong> tritt bei Lastengpässen hinter Normal zurück, behält aber Zugang zu Netz-/Nachtstrom, während <strong>Nur Solar</strong> pausiert, sobald kein PV-Überschuss vorhanden ist.</td>
+      </tr>
+      <tr>
+        <td><code>Automatische 1P/3P-Solar-Phasenumschaltung</code></td>
+        <td>Checkbox (<code>Aus</code> / <code>Ein</code>)</td>
+        <td>Ermöglicht automatisches Umschalten zwischen <strong>1-phasig (1,4&ndash;3,6&nbsp;kW)</strong> und <strong>3-phasig (4,1&ndash;22&nbsp;kW)</strong> bei unterstützten Wallboxen (z.&nbsp;B. <strong>RAEDIAN NEO</strong>) mit einer verbindlichen 20-Sekunden-Nullastpause zum Schutz vor dem Verschweißen der Fahrzeugschütze.</td>
+      </tr>
+      <tr>
+        <td><code>Flotten-DLB aktiv &amp; Zero-Touch Auto-Onboard</code></td>
+        <td>Schalter (unten im Tab &bdquo;Geräte&ldquo;)</td>
+        <td>Aktiviert das dynamische Lastmanagement über mehrere Ladepunkte (bis zu <strong>256 OCPP-1.6-J-Stationen</strong> oder 64 Modbus-TCP-Stationen auf einem GEMS Pro Fleet Controller) und registriert neue OCPP-1.6-J-Wallboxen automatisch bei <code>BootNotification</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Cluster-Maximalstrom (A) &amp; Verteilmodus</code></td>
+        <td>z.&nbsp;B. <code>63 A</code> • <code>priority_queue</code>, <code>equal_share</code>, <code>solar_first</code></td>
+        <td>Legt die gesamte Zuleitungsgrenze der Unterverteilung für den Ladecluster fest und bestimmt, wie der verfügbare Strom auf aktive Ladepunkte verteilt wird.</td>
+      </tr>
+      <tr>
+        <td><code>Straight-Through OCPP Smart Forwarder</code></td>
+        <td><code>Upstream CPO URL</code> + <code>Auth Header</code></td>
+        <td>Leitet OCPP-Abrechnungs- und RFID-Daten transparent an eine externe CPO-Abrechnungsplattform weiter (unterstützt den Platzhalter <code>{chargePointId}</code>), während GEMS lokal <code>SetChargingProfile</code>-Lastgrenzen einfügt.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 5. GRID CONNECTION & LIMITS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-grid">5. Hausanschluss, mehrphasige Konfiguration &amp; Netzform</h1>
+  <p>
+    Navigieren Sie zu <strong>Einstellungen &rarr; Strategie &rarr; Hausanschluss &amp; Grenzwerte</strong>. Die exakte Konfiguration der physischen Hausanschlusssicherung verhindert ein Auslösen der Hauptsicherung und bildet die Grundlage für das dynamische Lastmanagement (DLB) sowie die Schieflastbegrenzung.
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_strategy.png" alt="Hausanschluss-Einstellungen">
+    <div class="manual-screenshot-caption">Abbildung 5.1: Physische Grenzwerte der Elektroinstallation und Schwellenwerte für das dynamische Lastmanagement.</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Standard / Bereich</th>
+        <th>Praxiserläuterung &amp; Auswahlhilfe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Zeitzone, Breiten- &amp; Längengrad</code></td>
+        <td><code>Europe/Brussels</code> (bzw. <code>Europe/Berlin</code>) + Adresssuche</td>
+        <td>
+          Standortadresse eingeben und auf <strong>Koordinaten suchen</strong> klicken. Wird von der Open-Meteo-Solarstrahlungsprognose verwendet, um den morgigen PV-Ertrag (W/m&sup2;) für die nächtliche Speicher-Arbitrage zu berechnen.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Netzsystem / Netzform</code></td>
+        <td>Dropdown</td>
+        <td>
+          <strong>Einphasig 230&nbsp;V:</strong> Standard-Hausanschluss (Außenleiter + Neutralleiter, 230&nbsp;V AC).<br>
+          <strong>Dreiphasig 400&nbsp;V (+N):</strong> Europäisches Standard-TN/TT-Drehstromnetz (3&times;400&nbsp;V Außenleiterspannung, 230&nbsp;V gegen N &mdash; Standard in Deutschland).<br>
+          <strong>Dreiphasig 230&nbsp;V Dreieck (Delta):</strong> <em>Historisches belgisches Netz</em> (Brüssel, Teile Flanderns &amp; Walloniens). 3&times;230&nbsp;V zwischen den Phasen <strong>ohne Neutralleiter</strong> (&radic;3-Berechnung).
+        </td>
+      </tr>
+      <tr>
+        <td><code>Nennstrom (A)</code></td>
+        <td>25,0&nbsp;A (16&nbsp;A &ndash; 250&nbsp;A)</td>
+        <td>
+          Nennauslösestrom des Haupt-Leitungsschutzschalters / SLS (z.&nbsp;B. <code>25A</code>, <code>32A</code>, <code>35A</code>, <code>40A</code>, <code>50A</code>, <code>63A</code>). GEMS berechnet daraus die maximal zulässige Anschlussleistung.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Phasenlimit (A)</code></td>
+        <td>25,0&nbsp;A (16&nbsp;A &ndash; 250&nbsp;A)</td>
+        <td>
+          Harte Sicherheitsobergrenze pro einzelner Phase. Wenn unsymmetrische Haushaltslasten (z.&nbsp;B. ein Induktionskochfeld auf L1) den Strom nahe an dieses Limit treiben, drosselt GEMS sofort den Ladestrom der Wallbox, damit die Hauptsicherung nicht auslöst!
+        </td>
+      </tr>
+      <tr>
+        <td><code>Zulässiger Netzbezug (kW)</code></td>
+        <td>Auto (oder manueller kW-Wert)</td>
+        <td>
+          Maximal zulässige Dauer-Bezugsleistung aus dem öffentlichen Netz. Bei 3&times;400&nbsp;V / 25&nbsp;A beträgt der empfohlene Maximalwert <code>17,2&nbsp;kW</code> (bei 3&times;35&nbsp;A ca. <code>24,2&nbsp;kW</code>).
+        </td>
+      </tr>
+      <tr>
+        <td><code>Zulässige Netzeinspeisung (kW)</code></td>
+        <td>Auto (oder manueller kW-Wert)</td>
+        <td>
+          Maximal zulässige Dauer-Einspeiseleistung ins Netz. Auf <code>0.0 kW</code> setzen für strikte <strong>Nulleinspeisung</strong> (Wechselrichter wird dynamisch auf den Hausverbrauch abgeregelt). Für das deutsche <em>Solarspitzengesetz</em> (&sect;9 EEG) steht die automatische <strong>60-%-kWp-Begrenzung</strong> bereit.
+        </td>
+      </tr>
+      <tr>
+        <td><code>Rückfallstrom bei Zählerausfall</code></td>
+        <td><code>0 A (Pause)</code>, <code>6 A</code>, <code>8 A</code>, <code>10 A</code>, <code>16 A</code></td>
+        <td>
+          Failsafe-Ladestrom für Wallboxen, falls die Telemetrie des P1-/SML-/Modbus-Netzzählers länger als 30 Sekunden ausfällt. Wählen Sie <code>0 A (Pause &mdash; empfohlen)</code> bei knapp dimensionierten Hauptsicherungen oder <code>6 A</code> für minimale Notladung.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 6. ENERGY CONTRACTS & THE 6 WIZARDS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-contracts">6. Stromverträge &amp; die 6 Tarif-Assistenten (inkl. Dynamic-DE)</h1>
+  <p>
+    Unter <strong>Einstellungen &rarr; Stromvertrag</strong> bildet GEMS den Stromvertrag des Kunden exakt ab, um Nettostromkosten, Einspeisevergütungen und optimale Speicher-Ladefenster zu berechnen. GEMS ruft täglich um 13:00&nbsp;Uhr MEZ die Day-Ahead-Börsenpreise (EPEX Spot) ab.
+  </p>
+
+  <div class="manual-screenshot-grid">
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_contract.png" alt="Tab Stromvertrag">
+      <div class="manual-screenshot-caption">Abbildung 6.1: Auswahl des Tarif-Assistenten und regionaler Vertragsparameter.</div>
+    </div>
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_contract_tariffs.png" alt="Tarif-Visualisierung">
+      <div class="manual-screenshot-caption">Abbildung 6.2: Effektiver 24-Stunden-Endkundentarif im Tagesverlauf.</div>
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Die 6 Vertrags-Assistenten im Überblick</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Assistent</th>
+        <th>Ziel-Vertragsart</th>
+        <th>Unterstützte Vorlagen &amp; Parameter</th>
+        <th>Wann auswählen?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Assistent A:<br>Fest / Variabel</strong></td>
+        <td>Klassische Stromverträge mit festem oder monatlich variablem Arbeitspreis</td>
+        <td>
+          - Hochtarif HT (&euro;/kWh)<br>
+          - Niedertarif NT (&euro;/kWh)<br>
+          - Feste Einspeisevergütung (&euro;/kWh)<br>
+          - Optional NL Post-2027 <code>fixed_feed_in_cost_kwh</code> &amp; Prüfung der gesetzlichen <code>&ge; 50&nbsp;%</code>-Untergrenze
+        </td>
+        <td>
+          Wählen, wenn der Kunde <strong>keinen</strong> dynamischen Börsentarif besitzt. Unterstützt u.&nbsp;a. den verbindlichen <strong>Wallonien 7T/7 Bihoraire</strong>-Zeitplan (<code>22:00&ndash;07:00</code> &amp; <code>11:00&ndash;17:00</code> NT, Mo&ndash;So), niederländische Post-Saldering-<em>Terugleverkosten</em> und Wallonien CWaPE <code>Tarif Impact</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Assistent B:<br>Erweitert Dynamisch</strong></td>
+        <td>Individuelle dynamische Verträge mit visuellem Formeleditor</td>
+        <td>
+          - Verknüpfter EPEX-Spot-Auktionsfeed<br>
+          - Drag-&amp;-Drop-Formelbausteine (<code>Spot</code>, <code>Aufschlag</code>, <code>Multiplikator</code>, <code>Netzentgelt</code>, <code>MwSt</code>)<br>
+          - Uhrzeit- und Wochentagsregeln
+        </td>
+        <td>
+          Für nicht gelistete internationale Versorger oder spezielle Gewerbeverträge mit kundenspezifischen mathematischen Preisformeln.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Assistent C:<br>Dynamic-BE</strong></td>
+        <td>Belgische EPEX-Spot-Day-Ahead-Verträge (15&nbsp;Min. / 60&nbsp;Min.)</td>
+        <td>
+          <strong>Vorbelegte Anbieter:</strong> TotalEnergies Pixel Dynamic, Mega Smart/Cosy, Bolt Dynamisch, Engie Dynamic, Dats 24, Luminus, Eneco, Frank Energie, Ecopower, Octa+, Trevion, Aspiravi.<br>
+          Inkl. <code>15m</code>- vs. <code>60m</code>-Auflösung, jahresgenauer belgischer Sonderverbrauchsteuer (<code>2026: 0,0422</code> / <code>2027+: 0,0392&nbsp;&euro;/kWh</code> netto zzgl. 6&nbsp;% MwSt) + VNB-Vorlagen und Wallonien CWaPE <code>Tarif Impact</code> (<code>ECO</code>/<code>MEDIUM</code>/<code>PIC</code>).
+        </td>
+        <td>
+          <strong>Standard für dynamische Verträge in Belgien.</strong> Kundensegment (Privat vs. Gewerbe), Netzregion und Abschlussdatum wählen &mdash; die Formel wird exakt vorausgefüllt.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Assistent D:<br>Flex-BE</strong></td>
+        <td>Belgische monatlich variable Verträge mit zeitabhängigen Aufschlägen</td>
+        <td>
+          - Engie Flextime monatlicher EPEX-Durchschnitt<br>
+          - Aufschläge für HT, NT und <strong>Super-Dal (01:00&ndash;07:00)</strong><br>
+          - Automatisches nächtliches Speicherladen
+        </td>
+        <td>
+          Wählen bei einem Engie-Flextime-Vertrag. Aktiviert die automatische Vorladung des Heimspeichers in den stark rabattierten Super-Dal-Stunden.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Assistent E:<br>Dynamic-NL</strong></td>
+        <td>Niederländische dynamische 15m-/60m-Verträge mit Energiesteuer</td>
+        <td>
+          <strong>Vorbelegte NL-Anbieter:</strong> <strong>Vattenfall Nederland &mdash; FlexPrijs</strong> (<code>1,00&times; EPEX NL + 0,0211&nbsp;&euro;/kWh</code> Aufschlag + <code>95,40&nbsp;&euro;/Jahr</code> Grundpreis), Eneco Dynamic, Frank Energie Dynamic und eigene EPEX-NL-Verträge.<br>
+          Inkl. Netto-Energiebelasting (2026: <code>0,09161&nbsp;&euro;/kWh</code> / 2027: <code>0,08802&nbsp;&euro;/kWh</code>), 21&nbsp;% BTW, <code>15m</code>/<code>60m</code>-Abrechnung und <em>Terugleverkosten</em>.
+        </td>
+        <td>
+          <strong>Standard für Anlagen in den Niederlanden.</strong> Berücksichtigt Netto-Energiebelasting, Einspeisegebühren (<em>terugleverkosten</em>) und strikte NL-Länderisolation.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Assistent F:<br>Dynamic-DE</strong></td>
+        <td>Deutsche dynamische EPEX-DE-LU-Verträge mit &sect;14a Modul&nbsp;3</td>
+        <td>
+          <strong>Vorbelegte DE-Anbieter:</strong> Tibber, Ostrom, Octopus Energy, Rabot Charge, aWATTar sowie benutzerdefinierte EPEX-DE-LU-Tarife.<br>
+          Inkl. <strong>19&nbsp;% MwSt</strong>, gesetzlicher Umlagen/Abgaben 2026 (<code>0,06656&nbsp;&euro;/kWh</code> netto), EEG-Vergütung (mit automatischer <code>0,00&nbsp;&euro;/kWh</code>-Nullstellung bei negativen Preisen gemäß &sect;51 EEG) und zeitvariabler <strong>&sect;14a Modul&nbsp;3 Netzentgelte</strong> (<code>NT / ST / HT</code> für Westnetz, Bayernwerk &amp; Netze BW).
+        </td>
+        <td>
+          <strong>Standard für Anlagen in Deutschland.</strong> Rechnet automatisch mit 19&nbsp;% MwSt, deutschen Netzentgelt-Zeitfenstern und strikter DE-Länderisolation.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 7. OPTIMIZATION STRATEGY & PEAK SHAVING ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-strategy">7. Optimierungsstrategie &amp; Spitzenlastkappung (Flandern)</h1>
+  <p>
+    Navigieren Sie zu <strong>Einstellungen &rarr; Strategie</strong>, um die zentrale Optimierungs-Engine zu konfigurieren.
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_strategy_modes.png" alt="Optimierungsstrategie-Modi">
+    <div class="manual-screenshot-caption">Abbildung 7.1: Optimierungsmodus, flämische Spitzenlastkappung (Peak Shaving) und intelligente adaptive Obergrenze.</div>
+  </div>
+
+  <h2 class="subsection-title">Die drei zentralen Strategiemodi</h2>
+  <div class="decision-box">
+    <div class="decision-title">🎯 Wahl des richtigen Strategiemodus</div>
+    <div class="decision-grid">
+      <div class="decision-item">
+        <div class="decision-item-title">Modus 1: Eco (Maximaler Eigenverbrauch)</div>
+        <div class="decision-item-desc">
+          <strong>Ideal für:</strong> Deutschland, Wallonien, Brüssel oder Regionen ohne Kapazitätstarif.<br>
+          Speichert 100&nbsp;% des PV-Überschusses im Heimspeicher und Elektrofahrzeug. Minimiert den Netzbezug ohne starre 15-Minuten-kW-Spitzenobergrenze (unter Beachtung von Hausanschlusslimit, Schieflastbegrenzung und &sect;14a EnWG).
+        </div>
+      </div>
+      <div class="decision-item">
+        <div class="decision-item-title">Modus 2: Flandern-Modus (Spitzenlastkappung)</div>
+        <div class="decision-item-desc">
+          <strong>Ideal für:</strong> Flandern (Belgien).<br>
+          Überwacht den gleitenden 15-Minuten-Mittelwert des <em>Capaciteitstarief</em> (Standard: 2,50&nbsp;kW). Entlädt den Heimspeicher und drosselt die Wallbox, sobald Haushaltsgeräte die Zielspitze überschreiten.
+        </div>
+      </div>
+      <div class="decision-item">
+        <div class="decision-item-title">Modus 3: Niederlande-Modus (Smart Saldering &amp; 3&times;25A-Schutz)</div>
+        <div class="decision-item-desc">
+          <strong>Ideal für:</strong> Die Niederlande (Liander, Enexis, Stedin &mdash; Post-2027-Saldering-Ende).<br>
+          Erzwingt phasenweises <code>3&times;25A</code>-Lastmanagement (vermeidet &gt;1.000&nbsp;&euro;/Jahr Aufpreis für <code>3&times;35A</code>-Netzanschlussstufe), unterstützt alle vier niederländischen Post-Saldering-Einspeisestrategien im <strong>Strategie-Berater</strong> (strikte <code>0&nbsp;W</code>-Nulleinspeisung, jährliches Exportlimit / <em>Terugleverstaffel</em> in kWh/Jahr, lineare <em>Terugleverkosten</em>-Schutzgrenze und EPEX-NL-Abregelung bei negativen Preisen), regelt steuerbare Wechselrichter (z.&nbsp;B. <strong>Solis</strong>) auch beim CV-Ladeabfall nahe 100&nbsp;% SoC sanft ab und blendet flämische/belgische Optionen sauber aus.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Parameter des flämischen Kapazitätstarifs (Capaciteitstarief)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Empfohlener Wert</th>
+        <th>Erläuterung &amp; Wirkungsweise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>capacity_peak_limit_kw</code></td>
+        <td><strong>2,50&nbsp;kW</strong></td>
+        <td>
+          Basis-Monatsspitzenlimit. In Flandern berechnet Fluvius unabhängig vom Verbrauch eine Mindestspitze von 2,50&nbsp;kW. Wer Spitzen &le; 2,50&nbsp;kW hält, minimiert die Netzentgelte.
+        </td>
+      </tr>
+      <tr>
+        <td><code>capacity_tariff_kw_year</code></td>
+        <td><strong>0 (Auto VNR)</strong></td>
+        <td>
+          <em>(Nur Flandern <code>BE</code>; <code>0</code> oder <code>20&ndash;150&nbsp;&euro;/kW/Jahr</code> netto.)</em> Bei <code>0</code> wendet GEMS automatisch den jahresgenauen gesetzlichen Durchschnitt des <strong>Vlaamse Nutsregulator (VNR)</strong> an (<code>2026: 53,39&nbsp;&euro;</code> / <code>2027+: 57,74&nbsp;&euro;/kW/Jahr</code> netto) &times; <code>1,06</code> (6&nbsp;% BE-MwSt). Außerhalb Flanderns strikt auf <code>0</code> zurückgesetzt.
+        </td>
+      </tr>
+      <tr>
+        <td><code>peak_shaving_buffer_w</code></td>
+        <td><strong>200&nbsp;W</strong></td>
+        <td>
+          Proaktive Sicherheitsreserve unterhalb des Spitzenlimits (z.&nbsp;B. 2,50&nbsp;kW &minus; 200&nbsp;W = 2,30&nbsp;kW Auslöseschwelle). Ermöglicht dem EMS, Wallboxen zu drosseln oder den Speicher zu entladen, <em>bevor</em> der 15-Minuten-Mittelwert überschritten wird.
+        </td>
+      </tr>
+      <tr>
+        <td><code>peak_shaving_rampup_w</code></td>
+        <td><strong>150&nbsp;W</strong></td>
+        <td>
+          Hysterese-Totband unterhalb des Limits, bevor gedrosselte Wallboxen wieder hochgeregelt werden. Verhindert häufiges Schalten von Ladeschützen.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Intelligente adaptive Obergrenze</strong></td>
+        <td>Automatisch (Aktiv)</td>
+        <td>
+          Tritt eine unvermeidbare hohe Haushaltsspitze auf (z.&nbsp;B. Backofen + Wärmepumpe mit 4,2&nbsp;kW über 15 Minuten), <strong>passt GEMS die Betriebsgrenze für den Rest des Kalendermonats dynamisch auf 4,2&nbsp;kW an</strong>. Da Fluvius diesen Monat ohnehin 4,2&nbsp;kW abrechnet, erlaubt GEMS schnelleres Laden und mehr Komfort ohne einen einzigen Cent Mehrkosten! Am 1. des Folgemonats wird automatisch auf 2,50&nbsp;kW zurückgesetzt.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 8. FLEMISH GSC VALUE PROTECTION ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-gsc">8. Aktive Wechselrichter-Abregelung &amp; flämischer GSC-Schutz</h1>
+  <p>
+    Bei dynamischen Stromverträgen fallen die europäischen Großhandelspreise an sonnigen Wochenendnachmittagen gelegentlich unter Null. Eine Netzeinspeisung bei negativen Börsenpreisen führt zu Einspeisekosten. Ältere flämische PV-Anlagen erhalten jedoch garantierte <strong>Groenestroomcertificaten (GSC)</strong>-Förderungen.
+  </p>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">⚠️ Warum blindes Abschalten des Wechselrichters Erträge vernichtet</div>
+    <p>
+      Einfache Energiemanager schalten Wechselrichter sofort ab, sobald der Einspeisepreis unter 0,00&nbsp;&euro;/kWh fällt. Erhält ein Kunde jedoch <strong>250&nbsp;&euro;/Zertifikat (0,250&nbsp;&euro;/kWh)</strong> an flämischen Grünstromzertifikaten, verliert er beim Abschalten bei &minus;0,05&nbsp;&euro;/kWh effektiv <strong>+0,20&nbsp;&euro;/kWh</strong> Nettoertrag!
+    </p>
+  </div>
+
+  <h2 class="subsection-title">Mathematische GSC-Schutzformel</h2>
+  <div class="terminal-box">
+    Effektive Abregelschwelle (&euro;/kWh) = Basisschwelle &minus; (GSC-Wert &euro;/MWh / 1000.0)<br>
+    <br>
+    Beispiel (250 &euro; GSC):<br>
+    Effektive Schwelle = 0,00 &euro; &minus; (250,0 &euro; / 1000.0) = &minus;0,250 &euro;/kWh (&minus;250,0 &euro;/MWh)
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Flämische GSC-Vorlage</th>
+        <th>Förderwert pro kWh</th>
+        <th>Effektive Abregelschwelle</th>
+        <th>Maßnahme für Installateure</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Kein GSC (0&nbsp;&euro;)</strong></td>
+        <td>0,000&nbsp;&euro; / kWh</td>
+        <td>&le; <strong>0,0&nbsp;&euro;/MWh (0,000&nbsp;&euro;/kWh)</strong></td>
+        <td>Für Anlagen nach 2021 ohne GSC-Förderung wählen. Regelt sofort ab, wenn der Preis unter Null fällt.</td>
+      </tr>
+      <tr>
+        <td><strong>90&nbsp;&euro; GSC</strong></td>
+        <td>0,090&nbsp;&euro; / kWh</td>
+        <td>&le; <strong>&minus;90,0&nbsp;&euro;/MWh (&minus;0,090&nbsp;&euro;/kWh)</strong></td>
+        <td>Wechselrichter speist bis &minus;0,090&nbsp;&euro;/kWh weiter ein und regelt erst darunter ab.</td>
+      </tr>
+      <tr>
+        <td><strong>250&nbsp;&euro; GSC</strong></td>
+        <td>0,250&nbsp;&euro; / kWh</td>
+        <td>&le; <strong>&minus;250,0&nbsp;&euro;/MWh (&minus;0,250&nbsp;&euro;/kWh)</strong></td>
+        <td>Schützt flämische Bestandsanlagen (2009&ndash;2012). Volle Erzeugung bleibt in fast allen negativen Preisstunden erhalten.</td>
+      </tr>
+      <tr>
+        <td><strong>350&nbsp;&euro; GSC</strong></td>
+        <td>0,350&nbsp;&euro; / kWh</td>
+        <td>&le; <strong>&minus;350,0&nbsp;&euro;/MWh (&minus;0,350&nbsp;&euro;/kWh)</strong></td>
+        <td>Schützt hochvergütete Bestandsanlagen. Erzeugung bleibt bis &minus;350&nbsp;&euro;/MWh aktiv.</td>
+      </tr>
+      <tr>
+        <td><strong>450&nbsp;&euro; GSC</strong></td>
+        <td>0,450&nbsp;&euro; / kWh</td>
+        <td>&le; <strong>&minus;450,0&nbsp;&euro;/MWh (&minus;0,450&nbsp;&euro;/kWh)</strong></td>
+        <td>Schützt frühe flämische PV-Anlagen (2006&ndash;2008). Maximale Fördersicherheit garantiert.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 9. BELGIAN DSO TELECONTROL & GERMAN COMPLIANCE ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-iec104">9. Belgische Fernwirktechnik (IEC 60870-5-104) &amp; deutsches &sect;14a EnWG / EEG</h1>
+  <p>
+    Für gewerbliche, industrielle und dezentrale Erzeugungsanlagen in Belgien (Synergrid C10/11 bei Fluvius, ORES und RESA) enthält GEMS einen integrierten <strong>IEC-60870-5-104-Unterstations-Server (Slave)</strong> mit Unterstützung für ungetaggte und <code>CP56Time2a</code>-zeitgestempelte Befehle (<code>ASDU 45/48/49/50</code> &amp; <code>58/61/62/63</code>), Select-Before-Execute, Befehlsdeaktivierung (<code>COT 8</code>), proportionale Wirkleistungsabregelung über mehrere Wechselrichter, geschlossene Blindleistungsregelung (<code>Q</code>) (inkl. automatischer <strong>SunSpec-700-Serie Modelle 701 &amp; 704</strong> DER-Messung, Wirkleistungsbegrenzung und Blindleistungs-Fallback, falls Modelle 101&ndash;103 / 123 fehlen), zyklischer/spontaner <code>P/Q/U</code>-Telemetrie mit <code>QDS</code>-Qualitätsflags sowie unterbrechungsfreiem Live-Reload der Konfiguration. Für belgische P1-gesteuerte Plug-&amp;-Play-Speicher aktivieren Sie pro Gerät die <strong>Synergrid C10/11 800-W-AC-Begrenzung (<code>plug_in_800w_cap</code>)</strong> auf <code>BE</code>-Anlagen, um bidirektionale Lade-/Entladesollwerte strikt auf <code>800&nbsp;W</code> (<code>800&nbsp;VA</code>) zu begrenzen (C10/26-homologierte Geräte sowie verbindliche 30-Tage-VNB-Meldung über <code>800&nbsp;VA</code>).
+  </p>
+
+  <h2 class="subsection-title">Konfigurationsparameter der Fernwirktechnik (IEC-104)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Standard</th>
+        <th>Technische Beschreibung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>iec104_enabled</code></td>
+        <td>Deaktiviert</td>
+        <td>Hauptschalter für den IEC-60870-5-104-Fernwirk-Daemon (strikt auf belgische Anlagen isoliert).</td>
+      </tr>
+      <tr>
+        <td><code>iec104_port</code></td>
+        <td><code>2404</code></td>
+        <td>Standard-TCP-Port gemäß IEC 60870-5-104.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_common_address</code></td>
+        <td><code>1</code></td>
+        <td>Gemeinsame ASDU-Adresse (<code>1&ndash;65534</code>; von Fluvius, ORES oder RESA vergebene Stationskennung).</td>
+      </tr>
+      <tr>
+        <td><code>iec104_allowed_ip</code></td>
+        <td><code>0.0.0.0</code></td>
+        <td>IP-/CIDR-Freigabeliste. Tragen Sie die statische IP oder das Subnetz der VNB-Fernwirkstation (RTU) ein, um unautorisierte Zugriffe zu blockieren.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_curtailment_mode</code></td>
+        <td><code>kw</code></td>
+        <td>Format eingehender Wirk- und Blindleistungssollwerte: Absolutleistung (<code>kw</code> / <code>kVAr</code>) oder Prozent der Nennleistung (<code>percent</code>).</td>
+      </tr>
+      <tr>
+        <td><code>iec104_ioa_*</code></td>
+        <td><code>5001&ndash;5003</code> / <code>1001&ndash;1003</code></td>
+        <td>Benutzerdefinierte 24-Bit-IOA-Adresszuordnung für Wirkleistungssollwert (<code>5001</code>), Not-Aus / Trip (<code>5002</code>), Blindleistungssollwert <code>Q</code> (<code>5003</code>) sowie Live-<code>P/Q/U</code>-Telemetrie (<code>1001/1002/1003</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">Installateur-Simulation zur Prüfung der Fernwirk-Konformität</h2>
+  <p>
+    Elektrofachkräfte können Notabschaltung, Wirkleistungsbegrenzung und Blindleistungsreaktion direkt in der GEMS-Oberfläche testen, ohne auf Testsignale des Netzbetreibers warten zu müssen:
+  </p>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>🚨 Anlage abschalten / Trip (ASDU 45):</strong> Simuliert einen Not-Aus-Befehl. GEMS sendet sofort 0&nbsp;W Sollwert an alle PV-Wechselrichter und stoppt Laden/Entladen des Heimspeichers.</li>
+    <li><strong>✓ Trip zurücksetzen:</strong> Stellt nach dem Test den normalen Betriebsmodus wieder her.</li>
+    <li><strong>📉 4,0-kW-Limit setzen (ASDU 50):</strong> Gibt eine Wirkleistungsobergrenze von 4,0&nbsp;kW proportional nach Nennleistung an alle verbundenen PV-Wechselrichter weiter und sperrt erzwungene Batterie-Einspeisung.</li>
+    <li><strong>⚡ +2,0&nbsp;kVAr Q setzen (ASDU 50):</strong> Verteilt einen Blindleistungssollwert von +2,0&nbsp;kVAr proportional auf blindleistungsfähige Wechselrichter (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO sowie Custom Modbus).</li>
+    <li><strong>Alle Sollwerte freigeben:</strong> Stellt den uneingeschränkten Wirk- und Blindleistungsbetrieb wieder her.</li>
+  </ul>
+
+  <h2 class="subsection-title">Deutschland-Konformität: &sect;14a EnWG BNetzA BK6-22-300, Solarspitzengesetz &amp; VDE-AR-N 4105</h2>
+  <p>
+    Sobald <strong>Land = Deutschland (<code>DE</code>)</strong> gewählt ist, trennt GEMS die deutschen regulatorischen Vorgaben automatisch von den Benelux-Einstellungen und aktiviert die vollständige DACH-Installateur-Konformität:
+  </p>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em> &amp; FNN Steuerbox (<code>fnn_steuerbox</code>):</strong> Liest 4 potentialfreie Relaiskontakte einer deutschen <strong>FNN Steuerbox / eines Rundsteuerempf&auml;ngers</strong> aus (über ein Hutschienen-Modbus-4-DI-Modul oder Shelly Pro/Plus HTTP-RPC: <code>K1/K2</code> = &sect;9 EEG <code>100&nbsp;% / 60&nbsp;% / 30&nbsp;% / 0&nbsp;%</code>; <code>K3/K4</code> = &sect;14a-Dimmung für <em>Steuerbare Verbrauchseinrichtungen / SteuVE</em>). Im Modus <em>EMS-Steuerung</em> garantiert GEMS die zulässige Mindest-Netzbezugsleistung <code>P<sub>min</sub> = 4,2&nbsp;kW + (n &minus; 1) &times; GZF &times; 4,2&nbsp;kW</code> (bzw. <code>0,4 &times; P<sub>WP</sub></code> für Wärmepumpen &gt; 11&nbsp;kW), <strong>verrechnet 100&nbsp;% des lokalen PV-Überschusses zusätzlich obendrauf</strong>, sodass <strong>Raedian</strong> Wallboxen sowie <strong>Solis</strong>- / DACH-Heimspeicher auch während einer Dimmung weiter Solarstrom aufnehmen, und steuert Wärmepumpen über <strong>SG-Ready Zustand 1</strong>. Belassen Sie den Schalter <strong>Manueller / Test-Override</strong> nach der Inbetriebnahme auf <em>Auto (Standby)</em> &mdash; nutzen Sie <em>Jetzt aktiv (24/7)</em> nur für Funktionstests. Hinweis: <code>e3dc_hauskraftwerk</code> arbeitet ausschließlich als <strong>Nur-Lese-Simple-Mode-Modbus-TCP-Telemetrie</strong> (Register <code>40068&ndash;40083</code>). Zudem speichert der <strong>Strategie-Berater</strong> bei der allerersten Anwendung automatisch ein benanntes, datiertes Ausgangs-Sicherungsprofil unter <strong>Einstellungen &rarr; Gespeicherte Profile</strong>.</li>
+    <li><strong><em>Solarspitzengesetz</em> (&sect;9 EEG 60-%-Begrenzung &amp; &sect;51 EEG Abregelung bei negativen Börsenpreisen):</strong> Begrenzt die Netto-Netzeinspeisung auf <strong>60&nbsp;% der installierten kWp-Leistung</strong> (nach lokalem Eigenverbrauch durch Wallbox, Heimspeicher und Wärmepumpe) für PV-Neuanlagen ab Februar 2025 bis zum erfolgreichen iMSys-Steuerbox-Test, und setzt die EEG-Einspeisevergütung während negativer EPEX-DE-LU-Stunden automatisch auf <code>0,00&nbsp;&euro;/kWh</code>, um unvergütete Einspeisung zu vermeiden.</li>
+    <li><strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4,6&nbsp;kVA / 20,0&nbsp;A) &amp; <code>Dynamic-DE</code>-Assistent:</strong> Begrenzt die einphasige Unsymmetrie von Wallboxen und Speichern an dreiphasigen Hausanschlüssen auf <code>20,0&nbsp;A</code> und arbeitet nahtlos mit dem Tarif-Assistenten <strong><code>Dynamic-DE</code></strong> zusammen (<code>19&nbsp;% MwSt</code>, Umlagen/Abgaben 2026: <code>0,06656&nbsp;&euro;/kWh</code> netto, Vorlagen für Tibber, Ostrom, Octopus, Rabot, aWATTar, E.ON sowie <strong>&sect;14a Modul&nbsp;3</strong> zeitvariable <em>Netzentgelte</em> <code>NT / ST / HT</code> für Westnetz, Bayernwerk &amp; Netze BW).</li>
+    <li><strong>Optischer SML/D0-USB-IR-Lesekopf (<code>sml_usb_ir</code>) &amp; DACH-Hardware:</strong> Liest deutsche <em>mME / iMSys</em>-Zähler per magnetischem USB-IR-Lesekopf aus (<code>9600 8N1</code>, binäres SML v1 &amp; IEC 62056-21 Modus D0; 4-stellige MSB-PIN schaltet 1-s-Wirkleistung <code>1-0:16.7.0</code> frei) &mdash; ergänzt um native Vorlagen für <strong>E3/DC S10 Hauskraftwerk</strong>, <strong>RCT Power</strong>, <strong>SENEC.Home</strong>, <strong>KOSTAL Plenticore &amp; KSEM</strong>, <strong>Fronius Gen24</strong>, <strong>SMA</strong>, <strong>sonnenBatterie</strong>, <strong>Viessmann Vitocal One Base</strong>, <strong>Vaillant aroTHERM plus / Bosch Compress</strong> sowie <strong>Stiebel Eltron / Tecalor ISG</strong>.</li>
+  </ul>
+
+  <h2 class="subsection-title">Externer Aggregator / VPP-Flexibilitäts-Dispatch-Korridor (BRP/BSP)</h2>
+  <p>
+    Für Anlagen, die bei einem lizenzierten externen BRP-/BSP-Flexibilitätsaggregator angemeldet sind, können Elektrofachkräfte unter <strong>Einstellungen &rarr; Strategie</strong> den optionalen <strong>Externen Aggregator / VPP-Flexibilitätskorridor</strong> freischalten. Externe <code>&plusmn;kW</code>-Lade-, Entlade- und Haltesollwerte (authentifiziert per Bearer-Token lokal über <code>POST /api/vpp/dispatch</code> oder per <strong>GRID-EMS-SERVER</strong> Cloud-Relay mit verbindlicher <code>15&ndash;900&nbsp;s</code>-Totmann-Lease) bleiben strikt innerhalb der lokalen GEMS-Sicherheitsgrenzen: phasenweise Hausanschlussgrenzen, Vorrang von VNB-Signalen nach IEC 60870-5-104 / &sect;14a EnWG, geschützte SoC-Grenzen (<code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code>), EV-Abfahrtspriorität, <code>0&nbsp;W</code>-Failsafe bei Zählerausfall sowie (in Flandern, sofern nicht explizit freigegeben) der 15-Minuten-<em>Capaciteitstarief</em>-Spitzenschutz.
+  </p>
+
+  <!-- ==================== 10. BATTERY ARBITRAGE & RULES ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-battery-rules">10. Heimspeicher-Arbitrage &amp; regelbasierte Kostenoptimierung</h1>
+  <p>
+    GEMS unterstützt automatisierte Börsenpreis-Arbitrage für Heimspeicher sowie deterministische Installateurregeln unter <strong>Einstellungen &rarr; Strategie &rarr; Batterie-Kostenoptimierung</strong>.
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_strategy_rules.png" alt="Regeln zur Batterie-Kostenoptimierung">
+    <div class="manual-screenshot-caption">Abbildung 10.1: Regelbasierte Prioritätenliste für automatisches Laden, Entladen und Halten des Heimspeichers.</div>
+  </div>
+
+  <h2 class="subsection-title">Arbitrage-Parameter &amp; Zellverschleißschutz</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Einstellung</th>
+        <th>Standard / Bereich</th>
+        <th>Praxiserläuterung &amp; Abwägung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>battery_grid_charge_strategy</code></td>
+        <td><code>dynamic_forecast</code></td>
+        <td>
+          <strong>Dynamische 24h-Prognose:</strong> Kombiniert Day-Ahead-Solarertrag (Open-Meteo), adaptive Haushaltslast und effektive Viertelstunden-/Stundenpreise, um Speicherkapazität für teure Spitzenzeiten zu reservieren, kostenlosen PV-Überschuss gegenüber bezahltem Netzbezug zu bevorzugen und den lokalen Bedarf ohne erzwungene Netzeinspeisung zu decken.<br>
+          <strong>Nur Preisschwelle:</strong> Lädt strikt, wenn der Preis &le; eingestellter Obergrenze liegt.<br>
+          <strong>Nur Super-Dal:</strong> Lädt ausschließlich zwischen 01:00 und 07:00&nbsp;Uhr.<br>
+          <strong>Hybrid:</strong> Kombiniert Solarprognose mit Börsenpreis-Schwellenwerten.
+        </td>
+      </tr>
+      <tr>
+        <td><code>force_charge_below_euro</code></td>
+        <td><code>0,00&nbsp;&euro;/kWh</code> (z.&nbsp;B. <code>0,08</code>)</td>
+        <td>Preisobergrenze, unterhalb der der Heimspeicher gezielt aus dem Netz zwangsgeladen wird (Standard <code>0,00&nbsp;&euro;/kWh</code> lädt nur bei negativen Strompreisen aus dem Netz).</td>
+      </tr>
+      <tr>
+        <td><code>force_discharge_above_euro</code></td>
+        <td><code>999,0&nbsp;&euro;/kWh</code> (Deaktiviert)</td>
+        <td>Explizite Preisspitzenschwelle, oberhalb der gespeicherte Energie ins Netz eingespeist wird. Auf <code>999</code> (deaktiviert) belassen, damit der Speicher ausschließlich den Eigenverbrauch versorgt.</td>
+      </tr>
+      <tr>
+        <td><code>min_battery_soc</code><br><code>max_battery_soc</code></td>
+        <td>Min: <code>10&nbsp;%</code> (<code>0&ndash;80&nbsp;%</code>)<br>Max: <code>100&nbsp;%</code> (<code>50&ndash;100&nbsp;%</code>)</td>
+        <td>Konfigurierbare SoC-Betriebsgrenzen des Heimspeichers (<code>min_battery_soc &lt; max_battery_soc</code>). Entladung stoppt bei <code>min_battery_soc</code> als Reserve, Ladung endet bei <code>max_battery_soc</code> zur Reduzierung der Zellalterung im oberen Spannungsbereich.</td>
+      </tr>
+      <tr>
+        <td><code>solar_forecast_enabled</code></td>
+        <td><strong>Aktiviert</strong> (<code>true</code>)</td>
+        <td>Aktiviert die 24-Stunden-Open-Meteo-Solarprognose (inkl. Dachneigung/-ausrichtung für zwei Strings) sowie die morgendliche <strong>PV-Speicherreserve (<code>solar_hold</code>)</strong> vor nachmittäglichen PV-Überschüssen mit negativen Börsenpreisen.</td>
+      </tr>
+      <tr>
+        <td><code>battery_wear_cost_eur</code></td>
+        <td><strong>0,040&nbsp;&euro;/kWh</strong> (3&ndash;6&nbsp;ct)</td>
+        <td>
+          <strong>Wichtiger Verschleißschutz:</strong> Jeder Ladezyklus beansprucht die Batteriezellen. GEMS verlangt, dass die Preisspanne (Entladepreis &minus; Ladepreis) die eingestellten Verschleißkosten übersteigt, bevor Netzarbitrage ausgeführt wird &mdash; unwirtschaftliches Mikro-Zyklen wird verhindert!
+        </td>
+      </tr>
+      <tr>
+        <td><code>winter_fallback_enabled</code><br><code>winter_fallback_trigger_soc</code><br><code>winter_fallback_target_soc</code><br><code>winter_fallback_cheapest_hours</code></td>
+        <td><strong>Aktiviert</strong><br>Auslöser: <code>25&nbsp;%</code><br>Ziel: <code>65&nbsp;%</code><br>Fenster: <code>2&nbsp;Std.</code></td>
+        <td>
+          <strong>Winter- / Schwachlicht-Netzladung:</strong> Verhindert, dass der Heimspeicher in trüben Winterwochen dauerhaft beim Mindest-SoC verharrt, wenn die täglichen Preisspannen unter der vollen Arbitrage-Schwelle liegen. Bei SoC &le; <code>25&nbsp;%</code> und unzureichender 24h-PV-Prognose lädt GEMS den Speicher in den <code>2</code> günstigsten Stunden des Tages bis auf <code>65&nbsp;%</code> SoC auf &mdash; unter strikter Einhaltung von Hausanschluss- und Kapazitätsgrenzen.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 11. EV CHARGING CONTROLS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-ev">11. Wallbox-Steuerung &amp; belgischer Elia Green-Sync-Boost</h1>
+  <p>
+    GEMS koordiniert verbundene Wallboxen direkt, um die Ladeströme dynamisch zu optimieren:
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Lademodus</th>
+        <th>Strombereich</th>
+        <th>Funktionsweise &amp; empfohlener Einsatz</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ECO / Nur Solar</strong></td>
+        <td>6&nbsp;A bis 16&nbsp;A / 32&nbsp;A (dynamisch)</td>
+        <td>Lädt gezielt mit PV-Überschuss. Ziehen Wolken auf, drosselt oder pausiert GEMS den Ladevorgang automatisch, um teuren Netzbezug zu vermeiden. <em>(Hinweis: 6&nbsp;A ist der genormte Mindestladestrom nach IEC 61851: 1,4&nbsp;kW 1-phasig bzw. 4,1&nbsp;kW 3-phasig.)</em></td>
+      </tr>
+      <tr>
+        <td><strong>FAST / Sofort</strong></td>
+        <td>16&nbsp;A oder 32&nbsp;A (max.)</td>
+        <td>Lädt gleichzeitig aus Solar, Heimspeicher und öffentlichem Netz bis zum konfigurierten Phasenlimit des Hausanschlusses. Ideal vor einer sofortigen Abfahrt.</td>
+      </tr>
+      <tr>
+        <td><strong>Smart Dynamic</strong></td>
+        <td>Dynamisch (börsenpreisgeführt)</td>
+        <td>Plant den Ladevorgang automatisch in den konfigurierten <strong>günstigsten Börsenpreis-Stunden (1 bis 8 Stunden)</strong> des Day-Ahead-Vertrags (inkl. &sect;14a Modul&nbsp;3 NT-Fenstern in Deutschland).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">Belgischer Elia Green Grid Sync Boost</h2>
+  <p>
+    Ist diese Option auf belgischen Anlagen unter <strong>Einstellungen &rarr; Strategie</strong> aktiviert, empfängt GEMS nationale 15-Minuten-Echtzeitdaten zu erneuerbaren Energien vom belgischen Übertragungsnetzbetreiber <strong>Elia</strong>. Überschreitet der nationale Grünstromanteil (Wind + Solar) den Schwellenwert (z.&nbsp;B. <strong>65&nbsp;%</strong>), werden Wallbox-Ladung und Speicher-Vorladung automatisch geboostet, um den Verbrauch an echter Grünstromverfügbarkeit auszurichten.
+  </p>
+
+  <!-- ==================== 12. SMART RELAYS & HEAT PUMPS ==================== -->
+  <h1 class="section-title" id="sec-relays">12. Smarte Relais &amp; SG-Ready-Wärmepumpensteuerung</h1>
+  <p>
+    GEMS bindet smarte Relais (wie Shelly Pro 2 oder Shelly Plus 1PM) ein, um Warmwasser-Boiler, Poolpumpen und SG-Ready-Wärmepumpen vollautomatisch zu steuern.
+  </p>
+
+  <div class="manual-screenshot-grid">
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_relays.png" alt="Tab Relais">
+      <div class="manual-screenshot-caption">Abbildung 12.1: Konfigurierte Relais und Live-Schaltzustand.</div>
+    </div>
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_relays_rules.png" alt="Relais-Automatisierungsregeln">
+      <div class="manual-screenshot-caption">Abbildung 12.2: Auslöseregeln für PV-Überschuss und Stromtarif.</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Auslösebedingung</th>
+        <th>Schwellenwert</th>
+        <th>Hysterese / Mindestzeiten</th>
+        <th>Typische Anwendung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>excess_solar</code></td>
+        <td>Überschuss &gt; <code>1.200&nbsp;W</code></td>
+        <td>Min. EIN: <strong>10&nbsp;Min.</strong><br>Min. AUS: <strong>5&nbsp;Min.</strong></td>
+        <td>Thermischer Boost für SG-Ready-Wärmepumpe (Zustand 3/4). Erhöht die Pufferspeicher-Temperatur mit kostenlosem Solarstrom.</td>
+      </tr>
+      <tr>
+        <td><code>negative_spot_price</code></td>
+        <td>Preis &le; <code>0,02&nbsp;&euro;/kWh</code></td>
+        <td>Min. EIN: <strong>15&nbsp;Min.</strong></td>
+        <td>Elektrischer Heizstab im Brauchwasser-Pufferspeicher.</td>
+      </tr>
+      <tr>
+        <td><code>time_window</code></td>
+        <td>Täglich 13:00&ndash;16:00</td>
+        <td>Fester Zeitplan</td>
+        <td>Pool-Filterpumpe während der täglichen PV-Ertragsspitze.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">⚠️ Hinweis zum Verdichterschutz (Wärmepumpen)</div>
+    <p>
+      Stellen Sie für Wärmepumpen stets eine <strong>Mindest-Einschaltdauer von mindestens 10 Minuten</strong> ein. Schnelles Takten (wiederholtes Ein-/Ausschalten des Kompressors bei wechselnder Bewölkung) kann den Verdichter beschädigen und die Herstellergarantie beeinträchtigen!
+    </p>
+  </div>
+
+  <!-- ==================== 13. ALERTS & REPORTS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title" id="sec-alerts">13. Warnmeldungen, Webhooks &amp; automatische PDF-Berichte</h1>
+  <p>
+    Richten Sie externe Benachrichtigungen unter <strong>Einstellungen &rarr; Benachrichtigungen</strong> ein:
+  </p>
+
+  <div class="manual-screenshot">
+    <img src="../assets/screenshots/settings_notifications.png" alt="Tab Benachrichtigungen">
+    <div class="manual-screenshot-caption">Abbildung 13.1: Discord-/Slack-Webhook-URLs, SMTP-Zugangsdaten und Empfänger für Wochenberichte.</div>
+  </div>
+
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>Webhook-Warnmeldungen:</strong> Fügen Sie eine Discord-, Slack-, Microsoft-Teams- oder Ntfy-Webhook-URL ein. GEMS sendet Sofortbenachrichtigungen bei wiederholten Abfragefehlern, Hausanschluss-Grenzwertwarnungen oder Zähler-Timeouts.</li>
+    <li><strong>Wöchentliche E-Mail an Anlagenbetreiber:</strong> Tragen Sie E-Mail-Adresse und SMTP-Daten ein. Jeden Sonntag um 20:00&nbsp;Uhr erstellt und versendet GEMS eine kompakte PDF-Auswertung mit wöchentlichem PV-Ertrag, Eigenverbrauchsquote (%) und Leistungsspitzen.</li>
+  </ul>
+
+  <!-- ==================== 14. DIAGNOSTICS & SIGN-OFF ==================== -->
+  <h1 class="section-title" id="sec-maint">14. Inbetriebnahme-Assistent, Installateur-PIN, Netzwerk-Rollback, signierte Updates &amp; Abnahme</h1>
+  <p>
+    Gewerbliche und private GEMS-Controller verfügen über integrierte Inbetriebnahme- und Sicherheitsfunktionen im <strong>Installateurmodus</strong> (entsperrbar über das dezente Schloss-Symbol in der Kopfzeile der Einstellungen):
+  </p>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>Geführter Erstinbetriebnahme-Assistent &amp; Normal- vs. Zertifizierter Installateurmodus:</strong> Startet automatisch auf unkonfigurierten Geräten und führt durch Sprache/Standort (<code>NL</code>, <code>FR</code>, <code>EN</code>, <code>DE</code>), Erstellung der lokalen <strong>Installateur-PIN</strong>, Hauptsicherung &amp; Netzform, Zählererkennung, Einbindung der Referenz-Hardware (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>) und Stromtarifwahl. Im täglichen <strong>Normalmodus</strong> (gesperrt) sehen Hausbesitzer eine aufgeräumte Oberfläche &mdash; Live-Dashboard, EV-Lademodus, <strong>Verbundene Geräte</strong> (inkl. Live-<strong>Debug</strong>-Diagnose &amp; Ein-Klick-Berichtsversand an <strong>GRID-EMS-SERVER</strong>), <strong>Systeminformationen</strong> (inkl. <strong>Software-Update</strong> &amp; bestätigtem <strong>Neustart</strong>) und Live-<strong>Protokoll (Logger)</strong> &mdash; während Netzwerk-Scanner, Strategie-, Vertrags-, Relais-, Netzwerk-, Benachrichtigungs- und Cloud-Tabs, Hinzufügen/Bearbeiten/Löschen von Geräten, <strong>Lokale CA &amp; SSL-Zertifikate</strong>, Backups und Werksreset bis zur Entsperrung des <strong>Zertifizierten Installateurmodus</strong> geschützt bleiben (inkl. Sperre nach 5 Fehlversuchen und PIN-Wechsel unter <strong>Einstellungen &rarr; Systeminformationen</strong>).</li>
+    <li><strong>Dauerhafte USB-Seriell-Bindung (<code>/dev/serial/by-id/*</code>) &amp; Geräte-Layout:</strong> Die Nutzung dauerhafter Hardware-Symlinks stellt sicher, dass USB-P1-, USB-IR- und USB-RS485-Adapter nach einem Stromausfall niemals die Schnittstellennummer tauschen. Unter <strong>Einstellungen &rarr; Geräte</strong> befindet sich die optionale Karte <strong>EV-Flottencluster &amp; dynamisches Lastmanagement (DLB)</strong> übersichtlich unterhalb der einzelnen Gerätekarten.</li>
+    <li><strong>Ethernet-Netzwerk-UI mit 60-Sekunden-Rollback &amp; automatischer DHCP-IP-Selbstheilung:</strong> Vergeben Sie DHCP- oder statische IPv4-Adressen ausschließlich auf kabelgebundenen Ethernet-Schnittstellen (<code>eth0</code>) unter <strong>Einstellungen &rarr; Netzwerk</strong> (WLAN ist zugunsten deterministischer Betriebssicherheit deaktiviert). Wird eine neue IP nicht innerhalb von 60 Sekunden bestätigt, stellt GEMS automatisch die vorherige funktionierende Netzwerkkonfiguration wieder her. Zudem merkt sich GEMS MAC-Adresse und Seriennummer verbundener LAN-Geräte (Wechselrichter, Smart Meter, Relais, Wallboxen) und aktualisiert deren IPv4-Adresse automatisch nach einem DHCP-Lease-Wechsel des Routers, während die eigene lokale IP sofort an <strong>GRID-EMS-SERVER</strong> gemeldet wird.</li>
+    <li><strong>Interaktive Inbetriebnahme- &amp; Hardware-Testsuite (Lokal &amp; Cloud):</strong> Unter <strong>Einstellungen &rarr; Inbetriebnahmetest</strong> (sowie remote in der <strong>GRID-EMS-SERVER</strong> Gerätediagnose) führen Elektrofachkräfte eine automatisierte Prüfung über <strong>Wechselrichter</strong> (z.&nbsp;B. <strong>Solis</strong> Live-Telemetrie + 80&nbsp;% Wirkleistungsabregelung Schreiben/Zurücklesen), <strong>Heimspeicher</strong> (BMS-SoC + jeweils <strong>2&nbsp;Minuten aktives Laden</strong> und <strong>2&nbsp;Minuten aktives Entladen</strong> mit Live-BMS-Leistungsprüfung) und <strong>Wallbox</strong> (z.&nbsp;B. <strong>RAEDIAN</strong> Live-Telemetrie + 6,0&nbsp;A dynamische Strommodulation) durch. Die autonome Regelung pausiert dabei temporär und wird nach Abschluss automatisch sicher fortgesetzt. Erkannte Konfigurations- oder Verbindungsprobleme bieten direkte <strong>Korrektur anwenden &amp; erneut testen</strong>-Aktionen sowie ein herunterladbares <strong>A4-PDF-Inbetriebnahmeprotokoll</strong>.</li>
+    <li><strong>Kryptografisch signierte Software-Updates, Backup &amp; Hardware-Watchdog:</strong> Sowohl OTA-Updates als auch manuell hochgeladene Firmware-Pakete werden vor der Installation kryptografisch anhand der Ed25519-Release-Signatur von New Energy Grid und der SHA-256-Prüfsumme verifiziert. Exportieren Sie vor einem Controller-Tausch portable JSON-Standortbackups, führen Sie geprüfte Werksresets aus und verlassen Sie sich auf die automatische Watchdog-Überwachung für unbeaufsichtigten Neustart.</li>
+  </ul>
+
+  <div class="manual-screenshot-grid">
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_commissioning_test.png" alt="Inbetriebnahme- und Hardware-Steuerungstestsuite">
+      <div class="manual-screenshot-caption">Abbildung 14.1: Interaktive Inbetriebnahme- &amp; Hardware-Testsuite zur Prüfung von Solis Wechselrichter/Speicher und RAEDIAN Wallbox.</div>
+    </div>
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_network.png" alt="Netzwerkkonfiguration des Controllers">
+      <div class="manual-screenshot-caption">Abbildung 14.2: Kabelgebundene Ethernet-IPv4-Konfiguration mit automatischem 60-Sekunden-Rollback-Schutz.</div>
+    </div>
+  </div>
+
+  <h2 class="subsection-title">Abnahme-Checkliste für die Inbetriebnahme vor Ort</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 10%;">Status</th>
+        <th style="width: 30%;">Prüfpunkt</th>
+        <th style="width: 60%;">Prüfverfahren</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Hardware &amp; Belüftung</strong></td>
+        <td>GEMS Controller sicher und gut belüftet montiert, Ethernet-Kabel angeschlossen, Weboberfläche erreichbar.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Smart-Meter-Abfrage</strong></td>
+        <td>P1-Seriell-, SML/D0-USB-IR- oder Modbus-Zähler ist online. Bezugs-/Einspeiseleistung stimmt mit dem Stromzähler überein.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Wechselrichter-Telemetrie</strong></td>
+        <td>Modbus TCP/RTU antwortet. PV-Erzeugungsleistung und Batterie-SoC werden im Dashboard korrekt angezeigt.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Wallbox-Sollwert</strong></td>
+        <td>Per Modbus TCP (oder OCPP) verbunden. Moduswechsel zwischen Eco und Fast funktioniert zuverlässig.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Hausanschlussgrenzen</strong></td>
+        <td>Nennstrom (A) und Phasenlimit (A) entsprechen der Hauptsicherung; in DE zusätzlich Schieflastbegrenzung (&le; 20,0&nbsp;A / 4,6&nbsp;kVA nach VDE-AR-N 4105) geprüft.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Länderspezifische Vorgaben</strong></td>
+        <td>In Flandern: Kapazitätsspitze gesetzt (Standard 2,50&nbsp;kW, Puffer 200&nbsp;W). In Deutschland: &sect;14a EnWG <em>EMS-Steuerung</em> / <code>fnn_steuerbox</code> sowie &sect;9/&sect;51 EEG (60-%-Cap) geprüft.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>GSC-Schutzwert (nur Flandern)</strong></td>
+        <td>Falls flämische GSC-Förderung vorliegt: Verifizierter Zertifikatswert (90&nbsp;&euro;, 250&nbsp;&euro;, 350&nbsp;&euro;, 450&nbsp;&euro;) gespeichert.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Stromvertrag &amp; Tarife</strong></td>
+        <td>Passende Anbietervorlage (z.&nbsp;B. <code>Dynamic-DE</code> inkl. Modul&nbsp;3) bzw. VNB gewählt. 24-Stunden-Tarifkurve zeigt aktuelle Spotpreise.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>PV-Dachgeometrie &amp; Custom Modbus</strong></td>
+        <td>MPPT-1-Peak (kWp), Dachneigung/-ausrichtung und optional String 2 MPPT bei <strong>Solis</strong> eingetragen (AC-Nennleistung in kW getrennt von DC-kWp); eigene Modbus-Profile per Live-<em>Register lesen/testen</em> verifiziert.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>4-stufiges SG-Ready &amp; lokaler Bus</strong></td>
+        <td>Falls vorhanden: Dual-Relais-4-Zustands-SG-Ready-Verknüpfung (600&nbsp;s Verdichterschutz) sowie optionales MQTT / Read-Only Modbus TCP (Port 1502) geprüft.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>CT-Polarität &amp; Phasenzuordnung (Schritt 6)</strong></td>
+        <td>Automatisierten Sprungantwort-Test (Schritt 6 der Inbetriebnahme-Testsuite) an Speicher/Wallbox (z.&nbsp;B. Solis / Raedian) ausgeführt, um CT-Klemmenpolarität und L1/L2/L3-Zuordnung zu bestätigen.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Netzqualität (EN 50160), PV/BESS-Status &amp; Deadline-Relais</strong></td>
+        <td>EN-50160-Überspannungsdiagnose (&gt;253&nbsp;V), 7-Tage-PV-Health / 30-Tage-BESS-Wirkungsgrad, optionale &bdquo;Günstigste Stunden vor Frist&ldquo;-Relaisregeln, Strategie-Berater What-If-Replay und automatischen OTA-Rollback geprüft.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Protokollprüfung (Logger)</strong></td>
+        <td>Tab &bdquo;Protokoll&ldquo; (Logger) geprüft: Keine wiederkehrenden Kommunikationsfehler oder Modbus-Timeouts.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

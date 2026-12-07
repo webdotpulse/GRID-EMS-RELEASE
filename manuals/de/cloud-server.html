@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRID-EMS-SERVER Verbindungsleitfaden - GEMS Dokumentation</title>
+  <meta name="description" content="Offizielles Integrationshandbuch zur Anbindung lokaler GEMS-Edge-Controller an den zentralen GRID-EMS-SERVER: Architektur, Kopplungs-Handshake, Telemetrieschema, Fernbefehle und Fehlerbehebung.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Cloud-Integration</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Cloud, Kopplung, Telemetrie, Befehle suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <a href="gems-server-connection-manual-de.pdf" class="nav-link-btn" target="_blank">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>PDF herunterladen</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../cloud-server.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/cloud-server.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/cloud-server.html" hreflang="fr" title="Français">FR</a>
+        <a href="cloud-server.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Cloud-Handbuch</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#overview" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+              <span>Übersicht &amp; Topologie</span>
+            </a>
+          </li>
+          <li>
+            <a href="#firewall" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>Netzwerk &amp; Firewall</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pairing" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-check"></use></svg>
+              <span>Kopplung &amp; Handshake</span>
+            </a>
+          </li>
+          <li>
+            <a href="#telemetry" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Telemetrieschema</span>
+            </a>
+          </li>
+          <li>
+            <a href="#beacon" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-terminal"></use></svg>
+              <span>Hardware-Check-in &amp; Sperre</span>
+            </a>
+          </li>
+          <li>
+            <a href="#role-visibility" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>UI-Sichtbarkeitsregeln</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html#cloud-troubleshooting" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Leitfäden</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Konfigurationsreferenz</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Benutzerhandbuch</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+        
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <a href="index.html">Dokumentation</a>
+          <span class="breadcrumb-separator">/</span>
+          <span>Handbücher</span>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">GRID-EMS-SERVER Kopplung</span>
+        </nav>
+
+        <div class="hero-banner">
+          <h1 class="hero-title">GRID-EMS-SERVER Verbindungsleitfaden</h1>
+          <p class="hero-lead">
+            Erfahren Sie, wie Sie Ihren lokalen GEMS-Controller sicher mit <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) koppeln &ndash; für standortübergreifendes Flottenmonitoring, hochfrequente Live-Telemetrie und bidirektionale Fernsteuerung ganz ohne eingehende Portweiterleitungen.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+            <a href="gems-server-connection-manual-de.pdf" target="_blank" class="tab-btn active" style="background:#0284c7; color:#fff; text-decoration:none; padding:0.5rem 1rem; border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.4rem; font-weight:600;">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Druckbares PDF-Handbuch herunterladen</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Section 1: Overview & Topology -->
+        <section id="overview" class="docs-section">
+          <h2>1. Übersicht &amp; Kommunikationsarchitektur</h2>
+          <p>
+            GEMS arbeitet nach einer <strong>dezentralen Local-First-Architektur</strong>. Bei aktiver Verbindung zu <strong>GRID-EMS-SERVER</strong> spiegelt der Edge-Controller seine Echtzeit-Telemetrie in die Cloud und nimmt versendete Flottenbefehle entgegen, ohne jemals eingehende öffentliche Firewall-Ports zu benötigen.
+          </p>
+
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_cloud.png" alt="GEMS Cloud-Server-Einstellungen" loading="lazy">
+            <div class="doc-screenshot-caption">Einstellungen &rarr; Zentraler Cloud-Server: Live-Kopplungsstatus, Round-Trip-Synchronisationslatenz und Prüfprotokoll ausgeführter Cloud-Befehle.</div>
+          </div>
+
+          <div class="callout callout-info" style="margin-top:1.5rem;">
+            <div class="callout-title">
+              <svg width="18" height="18"><use href="../assets/icons.svg#icon-info"></use></svg>
+              <span>Dezentrale Ausfallsicherheit</span>
+            </div>
+            <p style="margin:0; font-size:0.9rem;">
+              Das Edge-System ist für elektrische Sicherheit und Echtzeitoptimierung niemals auf die Cloud-Verfügbarkeit angewiesen. Bei einer Unterbrechung der Internetverbindung laufen Spitzenlastkappung, &sect;14a-EnWG-EMS-Steuerung, Modbus-EV-Drosselung, PV-Eigenverbrauch und Speicherzeitpläne uneingeschränkt weiter.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Network & Firewall -->
+        <section id="firewall" class="docs-section">
+          <h2>2. Netzwerk &amp; ausgehende Firewall-Regeln</h2>
+          <p>
+            Jede vom GEMS-Controller initiierte Netzwerkkommunikation erfolgt strikt <strong>ausgehend</strong> über Standard-HTTPS (Port 443).
+          </p>
+
+          <div class="table-container">
+            <table class="api-table">
+              <thead>
+                <tr>
+                  <th>Ziel</th>
+                  <th>Protokoll</th>
+                  <th>Port</th>
+                  <th>Richtung</th>
+                  <th>Funktion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ems.newenergygrid.com</code></td>
+                  <td>HTTPS (TLS 1.3)</td>
+                  <td>443</td>
+                  <td>Ausgehend</td>
+                  <td>Kopplung (<code>/register</code>), Telemetrie (<code>/telemetry</code>), Quittierung (<code>/commands/.../ack</code>)</td>
+                </tr>
+                <tr>
+                  <td>Lokales Gateway / DNS</td>
+                  <td>DNS</td>
+                  <td>53</td>
+                  <td>Ausgehend</td>
+                  <td>Auflösung des Hostnamens zur Cloud-IP-Adresse</td>
+                </tr>
+                <tr>
+                  <td><code>pool.ntp.org</code></td>
+                  <td>NTP</td>
+                  <td>123</td>
+                  <td>Ausgehend</td>
+                  <td>Zeitsynchronisation für gültige TLS-Zertifikatsprüfung</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Pairing & Handshake -->
+        <section id="pairing" class="docs-section">
+          <h2>3. Kopplung &amp; Authentifizierungs-Handshake</h2>
+          <p>
+            Durch die Kopplung wird der GEMS-Controller mithilfe eines Einmal-Tokens fest mit Ihrem Kundenkonto im zentralen Portal verknüpft.
+          </p>
+          <ol style="padding-left:1.25rem; color:var(--text-secondary); line-height:1.7;">
+            <li>Melden Sie sich unter <code>https://ems.newenergygrid.com</code> an und öffnen Sie <strong>Flotte &rarr; Knoten hinzufügen</strong>, um ein Edge-Kopplungs-Token zu erzeugen (z. B. <code>PAIR-8821-X9K2</code>).</li>
+            <li>Navigieren Sie in der GEMS-Weboberfläche zu <strong>Einstellungen &rarr; Cloud-Server</strong>.</li>
+            <li>Fügen Sie das Kopplungs-Token ein und klicken Sie auf <strong>Jetzt koppeln &amp; verbinden</strong>.</li>
+            <li>GEMS übermittelt das Token zusammen mit der Hardware-Seriennummer an <code>/api/v1/device/register</code>. Der Server antwortet mit einer eindeutigen <code>device_id</code> und einem hochentropischen <code>device_secret</code>.</li>
+            <li>GEMS speichert diese Zugangsdaten lokal im verschlüsselten Controller-Speicher und entwertet das Einmal-Token.</li>
+          </ol>
+        </section>
+
+        <!-- Section 4: Telemetry Schema -->
+        <section id="telemetry" class="docs-section">
+          <h2>4. Live-Telemetrieschema</h2>
+          <p>
+            Alle 2 bis 5 Sekunden überträgt GEMS ein standardisiertes JSON-Paket mit sämtlichen Live-Messwerten an das Portal:
+          </p>
+
+          <p>Prüfen Sie den aktuellen Kopplungsstatus, Heartbeat-Zeitstempel der Telemetrie sowie ausgeführte Fernbefehle direkt unter <strong>Einstellungen &rarr; Cloud-Server</strong> und im Live-Tab <strong>Logger</strong>.</p>
+        </section>
+
+        <!-- Section 8: Pre-Pairing Hardware Check-In & Remote Authorization Lock -->
+        <section id="beacon" class="docs-section">
+          <h2>8. Pre-Pairing Hardware-Check-in &amp; Remote-Autorisierungssperre</h2>
+          <p>Sobald ein <strong>GEMS</strong>-Controller eine Internetverbindung herstellt &ndash; noch vor der Cloud-Kopplung &ndash;, sendet er einen schlanken, datenschutzkonformen Hardware-Check-in an <strong>GRID-EMS-SERVER</strong> mit Hardware-Seriennummer, Firmware-Version und einer anonymisierten Übersicht der konfigurierten Gerätetypen (z. B. <strong>Solis</strong>-Wechselrichter/Speicher und <strong>Raedian</strong>-Wallboxen). Vor der Cloud-Kopplung werden keinerlei personenbezogene Kundendaten oder lokale Zugangsdaten übertragen.</p>
+          <ul>
+            <li><strong>Sichtbarkeit „Online (Ungekoppelt)“:</strong> Vorregistrierte Geräte erscheinen im Hardware-Flotteninventar als <em>Alive (Unpaired)</em>, sodass Betreiber bereits vor der Inbetriebnahme erkennen, dass die Hardware online ist.</li>
+            <li><strong>Remote-Optimierungssperre:</strong> Wird ein nicht autorisiertes, geklontes oder deaktiviertes Gerät durch einen Superadmin gesperrt, zeigt die lokale Oberfläche ein nicht ausblendbares Banner <strong>Optimierung gesperrt</strong> und hält angeschlossene Geräte im sicheren passiven Modus, bis die Freigabe oder Entsperrung erfolgt.</li>
+          </ul>
+        </section>
+
+        <!-- Section 9: Cloud-Synced Homeowner UI Visibility -->
+        <section id="role-visibility" class="docs-section">
+          <h2>9. Cloud-synchronisierte UI-Sichtbarkeit für Endkunden</h2>
+          <p>Bei aktiver Kopplung mit <strong>GRID-EMS-SERVER</strong> werden Superadmin-Sichtbarkeitsrichtlinien für die Rolle <strong>Benutzer (Kunde)</strong> (Elemente mit Markierung <em>Edge Sync</em> unter <strong>Verwaltung &rarr; Rollensichtbarkeit</strong>) automatisch auf den lokalen Controller synchronisiert.</p>
+          <ul>
+            <li><strong>Gesperrte Endkundenansicht:</strong> Ausgeblendete Bereiche (z. B. <strong>Strategieberater</strong>, <strong>EV-Flotte</strong>, <strong>Logger</strong>, <strong>Einstellungen</strong> oder einzelne Endkunden-Tabs) entfallen in der Desktop- und Mobilnavigation, während das Live-<strong>PowerFlow</strong>-Dashboard stets zugänglich bleibt.</li>
+            <li><strong>Sofortige Techniker-Entsperrung vor Ort:</strong> Die Eingabe der lokalen Installateur-PIN stellt den vollständigen Vor-Ort-Zugriff unverzüglich wieder her (auch über ein dezentes Schloss-Symbol in der oberen Leiste, falls <strong>Einstellungen</strong> ausgeblendet ist).</li>
+          </ul>
+        </section>
+
+        <!-- Bottom Navigation Footer -->
+        <div class="doc-footer-nav">
+          <a href="configuration.html" class="footer-nav-btn prev">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-arrow-left"></use></svg>
+            <div>
+              <span class="nav-direction">Zurück</span>
+              <span class="nav-title">Konfigurationsreferenz</span>
+            </div>
+          </a>
+          <a href="user-manual.html" class="footer-nav-btn next">
+            <div>
+              <span class="nav-direction">Weiter</span>
+              <span class="nav-title">Benutzerhandbuch</span>
+            </div>
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-arrow-right"></use></svg>
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">&uarr;</kbd> <kbd class="kbd-shortcut">&darr;</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

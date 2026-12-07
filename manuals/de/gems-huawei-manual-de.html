@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS - Huawei SUN2000, LUNA2000 &amp; FusionSolar Inbetriebnahmehandbuch</title>
+  <meta name="description" content="Vollständiges Inbetriebnahmehandbuch für Huawei SUN2000 Hybrid-Wechselrichter, LUNA2000 Batteriespeicher, SDongleA-05, EMMA-A02, FusionSolar-App-Parameter und optimale GEMS-Konfiguration.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 12mm 16mm 12mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt;
+      line-height: 1.5;
+    }
+
+    .manual-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 980px;
+      padding: 24px 16px 16px 16px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.25);
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 16px 0 8px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 11.5pt;
+      color: #475569;
+      margin: 0 0 18px 0;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-val {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+      margin: 12px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Section Headings */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #dc2626;
+      padding-bottom: 5px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #b91c1c;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Screenshot Container */
+    .manual-screenshot {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manual-screenshot img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+
+    .manual-screenshot-caption {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .screenshot-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .callout-info {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      color: #075985;
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #166534;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .callout-danger {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8.2pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Menu Path Breadcrumb Pills */
+    .menu-path {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .val-good {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 7.8pt;
+    }
+
+    .val-avoid {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 7.8pt;
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .recipe-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8pt;
+      color: #b91c1c;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 7.8pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manual-page">
+
+    <div class="no-print" style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+      <nav class="lang-switcher" aria-label="Sprachauswahl">
+        <a href="../gems-huawei-manual.html">EN</a>
+        <a href="../nl/gems-huawei-manual-nl.html">NL</a>
+        <a href="../fr/gems-huawei-manual-fr.html">FR</a>
+        <a href="gems-huawei-manual-de.html" class="active" aria-current="page">DE</a>
+      </nav>
+    </div>
+
+    <!-- ==================== COVER PAGE ==================== -->
+    <div class="cover-page">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <span class="cover-badge">⚡ Fachhandbuch Hardware-Inbetriebnahme</span>
+          <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid Logo" style="height: 36px; width: auto;">
+        </div>
+
+        <h1 class="cover-title">Huawei SUN2000, LUNA2000 &amp; FusionSolar Konfigurationshandbuch</h1>
+        <p class="cover-subtitle">
+          Ausführliches Installateur- und Betreiberhandbuch für alle zwingend erforderlichen Einstellungen in der <strong>Huawei FusionSolar App</strong> (SDongleA-05, EMMA-A02, LUNA2000-S0/S1 &amp; Wirkleistungsregelung) sowie bewährte Optimierungsprofile in <strong>GRID-EMS (GEMS)</strong>.
+        </p>
+
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Dokumentversion</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Offizielle Ausgabe)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Native GEMS-Vorlagen</span>
+            <span class="cover-meta-val">huawei_inverter &bull; huawei_emma &bull; huawei_scharger</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Unterstützte Huawei-Hardware</span>
+            <span class="cover-meta-val">SUN2000 (L1 / LC0 / M1 / MAP0 / MB0 / M2 / M3 / M5) &amp; LUNA2000 (S0 / S1)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Unterstützte Gateways &amp; Zähler</span>
+            <span class="cover-meta-val">SDongleA-05 (WLAN-FE) &bull; EMMA-A02 &bull; SmartLogger3000 &bull; DTSU666-H / DDSU666-H</span>
+          </div>
+        </div>
+
+        <div class="cover-hero-img">
+          <img src="../assets/screenshots/dashboard.png" alt="GEMS Echtzeit-Energiemanagement-Dashboard">
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 14px;">
+          <div class="callout-title">🎯 Warum die exakte Abstimmung zwischen FusionSolar &amp; GEMS entscheidend ist</div>
+          <div>
+            Ab Werk sperren Huawei-Wechselrichter die lokale Modbus-TCP-Kommunikation aus Sicherheitsgründen und verwenden teils interne Batteriezeitpläne, die mit einem externen Energiemanagementsystem kollidieren. Wenn Sie beide Teile dieses Handbuchs umsetzen &ndash; <strong>saubere Basisparameter in FusionSolar freischalten</strong> und <strong>regionale Optimierungsrezepte in GEMS anwenden</strong> &ndash;, erhalten Sie eine deterministische Steuerung ohne Verbindungsabbrüche, maximalen PV-Eigenverbrauch, präzise Spitzenlastkappung, &sect;14a-EnWG-/&sect;9-EEG-Konformität sowie intelligente Day-Ahead-Batteriearbitrage &ndash; bei weiterhin aktivem FusionSolar-Cloud-Monitoring.
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>&copy; New Energy Grid &amp; The Charge Grid &mdash; Proprietäre Fachdokumentation v9.67.0</span>
+        <span>Zielplattform: GEMS Edge Controller</span>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <h1 class="section-title">Abschnitt 1: Unterstütztes Huawei-Ökosystem &amp; Anlagentopologien</h1>
+
+    <p>
+      GEMS bietet eine verifizierte, lokale Closed-Loop-Integration für das private und gewerbliche Solar-/Speicherportfolio von Huawei &ndash; ganz ohne Cloud-API-Abhängigkeit. Alle Echtzeit-Leistungswerte, LUNA2000-Lade-/Entladebefehle und PV-Abregelsollwerte laufen lokal über Ihr LAN oder den RS-485-Bus.
+    </p>
+
+    <h2 class="subsection-title">1.1 Matrix der unterstützten Huawei-Hardware</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Komponentenfamilie</th>
+          <th style="width: 34%;">Unterstützte Huawei-Modelle</th>
+          <th style="width: 20%;">GEMS-Vorlage</th>
+          <th style="width: 22%;">Funktionen in GEMS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1-phasige Hybrid-WR</strong></td>
+          <td><code>SUN2000-2KTL</code> bis <code>6KTL-L1</code>, <code>SUN2000-8KTL</code> bis <code>10KTL-LC0</code></td>
+          <td><code>huawei_inverter</code></td>
+          <td>PV-Telemetrie, LUNA2000-Steuerung, aktive PV-Abregelung, Phasendaten</td>
+        </tr>
+        <tr>
+          <td><strong>3-phasige Hybrid-WR</strong></td>
+          <td><code>SUN2000-3KTL</code> bis <code>10KTL-M1</code>, <code>SUN2000-5KTL</code> bis <code>12KTL-MAP0</code>, <code>SUN2000-12KTL</code> bis <code>25KTL-MB0</code></td>
+          <td><code>huawei_inverter</code></td>
+          <td>3-Phasen-Telemetrie, bidirektionale LUNA2000-Steuerung, 0,1&nbsp;%-PV-Abregelung</td>
+        </tr>
+        <tr>
+          <td><strong>Gewerbe-String-WR</strong></td>
+          <td><code>SUN2000-12KTL</code> bis <code>25KTL-M2/M5</code>, <code>SUN2000-30KTL</code> bis <code>100KTL-M3</code></td>
+          <td><code>huawei_inverter</code></td>
+          <td>Solarerzeugung, 3-Phasen-Ströme/-Spannungen, aktive Abregelung</td>
+        </tr>
+        <tr>
+          <td><strong>Heimspeicher (BESS)</strong></td>
+          <td><code>LUNA2000-5/10/15-S0</code> (bis 30&nbsp;kWh Doppelturm), <code>LUNA2000-7/14/21-S1</code> (bis 20,7&nbsp;kWh je Turm)</td>
+          <td>Verwaltet über <code>huawei_inverter</code> (<code>Batterie verbunden?</code>)</td>
+          <td>Live-SOC&nbsp;%, Laden/Entladen (W), dynamische BMS-Grenzen, 10-Min-Watchdog</td>
+        </tr>
+        <tr>
+          <td><strong>Kommunikations-Gateways</strong></td>
+          <td><code>SDongleA-05 (WLAN-FE)</code>, <code>EMMA-A02</code>, <code>SmartLogger3000</code></td>
+          <td>TCP-Port <code>502</code> Gateway</td>
+          <td>Single-Socket gepoolte Modbus-TCP-Bridge mit 250-ms-Frame-Pacing</td>
+        </tr>
+        <tr>
+          <td><strong>Smart Power Sensoren</strong></td>
+          <td><code>EMMA-A02</code> integrierter Zähler, <code>DTSU666-H</code> (3P), <code>DDSU666-H</code> (1P)</td>
+          <td><code>huawei_emma</code> oder via <code>huawei_inverter</code></td>
+          <td>Netzbezug/-einspeisung (W), L1&ndash;L3-Ströme &amp; -Spannungen, kWh-Summen</td>
+        </tr>
+        <tr>
+          <td><strong>EV-Wallbox (optional)</strong></td>
+          <td><strong>Raedian</strong> NEO / NEX / Gemini (empfohlen via Modbus TCP) oder Huawei <code>SCharger-7KS / 22KT</code> (OCPP 1.6-J)</td>
+          <td><code>raedian_charger</code> / <code>huawei_scharger</code></td>
+          <td>Dynamisches 6A&ndash;32A-Lastmanagement, PV-Überschussladen, 1P/3P-Umschaltung</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">1.2 Auswahl der passenden physischen Topologie</h2>
+
+    <div class="diagram-box">
+      <div style="font-weight: 800; font-size: 9.5pt; color: #0f172a; margin-bottom: 8px;">
+        Topologie A (Empfohlener Goldstandard): SDongleA-05 per Ethernet-Kabel + DTSU666-H + SML-/P1-Smart-Meter
+      </div>
+      <svg viewBox="0 0 820 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <rect x="10" y="25" width="165" height="105" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+        <text x="92" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">GEMS Controller</text>
+        <text x="92" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0369a1">GEMS Controller (LAN)</text>
+        <text x="92" y="90" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">Statische IP: .50</text>
+        <text x="92" y="108" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#16a34a">+ USB SML/P1 Zähler</text>
+
+        <line x1="175" y1="65" x2="295" y2="65" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="235" y="56" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#0284c7">LAN Ethernet</text>
+        <text x="235" y="80" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">Modbus TCP :502</text>
+
+        <rect x="295" y="25" width="175" height="105" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="382" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#991b1b">SDongleA-05 (FE)</text>
+        <text x="382" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">Am SUN2000 USB-Port</text>
+        <text x="382" y="90" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#b91c1c">Modbus: Uneingeschr.</text>
+        <text x="382" y="108" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">+ FusionSolar Cloud</text>
+
+        <line x1="470" y1="55" x2="575" y2="55" stroke="#dc2626" stroke-width="2"/>
+        <text x="522" y="47" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#991b1b">Slave-ID 1</text>
+
+        <rect x="575" y="12" width="230" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="690" y="36" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">Huawei SUN2000 + LUNA2000</text>
+        <text x="690" y="55" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">DC-Speicher + PV-Strings</text>
+
+        <line x1="690" y1="74" x2="690" y2="94" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="575" y="94" width="230" height="48" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="690" y="115" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#166534">DTSU666-H / DDSU666-H Sensor</text>
+        <text x="690" y="131" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">RS-485 an SUN2000 COM-Port</text>
+      </svg>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Topologie</th>
+          <th style="width: 43%;">Anschlussart</th>
+          <th style="width: 35%;">Praxisempfehlung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Topologie A: SDongleA-05 (WLAN-FE)</strong></td>
+          <td>Ethernet-RJ45-Kabel unten in das Gehäuse des <code>SDongleA-05</code> einstecken. GEMS fragt TCP-Port <code>502</code> (Modbus-ID <code>1</code>) ab. Optionales SML-/P1-USB-Kabel direkt an GEMS.</td>
+          <td><span class="val-good">Beste Gesamtlösung</span> Bevorzugen Sie am SDongleA-05 stets <strong>kabelgebundenes Ethernet</strong> gegenüber 2,4-GHz-WLAN, um Funk-Jitter und Timeouts auszuschließen.</td>
+        </tr>
+        <tr>
+          <td><strong>Topologie B: Huawei EMMA-A02</strong></td>
+          <td><code>EMMA-A02</code> WAN/LAN-Port per Ethernet mit dem Router verbinden. <code>huawei_emma</code> (Zähler) und <code>huawei_inverter</code> (Slave-ID <code>1</code>) auf dieselbe EMMA-IP und Port <code>502</code> anlegen.</td>
+          <td><span class="val-good">Ideal für neue S1-Anlagen</span> GEMS bündelt beide Geräte automatisch über einen einzigen gepoolten TCP-Socket zur EMMA-A02.</td>
+        </tr>
+        <tr>
+          <td><strong>Topologie C: Direktes USB-zu-RS485</strong></td>
+          <td>Geschirmtes verdrilltes Leitungspaar vom GEMS USB-RS485-Adapter direkt zum SUN2000 COM-Port (<code>9600 8N1</code>, Slave-ID <code>1</code>).</td>
+          <td><span class="val-good">Schnellste Reaktion</span> <strong>Nur zulässig, wenn KEIN SDongleA-05 oder EMMA-A02 installiert ist</strong> (ein gesteckter Dongle übernimmt die Master-Rolle am RS-485-Bus).</td>
+        </tr>
+        <tr>
+          <td><strong>Topologie D: Ohne Huawei-Zähler + SML/P1</strong></td>
+          <td>SUN2000 + LUNA2000 ohne DTSU666-H, kombiniert mit einem digitalen Hausanschlusszähler an GEMS (<code>Netzzähler verbunden? = Deaktiviert</code>).</td>
+          <td><span class="val-good">Unterstützt</span> GEMS regelt PV-Ladung und Hausentladung der LUNA2000 aktiv anhand der SML-/P1-Zählerwerte, sauber getaktet auf den <code>10s</code>-<code>SDongleA-05</code>-Zyklus mit sofortiger Anpassung bei Einspeisung.</td>
+        </tr>
+        <tr>
+          <td><strong>Interner WR-WLAN-AP (<code>:6607</code>)</strong></td>
+          <td>Integrierter Inbetriebnahme-Hotspot von L1/M1-Wechselrichtern (<code>192.168.200.1:6607</code>, Unit-ID <code>0</code>).</td>
+          <td><span class="val-avoid">Nicht für 24/7-EMS nutzen</span> Nur für temporäre Inbetriebnahme gedacht; bricht Sitzungen ab und bietet keine LAN-Stabilität. Nutzen Sie SDongleA-05, EMMA-A02 oder RS-485.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">1.3 Direkte RS-485-COM-Pinbelegung (nur Topologie C &mdash; ohne SDongle / EMMA)</h2>
+    <p>
+      Bei direkter Verdrahtung einer geschirmten verdrillten Leitung vom USB-RS485-Adapter an GEMS zum runden/rechteckigen <strong>COM-Stecker</strong> des SUN2000 (<em>ausschließlich</em> ohne gesteckten <code>SDongleA-05</code> oder <code>EMMA-A02</code>, mit <code>9600 bps, 8N1</code>, Slave-ID <code>1</code>):
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Huawei-Wechselrichterserie</th>
+          <th style="width: 24%;">RS485A+ (Daten +)</th>
+          <th style="width: 24%;">RS485B- (Daten &minus;)</th>
+          <th style="width: 24%;">Reservierte DTSU666-H Pins</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SUN2000-2KTL&ndash;6KTL-L1</strong> (1P)</td>
+          <td>COM <strong>Pin 2</strong> (<code>485A1</code>)</td>
+          <td>COM <strong>Pin 1</strong> (<code>485B1</code>)</td>
+          <td>Pin 4 (<code>485A2</code>) &amp; Pin 3 (<code>485B2</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000-3KTL&ndash;10KTL-M1</strong> (3P)</td>
+          <td>COM <strong>Pin 1</strong> (<code>485A1-1</code>)</td>
+          <td>COM <strong>Pin 3</strong> (<code>485B1-1</code>)</td>
+          <td>Pin 7 (<code>485A2</code>) &amp; Pin 9 (<code>485B2</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000-MAP0 / MB0 / LC0</strong></td>
+          <td>Klemme <code>485A1</code> (EMS/Kaskade)</td>
+          <td>Klemme <code>485B1</code> (EMS/Kaskade)</td>
+          <td>Eigener Port <code>485A2 / 485B2</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <h1 class="section-title">Abschnitt 2: Zwingende Firmware- &amp; Netzwerkvoraussetzungen</h1>
+
+    <p>
+      Prüfen Sie vor Änderungen in FusionSolar oder dem Anlegen des Wechselrichters in GEMS diese drei Grundlagen. Über 90&nbsp;% aller Huawei-Kommunikationsprobleme im Feld entstehen durch veraltete Smart-Dongle-Firmware oder parallele Modbus-Abfragen.
+    </p>
+
+    <h2 class="subsection-title">2.1 Minimale &amp; empfohlene Huawei-Firmware-Versionen</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Huawei-Komponente</th>
+          <th style="width: 28%;">Mindest-Firmware</th>
+          <th style="width: 28%;">Empfohlene Firmware</th>
+          <th style="width: 16%;">Grund</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SDongleA-05 (WLAN-FE)</strong></td>
+          <td><code>V100R001C00SPC126</code> oder <code>V200R022C10SPC108</code></td>
+          <td><code>V200R022C10SPC118</code> oder neuer</td>
+          <td>Schaltet lokales Modbus TCP &amp; stabile Schreibbefehle frei</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000-L1 (1-phasig)</strong></td>
+          <td><code>V200R001C00SPC130</code></td>
+          <td><code>V200R001C00SPC142</code> oder neuer</td>
+          <td>Zeitbegrenzte Zwangslade-/Entladeregister</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000-M1 (3-phasig)</strong></td>
+          <td><code>V100R001C00SPC153</code></td>
+          <td><code>V100R001C00SPC165</code> oder neuer</td>
+          <td>Volle LUNA2000-Netzladung &amp; 0,1&nbsp;%-Abregelung</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000-LC0 / MAP0 / MB0</strong></td>
+          <td><code>V200R023C10SPC100</code></td>
+          <td>Aktuellstes <code>SPC</code>-Release</td>
+          <td>Native S1-BMS-Grenzen &amp; asymmetrische Unterstützung</td>
+        </tr>
+        <tr>
+          <td><strong>LUNA2000-S0 / S1 Batterie</strong></td>
+          <td><code>V100R002C00SPC119</code> (S0) / <code>V200R023</code> (S1)</td>
+          <td><code>V100R002C00SPC624+</code> (S0) / Aktuell (S1)</td>
+          <td>Präzise dynamische Lade-/Entladeleistungsgrenzen</td>
+        </tr>
+        <tr>
+          <td><strong>EMMA-A02 Assistent</strong></td>
+          <td><code>V100R023C10SPC100</code></td>
+          <td><code>V100R023C10SPC120</code> oder neuer</td>
+          <td>Client-IP-Whitelist &amp; unverschlüsseltes Port-502-Forwarding</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">🛑 Kritische Regel: Striktes Single-Master-Limit auf Port 502</div>
+      <div>
+        Sowohl der Huawei <strong>SDongleA-05</strong> als auch die <strong>EMMA-A02</strong> erlauben <strong>nur EINE aktive Modbus-TCP-Client-Verbindung gleichzeitig</strong>.
+        <ul style="margin: 4px 0 0 0;">
+          <li><strong>Zweite Abfrageclients trennen:</strong> Stellen Sie sicher, dass kein anderer lokaler Automatisierungsserver, kein Skript und keine Fremd-Wallbox gleichzeitig die Huawei-Dongle-IP auf Port <code>502</code> abfragt &ndash; sonst beendet der Dongle TCP-Verbindungen mit <code>Connection reset by peer</code>.</li>
+          <li><strong>Statische IPv4-Adressen reservieren:</strong> Legen Sie im Standort-Router eine feste DHCP-Reservierung für die MAC-Adresse des <code>SDongleA-05</code> / der <code>EMMA-A02</code> sowie des GEMS-Controllers an (oder setzen Sie unter <strong>Einstellungen &rarr; Netzwerk</strong> eine statische IP). Insbesondere bei der <code>EMMA-A02</code> lehnt das Gerät Port <code>502</code> sofort ab, falls sich die IP von GEMS ändert!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <h1 class="section-title">Abschnitt 3: Schritt-für-Schritt-Einrichtung in der Huawei FusionSolar App</h1>
+
+    <p>
+      Standardmäßige Endkunden-Anlagenansichten in der FusionSolar-App blenden Kommunikationssicherheits- und Energiesteuerungsparameter aus. Sie müssen sich über die <strong>lokale Geräteinbetriebnahme (Device Commissioning)</strong> mit <strong>Installateurrechten</strong> verbinden (oder das FusionSolar-Webportal als Installateur nutzen).
+    </p>
+
+    <h2 class="subsection-title">3.1 Lokale Verbindung über FusionSolar Geräteinbetriebnahme</h2>
+    <ol>
+      <li><strong>Mobile Daten am Smartphone deaktivieren (wichtiger Tipp):</strong> Schalten Sie 4G/5G vorübergehend aus und lassen Sie nur WLAN aktiv. Andernfalls leiten iOS und Android den Datenverkehr häufig am Offline-Hotspot des Wechselrichters vorbei.</li>
+      <li><strong>Geräteinbetriebnahme öffnen:</strong> Öffnen Sie die <strong>FusionSolar App</strong>. Tippen Sie auf dem Anmeldebildschirm (oder unten unter <strong>Ich</strong> / <strong>Dienste</strong>) auf <strong>Geräteinbetriebnahme (Device Commissioning)</strong>.</li>
+      <li><strong>Hardware-QR-Code scannen:</strong> Scannen Sie den QR-Code seitlich am <strong>SUN2000-Wechselrichter</strong> (bzw. direkt am <strong>EMMA-A02</strong>-Modul), um dessen lokalem WLAN-Hotspot beizutreten.</li>
+      <li><strong>Installateurkonto wählen:</strong> Tippen Sie auf <strong>Installateur (Installer)</strong> und geben Sie das bei der Erstinbetriebnahme vergebene Huawei-Installateurpasswort ein.</li>
+    </ol>
+
+    <h2 class="subsection-title">3.2 Modbus TCP am SDongleA-05 aktivieren (Topologie A)</h2>
+    <p>Sobald Sie sich im lokalen Inbetriebnahme-Dashboard eines SUN2000 mit gestecktem <code>SDongleA-05</code> befinden:</p>
+    <ol>
+      <li>Navigieren Sie zu: <span class="menu-path">Einstellungen &rarr; Kommunikationskonfiguration &rarr; Dongle-Parametereinstellungen &rarr; Modbus-TCP</span></li>
+      <li>Ändern Sie <strong>Verbindung</strong> von <em>Deaktiviert</em> auf <span class="val-good">Aktivieren (uneingeschränkt)</span> (oder wählen Sie <em>Aktivieren (eingeschränkt)</em> und tragen Sie die exakte statische IPv4-Adresse Ihres GEMS-Controllers ein).</li>
+      <li>Tippen Sie auf <strong>Bestätigen / Speichern</strong>. Port <code>502</code> ist nun auf der LAN-IP des SDongleA-05 geöffnet.</li>
+      <li>Prüfen Sie die interne RS-485-Slave-ID unter <span class="menu-path">Einstellungen &rarr; Kommunikationskonfiguration &rarr; RS485_1</span>: Kontrollieren Sie <strong>Protokoll</strong> = <code>MODBUS</code>, <strong>Baudrate</strong> = <code>9600</code> und notieren Sie die <strong>Kommunikationsadresse</strong> (Werkseinstellung <code>1</code>; bei Kaskaden gelegentlich <code>2</code> oder <code>16</code>).</li>
+    </ol>
+
+    <div class="callout callout-tip">
+      <div class="callout-title">💡 Fern-Alternative über das FusionSolar-Webportal (Installateur-Login)</div>
+      <div>
+        Mit Remote-Installateurzugriff im Desktop-Browser schalten Sie SDongle-Modbus-TCP ohne Vor-Ort-Termin frei: <strong>Anlagen &rarr; Geräteverwaltung &rarr; Wechselrichter aufklappen &rarr; SDongleA-05 wählen &rarr; Parameter einstellen &rarr; Verbindungsparameter &rarr; Modbus TCP &rarr; Aktivieren (uneingeschränkt)</strong>.
+      </div>
+    </div>
+
+    <h2 class="subsection-title">3.3 Modbus TCP an Huawei EMMA-A02 aktivieren (Topologie B)</h2>
+    <p>Nutzt Ihre Anlage eine Huawei <strong>EMMA-A02</strong> statt eines Smart Dongles, scannen Sie den QR-Code auf der Vorderseite der EMMA-A02 in der <strong>Geräteinbetriebnahme</strong> und setzen Sie alle folgenden Einstellungen:</p>
+    <ol>
+      <li>Navigieren Sie zu: <span class="menu-path">Einstellungen &rarr; Kommunikationskonfiguration &rarr; Modbus TCP</span></li>
+      <li>Setzen Sie <strong>Modbus-TCP-Verbindung</strong> auf <span class="val-good">Aktivieren</span>.</li>
+      <li>Setzen Sie <strong>TLS-Verschlüsselung</strong> auf <span class="val-good">Deaktiviert (AUS)</span>. <em>(Pflicht: Lokales industrielles Modbus TCP auf Port <code>502</code> erfordert unverschlüsselte Standard-Frames; aktiviertes TLS führt sofort zu Handshake-Fehlern.)</em></li>
+      <li>Tragen Sie unter <strong>Client-IP-Adresse</strong> die <strong>exakte IPv4-Adresse Ihres GEMS-Controllers</strong> ein (z.&nbsp;B. <code>192.168.1.50</code>). <strong>Geben Sie NICHT <code>0.0.0.0</code> ein</strong> &ndash; EMMA-A02 akzeptiert keine Wildcard-Adresse und blockiert Verbindungen ohne exakten IP-Eintrag.</li>
+      <li><strong>Konkurrierende EMMA-Cloud-KI-/TOU-Pläne deaktivieren:</strong> Stellen Sie den Batteriebetrieb unter EMMA auf <strong>Maximaler Eigenverbrauch</strong> und lassen Sie EMMA-Cloud-KI-/TOU-Zeitpläne <strong>deaktiviert</strong>, damit EMMA niemals GEMS-Sollwerte überschreibt.</li>
+    </ol>
+
+    <h2 class="subsection-title">3.4 Vollständige LUNA2000-Batterie-Checkliste in FusionSolar</h2>
+    <p>
+      Navigieren Sie in der FusionSolar-Geräteinbetriebnahme zu <span class="menu-path">Einstellungen &rarr; Energiesteuerung</span> (bzw. <span class="menu-path">Geräteüberwachung &rarr; ESS (LUNA2000) &rarr; Parametereinstellungen</span>) und prüfen Sie jeden Wert in der Tabelle. So erhält GEMS uneingeschränkte Steuerhoheit bei gleichzeitig sicherem autonomen Eigenverbrauch als Rückfallebene:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">FusionSolar-Parameter</th>
+          <th style="width: 22%;">Erforderlicher Wert</th>
+          <th style="width: 52%;">Technischer Grund &amp; Auswirkung auf GEMS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Betriebsmodus</strong><br><em>(Working Mode)</em></td>
+          <td><span class="val-good">Maximaler Eigenverbrauch</span><br><em>(oder <code>Festes Laden/Entladen</code> mit 0 Fenstern bei Topologie D)</em><br><span class="val-avoid">KEINE internen TOU-Pläne</span></td>
+          <td>Bildet die saubere Basis für PV-Eigenverbrauch, sobald ein Huawei-Sensor / EMMA verbaut ist. Aktive interne <em>TOU</em>-Timer arbeiten gegen GEMS. <strong>Topologie D (ohne EMMA &amp; ohne Huawei-Zähler):</strong> Falls FusionSolar <em>Maximaler Eigenverbrauch</em> ohne <code>DTSU666-H / DDSU666-H</code> ausgraut, wählen Sie <code>Festes Laden/Entladen</code> mit <strong>0 Zeitfenstern</strong> (oder <code>Volleinspeisung</code>), damit GEMS die LUNA2000 ungehindert per Modbus anhand des SML-/P1-Zählers steuert.</td>
+        </tr>
+        <tr>
+          <td><strong>Laden aus AC</strong><br><em>(Charge from Grid)</em></td>
+          <td><span class="val-good">Aktivieren</span></td>
+          <td><strong>Unverzichtbar für dynamische Tarife &amp; Winterschutz.</strong> Im Modus <em>Maximaler Eigenverbrauch</em> lädt der Speicher <em>nicht</em> eigenständig aus dem Netz &ndash; die Freigabe erlaubt GEMS lediglich, bei günstigen/negativen Day-Ahead-Preisen oder im Winter-Fallback gezielt nachzuladen.</td>
+        </tr>
+        <tr>
+          <td><strong>SOC-Grenze Netzladen</strong><br><em>(Grid Charge Cutoff SOC)</em></td>
+          <td><span class="val-good">100&nbsp;%</span></td>
+          <td>Verhindert, dass die Huawei-Firmware das Netzladen vorzeitig z.&nbsp;B. bei 80&nbsp;% abbricht, wenn GEMS bei negativen Strompreisen bewusst 95&ndash;100&nbsp;% anfordert. GEMS überwacht die exakten Ziel-SOCs selbst.</td>
+        </tr>
+        <tr>
+          <td><strong>Maximale Ladeleistung</strong></td>
+          <td><span class="val-good">Hardware-Nennmaximum</span><br><em>(z.&nbsp;B. 2500 / 5000 / 7000 / 10500&nbsp;W)</em></td>
+          <td>Auf voller LUNA2000-Nennleistung belassen (<code>2500 W</code> bei 5&nbsp;kWh S0, <code>5000 W</code> bei 10&ndash;15&nbsp;kWh S0, bis <code>10500 W</code> bei 21&nbsp;kWh S1). Niemals in FusionSolar drosseln, da sonst PV-Aufnahme und Negativpreis-Laden ausgebremst werden.</td>
+        </tr>
+        <tr>
+          <td><strong>Maximale Entladeleistung</strong></td>
+          <td><span class="val-good">Hardware-Nennmaximum</span><br><em>(z.&nbsp;B. 2500 / 5000 / 7000 / 10500&nbsp;W)</em></td>
+          <td>Stellt GEMS jederzeit die volle Entladeleistung zur Verfügung, um plötzliche Koch- oder Wärmepumpenspitzen sicher abzufangen.</td>
+        </tr>
+        <tr>
+          <td><strong>Ladeschluss-SOC</strong><br><em>(End-of-Charge SOC)</em></td>
+          <td><span class="val-good">100&nbsp;%</span></td>
+          <td>LUNA2000 nutzt LiFePO<sub>4</sub>-Zellen, die regelmäßiges Top-Balancing auf 100&nbsp;% benötigen, damit die BMS-Ladezustandsanzeige nicht driftet.</td>
+        </tr>
+        <tr>
+          <td><strong>Entladeschluss-SOC</strong><br><em>(Mindestreserve)</em></td>
+          <td><span class="val-good">5&nbsp;% &ndash; 10&nbsp;%</span> (Standard)<br><span class="val-good">15&nbsp;% &ndash; 20&nbsp;%</span> (Backup Box)</td>
+          <td><code>5&nbsp;%</code> im Frühjahr/Sommer für maximale nutzbare Kapazität oder <code>10&nbsp;%</code> im Winter zur Vermeidung von BMS-Tiefentlade-Nachladungen. Mit Huawei <strong>Backup Box / SmartGuard</strong> <code>15&ndash;20&nbsp;%</code> Notstromreserve setzen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">3.5 Wirkleistungsregelung &amp; Smart-Power-Sensor-Prüfung in FusionSolar</h2>
+    <ul>
+      <li><strong>Wirkleistungsregelmodus</strong> (<span class="menu-path">Einstellungen &rarr; Leistungsanpassung &rarr; Wirkleistungsregelung</span>): Auf <span class="val-good">Unbegrenzt (Kein Limit)</span> setzen, sofern kein festes Hardware-Limit des Netzbetreibers zwingend vorgeschrieben ist. <em>Grund:</em> Aktivierte statische <em>Nulleinspeisung</em> in FusionSolar drosselt die PV-Anlage selbst bei rentabler Einspeisung. Mit <em>Unbegrenzt</em> ermöglicht GEMS reguläre Einspeisung und regelt den SUN2000 nur bei &sect;9-EEG-Überschreitung oder unrentablen/negativen Spotpreisen weich ab!</li>
+      <li><strong>Closed-Loop-Controller</strong> (falls sichtbar): Bei Einzel-Wechselrichtern <span class="val-good">Wechselrichter (Inverter)</span> wählen (schnellste Reaktion), <span class="val-good">SDongle / SmartLogger</span> nur bei kaskadierten Master-/Slave-SUN2000-Anlagen.</li>
+      <li><strong>CT-Richtung von DTSU666-H / DDSU666-H vor dem Onboarding prüfen:</strong> Schalten Sie bei vorübergehend ruhender Batterie eine bekannte 2-kW-Last ein (z.&nbsp;B. Wasserkocher). Prüfen Sie in FusionSolar, dass der Netzbezug auf der passenden Phase um +2&nbsp;kW steigt und alle Stromwandler-Pfeile (<code>K &rarr; L</code> bzw. <code>P1 &rarr; P2</code>) <strong>vom Netzbetreiberzähler Richtung Hausverteilung</strong> zeigen. Verdrehte CTs oder vertauschte Spannungspfade (<code>Ua/Ub/Uc</code> vs. <code>Ia/Ib/Ic</code>) verursachen fehlerhaftes Laden/Entladen!</li>
+    </ul>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">⚠️ Hinweis nach Updates: Modbus TCP nach Huawei-Firmware-Upgrades prüfen</div>
+      <div>
+        Größere Remote-Firmware-Updates auf <code>SDongleA-05</code> oder <code>SUN2000</code> setzen gelegentlich Sicherheitsberechtigungen zurück und schalten <strong>Modbus-TCP</strong> wieder auf <em>Deaktiviert</em>. Meldet GEMS den Huawei-Wechselrichter unmittelbar nach einem Huawei-Update als offline, prüfen Sie Schritt 3.2 in FusionSolar erneut.
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <h1 class="section-title">Abschnitt 4: Einbindung der Huawei-Hardware in GEMS</h1>
+
+    <p>
+      Trennen Sie nach dem Speichern der FusionSolar-Parameter Ihr Smartphone vom lokalen Inbetriebnahme-WLAN des Wechselrichters, damit SDongleA-05 bzw. EMMA-A02 den regulären LAN-Betrieb fortsetzen. Öffnen Sie die GEMS-Weboberfläche (<code>https://gems.local</code> oder Controller-IP), wechseln Sie zu <strong>Einstellungen</strong>, klicken Sie oben rechts auf das <strong>Schloss-Symbol 🔒</strong> und geben Sie Ihre <strong>Installateur-PIN</strong> ein, um den <strong>zertifizierten Installateurmodus</strong> zu entsperren.
+    </p>
+
+    <h2 class="subsection-title">4.1 Schritt 1 &mdash; Primären Netzzähler einbinden (empfohlen)</h2>
+    <ul>
+      <li><strong>Standorte mit digitalem Hausanschlusszähler (mME SML / DSMR P1):</strong> Öffnen Sie <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen &rarr; Smart Meter</strong> und fügen Sie Ihren <strong>SML USB-IR-Lesekopf</strong> (<code>sml_usb_ir</code>) bzw. <strong>P1 Serial Meter</strong> (<code>p1_serial</code> über <code>/dev/serial/by-id/...</code>) hinzu. GEMS nutzt diesen Zähler automatisch als maßgebliche Abrechnungsreferenz für Hausanschlussschutz, &sect;14a EnWG / &sect;9 EEG und Flandern-15-Min-Spitzen, selbst wenn zusätzlich ein Huawei DTSU666-H vorhanden ist!</li>
+      <li><strong>Standorte mit Huawei EMMA-A02 als Hauptzähler (ohne SML-/P1-Port):</strong> Wählen Sie <strong>Smart Meter &rarr; Huawei EMMA-A02 / DTSU666-H Smart Power Sensor</strong> (<code>huawei_emma</code>), geben Sie die statische EMMA-IP, TCP-Port <code>502</code> und Modbus-ID <code>1</code> ein (bei einem direkt an GEMS per RS-485 angeschlossenen DTSU666-H ohne Huawei-WR wählen Sie <code>/dev/serial/by-id/...</code> mit Modbus-ID <code>11</code>, <code>9600 8N1</code>).</li>
+    </ul>
+
+    <h2 class="subsection-title">4.2 Schritt 2 &mdash; Huawei Hybrid-Wechselrichter &amp; LUNA2000 einbinden</h2>
+    <p>
+      Navigieren Sie zu <strong>Einstellungen &rarr; Geräte</strong>, wählen Sie unter <em>Neues Gerät hinzufügen</em> <strong>Wechselrichter / Solar</strong> und klicken Sie auf <strong>Huawei Hybrid Inverter</strong> (<code>&check; Verifiziert</code>). Füllen Sie alle Felder gemäß Tabelle aus:
+    </p>
+
+    <div class="screenshot-two-col">
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_devices_add_modal.png" alt="GEMS Kategorieauswahl Gerät hinzufügen">
+        <div class="manual-screenshot-caption">1. Kategorie Wechselrichter / Solar unter Einstellungen &rarr; Geräte wählen</div>
+      </div>
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="GEMS Hybrid-Wechselrichter Konfigurationsformular">
+        <div class="manual-screenshot-caption">2. Nennleistung, Abregelung, Abfrageintervall, Zähler- &amp; Batterieoptionen setzen</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">GEMS-Gerätefeld</th>
+          <th style="width: 26%;">Empfohlener Wert</th>
+          <th style="width: 50%;">Warum genau diese Einstellung wichtig ist</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gerätename</strong></td>
+          <td>z.&nbsp;B. <code>Huawei SUN2000 + LUNA2000</code></td>
+          <td>Klare Bezeichnung für Dashboard-Modals, technische Logs und PDF-Energieberichte.</td>
+        </tr>
+        <tr>
+          <td><strong>Gerätevorlage</strong></td>
+          <td><code>Huawei Hybrid Inverter</code></td>
+          <td>Aktiviert das native 250-ms-Bus-Pacing für Huawei, den Leser für dynamische LUNA2000-BMS-Grenzen und den 10-Minuten-Hardware-Watchdog.</td>
+        </tr>
+        <tr>
+          <td><strong>IP-Adresse oder serieller Port</strong></td>
+          <td>Statische IP von SDongle / EMMA<br><em>(z.&nbsp;B. <code>192.168.1.120</code>)</em> oder <code>/dev/serial/by-id/...</code></td>
+          <td>Bei Topologie A/B die reservierte IPv4-Adresse eingeben. Bei Topologie C (direktes RS-485 ohne Dongle) die grüne persistente <code>/dev/serial/by-id/...</code>-Auswahl anklicken (<code>9600 bps</code>, <code>8N1</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>TCP-Port</strong></td>
+          <td><code>502</code></td>
+          <td>Standard-Modbus-TCP-Port für SDongleA-05, EMMA-A02 und SmartLogger3000.</td>
+        </tr>
+        <tr>
+          <td><strong>Modbus-ID</strong></td>
+          <td><code>1</code> <em>(Standard)</em><br><code>2, 3...</code> <em>(kaskadierte Slaves)</em></td>
+          <td>Entspricht der <code>RS485_1 Kommunikationsadresse</code> in FusionSolar (meist <code>1</code>; prüfen falls auf <code>2</code> oder <code>16</code> geändert). Bei Master-Slave-Kaskaden einen zweiten Geräteeintrag mit gleicher IP und <code>Modbus-ID = 2</code> anlegen.</td>
+        </tr>
+        <tr>
+          <td><strong>Nennleistung (kW)</strong></td>
+          <td>Exakte AC-Nennleistung<br><em>(z.&nbsp;B. <code>4.6</code>, <code>5.0</code>, <code>8.0</code>, <code>10.0</code>)</em></td>
+          <td><strong>Nicht auf 0 belassen!</strong> GEMS berechnet daraus präzise <code>0,1&nbsp;%</code>-Abregelsollwerte für den SUN2000 bei &sect;9-EEG-Begrenzung oder negativen Spotpreisen.</td>
+        </tr>
+        <tr>
+          <td><strong>Abregelung erlauben</strong></td>
+          <td><span class="val-good">Aktiviert (&check;)</span></td>
+          <td>Erlaubt GEMS, die PV-Erzeugung sanft auf den Hausverbrauch herunterzuregeln, sobald Einspeisepreise negativ sind und LUNA2000 sowie E-Autos voll sind.</td>
+        </tr>
+        <tr>
+          <td><strong>Abfrageintervall (Sekunden)</strong></td>
+          <td><span class="val-good">10 Sekunden</span> <em>(SDongleA-05)</em><br><span class="val-good">5 Sekunden</span> <em>(EMMA / RS-485)</em></td>
+          <td>GEMS belegt <code>10 s</code> automatisch vor! Der SDongleA-05 teilt sich seinen kompakten Prozessor mit dem FusionSolar-Cloud-Sync &ndash; Intervalle unter <code>8&ndash;10 s</code> führen am SDongle zu Busstaus. <code>5 s</code> nur bei verkabelter EMMA-A02 oder direktem RS-485 verwenden.</td>
+        </tr>
+        <tr>
+          <td><strong>Phasenzuordnung</strong></td>
+          <td><code>Dreiphasig &mdash; L1-L2-L3</code> (M1/MAP0/MB0)<br>oder exakt <code>L1 / L2 / L3</code> (L1 1-phasig)</td>
+          <td>Bei einphasigen <code>SUN2000-L1</code> an dreiphasigen Hausanschlüssen sorgt die exakte Phase (<code>L1</code>, <code>L2</code> oder <code>L3</code>) für präzisen phasenweisen Sicherungs- und Schieflastschutz (VDE-AR-N 4105)!</td>
+        </tr>
+        <tr>
+          <td><strong>Netzzähler verbunden?</strong></td>
+          <td><span class="val-good">Aktiv (&check;)</span> bei DTSU666-H / EMMA<br><span class="val-avoid">Inaktiv (&#9744;)</span> ohne Huawei-Zähler</td>
+          <td><strong>&check;</strong> setzen, sobald ein DTSU666-H, DDSU666-H oder eine EMMA-A02 am Wechselrichter angeschlossen ist (auch wenn zusätzlich ein SML-/P1-Zähler läuft!). <em>Nur</em> deaktivieren, wenn kein Huawei-Sensor existiert, damit GEMS die zählerlose LUNA2000-Eigenverbrauchsregelung startet.</td>
+        </tr>
+        <tr>
+          <td><strong>Batterie verbunden?</strong></td>
+          <td><span class="val-good">Aktiv (&check;)</span> bei angeschlossener LUNA2000</td>
+          <td>Aktiviert LUNA2000-Telemetrie und bidirektionale Steuerung. <em>(In Kaskaden nur bei dem Wechselrichter aktivieren, an dem die LUNA2000 physisch hängt.)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Batteriekapazität (kWh)</strong></td>
+          <td>Gesamte LUNA2000-Kapazität<br><em>(z.&nbsp;B. <code>5.0</code>, <code>10.0</code>, <code>15.0</code>, <code>6.9</code>, <code>13.8</code>, <code>20.7</code>)</em></td>
+          <td>Erforderlich für den <strong>dynamischen 24h-Prognose-Solver</strong>, den Winter-Fallback sowie den SOC-Ausgleich bei Anlagen mit mehreren Speichern.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <h1 class="section-title">Abschnitt 5: Optimale GEMS-Konfiguration für den Betrieb</h1>
+
+    <p>
+      Sobald Huawei SUN2000, LUNA2000 und Hauptzähler unter <strong>Einstellungen &rarr; Geräte</strong> <span class="val-good">● Online</span> melden, richten Sie die drei zentralen Optimierungsbereiche (<strong>Strategie</strong>, <strong>Stromvertrag</strong> und <strong>Geräte / EV-Koordination</strong>) für maximale Einsparung, Batterielebensdauer und elektrische Sicherheit ein.
+    </p>
+
+    <h2 class="subsection-title">5.1 Standort, Solarprognose &amp; Netzsicherheit (<code>Einstellungen &rarr; Strategie</code>)</h2>
+    <ol>
+      <li><strong>Geografischer Standort &amp; Solarprognose:</strong> Wählen Sie Ihre exakte <strong>Zeitzone</strong> (z.&nbsp;B. <code>Europe/Berlin</code>, <code>Europe/Brussels</code> oder <code>Europe/Amsterdam</code>), tragen Sie die Anlagen-<strong>Adresse</strong> ein und klicken Sie auf <strong>Lat/Lon abrufen</strong>. Prüfen Sie in der Batteriekarte, dass <strong>Open-Meteo-Solarprognose aktivieren</strong> auf <span class="val-good">Aktiv (&check;)</span> steht. So vermeidet GEMS nächtliches Netzladen Ihrer LUNA2000, wenn für den Morgen bereits kräftiger Sonnenschein prognostiziert ist!</li>
+      <li><strong>Netzanschluss &amp; Sicherungsgrenzen:</strong>
+        <ul>
+          <li><strong>Nennstrom (A) &amp; Phasenlimit (A):</strong> Tragen Sie den Nennstrom Ihrer Hauptsicherung ein (z.&nbsp;B. <code>25 A</code>, <code>32 A</code>, <code>40 A</code> oder <code>63 A</code>).</li>
+          <li><strong>Netzsystem:</strong> Passend zur Hauptverteilung wählen: <code>Einphasig 230V</code>, <code>Dreiphasig 400V</code> (400V + N) oder belgisches <code>Dreiphasig 230V Dreieck</code> (3&times;230V ohne Neutralleiter).</li>
+          <li><strong>Erlaubter Netzbezug / Einspeisung (kW):</strong> Auf dem vorgeschlagenen Sicherungsmaximum belassen, sofern kein striktes Exportlimit Ihres VNB gilt (<code>0.0</code> nur bei strikter dauerhafter Nulleinspeisung).</li>
+          <li><strong>Fallback-Strom bei Zählerausfall:</strong> Auf <span class="val-good">0 A &mdash; EV-Laden pausieren (sicherer Standard)</span> belassen. Bleiben Zählerdaten länger als 30 Sekunden aus, pausiert GEMS EV-Wallboxen und setzt die LUNA2000 automatisch auf autonomen <em>Maximalen Eigenverbrauch</em> zurück.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="screenshot-two-col">
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_strategy.png" alt="GEMS Netzanschluss- und Standorteinstellungen">
+        <div class="manual-screenshot-caption">Standort &amp; Hauptsicherungsgrenzen unter Einstellungen &rarr; Strategie</div>
+      </div>
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_strategy_modes.png" alt="GEMS Optimierungsstrategien und GSC-Schutz">
+        <div class="manual-screenshot-caption">Regionale Optimierungsstrategie, Peak Shaving &amp; Förderschutz</div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">5.2 Regionale Optimierungsrezepte (Wählen Sie Ihr Anlagenprofil)</h2>
+    <div class="recipe-grid">
+      <div class="recipe-card" style="border-top: 3px solid #0284c7;">
+        <h4>🇧🇪 Rezept A: Flandern (Peak Shaving)</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Flanders Mode (Peak Shaving)</code></li>
+          <li><strong>Spitzenlastlimit:</strong> <code>2,5 kW</code> (Standard) oder <code>3,0&ndash;3,5 kW</code> (Wärmepumpe + EV). <em>Adaptive Obergrenze</em> passt sich bei unvermeidbarer Monatsspitze automatisch an.</li>
+          <li><strong>Puffer:</strong> <code>200 W</code> bei Ethernet / EMMA (<code>250 W</code> bei SDongle über WLAN zum Ausgleich der Funklatenz).</li>
+          <li><strong>Ramp-up-Hysterese:</strong> <code>500 W</code></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code>, Basis <code>0,00 &euro;/kWh</code></li>
+          <li><strong>GSC-Wert:</strong> <code>0 &euro;</code> (neue PV) oder exakten Zertifikatswert (z.&nbsp;B. <code>250 / 350 / 450 &euro;</code>), damit SUN2000 bei rentablen Zertifikaten nicht abregelt!</li>
+        </ul>
+      </div>
+
+      <div class="recipe-card" style="border-top: 3px solid #f59e0b;">
+        <h4>🇳🇱 Rezept B: Niederlande (Saldering)</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Netherlands Mode (Smart Saldering)</code></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code></li>
+          <li><strong>Einspeise-Basisschwelle:</strong> <code>0,00 &euro;/kWh</code> (oder Einspeisegebühr Ihres Versorgers für nur positiven Nettoerlös).</li>
+          <li><strong>GSC-Wert:</strong> <code>Keiner (0 &euro;)</code></li>
+          <li><strong>Funktion:</strong> Lädt PV-Überschuss zuerst in LUNA2000 und EV-Wallboxen; bei 100&nbsp;% SOC und negativem Preis drosselt GEMS den SUN2000 sanft auf den Hausverbrauch.</li>
+        </ul>
+      </div>
+
+      <div class="recipe-card" style="border-top: 3px solid #16a34a;">
+        <h4>🇩🇪/🌿 Rezept C: Deutschland &amp; Eco-Tarife</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Eco (Max. Eigenverbrauch)</code> &bull; Land <code>DE</code> für <strong>&sect;14a EnWG EMS-Steuerung</strong>, <strong>&sect;9 EEG 60&nbsp;%</strong> &amp; <strong>&sect;51 EEG</strong></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code> bei &sect;9 EEG / Negativpreisen, sonst optional <code>Inaktiv (&#9744;)</code>.</li>
+          <li><strong>Ladestrategie:</strong> <code>Dynamic 24h Forecast</code> (bei <code>Dynamic-DE</code> + &sect;14a Modul 3) oder <code>Nur Preisschwelle</code> (<code>&minus;0,01 &euro;/kWh</code>) bei Festtarif.</li>
+          <li><strong>Funktion:</strong> Maximale PV-Nutzung, abendliche Autarkie und normgerechter Hausanschlussschutz ohne unnötige Netzzyklen.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">5.3 Optimale LUNA2000-Werte für Arbitrage, Verschleißschutz &amp; Winterbetrieb</h2>
+    <p>
+      Scrollen Sie unter <strong>Einstellungen &rarr; Strategie</strong> zu <strong>Batterie-Netzladen &amp; Arbitrage</strong> (prüfen Sie zuvor Ihre exakte Anbieterformel unter <strong>Einstellungen &rarr; Stromvertrag</strong>, damit GEMS Ihre echten All-in-Bezugs- und Einspeisepreise kennt):
+    </p>
+
+    <div class="screenshot-two-col">
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_strategy_battery.png" alt="GEMS Batterie-Netzladen und Arbitrage-Einstellungen">
+        <div class="manual-screenshot-caption">Dynamische 24h-Prognose, Verschleißschutz &amp; Winter-Fallback</div>
+      </div>
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_contract_tariffs.png" alt="GEMS 24-Stunden-Tarifkurven-Visualisierer">
+        <div class="manual-screenshot-caption">Effektive 24-Stunden-Bezugs- &amp; Einspeisetarifkurve</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">GEMS-Batterieeinstellung</th>
+          <th style="width: 24%;">Optimalwert LUNA2000</th>
+          <th style="width: 48%;">Warum dies optimale Betriebsbedingungen schafft</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ladestrategie-Modus</strong></td>
+          <td><span class="val-good">Dynamic 24h Forecast</span><br><em>(oder Hybrid)</em></td>
+          <td>Kombiniert Day-Ahead-Spotpreise, Open-Meteo-Solarprognosen und erlernte 30-Tage-Werktags-/Wochenend-Lastprofile unter Einhaltung der dynamischen LUNA2000-BMS-Grenzen.</td>
+        </tr>
+        <tr>
+          <td><strong>Batterie-Verschleißkosten (&euro;/kWh)</strong></td>
+          <td><span class="val-good">0,04 &euro;/kWh</span><br><em>(Bereich: 0,03 &ndash; 0,05 &euro;/kWh)</em></td>
+          <td><strong>Wichtiger Lebensdauerschutz!</strong> Berücksichtigt LiFePO<sub>4</sub>-Zyklenalterung sowie AC-DC-AC-Wandlungsverluste (~12&ndash;15&nbsp;%). Verhindert unrentables Mikro-Zyklen bei winzigen 0,02-&euro;/kWh-Schwankungen &ndash; GEMS schaltet nur, wenn der Preis-Spread Verluste + Verschleiß übersteigt!</td>
+        </tr>
+        <tr>
+          <td><strong>Obergrenze Netzladen (&euro;/kWh)</strong></td>
+          <td><code>0,08 &euro;/kWh</code> <em>(Dynamisch)</em><br><code>0,00 &euro;/kWh</code> <em>(Nur negativ)</em></td>
+          <td>Löst opportunistisches Netzladen aus, sobald der All-in-Strompreis extrem günstig oder negativ wird.</td>
+        </tr>
+        <tr>
+          <td><strong>Untergrenze Netzentladung (&euro;/kWh)</strong></td>
+          <td><code>0,35 &euro;/kWh</code></td>
+          <td>Reserviert gespeicherte LUNA2000-Energie für Ihren eigenen Haushalt, sofern der Einspeisepreis nicht außergewöhnlich stark über 0,35&nbsp;&euro;/kWh steigt.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter- / Schwachlicht-Fallback</strong></td>
+          <td><span class="val-good">Aktiv (&check;)</span><br>Auslöser: <code>25&nbsp;%</code> &bull; Ziel: <code>65&nbsp;%</code> &bull; Stunden: <code>2h</code> <em>(<code>3h</code> ab &ge;15&nbsp;kWh)</em></td>
+          <td>In dunklen Winterwochen ohne ausreichende Sonne verharrt die LUNA2000 sonst an ihrer Untergrenze &ndash; ohne Reserve für Lastspitzen! GEMS lädt in den 2&ndash;3 günstigsten Nachtstunden sanft bis <code>65&nbsp;% SOC</code> nach und lässt 35&nbsp;% Platz für unerwartete Mittagssonne.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">5.4 Koordination von LUNA2000 &amp; EV-Laden (Speicher-Entladung ins Auto verhindern)</h2>
+    <p>
+      Ein klassischer Fehler bei Hybrid-Speicheranlagen: Startet eine EV-Wallbox (z.&nbsp;B. <strong>Raedian NEO / NEX / Gemini</strong>) nachts mit 7,4&nbsp;kW oder 11&nbsp;kW, erkennt der DTSU666-H plötzlich hohen Bezug und der Huawei-Wechselrichter entleert sofort die gesamte LUNA2000 ins Auto &ndash; morgens fehlt dann die Reserve für die teure Frühstücksspitze! Mit diesen GEMS-Regeln harmonieren Wallbox und LUNA2000 perfekt:
+    </p>
+    <ul>
+      <li><strong>Wallboxen direkt per Modbus TCP (bevorzugt) oder nativem OCPP an GEMS anbinden:</strong> Konfigurieren Sie Ihre <strong>Raedian</strong>-Wallbox unter <strong>Einstellungen &rarr; Geräte &rarr; EV-Wallbox</strong>. Lassen Sie eine Wallbox niemals direkt den Huawei SDongle abfragen.</li>
+      <li><strong>PV-Laden tagsüber (Modus <code>Nur PV</code> oder <code>Eco</code>):</strong> Belassen Sie die Wallbox auf dem Dashboard im Modus <code>Nur PV (Solar)</code> oder <code>Eco / Smart</code>. GEMS moduliert den Ladestrom (6A&ndash;32A) dynamisch aus dem echten Solarüberschuss nach Deckung der Hauslast.</li>
+      <li><strong>Günstiges Nachtladen ohne Entleerung der LUNA2000:</strong> Nutzen Sie <strong>Günstigste Spotpreis-Stunden</strong> (z.&nbsp;B. <code>3 günstigste Stunden</code>) oder geplantes Nachtladen, legen Sie unter <strong>Einstellungen &rarr; Strategie &rarr; Regelbasierte Batterie-Kostenoptimierung</strong> eine Regel an:
+        <ul>
+          <li><strong>Aktion:</strong> <code>Halten (Leerlauf / Kein Export)</code> (oder <code>Zwangsladung</code>, falls Spotpreise gleichzeitig extrem niedrig sind) während Ihres Nachtladefensters (z.&nbsp;B. <code>01:00 &ndash; 05:00</code>). <code>Halten</code> pausiert die Entladung der LUNA2000, während das Fahrzeug direkt günstigen Nachtstrom lädt &ndash; so bleiben 100&nbsp;% Ihrer Speicherladung für die teure Morgenspitze (07:00&ndash;09:00) erhalten!</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 6 ==================== -->
+    <h1 class="section-title">Abschnitt 6: Integrierte Schutzmechanismen, Prüfung &amp; Fehlerbehebung</h1>
+
+    <h2 class="subsection-title">6.1 Wie GEMS Ihren Huawei-Wechselrichter &amp; die LUNA2000 schützt</h2>
+    <ul>
+      <li><strong>10-Minuten-Hardware-Totmann-Timer (Deadman Timer):</strong> Bei jeder aktiven Zwangsladung oder -entladung programmiert GEMS ein begrenztes <strong>10-Minuten-Hardware-Zeitfenster</strong> im SUN2000 und erneuert es alle 5 Minuten. Fällt ein Netzwerk-Switch aus oder wird GEMS getrennt, kehrt der Huawei-Wechselrichter innerhalb weniger Minuten automatisch zu <em>Maximaler Eigenverbrauch</em> zurück &ndash; der Speicher bleibt niemals hängen!</li>
+      <li><strong>Dynamisches BMS-Leistungs-Clamping:</strong> An kalten Wintermorgen (&lt; 5&nbsp;&deg;C) und bei hohem Ladezustand (&gt; 90&nbsp;% SOC) reduziert das LUNA2000-BMS die zulässige Ladeleistung. GEMS liest die dynamischen BMS-Grenzen laufend aus und begrenzt Sollwerte automatisch, sodass Befehle niemals abgewiesen werden.</li>
+      <li><strong>250-ms-SDongle-Pacing, Registerblöcke &amp; Scanner-Schutz:</strong> GEMS fasst Wechselrichter-, Batterie- und Zählerregister in kompakte Blöcke zusammen, hält mindestens <code>250 ms</code> Pause zwischen Frames mit automatischer Busy-Wiederholung ein, behält erlernte Registerprofile über kurze WLAN-/LAN-Reconnects hinweg bei und schließt konfigurierte Huawei-IPs von Hintergrund-Port-502-Scans aus, damit Single-Socket-Dongles kollisionsfrei bleiben.</li>
+    </ul>
+
+    <h2 class="subsection-title">6.2 6-Punkte-Übergabe-Checkliste nach der Inbetriebnahme</h2>
+    <div class="callout callout-tip">
+      <div class="callout-title">✅ Verbindliche Übergabeprüfung vor Verlassen der Anlage</div>
+      <div>
+        <ol style="margin: 4px 0 0 0; padding-left: 18px;">
+          <li><strong>Gerät Online &amp; Live-Debug:</strong> Prüfen Sie unter <strong>Einstellungen &rarr; Verbundene Geräte</strong>, dass <code>Huawei Hybrid Inverter</code> <span class="val-good">● Online</span> anzeigt. Klicken Sie auf <strong>Debug</strong> und prüfen Sie Spannung (~230&nbsp;V), LUNA2000-SOC&nbsp;%, plausible PV-/Netzleistung sowie die erkannten Dongle-/WR-/Batterie-Firmwareversionen (diese synchronisieren auch automatisch nach <strong>GRID-EMS-SERVER</strong>).</li>
+          <li><strong>Polaritätsprüfung auf dem Dashboard:</strong> Schalten Sie bei stabiler PV einen ~2-kW-Wasserkocher ein. Prüfen Sie auf dem GEMS-<strong>Dashboard</strong>, dass der Hausverbrauch um ~2&nbsp;kW steigt und Netzbezug (positiv) oder Batterieentladung entsprechend zunehmen &ndash; niemals invertiert!</li>
+          <li><strong>Logger-Prüfung:</strong> Filtern Sie den Tab <strong>Logger</strong> 2 Minuten lang nach <code>HuaweiInverterPoller</code>. Bestätigen Sie null <code>connection reset</code>-, <code>i/o timeout</code>- oder <code>illegal data address</code>-Meldungen.</li>
+          <li><strong>FusionSolar-Cloud-Koexistenz:</strong> Öffnen Sie die reguläre Endkunden-<strong>FusionSolar App</strong> (über Mobilfunk) und prüfen Sie, dass die Anlage parallel zu GEMS weiterhin <em>Online</em> ist und alle 5 Minuten Cloud-Werte aktualisiert.</li>
+          <li><strong>Konfigurationssicherung:</strong> Klicken Sie unter <strong>Einstellungen &rarr; Systeminfo</strong> (Installateurmodus) auf <strong>Konfigurationsbackup exportieren (.json)</strong> und archivieren Sie die Datei im Übergabeprotokoll.</li>
+          <li><strong>Endkundenansicht sperren:</strong> Klicken Sie auf das Schloss-Symbol in den Einstellungen, um den <strong>zertifizierten Installateurmodus</strong> wieder zu sperren und kritische Modbus-IDs, Sicherungsgrenzen sowie Strategien zu schützen.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">6.3 Diagnose- &amp; Fehlerbehebungsmatrix</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">Beobachtetes Symptom</th>
+          <th style="width: 34%;">Wahrscheinliche Ursache</th>
+          <th style="width: 40%;">Abhilfemaßnahme vor Ort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>Connection refused</code> oder <code>TCP RST</code> auf Port <code>502</code></strong></td>
+          <td>Modbus TCP ist in FusionSolar noch <em>deaktiviert</em>, oder auf der <code>EMMA-A02</code> ist TLS EIN / die GEMS-IPv4 nicht freigegeben.</td>
+          <td>Über FusionSolar <strong>Geräteinbetriebnahme</strong> (Installateur) verbinden. Am SDongle <code>Modbus-TCP = Aktivieren (uneingeschränkt)</code> setzen. Auf EMMA-A02 TLS deaktivieren und exakte GEMS-IPv4 eintragen (niemals <code>0.0.0.0</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Sporadische <code>i/o timeout</code>, <code>request timed out</code> oder <code>server device busy</code></strong></td>
+          <td>Ein zweiter externer Client fragt Port <code>502</code> ab, schwaches 2,4-GHz-WLAN am SDongle oder Abfrageintervall zu kurz (&lt; 8&nbsp;s).</td>
+          <td>Alle sekundären Modbus-Clients/Skripte beenden, Ethernet-RJ45-Kabel in den SDongleA-05 einstecken und das <strong>Abfrageintervall</strong> in GEMS auf <code>10 Sekunden</code> belassen.</td>
+        </tr>
+        <tr>
+          <td><strong>TCP verbunden, aber Register-Timeout (<code>Slave failure</code>)</strong></td>
+          <td>Falsche <strong>Modbus-ID</strong> in GEMS (z.&nbsp;B. <code>1</code>, obwohl die WR-Adresse unter RS485_1 auf <code>2</code> oder <code>16</code> geändert wurde).</td>
+          <td>In FusionSolar unter <span class="menu-path">Einstellungen &rarr; Kommunikationskonfiguration &rarr; RS485_1</span> nachsehen und genau diese <strong>Kommunikationsadresse</strong> als <code>Modbus-ID</code> in GEMS eintragen.</td>
+        </tr>
+        <tr>
+          <td><strong>LUNA2000 liest SOC&nbsp;%, ignoriert aber Netzladungen oder meldet <code>server device failure</code></strong></td>
+          <td><code>Laden aus AC</code> in FusionSolar <em>deaktiviert</em>, <code>SOC-Grenze Netzladen</code> zu niedrig, Topologie D in zählerabhängigem Modus oder veraltete Firmware.</td>
+          <td>In FusionSolar Energiesteuerung <code>Laden aus AC = Aktivieren</code>, <code>SOC-Grenze Netzladen = 100&nbsp;%</code> und <code>Max. Lade-/Entladeleistung = Nennmaximum</code> setzen. Ohne Huawei-Zähler <code>Netzzähler verbunden?</code> deaktivieren (ggf. <code>Festes Laden/Entladen</code> mit 0 Fenstern nutzen) und SDongle-Firmware auf <code>SPC126+ / V200 SPC118+</code> aktualisieren.</td>
+        </tr>
+        <tr>
+          <td><strong>Batterie lädt aus dem Netz bei steigender Hauslast oder speist unerwartet ein</strong></td>
+          <td><code>DTSU666-H / DDSU666-H</code> Stromwandler verkehrt herum (<code>L &rarr; K</code>) oder Phasenspannungen gegenüber CTs vertauscht.</td>
+          <td>Verteilerschrank prüfen: Alle drei CT-Pfeile müssen Richtung <strong>Netz &rarr; Haus</strong> zeigen und <code>L1/L2/L3</code>-Spannungsabgriffe exakt zu <code>CT-A / CT-B / CT-C</code> passen.</td>
+        </tr>
+        <tr>
+          <td><strong>PV zeigt <code>0 W</code> auf zweitem kaskadierten Huawei-Wechselrichter</strong></td>
+          <td>Nur der Master-Wechselrichter (<code>Modbus-ID 1</code>) wurde in GEMS angelegt; der Slave-WR fehlt.</td>
+          <td>Zweites Gerät <code>Huawei Hybrid Inverter</code> mit <strong>derselben SDongle-/EMMA-IP</strong> auf Port <code>502</code> und <code>Modbus-ID = 2</code> anlegen (GEMS teilt einen TCP-Socket automatisch!).</td>
+        </tr>
+        <tr>
+          <td><strong>SUN2000 regelt bei negativen Einspeisepreisen nicht ab</strong></td>
+          <td><code>Abregelung erlauben</code> am Gerät deaktiviert, <code>Aktive Wechselrichter-Abregelung</code> in Strategie deaktiviert oder GSC-Wert noch rentabel.</td>
+          <td><code>Abregelung erlauben</code> auf der Huawei-Gerätekarte aktivieren, <code>Aktive Wechselrichter-Abregelung</code> einschalten, exakte <code>Nennleistung (kW)</code> eintragen und das Banner der effektiven Abregelschwelle prüfen.</td>
+        </tr>
+        <tr>
+          <td><strong>Huawei antwortet direkt nach einem nächtlichen Update nicht mehr</strong></td>
+          <td>Remote-Firmware-Update von Huawei hat SDongle-Sicherheitsrechte auf Werkseinstellung (<em>Deaktiviert</em>) zurückgesetzt.</td>
+          <td>FusionSolar-Webportal oder lokale Geräteinbetriebnahme als Installateur öffnen und <code>Modbus-TCP = Aktivieren (uneingeschränkt)</code> erneut speichern.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">6.4 Live-Prüfung im Diagnose-Logger</h2>
+    <p>Installateure können alle Huawei-Modbus-Transaktionen in Echtzeit direkt im GEMS-Tab <strong>Logger</strong> einsehen.</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title">📞 Flottenmonitoring &amp; Installateur-Support</div>
+      <div>
+        Für Remote-Flottendiagnose, 24-Stunden-Prognosevisualisierung und Ein-Klick-Diagnoseberichte koppeln Sie Ihren Controller unter <strong>Einstellungen &rarr; Cloud-Server</strong> mit <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>).
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

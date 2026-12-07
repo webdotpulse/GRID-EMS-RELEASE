@@ -1,6 +1,6 @@
 # Hoe maakt u een GitHub-token aan
 
-> 🌐 **Taal / Langue / Language:** [English](../github_token.md) | **Nederlands** | [Français](../fr/github_token.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../github_token.md) | **Nederlands** | [Français](../fr/github_token.md) | [Deutsch](../de/github_token.md)
 
 Om GEMS te configureren zodat het kan controleren op software-updates en deze kan installeren zonder tegen IP-snelheidslimieten (rate limits) van de GitHub-API aan te lopen, kunt u een GitHub Personal Access Token (classic) instellen.
 

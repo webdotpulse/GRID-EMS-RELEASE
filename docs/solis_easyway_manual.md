@@ -1,6 +1,6 @@
 # GEMS: Solis Retrofit / Hybrid Inverters & Easyway 5200 (`UNIV5200`) Battery Commissioning & Wiring Manual
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/solis_easyway_manual.md) | [Français](fr/solis_easyway_manual.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/solis_easyway_manual.md) | [Français](fr/solis_easyway_manual.md) | [Deutsch](de/solis_easyway_manual.md)
 
 This comprehensive electrician and homeowner guide covers **physical DC power, parallel diagonal/busbar balancing, CAN RJ45 pinouts, and `ADD` DIP-switch wiring** between the **Easyway 5200 Energy Storage Battery (`UNIV5200`, 51.2V 102Ah LiFePO4)** and **Solis Low-Voltage Retrofit / Hybrid Inverters**, **Eastron `SDM72D-M` & `SDM630-M` smart meter wiring and configuration**, exact **SolisCloud App** commissioning settings, and best-practice optimization inside **GRID-EMS (GEMS)**.
 

@@ -1,6 +1,6 @@
 # GEMS : Manuel de Mise en Service Huawei SUN2000, LUNA2000 & FusionSolar
 
-> 🌐 **Langue / Taal / Language:** [English](../huawei_manual.md) | [Nederlands](../nl/huawei_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../huawei_manual.md) | [Nederlands](../nl/huawei_manual.md) | **Français** | [Deutsch](../de/huawei_manual.md)
 
 Ce manuel approfondi destiné aux installateurs et aux propriétaires détaille chaque paramètre requis dans l'**application Huawei FusionSolar** (et le portail Web) ainsi que les meilleures pratiques de configuration des équipements, du réseau, des tarifs et de l'optimisation batterie dans **GRID-EMS (GEMS)** pour les installations Huawei résidentielles et tertiaires.
 

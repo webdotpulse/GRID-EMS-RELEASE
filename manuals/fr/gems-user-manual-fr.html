@@ -726,6 +726,7 @@
           <a href="../gems-user-manual.html" style="color: #cbd5e1;">EN</a>
           <a href="../nl/gems-user-manual-nl.html" style="color: #cbd5e1;">NL</a>
           <a href="gems-user-manual-fr.html" class="active" style="background: #10b981; color: #ffffff;">FR</a>
+          <a href="../de/gems-user-manual-de.html">DE</a>
         </div>
       </div>
     </div>
@@ -785,7 +786,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version du Système</span>
-          <span class="cover-meta-val">GEMS v9.68.0</span>
+          <span class="cover-meta-val">GEMS v9.69.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">À Qui S'adresse Ce Guide</span>
@@ -1319,7 +1320,7 @@
     <div class="setting-card emerald">
       <div class="setting-name"><span>Conseiller Stratégique Guidé (Page Dédiée en 1 Clic)</span> <span class="setting-default-pill">Détection Auto Pays &amp; Matériel</span></div>
       <div class="setting-meta-row"><span class="badge-what">Fonction</span> Accessible directement depuis le menu principal (<strong>Configuration &rarr; Conseiller Stratégique</strong>) ou la bannière en haut de <strong>Paramètres &rarr; Stratégie</strong>. Détecte automatiquement votre <strong>Pays</strong>, votre <strong>Région GRD</strong>, le <strong>Fuseau Horaire</strong> et les <strong>Coordonnées Solaires</strong> à partir de l'adresse saisie, parcourt votre raccordement, votre contrat et vos équipements, puis applique tous les paramètres optimaux en un seul clic.</div>
-      <div class="setting-meta-row"><span class="badge-when">Réglage</span> Ouvrez le <strong>Conseiller Stratégique</strong> lors de la mise en service ou d'un changement de contrat/équipement, puis cliquez sur <strong>Appliquer la Stratégie en 1 Clic</strong>.</div>
+      <div class="setting-meta-row"><span class="badge-when">Réglage</span> Ouvrez le <strong>Conseiller Stratégique</strong> lors de la mise en service ou d'un changement de contrat/équipement, puis cliquez sur <strong>Appliquer la Stratégie en 1 Clic</strong>. Lors de la <strong>toute première application</strong> (lorsqu'aucun profil n'est encore enregistré), GEMS crée automatiquement un <strong>profil de sauvegarde nommé et daté</strong> dans <strong>Paramètres &rarr; Profils Enregistrés</strong> sans jamais créer de doublon ensuite, afin de restaurer votre configuration initiale en un clic.</div>
     </div>
   </div>
 
@@ -1366,9 +1367,10 @@
         </div>
       </div>
       <div class="decision-item" style="border-top: 3px solid #f59e0b;">
-        <div class="decision-item-title">3. Pays-Bas (Saldering Intelligent &amp; Garde 3×25A)</div>
+        <div class="decision-item-title">3. Pays-Bas &amp; Allemagne (Règles Isolées par Pays)</div>
         <div class="decision-item-desc">
-          <strong>Choisir si :</strong> Vous résidez aux Pays-Bas. Protège les raccordements résidentiels <code>3×25A</code> contre le surcoût annuel (&gt; 1 000 €/an) d'un passage en <code>3×35A</code>, absorbe localement le surplus solaire face aux <em>terugleverkosten</em>, bride lors des heures EPEX NL négatives et désactive strictement toutes les règles flamandes / GSC / Elia.
+          <strong>Pays-Bas :</strong> Protège le calibre <code>3×25A</code>, absorbe le PV face aux <em>terugleverkosten</em> et désactive les plafonds flamands.<br>
+          <strong>Allemagne (<code>DE</code>) :</strong> Active l'<strong><em>EMS-Steuerung</em> &sect;14a EnWG BNetzA BK6-22-300</strong> (<code>4,2 kW + GZF</code> + surplus PV local + SG-Ready État 1 via <code>fnn_steuerbox</code> ; laissez le <strong>Forçage Manuel / Test</strong> sur <em>Auto (Veille)</em> en fonctionnement normal pour suivre les signaux EEBUS / Steuerbox en direct), le <strong><em>Solarspitzengesetz</em></strong> (plafond d'export <code>&sect;9 EEG 60 %</code> &amp; bridage <code>&sect;51 EEG</code>) et la limite <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4,6 kVA / 20 A)</strong>.
         </div>
       </div>
     </div>
@@ -1508,7 +1510,7 @@
 
   <!-- ==================== 9. SETTINGS TAB 3: ENERGY CONTRACT ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-tab-contract">9. Onglet Paramètres 3 : Contrat d'Énergie &amp; Les 5 Assistants Tarifaires</h1>
+  <h1 class="section-title" id="sec-tab-contract">9. Onglet Paramètres 3 : Contrat d'Énergie &amp; Les 6 Assistants Tarifaires</h1>
   <p>
     <strong>Paramètres &rarr; Contrat d'énergie</strong> convertit les cotations de gros de la bourse électrique en votre <strong>coût réel tout compris par kWh</strong> (incluant marge fournisseur, frais d'équilibrage, coûts de distribution GRD, accises et TVA).
   </p>
@@ -1524,7 +1526,7 @@
     </div>
   </div>
 
-  <h2 class="subsection-title">Pas-à-Pas : Choisir le Bon Assistant Tarifaire (Les 5 Assistants Expliqués)</h2>
+  <h2 class="subsection-title">Pas-à-Pas : Choisir le Bon Assistant Tarifaire (Les 6 Assistants Expliqués)</h2>
   <table class="data-table">
     <thead>
       <tr>
@@ -1581,6 +1583,14 @@
           &nbsp;&nbsp;– <code>Inkoopvergoeding Prélèvement / Injection (€/kWh)</code> (frais d'achat fournisseur)<br>
           &nbsp;&nbsp;– <code>Energiebelasting (€/kWh, HTVA 21 %)</code> (préréglages 2026 <code>0,09161</code> et 2027 <code>0,08802 €/kWh</code>)<br>
           &nbsp;&nbsp;– <code>Terugleverkosten (€/kWh)</code> (frais de réinjection solaire) &amp; <code>Vastrecht (€/an)</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>6. Dynamic-DE (EPEX 15m / 60m Allemagne &amp; &sect;14a Modul 3)</strong></td>
+        <td>Foyers allemands sous contrat dynamique &sect;41a EnWG (Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE, E.ON/Vattenfall/EnBW).</td>
+        <td>
+          • <strong>EPEX Spot DE-LU (15m / 60m) + TVA 19 % :</strong> Cotation quart-horaire ou horaire plus marge fournisseur, abonnement annuel (<em>Grundpreis</em> €/an) et tarif fixe EEG.<br>
+          • <strong>Taxes Allemandes 2026 &amp; <em>Netzentgelte</em> &sect;14a EnWG Modul 3 :</strong> Préréglage 1 clic des taxes légales 2026 (<code>0,06656 €/kWh</code> HT) combiné à des <em>Netzentgelte</em> plats (<code>0,15556 €/kWh</code>) ou horaires variables <strong>&sect;14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong> (Westnetz, Bayernwerk, Netze BW) afin de charger en créneaux creux <code>NT</code> et d'éviter les pointes <code>17h00–21h00 HT</code>.
         </td>
       </tr>
     </tbody>

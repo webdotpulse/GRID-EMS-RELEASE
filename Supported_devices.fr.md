@@ -1,8 +1,8 @@
 # Appareils Compatibles & Référence d'Intégration Matérielle
 
-> 🌐 **Langue** : [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | **🇫🇷 Français**
+> 🌐 **Langue** : [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | **🇫🇷 Français** | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 172 profils matériels (184 modèles enregistrés).
+> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 179 profils matériels (194 modèles enregistrés).
 
 ---
 
@@ -11,17 +11,17 @@
 1. [Vue d'Ensemble & Architecture Système](#vue-densemble-architecture-système)
 2. [Rôle Concret de GEMS avec Vos Appareils](#rôle-concret-de-gems-avec-vos-appareils)
 3. [Matrice Récapitulative par Catégorie](#matrice-récapitulative-par-catégorie)
-   - [Onduleurs Solaires & Hybrides (37 Appareils)](#tableau-récapitulatif-onduleurs-solaires-hybrides-37-appareils)
-   - [Systèmes Dédiés de Stockage par Batterie (18 Appareils)](#tableau-récapitulatif-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-18-appareils)
-   - [Bornes de Recharge VE & Wallbox (61 Appareils)](#tableau-récapitulatif-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-61-appareils)
-   - [Compteurs Intelligents & Analyseurs de Réseau (40 Appareils)](#tableau-récapitulatif-compteurs-intelligents-analyseurs-de-réseau-40-appareils)
-   - [Relais Intelligents & Actionneurs Thermiques (12 Appareils)](#tableau-récapitulatif-relais-intelligents-actionneurs-thermiques-12-appareils)
+   - [Onduleurs Solaires & Hybrides (39 Appareils)](#tableau-récapitulatif-onduleurs-solaires-hybrides-39-appareils)
+   - [Systèmes Dédiés de Stockage par Batterie (21 Appareils)](#tableau-récapitulatif-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-21-appareils)
+   - [Bornes de Recharge VE & Wallbox (62 Appareils)](#tableau-récapitulatif-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-62-appareils)
+   - [Compteurs Intelligents & Analyseurs de Réseau (42 Appareils)](#tableau-récapitulatif-compteurs-intelligents-analyseurs-de-réseau-42-appareils)
+   - [Relais Intelligents & Actionneurs Thermiques (15 Appareils)](#tableau-récapitulatif-relais-intelligents-actionneurs-thermiques-15-appareils)
 4. [Spécifications Détaillées par Appareil](#spécifications-détaillées-par-appareil)
-   - [1. Onduleurs Solaires & Hybrides (37 Appareils)](#1-onduleurs-solaires-hybrides-37-appareils)
-   - [2. Systèmes Dédiés de Stockage par Batterie (18 Appareils)](#2-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-18-appareils)
-   - [3. Bornes de Recharge VE & Wallbox (61 Appareils)](#3-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-61-appareils)
-   - [4. Compteurs Intelligents & Analyseurs de Réseau (40 Appareils)](#4-compteurs-intelligents-analyseurs-de-réseau-40-appareils)
-   - [5. Relais Intelligents & Actionneurs Thermiques (12 Appareils)](#5-relais-intelligents-actionneurs-thermiques-12-appareils)
+   - [1. Onduleurs Solaires & Hybrides (39 Appareils)](#1-onduleurs-solaires-hybrides-39-appareils)
+   - [2. Systèmes Dédiés de Stockage par Batterie (21 Appareils)](#2-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-21-appareils)
+   - [3. Bornes de Recharge VE & Wallbox (62 Appareils)](#3-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-62-appareils)
+   - [4. Compteurs Intelligents & Analyseurs de Réseau (42 Appareils)](#4-compteurs-intelligents-analyseurs-de-réseau-42-appareils)
+   - [5. Relais Intelligents & Actionneurs Thermiques (15 Appareils)](#5-relais-intelligents-actionneurs-thermiques-15-appareils)
 5. [Protocoles de Communication & Configuration Réseau](#protocoles-de-communication-configuration-réseau)
 
 ---
@@ -39,7 +39,7 @@ Chaque pilote matériel natif dans GEMS est classé selon un niveau de validatio
 ### Profils Fonctionnels Matériels Standardisés
 Chaque intégration matérielle dans GEMS expose un socle normalisé de télémétrie et de contrôle actif :
 
-- **Acquisition Télémétrique Universelle** : Prise en charge sur les 168 profils matériels (180 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
+- **Acquisition Télémétrique Universelle** : Prise en charge sur les 179 profils matériels (194 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
 - **Modulation Dynamique du Courant VE & Commutation de Phases** : Implémentée par les bornes VE intelligentes pour moduler l'intensité en temps réel (6 A–32 A) et basculer automatiquement le contacteur entre monophasé et triphasé.
 - **Pilotage Bidirectionnel de Stockage & Limites BMS Dynamiques** : Implémenté par les onduleurs hybrides et systèmes BESS pour forcer la charge ou la décharge tout en respectant en direct les limites thermiques et d'intensité du BMS.
 - **Bridage Solaire Actif (Écrêtement)** : Implémenté par les onduleurs photovoltaïques pour réduire proportionnellement la production lors des prix spot négatifs, des ordres de téléconduite gestionnaire de réseau ou des contraintes zéro-injection.
@@ -103,11 +103,16 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 - **Fonctionnement** : Pilote les équipements thermiques via contacts secs libres de potentiel, prises connectées ou registres Modbus directs.
 - **Action** : Ferme les contacteurs des chauffe-eau ECS ou pompes de piscine, ou active **l'État de fonctionnement SG-Ready 3 (mode Boost)** des pompes à chaleur lorsque l'exportation solaire dépasse un seuil configurable (p. ex. > 1 500 W pendant 2 minutes), tout en imposant des temps minimaux de marche et d'arrêt pour préserver les compresseurs.
 
+### 10. 🇩🇪 Allemagne §14a EnWG, Solarspitzengesetz (§9 / §51 EEG) & Conformité VDE-AR-N 4105
+- **§14a EnWG Charges Pilotables (BNetzA BK6-22-300)** : Traite les signaux d'abaissement (dimming) des gestionnaires de réseau allemands via **EEBUS natif (`SHIP/SPINE` `CS-LPC`)** ou contacts secs **FNN Steuerbox** (`4,2 kW` garantis avec facteur de simultanéité réglementaire *Gleichzeitigkeitsfaktor* `GZF` sur plusieurs équipements SteuVE). En mode **EMS-Steuerung**, GEMS additionne dynamiquement le surplus photovoltaïque local au quota réseau de `4,2 kW` afin que bornes VE et pompes à chaleur continuent de valoriser le solaire en toiture tout en respectant strictement la limite de soutirage réseau, avec optimisation des tarifs réseau horaires **Modul 3** (`HT`/`ST`/`NT`).
+- **Solarspitzengesetz (§9 & §51 EEG — Règles d'Injection)** : Intègre la suppression de rémunération EEG lors des heures spot EPEX Day-Ahead négatives, applique le **plafond légal d'injection nette à 60 %** avant pose d'iMSys/Steuerbox (en tenant compte de l'autoconsommation domestique instantanée) et exécute le bridage actif PV à 4 paliers `100 % / 60 % / 30 % / 0 %` via EEBUS `CS-LPP` ou relais FNN Steuerbox / télécommande centralisée.
+- **Protection contre le Déséquilibre de Phases VDE-AR-N 4105 / VDE-AR-N 4100 (*Schieflastbegrenzung*)** : Surveille en continu les courants `L1`, `L2` et `L3` et limite automatiquement la charge VE monophasée ou les charges asymétriques afin de ne jamais dépasser l'écart maximal allemand de **4,6 kVA (`20 A`)** entre phases.
+
 ---
 
 ## Matrice Récapitulative par Catégorie
 
-### Tableau Récapitulatif : Onduleurs Solaires & Hybrides (37 Appareils)
+### Tableau Récapitulatif : Onduleurs Solaires & Hybrides (39 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -148,8 +153,10 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Hoymiles DTU-Pro / OpenDTU Micro-onduleur** | `hoymiles_dtu` | Hoymiles | `MODBUS` | Port par défaut : 502, ID d'unité : 1 | Puissance active PV agrégée et par entrée (W), Rendement solaire cumulé (kWh). | Limite de puissance active de sortie (`0xC006` % sur DTU-Pro Modbus ; RAM volatile `limit_type=1` % sur OpenDTU sans usure mémoire flash). | Supervision sans cloud des micro-onduleurs et bridage dynamique de la production PV durant les heures de marché spot à prix négatifs. |
 | **KOSTAL Plenticore Plus / G2 / G3 Hybrid** | `kostal_plenticore` | KOSTAL | `MODBUS` | Port par défaut : 1502, ID d'unité : 71, Détection automatique CDAB/ABCD IEEE-754 Float32 | Puissance DC PV totale (W), Rendement cumulé (kWh), Puissance de charge/décharge batterie (W), SOC batterie (%), Puissance du capteur réseau (W), Tensions & courants triphasés. | Consigne signée de gestion externe de batterie (Holding `1034` Float32 W) et SunSpec Model 123 Bridage de puissance active (écrêtement) (`WMaxLimPct`). | Pilotage complet en boucle fermée des installations hybrides KOSTAL Plenticore : exécute l'écrêtage des pointes par batterie, l'arbitrage spot Day-Ahead et le bridage solaire à prix négatifs. |
 | **KACO blueplanet hybrid NH3 / gridsave TL3** | `kaco_inverter` | KACO | `MODBUS` | Port par défaut : 502, ID d'unité : 1, SunSpec Models 103/123/124 & NH3 Storage Block `40200`–`40203` | Puissance solaire PV active (W), Énergie cumulée (kWh), Puissance de charge/décharge batterie (W), SOC batterie (%), Limites de puissance charge/décharge BMS en direct (`40202`–`40203` W), Courants & tensions triphasés. | SunSpec Model 123 Bridage de puissance active (écrêtement) (`WMaxLimPct`, `WMaxLim_Ena`) et Pilotage de stockage Modèle 124 (`WChaMax`, `WChaGra`, `WDisChaGra`, `StorCtl_Mod`, `WChaMaxRvrtTms=300s` Watchdog) plus repli EMS NH3 (`40210`–`40212`). | Pilotage complet en boucle fermée pour installations KACO blueplanet hybrid NH3 et tertiaires gridsave TL3 : assure l'écrêtage par batterie, l'arbitrage spot EPEX Day-Ahead et le bridage solaire à prix négatifs. |
+| **Onduleur Modbus Personnalisé (Profil Registres UI)** | `custom_modbus_inverter` | Custom Modbus | `MODBUS` | Port configurable / Bus RS485 | Puissance PV (W), Puissance batterie (W), SOC (%), Puissance réseau (W), Énergie (kWh), U/I 3P mappés via l'UI. | Limite optionnelle d'écrêtement (W / %), Charge/décharge batterie (W) et Watchdog fail-safe. | Éditeur UI certifié de profils registres pour onduleurs Modbus string, micro et hybrides hors catalogue. |
+| **E3/DC S10 Hauskraftwerk** | `e3dc_hauskraftwerk` | HagerEnergy / E3/DC | `MODBUS` | Port par défaut : 502 / ID d'unité : 1 | Puissance solaire PV (`40068` W), Charge/décharge batterie (`40070` W), Puissance réseau (`40074` W), SOC batterie (`40083` %), U/I 3P. | Aucune (Télémétrie Simple-Mode en lecture seule ; le pilotage actif requiert le protocole chiffré RSCP sur le port `5033`). | Télémétrie locale Modbus TCP Simple-Mode en lecture seule pour systèmes allemands E3/DC S10 Hauskraftwerk : alimente GEMS en surplus PV, SOC batterie et échanges réseau pour la charge VE solaire, la compensation PV §14a EnWG et les rapports. |
 
-### Tableau Récapitulatif : Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (18 Appareils)
+### Tableau Récapitulatif : Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (21 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -171,8 +178,11 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **VARTA pulse / neo / element Stockage Domestique** | `varta_storage` | VARTA | `MODBUS` | Port par défaut : 502, ID d'unité : 255, Registres Holding `1066`–`1102` & `2065`–`2066` | Puissance de charge/décharge batterie (W), SOC batterie (%), Énergie chargée cumulée (kWh), Puissance du capteur réseau (W), Puissance du capteur PV raccordé (W). | Pilotage de puissance active EMS VARTA (`2065` Commande : Charge/Décharge/Auto, `2066` Puissance W ; registre de repli `1074`). | Contrôle Modbus TCP local en boucle fermée pour systèmes de stockage couplés AC VARTA : automatise la charge spot en heures creuses et l'écrêtage des pointes domestiques. |
 | **Zendure SolarFlow AC / Hyper 2000** | `zendure_solarflow` | Zendure | `REST` | `GET /properties/report`, `POST /properties/write` | Puissance d'entrée solaire (W), Puissance de charge et décharge du pack batterie (W), État de charge (`electricLevel` %). | Mode Smart AC (`acMode` Charge/Décharge) et consignes progressives `inputLimit` / `outputLimit` en Watts (`0–2400 W`). | Pilotage local 100 % sans cloud pour systèmes Zendure plug-in et couplés AC : absorbe le surplus photovoltaïque et décharge pour couvrir les pointes résidentielles du soir. |
 | **Sinexcel PWS PCS Bidirectionnel / BESS Tertiaire** | `sinexcel_bess` | Sinexcel | `MODBUS` | Port par défaut : 502, ID d'unité : 1, Holding `100`–`113` & `600`–`610` | Puissance active batterie (`106` 0.1 kW), SOC batterie (`109` 0.1%), Énergie déchargée cumulée (`110`–`111` 0.1 kWh), Limites max. de puissance charge/décharge BMS en direct (`112`–`113` 0.1 kW), Tensions & courants triphasés. | Marche/Veille PCS à distance (`600`), mode PQ à puissance constante (`601`), consigne signée de puissance active (`602` S16 0,1 kW) et chien de garde fail-safe de 60 s (`610`). | Contrôle batterie industriel et C&I en boucle fermée pour convertisseurs de stockage Sinexcel PWS : automatise l'écrêtage haute puissance, la protection du transformateur réseau et l'arbitrage spot Day-Ahead. |
+| **Stockage Batterie Modbus Personnalisé (Profil Registres UI)** | `custom_modbus_battery` | Custom Modbus | `MODBUS` | Port configurable / Bus RS485 | Puissance batterie (W), SOC (%), Limites BMS en direct (W), Énergie (kWh), U/I 3P mappés via l'UI. | Consignes batterie signées/directionnelles optionnelles (W), bornes de sécurité et Watchdog. | Éditeur UI certifié de profils registres pour batteries stationnaires BESS et convertisseurs PCS Modbus hors catalogue. |
+| **RCT Power Storage DC / AC** | `rct_power` | RCT Power | `HTTP` | Port par défaut : 8899 (Protocole Binaire TCP) | Puissance PV double MPPT (W), Charge/décharge batterie (W), Puissance réseau (W), SOC batterie (%). | Offset externe de puissance EMS (`0xBD008E29` Float32 W) & Ratio d'écrêtement d'injection PV (`0x54B4684E`). | Pilotage local sans cloud sur port TCP 8899 (trames CRC16) pour systèmes allemands RCT Power Storage DC/AC : arbitrage spot, écrêtage de pointe et bridage PV. |
+| **SENEC.Home V2.1 / V3 / P4** | `senec_home` | SENEC | `HTTP` | Port par défaut : 80 / 443 (`POST /lala.cgi`) | Puissance PV (W), Puissance batterie (W), Puissance réseau (W), SOC batterie (%), Tensions & courants 3P EnfluRi (`ENERGY` / `PM1OBJ1` hex IEEE-754). | Pilotage local `lala.cgi` charge/décharge batterie (`SAFE_CHARGE_FORCE` / `SAFE_CHARGE_PROHIBIT`). | Intégration LAN locale zéro-cloud pour batteries SENEC.Home V2.1/V3/P4 : décodage hexadécimal IEEE-754 à la seconde, écrêtage des pointes et arbitrage tarifaire. |
 
-### Tableau Récapitulatif : Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (61 Appareils)
+### Tableau Récapitulatif : Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (62 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -237,8 +247,9 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Tinkerforge WARP Charger 2 / 3 (Smart & Pro)** | `warp_charger` | Tinkerforge | `REST` | `/evse/state`, `/meter/values`, `/evse/external_current`, `/power_manager/external_control` | Puissance active de charge (W), Compteur d'énergie absolue (kWh), Courants triphasés (A), Tensions triphasées (V), État CEI 61851, état du contacteur 1P/3P. | Limite externe de courant à résolution 1 mA (`6000–32000 mA`, `0` Pause) et commutation de contacteur monophasé / triphasé WARP3 (`phases_wanted`). | Intégration industrielle à interface ouverte offrant un suivi solaire précis à 1 mA et un pilotage automatisé des contacteurs 1P/3P. |
 | **Vestel EVC04 Home Smart / Mobility** | `vestel_evc04` | Vestel | `MODBUS` | Port par défaut : 502, ID d'unité par défaut : 255, Lifebit Watchdog `6000=1` | Puissance active totale (W), Énergie cumulée (kWh), Courants triphasés (mA), Tensions triphasées (V), État de la borne & du câble. | Limite dynamique de courant de charge (`5004`, `0` ou `6–32 A`), chien de garde fail-safe (`6000`) et commutation monophasé / triphasé (`405`). | Équilibrage de charge local fiable en Modbus TCP, protection du disjoncteur principal et commutation solaire 1P/3P pour bornes Vestel EVC04. |
 | **Hardy Barth cPµ1 / cPµ2 (Salia / eCB1) Wallbox** | `hardy_barth_charger` | Hardy Barth | `REST` | Port par défaut : 80, `/api/v1/chargecontrols/1` & `/api/secc` | Puissance de charge en temps réel (W), Énergie de session cumulée (kWh), Courants de charge triphasés (`L1, L2, L3` en A) & Voltages (`L1, L2, L3` en V). | Limite dynamique locale REST de courant (`PUT /api/v1/chargecontrols/1/mode` avec `manualmodeamp=6..32 A` ou `mode=stop` ; repli Salia `PUT /api/secc` `grid_current_limit`). | Modulation locale du courant 100 % sans cloud pour bornes Hardy Barth Salia et eCB1 : adapte la vitesse de charge VE au surplus solaire et déleste lors des pointes disjoncteur ou capacitaires. |
+| **Borne VE Modbus Personnalisée (Profil Registres UI)** | `custom_modbus_charger` | Custom Modbus | `MODBUS` | Port configurable / Bus RS485 | Puissance de charge (W), Énergie de session (kWh), État prise, Courants & tensions 3P mappés via l'UI. | Limite dynamique optionnelle de courant (`ev_max_current_a`), Watchdog et repli sécurisé. | Éditeur UI certifié de profils registres pour bornes de recharge VE AC et contrôleurs Modbus hors catalogue. |
 
-### Tableau Récapitulatif : Compteurs Intelligents & Analyseurs de Réseau (40 Appareils)
+### Tableau Récapitulatif : Compteurs Intelligents & Analyseurs de Réseau (42 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -282,8 +293,10 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Huawei EMMA-A02 / DTSU666-H Capteur de Puissance Intelligent** | `huawei_emma` | Huawei | `MODBUS` | Port : 502, Holding `31633`–`31666` sur EMMA-A02 & `2102`–`2175` Float32 sur DTSU666-H | Puissance signée au point de raccordement (W), Énergie totale prélevée & injectée (kWh), Courants triphasés signés (A), Tensions triphasées (V). | Autonome / Lecture seule | Télémétrie haute vitesse au point de raccordement pour sites Huawei SUN2000 & LUNA2000 équipés d'EMMA-A02 ou de capteurs RS485 dédiés. |
 | **KOSTAL Compteur d'Énergie Intelligent (KSEM G1 / G2)** | `kostal_ksem` | KOSTAL | `MODBUS` | Port par défaut : 502, ID d'unité par défaut : 71, Registres Holding `0`–`143` & `512`–`519` | Puissance active prélevée & injectée (0.1 W), Énergie totale prélevée & injectée (0.1 Wh -> kWh), Courants directionnels par phase (A) & tensions (V). | Autonome / Lecture seule | Mesure réseau rail DIN Ethernet sous la seconde avec courants directionnels par phase pour l'équilibrage DLB et l'écrêtage capacitaire. |
 | **Tasmota SML / OBIS Lecteur Optique Infrarouge & EcoTracker** | `tasmota_sml` | Tasmota | `REST` | `/cm?cmnd=Status%208` StatusSNS & EcoTracker `/v1/json` | Puissance nette réseau en temps réel (W), Compteurs d'énergie totale prélevée & injectée (kWh), Courants de phase (A) & Tensions (V). | Autonome / Lecture seule | Lecture optique infrarouge sans cloud pour compteurs numériques européens dépourvus de port RJ12 P1. |
+| **Compteur Intelligent Modbus Personnalisé (Profil Registres UI)** | `custom_modbus_meter` | Custom Modbus | `MODBUS` | Port configurable / Bus RS485 | Puissance nette réseau / PV (W), Énergie prélevée & injectée (kWh), Courants & tensions par phase mappés via l'UI. | Autonome / Lecture seule | Éditeur UI certifié de profils registres pour compteurs réseau principaux et sous-compteurs PV Modbus. |
+| **Compteur Intelligent Allemand (Tête Optique IR SML / D0 mME / iMSys)** | `sml_usb_ir` | Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter | `SERIAL` | `/dev/ttyUSB0`, 9600 8N1 | Puissance nette réseau (`16.7.0` W), Index prélèvement & injection (`1.8.0`, `2.8.0` kWh), Puissances/courants par phase (`36.7.0`/`56.7.0`/`76.7.0`), Tensions (`32.7.0`/`52.7.0`/`72.7.0` V). | Autonome / Lecture seule | Lecture optique USB directe SML (`1b1b1b1b`) & CEI 62056-21 D0 pour compteurs allemands mME/iMSys assurant la compensation PV §14a EnWG et l'équilibrage VDE-AR-N 4105. |
 
-### Tableau Récapitulatif : Relais Intelligents & Actionneurs Thermiques (12 Appareils)
+### Tableau Récapitulatif : Relais Intelligents & Actionneurs Thermiques (15 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -299,14 +312,17 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Stiebel Eltron / Tecalor ISG Web & Plus (WPM)** | `stiebel_eltron_isg` | Stiebel Eltron | `MODBUS` | Port par défaut : 502, ID d'unité : 1, Input `521`, `2500`, `3506` & Holding `1509`, `4000`–`4002` | Température du préparateur ECS (`521` °C), état compresseur & circulateur ECS (`2500`), Énergie électrique cumulée (kWh). | Activation gestion énergétique SG-Ready (`4000=1`), État 2 / État 3 Boost PV SG-Ready (`4001`–`4002`) et consigne ECS Confort (`1509`). | Pilotage normalisé Modbus TCP du boost SG-Ready et de la consigne de confort ECS pour pompes à chaleur Stiebel Eltron et Tecalor. |
 | **Tasmota Prise Connectée / Relais de Puissance DIN** | `tasmota_relay` | Tasmota | `REST` | `/cm?cmnd=Power%20On\|Off` & `/cm?cmnd=Status%208` | Puissance active appelée (W), Énergie cumulée (kWh), Tension d'alimentation (V), Courant de charge (A). | État de sortie des canaux relais (`Power{1..8} On` / `Off` avec protection par hystérésis). | Commutation et mesure de puissance locales 100 % sans cloud pour chauffe-eau résistifs, pompes de piscine, chargeurs VAE et relais auxiliaires. |
 | **Askoma ASKOHEAT+ Modbus TCP Thermoplongeur Solaire PV** | `askoheat_diverter` | Askoma | `MODBUS` | Port par défaut : 502, ID d'unité : 1, Registres Holding `100`, `200`–`202`, `300`–`304` | Puissance réelle du thermoplongeur (`300` W), température d'eau du ballon (`302` `0,1 °C`), masque binaire des étages actifs (`301`), Énergie thermique cumulée (`304` `0.1 kWh`). | Consigne progressive de surplus/charge (`200`–`201` W), commande à 7 étages (`100` étages 0–7), boost anti-légionellose et consigne de température maximale d'eau (`202` `0,1 °C`). | Dérivation électrothermique solaire proportionnelle à 7 étages et continue pour thermoplongeurs Askoma ASKOHEAT+ : convertit l'excédent solaire et l'électricité à prix négatif en eau chaude sanitaire. |
+| **FNN Steuerbox / Récepteur de Télécommande Centralisée (Relais §14a / §9 EEG)** | `fnn_steuerbox` | FNN / VNB | `HTTP` | Port 80 / 502 (HTTP RPC / GPIO Local / Contact Sec Modbus) | Contacts à 4 paliers d'écrêtement PV §9 EEG (`100%`/`60%`/`30%`/`0%`) & contact d'abaissement SteuVE §14a EnWG. | Bobine de retour d'acquittement GRD & application automatique §14a LPC / §9 EEG LPP sur le site. | Interface matérielle à contacts secs pour FNN Steuerbox et Rundsteuerempfänger (FRE) allemands : applique le bridage PV §9 EEG à 4 paliers et l'écrêtement §14a EnWG. |
+| **Viessmann Vitocal (OneBase / Vitotronic Modbus & SG-Ready)** | `viessmann_heatpump` | Viessmann | `MODBUS` | Port par défaut : 502 / ID d'unité : 1 | Puissance électrique compresseur (`100` W), Températures ECS & départ (`17` `0,1 °C`), État SG-Ready (`200`). | SG-Ready 4 états (`1` EVU-Sperre §14a, `2` Normal, `3` Boost Solaire, `4` Boost Forcé) & Consigne ECS (`18`). | Pilotage thermique local Modbus TCP pour pompes à chaleur Viessmann Vitocal : stockage surplus PV & heures creuses Modul 3 NT avec conformité §14a EnWG État 1. |
+| **Vaillant aroTHERM / flexoTHERM (Passerelle VR 921 / eBUS & SG-Ready)** | `vaillant_heatpump` | Vaillant | `MODBUS` | Port par défaut : 502 / ID d'unité : 1 | Puissance électrique active (`300` W), Télémétrie thermique ballon ECS & départ (`301` `0,1 °C`), État SG-Ready (`310`). | SG-Ready 4 états (`1` EVU-Sperre §14a, `2` Normal, `3` Boost Solaire, `4` Boost Forcé) & Consigne ECS (`302`). | Gestion thermique Modbus TCP sans cloud pour pompes à chaleur Vaillant aroTHERM et flexoTHERM : boost solaire, absorption à prix négatifs et conformité §14a EnWG. |
 
 ---
 
 ## Spécifications Détaillées par Appareil
 
-Vous trouverez ci-dessous la spécification technique exhaustive des 168 profils matériels pris en charge nativement par GEMS.
+Vous trouverez ci-dessous la spécification technique exhaustive des 179 profils matériels pris en charge nativement par GEMS.
 
-## 1. Onduleurs Solaires & Hybrides (37 Appareils)
+## 1. Onduleurs Solaires & Hybrides (39 Appareils)
 
 Les modèles d'onduleurs communiquent directement en Modbus TCP (clés Ethernet / Wi-Fi), selon les standards industriels SunSpec ou via des API HTTP REST locales. Ils supervisent en temps réel la production photovoltaïque (PV), l'état de charge batterie (SOC %), la puissance de charge/décharge et les flux réseau. Les pilotes avancés assurent le bridage actif de puissance lors des heures à prix spot négatifs ainsi que le forçage charge/décharge pour l'arbitrage tarifaire.
 
@@ -994,7 +1010,25 @@ Permet aux installateurs certifiés d'intégrer des onduleurs solaires et hybrid
 
 ---
 
-## 2. Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (18 Appareils)
+### 1.39 E3/DC S10 Hauskraftwerk
+
+- **Identifiant du Modèle**: `e3dc_hauskraftwerk`
+- **Fabricant / Marque**: HagerEnergy / E3/DC
+- **Modèles Matériels Compatibles**: Systèmes solaires et de stockage tout-en-un E3/DC S10 E, S10 X, S10 SE, S10 PRO et S10 MINI Hauskraftwerk
+- **Interface de Communication**: Modbus TCP — Port par défaut : 502 / ID d'unité : 1, Registres Simple-Mode E3/DC en lecture seule `40068`–`40083` (En-tête `0xE3DC`)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance active solaire PV (`40068`–`40069` Int32 LSW-first W), Puissance de charge / décharge batterie (`40070`–`40071` Int32 W), Puissance de prélèvement / injection réseau (`40074`–`40075` Int32 W), État de charge batterie (`40083` SOC %), Courants & tensions triphasés.
+
+#### Consignes Pilotables & Données Écrites par GEMS
+*Aucune (Surveillance en lecture seule).* Le mode Simple-Mode Modbus TCP d'E3/DC expose uniquement des registres de télémétrie pour l'onduleur/stockage (les registres au-delà de `40083` correspondent aux wallbox E3/DC et ne sont jamais écrits par GEMS). Le pilotage actif de la batterie ou la limitation d'injection doivent être configurés directement dans le Hauskraftwerk (ou nécessitent le protocole chiffré RSCP sur le port `5033`).
+
+#### Rôle Pratique & Automatisation GEMS
+Intégration locale sûre de télémétrie Modbus TCP en lecture seule pour les centrales domestiques allemandes E3/DC S10 Hauskraftwerk : fournit la production PV, les flux batterie, le SOC et les échanges réseau en direct afin que GEMS détourne le surplus vers les bornes VE **Raedian**, pompes à chaleur SG-Ready et relais intelligents, calcule correctement la compensation PV §14a EnWG et affiche le flux PowerFlow et les rapports.
+
+---
+
+## 2. Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (21 Appareils)
 
 Les systèmes dédiés de stockage stationnaire (BESS) s'interfacent en Modbus TCP/RTU ou via des API HTTP REST locales pour superviser et piloter les batteries résidentielles et tertiaires indépendamment des onduleurs solaires. Ils fournissent en temps réel l'état de charge (SOC %), la puissance active et les limites dynamiques du BMS afin d'alimenter les algorithmes d'arbitrage, d'autoconsommation et d'écrêtement de pointe.
 
@@ -1340,7 +1374,43 @@ Intègre des systèmes BESS Modbus résidentiels et tertiaires sur mesure dans l
 
 ---
 
-## 3. Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (61 Appareils)
+### 2.20 RCT Power Storage DC / AC
+
+- **Identifiant du Modèle**: `rct_power`
+- **Fabricant / Marque**: RCT Power
+- **Modèles Matériels Compatibles**: Systèmes de stockage hybrides RCT Power Storage DC (4.0 / 6.0 / 8.0 / 10.0) & RCT Power Storage AC (4.0 / 6.0)
+- **Interface de Communication**: Protocole Binaire Série sur TCP / HTTP Local — Port par défaut : 8899, Trames `0x2B` avec bourrage d'octets et contrôle CRC16-CCITT
+
+#### Données de Télémétrie Lues par GEMS
+Puissance solaire PV double MPPT (OID `0xB5317B78` & `0xAA9AA253` Float32 W), Puissance de charge / décharge batterie (OID `0x400F015B` W), Puissance active réseau (OID `0x91617C58` W), État de charge batterie (OID `0x959930BF` SOC %).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne externe d'offset de puissance batterie EMS (OID `0xBD008E29` Float32 W pour charge / décharge forcée) et Ratio proportionnel d'écrêtement d'injection solaire (OID `0x54B4684E` `0,0–1,0`).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local 100 % sans cloud sur port TCP 8899 pour systèmes allemands RCT Power Storage DC et Storage AC : orchestre l'arbitrage dynamique EPEX Spot, l'écrêtage des pointes résidentielles et la limitation d'injection PV Solarspitzengesetz / prix négatifs.
+
+---
+
+### 2.21 SENEC.Home V2.1 / V3 / P4
+
+- **Identifiant du Modèle**: `senec_home`
+- **Fabricant / Marque**: SENEC
+- **Modèles Matériels Compatibles**: Systèmes de stockage d'énergie SENEC.Home V2.1, SENEC.Home V3 hybrid, SENEC.Home V3 hybrid duo et SENEC.Home P4
+- **Interface de Communication**: API JSON Locale HTTPS / HTTP `lala.cgi` — Port par défaut : 80 / 443, Décodage typé Hex-IEEE754 (`fl_`, `u8_`, `i32_`) des objets `ENERGY` & `PM1OBJ1`
+
+#### Données de Télémétrie Lues par GEMS
+Puissance de production onduleur PV (`ENERGY.GUI_INVERTER_POWER` W), Puissance de charge / décharge batterie (`ENERGY.GUI_BAT_DATA_POWER` W), Puissance nette réseau prélevée / injectée (`ENERGY.GUI_GRID_POW` W), État de charge batterie (`ENERGY.GUI_BAT_DATA_FUEL_CHARGE` %), Tensions & courants directionnels triphasés EnfluRi (`PM1OBJ1.U_AC`, `I_AC`, `P_AC`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Pilotage local `POST /lala.cgi` de charge et décharge batterie (`ENERGY.SAFE_CHARGE_FORCE` & `ENERGY.SAFE_CHARGE_PROHIBIT`) pour la recharge spot en heures creuses et l'écrêtage de pointe.
+
+#### Rôle Pratique & Automatisation GEMS
+Intégration LAN locale zéro-cloud pour systèmes de stockage SENEC.Home : décode chaque seconde la télémétrie float32 hex-IEEE754 afin de piloter la recharge VE avec compensation solaire §14a EnWG, l'écrêtage de pointe et l'arbitrage tarifaire EPEX.
+
+---
+
+## 3. Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (62 Appareils)
 
 Les bornes de recharge VE communiquent via **bus de terrain Modbus TCP/RTU (intégration recommandée et privilégiée)**, **serveur WebSocket natif OCPP 1.6-J** ou **API HTTP REST locales**. Elles prennent en charge la modulation dynamique infra-seconde du courant (6 A à 32 A par pas de 0,1 A ou 1 A), la commutation automatique monophasé / triphasé (1,4 kW à 22 kW sur matériel compatible), le suivi du surplus solaire (mode Eco), l'écrêtement du tarif capacitaire flamand et la protection du disjoncteur principal. Point essentiel : l'intégration Modbus TCP permet à GEMS de réguler localement la vitesse de charge sans interrompre la connexion OCPP vers les plateformes externes de facturation CPO ou de remboursement employeur.
 
@@ -2460,7 +2530,7 @@ Intègre des bornes VE Modbus hors catalogue dans l'équilibrage dynamique infra
 
 ---
 
-## 4. Compteurs Intelligents & Analyseurs de Réseau (40 Appareils)
+## 4. Compteurs Intelligents & Analyseurs de Réseau (42 Appareils)
 
 Les compteurs de tête constituent la base télémétrique de toute la boucle de régulation GEMS. Ils mesurent en continu la puissance nette prélevée/injectée, les courants par phase (L1, L2, L3 en A), les tensions simples/composées (L1, L2, L3 en V), les index d'énergie (kWh), le volume de gaz couplé (m³) et le registre officiel flamand de pointe quart-horaire (W). Cette lecture infra-seconde garantit un délestage instantané, le respect du zéro-injection et la protection des fusibles principaux.
 
@@ -3202,7 +3272,25 @@ Permet un mappage de registres vérifié avec test de lecture en un clic pour le
 
 ---
 
-## 5. Relais Intelligents & Actionneurs Thermiques (12 Appareils)
+### 4.42 Compteur Intelligent Allemand (Tête Optique IR SML / D0 mME / iMSys)
+
+- **Identifiant du Modèle**: `sml_usb_ir`
+- **Fabricant / Marque**: Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter
+- **Modèles Matériels Compatibles**: Compteurs numériques allemands Moderne Messeinrichtung (mME) & Intelligentes Messsystem (iMSys) (Iskra MT681/MT175, EMH eHZ/mMe4.0, Landis+Gyr E320, Holley DTZ541, EasyMeter Q3A/Q3M) via tête de lecture optique infrarouge USB (Volkszähler, Weidmann Elektronik, Hichi USB IR)
+- **Interface de Communication**: Interface Série USB Optique Infrarouge — Port par défaut : `/dev/ttyUSB0` ou `/dev/serial/by-id/*`, 9600 bauds `8N1` (option `7E1` D0), SML binaire v1 (`1b1b1b1b`) & CEI 62056-21 Mode D0
+
+#### Données de Télémétrie Lues par GEMS
+Puissance active nette réseau instantanée (OBIS `16.7.0`, `15.7.0` ou `1.7.0`–`2.7.0` W), Énergie cumulée prélevée & injectée (OBIS `1.8.0` & `2.8.0` kWh), Puissances actives & courants par phase (OBIS `36.7.0`/`56.7.0`/`76.7.0` & `31.7.0`/`51.7.0`/`71.7.0`), Tensions par phase (OBIS `32.7.0`/`52.7.0`/`72.7.0` V).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Autonome / Lecture seule
+
+#### Rôle Pratique & Automatisation GEMS
+Lecture optique USB directe sans cloud des compteurs allemands mME et iMSys (interface optique INFO déverrouillée par code PIN) : fournit chaque seconde (1 Hz) la puissance nette et les charges par phase pour la compensation PV §14a EnWG EMS-Steuerung, la limitation de déséquilibre VDE-AR-N 4105 (4,6 kVA) et le plafond d'injection 60 % §9 EEG.
+
+---
+
+## 5. Relais Intelligents & Actionneurs Thermiques (15 Appareils)
 
 Les relais intelligents, routeurs solaires et contacteurs pilotent les charges thermiques importantes — pompes à chaleur (via contacts secs SG-Ready ou Modbus TCP direct), ballons d'eau chaude sanitaire (ECS), pompes de filtration de piscine et thermoplongeurs électriques. GEMS enclenche ces équipements dès que le surplus solaire dépasse les seuils configurés ou lorsque les prix spot deviennent négatifs, avec une hystérésis stricte anti-court-cycle pour protéger les compresseurs.
 
@@ -3422,6 +3510,60 @@ Dérivation électrothermique solaire proportionnelle à 7 étages et continue p
 
 ---
 
+### 5.13 FNN Steuerbox / Récepteur de Télécommande Centralisée (Relais §14a / §9 EEG)
+
+- **Identifiant du Modèle**: `fnn_steuerbox`
+- **Fabricant / Marque**: FNN / VNB
+- **Modèles Matériels Compatibles**: Interfaces relais allemandes FNN Steuerbox & contacts secs de récepteurs de télécommande centralisée Rundsteuerempfänger (FRE) via passerelles HTTP RPC multi-entrées (Shelly Pro/Plus I4), GPIO local ou modules Modbus TCP/RTU 4 entrées numériques (WAGO, Phoenix Contact, Waveshare)
+- **Interface de Communication**: Interface Relais Contact Sec HTTP RPC Local / GPIO Local / Modbus — Port par défaut : 502 (Modbus `FC02`/`FC03`) ou 80 (`/rpc/Shelly.GetStatus` Contacts `K1`–`K4`)
+
+#### Données de Télémétrie Lues par GEMS
+Matrice relais d'écrêtement d'injection PV §9 EEG à 4 paliers (`K1`/`K2` : `100 %` sans restriction, `60 %` Palier 1, `30 %` Palier 2, `0 %` arrêt total d'injection) et contact d'abaissement SteuVE §14a EnWG (`K3`/`K4`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Bobine relais optionnelle de retour d'acquittement / test GRD (`DO0`) et application automatique sur tout le site des consignes §14a EnWG `LPC` et §9 EEG `LPP`.
+
+#### Rôle Pratique & Automatisation GEMS
+Passerelle matérielle pour boîtiers allemands FNN Steuerbox et récepteurs Rundsteuerempfänger (FRE) des gestionnaires de réseau (VNB) : applique automatiquement l'écrêtement PV obligatoire §9 EEG à 4 paliers (`100 %`/`60 %`/`30 %`/`0 %`) et la limitation de charge §14a EnWG à `4,2 kW` (`GZF`) tout en préservant l'autoconsommation photovoltaïque locale.
+
+---
+
+### 5.14 Viessmann Vitocal (OneBase / Vitotronic Modbus & SG-Ready)
+
+- **Identifiant du Modèle**: `viessmann_heatpump`
+- **Fabricant / Marque**: Viessmann
+- **Modèles Matériels Compatibles**: Pompes à chaleur Viessmann Vitocal 200-S, Vitocal 250-A, Vitocal 150-A / 151-A (One Base & Vitotronic 200 via passerelle Vitogate 200/300 Modbus TCP & SG-Ready)
+- **Interface de Communication**: Modbus TCP — Port par défaut : 502 / ID d'unité : 1, Puissance compresseur reg `100`, Temp./consigne ECS regs `17`–`18`, État SG-Ready 4 états reg `200`
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique instantanée du compresseur (`100` W), Températures d'eau chaude sanitaire (ECS) & de départ (`17` `0,1 °C`), Mode de fonctionnement actif SG-Ready 4 états (`200`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Mode de fonctionnement SG-Ready 4 états (`200` : État `1` EVU-Sperre §14a EnWG, État `2` Normal, État `3` Boost Solaire / Modul 3 NT recommandé, État `4` Boost Thermique Forcé) et Consigne de température cible ECS (`18` `0,1 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Automatisation thermique locale directe en Modbus TCP pour pompes à chaleur Viessmann Vitocal : valorise l'excédent photovoltaïque et les heures creuses §14a Modul 3 NT dans le ballon ECS et le tampon thermique tout en assurant un abaissement §14a EnWG État 1 conforme avec protection anti-court-cycle de 600 s.
+
+---
+
+### 5.15 Vaillant aroTHERM / flexoTHERM (Passerelle VR 921 / eBUS & SG-Ready)
+
+- **Identifiant du Modèle**: `vaillant_heatpump`
+- **Fabricant / Marque**: Vaillant
+- **Modèles Matériels Compatibles**: Pompes à chaleur Vaillant aroTHERM plus, aroTHERM split, flexoTHERM exclusive, recoCOMPACT (via passerelle sensoNET VR 921 / eBUS-Modbus TCP & SG-Ready)
+- **Interface de Communication**: Modbus TCP — Port par défaut : 502 / ID d'unité : 1, Puissance active reg `300`, Temp./consigne ECS regs `301`–`302`, État SG-Ready 4 états reg `310`
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique active en direct (`300` W), Télémétrie thermique du ballon ECS & de départ (`301` `0,1 °C`), Mode de fonctionnement actif SG-Ready 4 états (`310`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Mode de fonctionnement SG-Ready 4 états (`310` : État `1` EVU-Sperre §14a EnWG, État `2` Normal, État `3` Boost Solaire / Heures Creuses, État `4` Boost Forcé) et Consigne de température confort ECS (`302` `0,1 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local Modbus TCP sans cloud pour pompes à chaleur Vaillant aroTHERM et flexoTHERM : préchauffe l'eau chaude sanitaire et les ballons tampons durant les surplus solaires ou heures EPEX négatives et applique en toute sécurité les ordres d'abaissement SteuVE §14a EnWG.
+
+---
+
 ## Protocoles de Communication & Configuration Réseau
 
 ### 1. Recommandations Passerelles Modbus TCP & RTU (Privilégié pour Bornes & Onduleurs)
@@ -3486,4 +3628,4 @@ Pour les environnements de pré-configuration, les démonstrations commerciales 
 
 ---
 
-*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 168 profils d'intégration matérielle (180 modèles enregistrés au total, incluant les alias multi-modèles et les 6 modèles de simulation).*
+*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 179 profils d'intégration matérielle (194 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*

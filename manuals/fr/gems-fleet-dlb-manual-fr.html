@@ -389,6 +389,7 @@
         <a href="../gems-fleet-dlb-manual.html">EN</a>
         <a href="../nl/gems-fleet-dlb-manual-nl.html">NL</a>
         <a href="gems-fleet-dlb-manual-fr.html" class="active" aria-current="page">FR</a>
+        <a href="../de/gems-fleet-dlb-manual-de.html">DE</a>
       </nav>
     </div>
 
@@ -414,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version Applicable</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Cycle du Moteur DLB</span>
@@ -441,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Référence Terrain Confidentielle</span>
-        <span>Documentation v9.68.0</span>
+        <span>Documentation v9.69.0</span>
       </div>
     </div>
 
@@ -699,6 +700,7 @@
       <li>GEMS scrute en direct l'injection mesurée par le compteur P1/Modbus. Dès que l'export dépasse <strong>1 400 Watts</strong> (seuil minimal de 6 A en monophasé), le moteur DLB distribue le courant solaire excédentaire aux bornes actives.</li>
       <li>Lorsque l'ensoleillement augmente, l'intensité grimpe instantanément. Si l'excédent retombe sous 1 400 W, les bornes non-VIP sont mises en pause.</li>
       <li><strong>Dérogation VIP :</strong> Les emplacements affectés à la <strong>Priorité VIP</strong> conservent un accès intégral au réseau même en mode Solar First, garantissant la disponibilité des véhicules critiques quelle que soit la météo.</li>
+      <li><strong>🇩🇪 Allemagne &sect;14a EnWG BNetzA BK6-22-300 Multi-SteuVE GZF &amp; Schieflast VDE-AR-N 4105 :</strong> Sur les parcs multi-bornes allemands, GEMS calcule automatiquement le budget réseau garanti &sect;14a pour <code>n</code> équipements pilotables selon le facteur de simultanéité BNetzA (<code>P<sub>min</sub> = 4,2 kW + (n - 1) &times; GZF &times; 4,2 kW</code>) lors d'un ordre <strong>FNN Steuerbox (<code>fnn_steuerbox</code>)</strong>, y ajoute la production PV locale en <em>EMS-Steuerung</em> et maintient le déséquilibre de phase sous <code>&le; 20,0 A / 4,6 kVA</code> (VDE-AR-N 4105).</li>
     </ul>
 
     <div class="manual-screenshot">

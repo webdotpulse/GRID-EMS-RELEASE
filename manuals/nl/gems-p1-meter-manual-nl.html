@@ -352,6 +352,7 @@
       <a href="../gems-p1-meter-manual.html">EN</a>
       <a href="gems-p1-meter-manual-nl.html" class="active" aria-current="page">NL</a>
       <a href="../fr/gems-p1-meter-manual-fr.html">FR</a>
+      <a href="../de/gems-p1-meter-manual-de.html">DE</a>
     </nav>
   </div>
 
@@ -368,7 +369,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Officiële Release)</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Officiële Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Ondersteunde Standaarden</span>
@@ -512,8 +513,21 @@
         <td>e-MUCS / DSMR 5.0</td>
         <td><strong>115.200 baud</strong> (8N1)</td>
       </tr>
+      <tr>
+        <td><strong>Duitse VNB / MSB (Duitsland)</strong></td>
+        <td><em>mME / iMSys</em>: Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320</td>
+        <td>Binair SML v1.04 / IEC 62056-21 Mode D0 (Optisch IR)</td>
+        <td><strong>9.600 baud</strong> (8N1, template <code>sml_usb_ir</code>)</td>
+      </tr>
     </tbody>
   </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">🇩🇪 Duitse <em>mME / iMSys</em> Optische SML/D0 USB-IR-Leeskop (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>)</div>
+    <p>
+      In Duitsland beschikken slimme meters (<em>moderne Messeinrichtung / intelligentes Messsystem</em>) over een magnetische optische infrarood-<strong>INFO</strong>-interface in plaats van een RJ12 P1-poort. Sluit een bedrade USB-IR-leeskop (Weidmann, Hichi USB IR, Volksz&auml;hler) aan op GEMS en selecteer <strong><code>sml_usb_ir</code></strong> (<code>9600 8N1</code>, automatische decodering van binair SML v1 en IEC 62056-21 Mode D0; Tasmota SML / EcoTracker via LAN wordt eveneens ondersteund). Ontgrendel 1-seconde actueel vermogen (<code>OBIS 1-0:16.7.0</code>) en fasestromen met de gratis 4-cijferige meter-PIN van de <em>Messstellenbetreiber</em> (via zaklamppulsen). Voeg bij een <strong>FNN Steuerbox / Rundsteuerempf&auml;nger</strong> template <strong><code>fnn_steuerbox</code></strong> (4-relais digitale ingang) toe voor &sect;9 EEG (<code>100/60/30/0%</code>) en &sect;14a EnWG BK6-22-300 <em>EMS-Steuerung</em> (<code>4,2 kW + GZF</code> + lokale PV-verrekening).
+    </p>
+  </div>
 
   <!-- ==================== 3. RJ12 VS RJ11 PINOUT & ELECTRICAL SPECS ==================== -->
   <div class="page-break"></div>

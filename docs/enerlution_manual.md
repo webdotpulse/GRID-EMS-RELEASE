@@ -1,6 +1,6 @@
 # GEMS: Enerlution Hybrid Inverters & LiFePO4 Battery Storage Commissioning & Wiring Manual
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/enerlution_manual.md) | [Français](fr/enerlution_manual.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/enerlution_manual.md) | [Français](fr/enerlution_manual.md) | [Deutsch](de/enerlution_manual.md)
 
 This comprehensive electrician and homeowner guide covers **both Enerlution storage architectures**—**51.2 V Low-Voltage Parallel (`LFPWall-5000`, `LFPWall-10K-V2`, `Roller-16K`)** and **150–600 V High-Voltage Stackable (`GroundHV-2500`, `GH02-5324` + PDU/BCU)**—including physical DC power wiring, CAN RJ45 pinouts, multi-pack DIP switch addressing, external RS-485 smart meter terminals (`CHINT DTSU666` / `DDSU666` / `Eastron SDM630`), exact **Enerlution App** commissioning parameters, and optimal **GRID-EMS (GEMS)** configuration.
 

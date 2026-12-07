@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS - Enerlution Hybrid-Wechselrichter &amp; Batteriespeicher Verdrahtungs- &amp; Inbetriebnahmehandbuch</title>
+  <meta name="description" content="Vollständiges Verdrahtungs-, Enerlution-App-Inbetriebnahme- und GEMS-Optimierungshandbuch für Enerlution HY / L3-L12 / HYTH Hybrid-Wechselrichter mit LFPWall-5000, LFPWall-10K-V2, Roller-16K, GroundHV-2500 und GH02-5324 LiFePO4-Batteriespeichern.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 12mm 16mm 12mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt;
+      line-height: 1.5;
+    }
+
+    .manual-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 980px;
+      padding: 24px 16px 16px 16px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.25);
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 25pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 16px 0 8px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 11pt;
+      color: #475569;
+      margin: 0 0 18px 0;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-val {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+      margin: 12px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Section Headings */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0d9488;
+      padding-bottom: 5px;
+      margin-top: 26px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f766e;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Screenshot Container */
+    .manual-screenshot {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manual-screenshot img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+
+    .manual-screenshot-caption {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .screenshot-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .callout-info {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      color: #115e59;
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #166534;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .callout-danger {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8.2pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Menu Path Breadcrumb Pills */
+    .menu-path {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #115e59;
+    }
+
+    .val-good {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 7.8pt;
+    }
+
+    .val-avoid {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 7.8pt;
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .recipe-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .recipe-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8pt;
+      color: #0f766e;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 7.8pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manual-page">
+
+    <div class="no-print" style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+      <nav class="lang-switcher" aria-label="Sprachauswahl">
+        <a href="../gems-enerlution-manual.html">EN</a>
+        <a href="../nl/gems-enerlution-manual-nl.html">NL</a>
+        <a href="../fr/gems-enerlution-manual-fr.html">FR</a>
+        <a href="gems-enerlution-manual-de.html" class="active" aria-current="page">DE</a>
+      </nav>
+    </div>
+
+    <!-- ==================== COVER PAGE ==================== -->
+    <div class="cover-page">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <span class="cover-badge">🔋 Fachhandbuch Wechselrichter &amp; Speicher</span>
+          <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid Logo" style="height: 36px; width: auto;">
+        </div>
+
+        <h1 class="cover-title">Enerlution Hybrid-Wechselrichter &amp; LiFePO<sub>4</sub>-Batteriespeicher Handbuch</h1>
+        <p class="cover-subtitle">
+          Vollständiges Installateur- &amp; Betreiberhandbuch für <strong>51,2-V-LV-Parallel- &amp; HV-Stapel-Batterieverdrahtung</strong> (<code>LFPWall-5000</code>, <code>LFPWall-10K-V2</code>, <code>Roller-16K</code>, <code>GroundHV-2500</code> &amp; <code>GH02-5324</code>), Inbetriebnahmeparameter in der <strong>Enerlution-App</strong> und optimale <strong>GRID-EMS (GEMS)</strong>-Konfiguration.
+        </p>
+
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Dokumentversion</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Offizielle Ausgabe)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Verifizierte GEMS-Vorlage</span>
+            <span class="cover-meta-val">enerlution_inverter (1-Watt-Abregelung &amp; ESS-Telemetrie)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Unterstützte Enerlution-Wechselrichter</span>
+            <span class="cover-meta-val">Serie L3&ndash;L12 &bull; Serie HY (1P LV) &bull; HYTH-5K bis HYTH-12K (3P HV)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Unterstützte Enerlution-Speicher</span>
+            <span class="cover-meta-val">LFPWall-5000 / 10K-V2 &bull; Roller-16K (51,2V LV) &bull; GroundHV-2500 / GH02 (HV)</span>
+          </div>
+        </div>
+
+        <div class="cover-hero-img">
+          <img src="../assets/screenshots/dashboard.png" alt="GEMS Echtzeit-Energiemanagement-Dashboard">
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 14px;">
+          <div class="callout-title">⚡ Warum Enerlution + GEMS nahtlose lokale Energiesteuerung liefern</div>
+          <div>
+            <strong>Enerlution</strong> bietet sowohl modulare <strong>51,2-V-Niedervolt-</strong>Wand-/Standspeicher als auch <strong>stapelbare Hochvolt-</strong>Dreiphasen-Türme für Wohn- und Gewerbeanlagen. GEMS erkennt Enerlution-Geräte im lokalen Netzwerk automatisch anhand des IEEE-MAC-Präfixes (<code>70:B3:D5</code> / <code>E4:5F:01</code>) und der Modbus-Registersignatur, liest vollständige PV-, Batterie-SOC/SOH- und Netztelemetrie mit gestaffelter Schnell-/Langsamabfrage, führt eine <strong>stufenlose 1-Watt-Solarabregelung</strong> bei negativen Spotpreisen aus und koordiniert EV-Wallboxen sowie Wärmepumpen rund um Ihre Batteriereserve.
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>&copy; New Energy Grid &amp; The Charge Grid &mdash; Proprietäre Fachdokumentation v9.67.0</span>
+        <span>Zielplattform: GEMS Edge Controller</span>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <h1 class="section-title">Abschnitt 1: Enerlution Wechselrichter- &amp; Speicher-Ökosystem (LV vs. HV)</h1>
+
+    <p>
+      Im Gegensatz zu Herstellern mit nur einer Spannungsplattform fertigt <strong>Enerlution</strong> zwei klar getrennte Spannungsklassen: einphasige <strong>51,2-V-Niedervolt-Speichersysteme (LV)</strong> und dreiphasige <strong>150&ndash;600-V-Hochvolt-Stapeltürme (HV)</strong>. Prüfen Sie vor jeder Montage oder Verdrahtung, ob Ihr Batteriemodell exakt zur Spannungsklasse Ihres Hybrid-Wechselrichters passt.
+    </p>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">🛑 KRITISCHE SPANNUNGSTRENNUNG: Niemals LV (51,2&nbsp;V) &amp; HV (150&ndash;600&nbsp;V) kreuzverdrahten!</div>
+      <div>
+        <ul style="margin: 2px 0 0 0;">
+          <li><strong>Architektur A &mdash; 51,2&nbsp;V Niedervolt (<code>LFPWall-5000</code>, <code>LFPWall-10K-V2</code>, <code>Roller-16K</code>):</strong> Ausschließlich <strong>parallel bei 51,2&nbsp;V</strong> verdrahten (<code>P+</code> an <code>P+</code>, <code>P-</code> an <code>P-</code>). Nur an 48V/51,2V-Niedervolt-Hybridwechselrichter anschließen (<code>Enerlution HY / L3&ndash;L6 LV</code> oder kompatible 48V-LV-Wechselrichter wie <code>Solis -L</code>). LV-Wand-/Rollmodule <strong>niemals</strong> in Reihe schalten!</li>
+          <li><strong>Architektur B &mdash; Hochvolt stapelbar (<code>GroundHV-2500</code>, <code>GH02-5324</code> + PDU/BCU):</strong> Einzelmodule werden <strong>in Reihe unter einer dedizierten Hochvolt-PDU-/BCU-Steuerbox</strong> gestapelt (<code>~153&nbsp;V &ndash; 500+&nbsp;Vdc</code>). Nur an dreiphasige Hochvolt-Hybridwechselrichter anschließen (<code>Enerlution HYTH-5K..12K</code> / <code>L5&ndash;L12 HV</code>). Während der Montage den HV-Manual-Service-Disconnect (MSD) / PDU-Leistungsschalter stets auf <strong>AUS</strong> lassen und HV-isolierte Schutzhandschuhe tragen!</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">1.1 Spezifikationsmatrix der Enerlution-Batteriespeicher</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 23%;">Enerlution-Batteriemodell</th>
+          <th style="width: 15%;">Spannungsklasse</th>
+          <th style="width: 22%;">Nennspannung &amp; Kapazität</th>
+          <th style="width: 20%;">Max. Laden / Entladen</th>
+          <th style="width: 20%;">Passende Wechselrichter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LFPWall-5000</strong><br><em>(Wandmontage LiFePO<sub>4</sub>)</em></td>
+          <td><strong>Niedervolt (LV)</strong><br>(Parallel)</td>
+          <td><code>51,2 Vdc</code> &bull; <code>102 Ah</code><br><strong><code>5,22 kWh</code></strong> (45&ndash;57,6&nbsp;V)</td>
+          <td>Laden: <code>40 A</code> (~2,05&nbsp;kW)<br>Entladen: <code>75 A</code> (~3,84&nbsp;kW)</td>
+          <td>Enerlution <code>HY / L3&ndash;L6 LV</code><br><em>(oder Solis LV <code>-L</code>)</em></td>
+        </tr>
+        <tr>
+          <td><strong>LFPWall-10K-V2</strong><br><em>(Hochkapazitäts-Wandmodul)</em></td>
+          <td><strong>Niedervolt (LV)</strong><br>(Parallel)</td>
+          <td><code>51,2 Vdc</code> &bull; <code>204 Ah</code><br><strong><code>10,44 kWh</code></strong> (45&ndash;57,6&nbsp;V)</td>
+          <td>Laden: <code>90 A</code> (~4,61&nbsp;kW)<br>Entladen: <code>140 A</code> (~7,16&nbsp;kW)</td>
+          <td>Enerlution <code>HY / L3&ndash;L6 LV</code><br><em>(oder Solis LV <code>-L</code>)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Roller-16K</strong><br><em>(Mobiles Standgerät)</em></td>
+          <td><strong>Niedervolt (LV)</strong><br>(Parallel)</td>
+          <td><code>51,2 Vdc</code> &bull; <code>314 Ah</code><br><strong><code>16,08 kWh</code></strong> (45&ndash;57,6&nbsp;V)</td>
+          <td><code>0,5 C</code> Hochlastklasse<br>(Bis ca. <code>150 A</code> / ~7,6&nbsp;kW)</td>
+          <td>Enerlution <code>HY / L5&ndash;L6 LV</code><br><em>(oder Solis <code>S6-EH1P/3P-L</code>)</em></td>
+        </tr>
+        <tr>
+          <td><strong>GroundHV-2500 + PDU</strong><br><em>(Stapelbarer HV-Turm)</em></td>
+          <td><strong>Hochvolt (HV)</strong><br>(Reihenstapel)</td>
+          <td><code>51,2 V</code> / <code>52 Ah</code> (<code>2,5 kWh</code>/Modul)<br><strong><code>7,5 &ndash; 20+ kWh</code></strong> (3&ndash;8 Module)</td>
+          <td><code>~25 &ndash; 50 A</code> HV DC<br>(<code>5 &ndash; 12 kW</code> dauerhaft)</td>
+          <td>Enerlution <strong><code>HYTH-5K..12K</code></strong><br>(3-phasig HV Hybrid)</td>
+        </tr>
+        <tr>
+          <td><strong>GH02-5324 + BCU</strong><br><em>(Großer HV-Turm)</em></td>
+          <td><strong>Hochvolt (HV)</strong><br>(Reihenstapel)</td>
+          <td>Hochvolt modular<br><strong><code>15,0 &ndash; 42,0 kWh</code></strong></td>
+          <td><code>~50 A</code> HV DC<br>(<code>10 &ndash; 15+ kW</code> dauerhaft)</td>
+          <td>Enerlution <strong><code>HYTH-8K..12K</code></strong><br>(3-phasig HV Hybrid)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">1.2 Enerlution Hybrid-Wechselrichterserien &amp; Kabel-/Schutzdimensionierung</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">Wechselrichterserie</th>
+          <th style="width: 20%;">AC-Netzphasen</th>
+          <th style="width: 18%;">GEMS-Vorlage</th>
+          <th style="width: 36%;">Batterie-DC-Leitung &amp; externer Schutz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Enerlution HY / L3&ndash;L6 (LV)</strong><br><em>(3,0 / 3,6 / 5,0 / 6,0 kW)</em></td>
+          <td>Einphasig<br>(<code>230 Vac</code>)</td>
+          <td><code>enerlution_inverter</code></td>
+          <td><code>25 mm&sup2;</code> (5&nbsp;kWh) oder <code>35&ndash;50 mm&sup2;</code> (10&ndash;16&nbsp;kWh+) Kupfer über <strong>ungepolten 2-poligen DC-MCCB (<code>125 A &ndash; 200 A</code>, &ge;80&nbsp;Vdc)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Enerlution HYTH / L5&ndash;L12 (HV)</strong><br><em>(5,0 / 6,0 / 8,0 / 10,0 / 12,0 kW)</em></td>
+          <td>Dreiphasig<br>(<code>3&times;400V+N</code>)</td>
+          <td><code>enerlution_inverter</code></td>
+          <td>Doppelt isolierte <code>6 &ndash; 10 mm&sup2;</code> (<code>1000 Vdc</code>) HV-Solar-/Speicherleitungen über <strong>integrierten PDU-HV-Schalter &amp; Manual Service Disconnect</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <h1 class="section-title">Abschnitt 2: Schritt-für-Schritt-Verdrahtung von Batterie &amp; Smart Meter</h1>
+
+    <p>
+      Schalten Sie den AC-Leitungsschutzschalter, den PV-DC-Trennschalter, den externen DC-Schalter bzw. HV-PDU-Schalter sowie sämtliche Power-Taster der Batteriemodule spannungsfrei, bevor Sie Leistungs- oder Kommunikationsleitungen anschließen.
+    </p>
+
+    <h2 class="subsection-title">2.1 Beide Verdrahtungstopologien: 51,2-V-LV-Parallel vs. HV-Stapelturm</h2>
+
+    <div class="diagram-box">
+      <div style="font-weight: 800; font-size: 9.2pt; color: #0f172a; margin-bottom: 8px;">
+        Links: Architektur A &mdash; 51,2V LV Parallel (LFPWall / Roller) &nbsp;|&nbsp; Rechts: Architektur B &mdash; HV Stapelturm (GroundHV / GH02 + PDU)
+      </div>
+      <svg viewBox="0 0 840 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <!-- Divider -->
+        <line x1="420" y1="8" x2="420" y2="242" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+        <!-- LEFT SIDE: LV 51.2V PARALLEL -->
+        <text x="205" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f766e">A. 51,2V LV Parallel (HY / L3–L6 WR)</text>
+
+        <rect x="12" y="34" width="138" height="196" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="81" y="56" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#115e59">Enerlution LV</text>
+        <text x="81" y="71" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">HY / L3–L6 (1P)</text>
+        <rect x="92" y="88" width="48" height="20" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="116" y="102" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#991b1b">BAT+</text>
+        <rect x="92" y="118" width="48" height="20" rx="3" fill="#e2e8f0" stroke="#0f172a"/>
+        <text x="116" y="132" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#0f172a">BAT-</text>
+        <rect x="82" y="156" width="58" height="22" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="111" y="170" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#1e40af">BMS CAN</text>
+        <rect x="20" y="196" width="120" height="22" rx="3" fill="#fef9c3" stroke="#ca8a04"/>
+        <text x="80" y="210" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#854d0e">Zähler RS485 + PE</text>
+
+        <!-- LV DC MCCB -->
+        <rect x="172" y="84" width="68" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+        <text x="206" y="104" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">2P DC</text>
+        <text x="206" y="117" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#0f172a">MCCB</text>
+        <text x="206" y="132" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#475569">125–200A</text>
+
+        <!-- LV Pack 1 Master -->
+        <rect x="264" y="34" width="142" height="86" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+        <text x="335" y="51" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#0369a1">LFPWall #1 (Master)</text>
+        <text x="335" y="64" text-anchor="middle" font-family="monospace" font-size="8" fill="#166534">DIP Adr. = 1</text>
+        <rect x="274" y="72" width="32" height="18" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="290" y="84" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#991b1b">P+</text>
+        <rect x="312" y="72" width="32" height="18" rx="3" fill="#e2e8f0" stroke="#0f172a"/>
+        <text x="328" y="84" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#0f172a">P-</text>
+        <rect x="350" y="72" width="46" height="18" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="373" y="84" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#1e40af">CAN</text>
+        <text x="335" y="109" text-anchor="middle" font-family="monospace" font-size="7.8" fill="#6d28d9">RS485 Link Out ↓</text>
+
+        <!-- LV Pack 2 Slave -->
+        <rect x="264" y="144" width="142" height="86" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+        <text x="335" y="161" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">LFPWall #2 (Slave)</text>
+        <text x="335" y="174" text-anchor="middle" font-family="monospace" font-size="8" fill="#9a3412">DIP Adr. = 2</text>
+        <rect x="274" y="182" width="32" height="18" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="290" y="194" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#991b1b">P+</text>
+        <rect x="312" y="182" width="32" height="18" rx="3" fill="#e2e8f0" stroke="#0f172a"/>
+        <text x="328" y="194" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#0f172a">P-</text>
+        <text x="335" y="218" text-anchor="middle" font-family="sans-serif" font-size="7.8" fill="#475569">Diagonaler P- Abgriff!</text>
+
+        <!-- LV Wires -->
+        <line x1="140" y1="98" x2="172" y2="98" stroke="#dc2626" stroke-width="2.6"/>
+        <path d="M 240 98 L 254 98 L 254 81 L 274 81" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+        <line x1="290" y1="90" x2="290" y2="182" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+        <line x1="140" y1="128" x2="172" y2="128" stroke="#0f172a" stroke-width="2.6"/>
+        <path d="M 240 128 L 248 128 L 248 236 L 328 236 L 328 200" stroke="#0f172a" stroke-width="2.6" fill="none"/>
+        <line x1="328" y1="90" x2="328" y2="182" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,2"/>
+        <path d="M 140 167 L 258 167 L 258 128 L 373 128 L 373 90" stroke="#2563eb" stroke-width="2" fill="none"/>
+        <line x1="382" y1="120" x2="382" y2="144" stroke="#7c3aed" stroke-width="2"/>
+
+        <!-- RIGHT SIDE: HV SERIES STACKABLE -->
+        <text x="630" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">B. HV-Reihenstapel (HYTH 3-Phasen-WR)</text>
+
+        <rect x="438" y="34" width="145" height="196" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+        <text x="510" y="56" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9a3412">Enerlution HV</text>
+        <text x="510" y="71" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">HYTH-5K..12K (3P)</text>
+        <rect x="522" y="88" width="52" height="20" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="548" y="102" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#991b1b">HV+</text>
+        <rect x="522" y="118" width="52" height="20" rx="3" fill="#e2e8f0" stroke="#0f172a"/>
+        <text x="548" y="132" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#0f172a">HV-</text>
+        <rect x="514" y="156" width="60" height="22" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="544" y="170" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="bold" fill="#1e40af">BMS CAN</text>
+        <rect x="448" y="196" width="125" height="22" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+        <text x="510" y="210" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#166534">DTSU666 + LAN/485</text>
+
+        <!-- HV Stack Tower: Top PDU + 3 Stacked Modules -->
+        <rect x="632" y="34" width="194" height="54" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="729" y="52" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#991b1b">HV PDU / BCU Steuerkopf</text>
+        <text x="729" y="67" text-anchor="middle" font-family="monospace" font-size="8" fill="#334155">HV-Schalter • MSD • CAN</text>
+
+        <rect x="632" y="94" width="194" height="40" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+        <text x="729" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1e293b">GroundHV-2500 / GH02 Modul 1</text>
+
+        <rect x="632" y="140" width="194" height="40" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+        <text x="729" y="164" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1e293b">GroundHV-2500 / GH02 Modul 2</text>
+
+        <rect x="632" y="186" width="194" height="44" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+        <text x="729" y="206" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1e293b">Modul 3..8 + Bodensockel</text>
+        <text x="729" y="221" text-anchor="middle" font-family="sans-serif" font-size="7.8" fill="#166534">Interner HV-Steckverbinder-Bus</text>
+
+        <!-- HV Wires -->
+        <path d="M 574 98 L 606 98 L 606 48 L 632 48" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+        <path d="M 574 128 L 616 128 L 616 66 L 632 66" stroke="#0f172a" stroke-width="2.6" fill="none"/>
+        <path d="M 574 167 L 622 167 L 622 80 L 632 80" stroke="#2563eb" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+
+    <h3 class="step-title">Architektur A &mdash; Verdrahtung von 51,2-V-LV-Batterien (<code>LFPWall-5000</code>, <code>LFPWall-10K-V2</code>, <code>Roller-16K</code>)</h3>
+    <ol>
+      <li><strong>Externer 2-poliger ungepolter DC-MCCB:</strong> Installieren Sie einen ungepolten 2-poligen DC-Leistungsschalter oder <code>gBat</code>-DC-Sicherungslasttrennschalter (<code>&ge; 80 Vdc</code>; <code>100&ndash;125 A</code> für eine einzelne <code>LFPWall-5000</code>, <code>160&ndash;200 A</code> für <code>LFPWall-10K-V2</code> oder <code>Roller-16K</code>) zwischen Batteriebank und den Klemmen <code>BAT+ / BAT-</code> des Wechselrichters.</li>
+      <li><strong>Regel zur Parallel-Symmetrierung:</strong> Bei <strong>2&ndash;3 parallelen Modulen</strong> verbinden Sie gleich lange Brückenkabel (<code>P+</code> mit <code>P+</code>, <code>P-</code> mit <code>P-</code>) und greifen <strong><code>BAT+</code> an Modul 1 (Master) <code>P+</code></strong> sowie <strong><code>BAT-</code> diagonal am <code>P-</code> des letzten Moduls</strong> ab. Ab <strong>4 parallelen Modulen</strong> führen Sie gleich lange, separat abgesicherte <code>25&ndash;35 mm&sup2;</code>-Zuleitungen von jedem Modul auf verzinnte Kupfer-DC-Sammelschienen (<code>250&ndash;400 A</code>).</li>
+      <li><strong>Schutzleiter (<code>&#9178; PE</code>):</strong> Verbinden Sie den M6-Erdungspunkt <code>&#9178;</code> jedes Wand-/Standgehäuses direkt mit der PE-Schiene des Wechselrichters (mind. <code>6 mm&sup2;</code> grün/gelb Kupfer).</li>
+    </ol>
+
+    <h3 class="step-title">Architektur B &mdash; Verdrahtung von Hochvolt-Türmen (<code>GroundHV-2500</code> / <code>GH02-5324</code> + PDU/BCU)</h3>
+    <ol>
+      <li><strong>Mechanisches Stapeln &amp; Wandverankerung:</strong> Richten Sie den Stahlsockel waagerecht vor einer tragfähigen Wand aus. Stapeln Sie die benötigte Anzahl HV-Batteriemodule senkrecht übereinander (mindestens <code>3&ndash;4 &times; GroundHV-2500</code>-Module = <code>~153&ndash;204 Vdc</code>, um die Startspannung des <code>HYTH</code> zu überschreiten), verschrauben Sie die seitlichen Kippschutz-Bügel zwischen allen Ebenen und setzen Sie den <strong>PDU-/BCU-Hochvolt-Steuerkopf</strong> oben auf.</li>
+      <li><strong>HV-DC-Steckverbinder &amp; Sicherheitsverriegelung:</strong> Vergewissern Sie sich, dass der PDU-HV-Leistungsschalter auf <strong>AUS</strong> steht und der orangefarbene <strong>Manual Service Disconnect (MSD)</strong>-Sicherheitsstecker abgezogen ist. Führen Sie doppelt isolierte <code>6&ndash;10 mm&sup2;</code> (<code>1000 Vdc</code>) HV-Speicherleitungen von den berührungssicheren <code>HV+ / HV-</code>-Buchsen der PDU bis zum hörbaren Einrasten in die <code>BAT+ / BAT-</code>-Anschlüsse des <code>HYTH</code>-Wechselrichters und erden Sie Sockel sowie PDU-<code>&#9178; PE</code>-Bolzen an der Erdungsschiene des Wechselrichters.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h2 class="subsection-title">2.2 BMS-CAN-Kabel-Pinbelegung &amp; Multi-Pack-DIP-Schalteradressierung</h2>
+    <p>
+      Enerlution-Batterien nutzen eine geschlossene BMS-Kommunikation (<code>SOC %</code>, <code>SOH %</code>, Gesamtspannung, temperaturabhängiges Derating sowie Lade-/Entladestromgrenzen) über <strong>CAN-Bus</strong> mittels RJ45-Kabel zwischen dem <strong><code>CAN</code>-Port von Master-Batterie / PDU</strong> und dem <strong><code>BMS / CAN</code>-Port des Enerlution-Wechselrichters</strong>:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">RJ45-Pin</th>
+          <th style="width: 21%;">T568B-Adernfarbe</th>
+          <th style="width: 24%;">Enerlution Batterie / PDU</th>
+          <th style="width: 22%;">Wechselrichter <code>BMS / CAN</code></th>
+          <th style="width: 18%;">Verdrahtungshinweis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pin 1 &amp; 2</strong></td>
+          <td>Weiß-Orange / Orange</td>
+          <td>RS485-B / RS485-A (optional)</td>
+          <td>RS485-B / RS485-A</td>
+          <td>Im CAN-Modus unbelegt</td>
+        </tr>
+        <tr>
+          <td><strong>Pin 3 &amp; 6</strong></td>
+          <td>Weiß-Grün / Grün</td>
+          <td>Signal-<code>GND</code></td>
+          <td>Signal-<code>GND</code></td>
+          <td>Bezugsmasse</td>
+        </tr>
+        <tr>
+          <td><strong>Pin 4</strong></td>
+          <td><strong>Blau</strong></td>
+          <td><strong><code>CAN-H</code> (CAN High)</strong></td>
+          <td><strong><code>CAN-H</code> (CAN High)</strong></td>
+          <td><span class="val-good">Pflicht CAN-H</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pin 5</strong></td>
+          <td><strong>Weiß / Blau</strong></td>
+          <td><strong><code>CAN-L</code> (CAN Low)</strong></td>
+          <td><strong><code>CAN-L</code> (CAN Low)</strong></td>
+          <td><span class="val-good">Pflicht CAN-L</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pin 7 &amp; 8</strong></td>
+          <td>Weiß-Braun / Braun</td>
+          <td>Reserviert / Schirm-GND</td>
+          <td>Reserviert / Schirm-GND</td>
+          <td>Werksbeschriftung prüfen</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>Parallele Link-Kabel &amp; DIP-Schalter (stets im ausgeschalteten Zustand einstellen!):</strong>
+        <ul>
+          <li><strong>Einzelnes Batteriemodul:</strong> Belassen Sie die <code>ADD</code>-DIP-Schalter in der werkseitigen Einzelstellung (<code>0000</code> alle <code>OFF</code> bzw. <code>Adresse 1</code> gemäß beiliegendem V1/V2-BMS-Datenblatt).</li>
+          <li><strong>Mehrere parallele LV-Module (<code>LFPWall</code> / <code>Roller</code>):</strong> Verbinden Sie CAT5e/CAT6-Patchkabel als Daisy-Chain von <strong>Master Modul 1 <code>Link Out / RS485-B</code> &rarr; Slave Modul 2 <code>Link In / RS485-A</code> &rarr; Slave Modul 3 <code>Link In</code></strong>. Vergeben Sie im ausgeschalteten Zustand fortlaufende Binäradressen: <strong>Master (Modul 1) = Adresse <code>1</code> (<code>ON OFF OFF OFF</code>)</strong>, <strong>Slave 1 (Modul 2) = Adresse <code>2</code> (<code>OFF ON OFF OFF</code>)</strong>, <strong>Slave 2 (Modul 3) = Adresse <code>3</code> (<code>ON ON OFF OFF</code>)</strong>, <strong>Slave 3 (Modul 4) = Adresse <code>4</code> (<code>OFF OFF ON OFF</code>)</strong>. Besitzt der DIP-Block einen eigenen Abschlusswiderstand am letzten Pol, stellen Sie diesen am physisch entferntesten Modul auf <code>ON</code>.</li>
+          <li><strong>Betrieb von 51,2-V-Enerlution-Modulen an Fremd-LV-Wechselrichtern (z.&nbsp;B. Solis):</strong> Stellen Sie sicher, dass das Enerlution-BMS-Protokoll zum Ziel-Wechselrichter passt (<code>Pylon / Solis CAN</code> auf Pin 4 &amp; 5; ggf. per DIP oder Enerlution USB-RS485 BMS-Monitor-Tool umschaltbar).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 class="subsection-title">2.3 Verdrahtung externer RS-485-Smart-Meter (<code>CHINT DTSU666</code> &amp; <code>Eastron SDM630</code>)</h2>
+    <p>
+      Für autonome <code>Self-Consumption</code>-Batterieregelung und präzise Phasenmessung im Haushalt führen Sie eine geschirmte, verdrillte RS-485-Leitung (<code>9600 bps, 8N1</code>, Zähleradresse <code>1</code>) vom Smart Meter im Hauptverteiler zur Klemme <strong><code>Meter / 485</code></strong> des Enerlution-Wechselrichters:
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 30%;">Smart-Meter-Modell</th>
+          <th style="width: 24%;">Zähler <code>RS485-A (+)</code></th>
+          <th style="width: 24%;">Zähler <code>RS485-B (-)</code></th>
+          <th style="width: 22%;">Erforderliche Busparameter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CHINT DTSU666</strong> (3-phasig)</td>
+          <td>Klemme <strong><code>24</code></strong></td>
+          <td>Klemme <strong><code>25</code></strong></td>
+          <td>Adresse <code>1</code> &bull; <code>9600 8N1</code></td>
+        </tr>
+        <tr>
+          <td><strong>CHINT DDSU666</strong> (1-phasig)</td>
+          <td>Klemme <strong><code>5</code></strong></td>
+          <td>Klemme <strong><code>6</code></strong></td>
+          <td>Adresse <code>1</code> &bull; <code>9600 8N1</code></td>
+        </tr>
+        <tr>
+          <td><strong>Eastron SDM630-Modbus V2</strong></td>
+          <td>Klemme <strong><code>A / 485A</code></strong></td>
+          <td>Klemme <strong><code>B / 485B</code></strong></td>
+          <td>Adresse <code>1</code> &bull; <code>9600 8N1</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <em>Prüfung der CT-Richtung:</em> Montieren Sie alle Stromwandler (CTs) unmittelbar hinter dem Zähler des Netzbetreibers (vor allen Hausabgängen, EV-Wallboxen und PV-/Speicherwechselrichtern) mit den Pfeilen strikt in Richtung <strong>Netz &rarr; Haus/Verbraucher</strong>.
+    </p>
+
+    <h2 class="subsection-title">2.4 Sichere Soft-Start-Einschalt- &amp; Abschaltreihenfolge</h2>
+    <div class="callout callout-tip">
+      <div class="callout-title">⚡ Verbindliche Einschaltreihenfolge mit Vorladung (Pre-Charge)</div>
+      <div>
+        <ol style="margin: 4px 0 0 0; padding-left: 18px;">
+          <li><strong>Polarität spannungslos prüfen:</strong> Bei allen offenen Schaltern die Polarität von <code>BAT+ / BAT-</code> mit einem DC-Voltmeter kontrollieren.</li>
+          <li><strong>Zuerst DC-Trenner schließen:</strong> Schalten Sie den 2-poligen LV-DC-MCCB auf <strong>EIN</strong> (bzw. setzen Sie den HV-MSD-Sicherheitsstecker ein und schalten Sie den PDU-HV-Schalter auf <strong>EIN</strong>), während das BMS noch im Ruhezustand ist.</li>
+          <li><strong>Master- / PDU-BMS aufwecken:</strong> Halten Sie die Taste <strong><code>POWER / SW</code></strong> an der Master-Batterie bzw. HV-PDU <strong><code>2&ndash;3 Sekunden</code></strong> gedrückt, damit die interne Vorladeschaltung die Zwischenkreiskondensatoren sanft auflädt. Prüfen Sie, ob die grüne LED <strong><code>RUN</code></strong> normal leuchtet/blinkt und die rote LED <strong><code>ALM</code></strong> AUS bleibt.</li>
+          <li><strong>PV &amp; AC-Netz zuschalten:</strong> Schalten Sie den <strong>PV-DC-Trennschalter</strong> am Wechselrichter auf EIN und danach den <strong>AC-Netzschalter</strong> auf <strong>EIN</strong>.</li>
+        </ol>
+        <em>Abschalten (umgekehrt):</em> <strong>AC-Schalter AUS</strong> &rarr; <strong>PV-DC-Trennschalter AUS</strong> &rarr; Master-/PDU-Taste <code>POWER</code> 3&nbsp;s halten (BMS in Ruhezustand) &rarr; <strong>DC-MCCB / PDU-Schalter AUS</strong> (vor dem Berühren von HV-Klemmen mind. 5&nbsp;Minuten warten!).
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <h1 class="section-title">Abschnitt 3: Schritt-für-Schritt-Inbetriebnahme in der Enerlution-App</h1>
+
+    <p>
+      Laden Sie die offizielle mobile <strong>Enerlution-App</strong> (iOS App Store / Google Play) herunter, um WLAN-/LAN-Kommunikation einzurichten, den BMS-Handshake zu prüfen, den Smart Meter auszuwählen und Wirkleistungsgrenzen für GEMS freizugeben.
+    </p>
+
+    <h2 class="subsection-title">3.1 Lokale Verbindung über Bluetooth oder WLAN-Access-Point</h2>
+    <ol>
+      <li>Stecken Sie das <strong>Enerlution WLAN-/LAN-Kommunikationsmodul</strong> fest in den unteren Port <code>COM / Wi-Fi</code> des Wechselrichters.</li>
+      <li>Aktivieren Sie <strong>Bluetooth</strong> und <strong>WLAN</strong> auf Ihrem Smartphone (<strong>deaktivieren Sie mobile Daten vorübergehend</strong>, wenn Sie sich mit der lokalen WLAN-SSID des Loggers verbinden, damit das Smartphone den Offline-Datenverkehr nicht umleitet).</li>
+      <li>Öffnen Sie die <strong>Enerlution-App</strong>, wählen Sie <strong>Local Commissioning / Device Debugging</strong>, melden Sie sich mit Ihren <strong>Installateur-Zugangsdaten</strong> an und verbinden Sie den Stick mit Ihrem lokalen <strong>2,4-GHz-WLAN</strong> oder <strong>kabelgebundenen Ethernet-LAN</strong> (richten Sie im Router eine <strong>statische DHCP-IPv4-Reservierung</strong> ein!).</li>
+    </ol>
+
+    <h2 class="subsection-title">3.2 Vollständige Parameter-Checkliste in der Enerlution-App für GEMS</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">Einstellung in Enerlution-App</th>
+          <th style="width: 24%;">Erforderlicher Wert</th>
+          <th style="width: 50%;">Warum dieser Wert für GEMS entscheidend ist</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Batterietyp &amp; Protokoll</strong><br><em>(Battery Settings)</em></td>
+          <td><span class="val-good">Lithium-Ion (CAN)</span><br><em>(Enerlution / Pylon Profil)</em></td>
+          <td>Aktiviert geschlossene BMS-Telemetrie (<code>SOC %</code>, <code>SOH %</code>, Gesamtspannung, Live-Strom &amp; Temperaturschutz). Prüfen Sie, dass der Batteriestatus <strong>Normal / Standby / Charging</strong> anzeigt (<code>State 1&ndash;5</code>, niemals <code>7 Offline</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>EMS-Betriebsmodus</strong><br><em>(Energy Management Mode)</em></td>
+          <td><span class="val-good">Self-Consumption</span><br><span class="val-avoid">NICHT Off-Grid / Static Force</span></td>
+          <td>Weist den Enerlution-Wechselrichter an, überschüssigen PV-Strom tagsüber eigenständig in Ihren <code>LFPWall</code>- oder <code>GroundHV</code>-Speicher zu laden und abends/bei Lastspitzen nahtlos zu entladen!</td>
+        </tr>
+        <tr>
+          <td><strong>Minimaler / Reserve-SOC</strong><br><em>(End-of-Discharge SOC)</em></td>
+          <td><span class="val-good">10&nbsp;%</span> <em>(Standard netzparallel)</em><br><span class="val-good">15&nbsp;% &ndash; 20&nbsp;%</span> <em>(mit EPS-Notstrom)</em></td>
+          <td>Schont die Lebensdauer der LiFePO<sub>4</sub>-Zellen (90&nbsp;% DoD) und hält Notstromreserve frei, falls kritische Verbraucher am <code>EPS / Backup</code>-Ausgang hängen. <strong>Max Charge SOC = 100&nbsp;%</strong> für Zellbalancing beibehalten.</td>
+        </tr>
+        <tr>
+          <td><strong>Externer Smart Meter</strong><br><em>(Meter / CT Settings)</em></td>
+          <td><span class="val-good">Enable</span> &rarr;<br><code>CHINT DTSU666</code> oder <code>SDM630</code></td>
+          <td>Ermöglicht schnelle Bezugs-/Einspeisemessung unter einer Sekunde (<code>Adresse 1</code>, <code>9600 bps</code>) und liefert Live-Messwerte an GEMS. Führen Sie einen 2-kW-Wasserkocher-Test durch, um positive Bezugspolarität zu bestätigen!</td>
+        </tr>
+        <tr>
+          <td><strong>Active Power Control / Export Limit</strong></td>
+          <td><span class="val-good">Disabled / Unlimited (0)</span><br><em>(sofern nicht starr vom VNB vorgeschrieben)</em></td>
+          <td><strong>Entscheidend!</strong> Bleibt die statische Nulleinspeisung in der Enerlution-App <em>deaktiviert</em>, sind reguläre Einspeisung und Vergütung möglich, während GEMS bei negativen Börsenpreisen oder &sect;9-EEG-Grenzen dynamisch <strong>1-Watt-genaue Abregelgrenzen</strong> (<code>0 W</code> bis <code>Nenn-W</code>) schreibt!</td>
+        </tr>
+        <tr>
+          <td><strong>Modbus-Kommunikation</strong><br><em>(RS-485 &amp; TCP-Server)</em></td>
+          <td>Slave-ID: <span class="val-good">1</span> &bull; Baud: <span class="val-good">9600 8N1</span><br>Modbus-TCP-Port: <span class="val-good">502</span></td>
+          <td>Entspricht den Standardwerten des nativen GEMS-Treibers <code>enerlution_inverter</code> sowohl über LAN/WLAN (<code>TCP :502</code>) als auch über direktes USB-zu-RS485 (<code>9600 8N1</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <h1 class="section-title">Abschnitt 4: Einbindung &amp; Optimierung von Enerlution in GEMS</h1>
+
+    <p>
+      Öffnen Sie die GEMS-Weboberfläche (<code>https://gems.local</code> oder IP-Adresse des Controllers), navigieren Sie zu <strong>Einstellungen</strong>, klicken Sie oben rechts auf das <strong>Schloss-Symbol 🔒</strong> und geben Sie Ihre <strong>Installateur-PIN</strong> ein, um den <strong>zertifizierten Installateurmodus</strong> zu aktivieren.
+    </p>
+
+    <h2 class="subsection-title">4.1 Automatische Erkennung &amp; Hinzufügen (<code>Einstellungen &rarr; Geräte</code>)</h2>
+    <p>
+      GEMS bietet eine native IEEE-MAC-OUI-Erkennung (<code>70:B3:D5</code> und <code>E4:5F:01</code>) sowie ASCII-Modell-/Seriennummer-Signaturprüfung für Enerlution &ndash; ein Klick auf <strong>Subnetz scannen</strong> im Tab <strong>Scanner</strong> erkennt vernetzte Enerlution-Geräte auf Port <code>502</code> automatisch! Alternativ ist die direkte Anbindung per <strong>USB-zu-RS485</strong> (<code>/dev/serial/by-id/...</code>, <code>9600 bps, 8N1</code>, Slave-ID <code>1</code>) für maximale industrielle Ausfallsicherheit ohne WLAN möglich:
+    </p>
+
+    <div class="screenshot-two-col">
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_devices_add_modal.png" alt="GEMS Modal Gerät hinzufügen">
+        <div class="manual-screenshot-caption">1. Zuerst Smart Meter (SML/P1) einbinden, dann Wechselrichter / Solar</div>
+      </div>
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="GEMS Enerlution Hybrid Konfigurationsformular">
+        <div class="manual-screenshot-caption">2. Enerlution-Endpunkt, Nennleistung (kW), Abregelung &amp; Batterie-kWh eintragen</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">GEMS-Gerätefeld</th>
+          <th style="width: 28%;">Empfohlener Wert</th>
+          <th style="width: 48%;">Warum diese Einstellung wichtig ist</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primärer Netzzähler</strong></td>
+          <td><code>SML USB IR</code> (<code>sml_usb_ir</code>) oder <code>P1 Serial Meter</code> (<code>p1_serial</code>)</td>
+          <td>Binden Sie zuerst Ihren digitalen Netzbetreiberzähler ein! So erhält GEMS exakte 3-Phasen-Ströme und abrechnungsgenaue Bezugs-/Einspeisewerte ergänzend zum internen Enerlution-Zähler.</td>
+        </tr>
+        <tr>
+          <td><strong>Gerätevorlage</strong></td>
+          <td><code>Enerlution Hybrid Inverter</code><br>(<code>enerlution_inverter</code>)</td>
+          <td>Aktiviert 80-ms-Bus-Pacing, 5-Minuten-Metadaten-Caching, SOH-/SOC-Telemetrie sowie <strong>1-Watt-genaue Wirkleistungsabregelung</strong>. <em>(Hinweis: Hängt eine 51,2-V-Enerlution-Batterie an einem Solis-LV-Wechselrichter, wählen Sie stattdessen die Solis-Vorlage!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>IP-Adresse oder serieller Port</strong></td>
+          <td>Reservierte statische IP (z.&nbsp;B. <code>192.168.1.130</code>)<br>oder <code>/dev/serial/by-id/...</code></td>
+          <td>Bevorzugen Sie kabelgebundenes Ethernet oder USB-RS485; achten Sie bei WLAN auf starken 2,4-GHz-Empfang (<code>&gt; &minus;65 dBm</code>) und feste DHCP-Reservierung im Router.</td>
+        </tr>
+        <tr>
+          <td><strong>TCP-Port &amp; Modbus-ID</strong></td>
+          <td>Port: <code>502</code> &bull; Modbus-ID: <code>1</code></td>
+          <td>Entspricht dem Enerlution-Standard für Modbus TCP und RS-485 Slave-ID <code>1</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Nennleistung (kW)</strong></td>
+          <td>Exakte AC-Nennleistung laut Typenschild<br><em>(z.&nbsp;B. <code>3.6</code>, <code>5.0</code>, <code>6.0</code>, <code>8.0</code>, <code>10.0</code>, <code>12.0</code>)</em></td>
+          <td><strong>Nicht auf 0 belassen!</strong> Begrenzt die 1-Watt-Wirkleistungsregelung exakt auf die physische AC-Leistung Ihres Wechselrichters.</td>
+        </tr>
+        <tr>
+          <td><strong>Abregelung erlauben</strong></td>
+          <td><span class="val-good">Aktiviert (&check;)</span></td>
+          <td>Erlaubt GEMS, bei negativen EPEX-Spotpreisen, &sect;9-EEG-60&nbsp;%-Kappung oder Nulleinspeisung exakte Wattgrenzen zu setzen und danach automatisch wieder freizugeben.</td>
+        </tr>
+        <tr>
+          <td><strong>Abfrageintervall (Sekunden)</strong></td>
+          <td><span class="val-good">3 s</span> <em>(RS-485 / LAN-Kabel)</em><br><span class="val-good">5 s</span> <em>(2,4-GHz-WLAN-Stick)</em></td>
+          <td>GEMS speichert statische ASCII-/Zählerregister 5 Minuten zwischen, sodass jede Schnellabfrage nur kompakte Echtzeit-Leistungs- und SOC-Register liest!</td>
+        </tr>
+        <tr>
+          <td><strong>Phasenzuordnung</strong></td>
+          <td><code>L1</code>, <code>L2</code> oder <code>L3</code> (1P <code>HY / L3&ndash;L6</code>)<br>oder <code>L1-L2-L3</code> (3P <code>HYTH</code>)</td>
+          <td>Ordnet einphasige Wechselrichter der exakten Hausanschlussphase zu &ndash; entscheidend für phasenweisen Sicherungs- und Schieflastschutz (VDE-AR-N 4105).</td>
+        </tr>
+        <tr>
+          <td><strong>Netzzähler &amp; Batterie</strong></td>
+          <td>Netzzähler: <span class="val-good">Aktiv (&check;)</span> bei DTSU/SDM<br>Batterie: <span class="val-good">Aktiv (&check;)</span> + exakte kWh (<code>5.2</code>, <code>10.4</code>, <code>16.1</code>, <code>10.0</code>, <code>15.0</code>...)</td>
+          <td>Zeigt Live-<code>LFPWall</code>-/<code>GroundHV</code>-SOC&nbsp;% sowie Lade-/Entladeleistung im PowerFlow-Diagramm und synchronisiert das EV-Überschussladen mit dem Speicherzustand!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <h1 class="section-title">Abschnitt 5: Bewährte GEMS-Strategien, EV- &amp; Tarifkoordination</h1>
+
+    <div class="screenshot-two-col">
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_strategy_modes.png" alt="GEMS regionale Strategien und GSC-Schutz">
+        <div class="manual-screenshot-caption">Strategiemodi, Peak Shaving, Nulleinspeisung &amp; Förderschutz</div>
+      </div>
+      <div class="manual-screenshot" style="margin: 0;">
+        <img src="../assets/screenshots/settings_contract_tariffs.png" alt="GEMS Stromvertrag und 24-Stunden-Tarifkurve">
+        <div class="manual-screenshot-caption">Dynamische 24-Stunden-Bezugs- &amp; Einspeisepreiskurve</div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">5.1 Regionale Optimierungsrezepte (<code>Einstellungen &rarr; Strategie</code>)</h2>
+    <div class="recipe-grid">
+      <div class="recipe-card" style="border-top: 3px solid #0284c7;">
+        <h4>🇧🇪 Rezept A: Flandern (Peak Shaving)</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Flanders Mode (Peak Shaving)</code></li>
+          <li><strong>Spitzenlastlimit:</strong> <code>2,5 kW</code> (Standard) oder <code>3,0&ndash;3,5 kW</code> (Wärmepumpe + EV).</li>
+          <li><strong>Puffer:</strong> <code>200 W</code></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code>, Basis <code>0,00 &euro;/kWh</code></li>
+          <li><strong>GSC-Förderschutz:</strong> <code>0 &euro;</code> (neue PV) oder exakten Zertifikatswert (<code>250&ndash;450 &euro;/MWh</code>) eintragen. GEMS speist automatisch bis <code>&minus;GSC/1000 &euro;/kWh</code> weiter ein!</li>
+          <li><strong>Funktion:</strong> Enerlutions <code>Self-Consumption</code>-Regler deckt Koch- und Wärmepumpenspitzen aus der Batterie, während GEMS die Wallbox rechtzeitig vor Überschreiten des 15-Min-Limits drosselt.</li>
+        </ul>
+      </div>
+
+      <div class="recipe-card" style="border-top: 3px solid #f59e0b;">
+        <h4>🇳🇱 Rezept B: Niederlande (Saldering)</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Netherlands Mode (Smart Saldering)</code></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code></li>
+          <li><strong>Einspeise-Basisschwelle:</strong> <code>0,00 &euro;/kWh</code> (oder Einspeisegebühr Ihres Versorgers).</li>
+          <li><strong>Funktion:</strong> PV-Überschuss lädt zuerst Ihren <code>LFPWall</code>-/<code>GroundHV</code>-Speicher, regelt danach <strong>Raedian</strong>-EV-Laden (<code>6A&ndash;32A</code>) und SG-Ready-Warmwasser hoch. Ist der Speicher bei negativen Preisen zu 100&nbsp;% voll, regelt GEMS Enerlution in <strong>1-Watt-Schritten</strong> sauber auf <code>0 W</code> Export ab!</li>
+        </ul>
+      </div>
+
+      <div class="recipe-card" style="border-top: 3px solid #16a34a;">
+        <h4>🇩🇪/🌿 Rezept C: Deutschland &amp; Eco-Tarife</h4>
+        <ul style="padding-left: 15px; font-size: 8pt; margin-bottom: 0;">
+          <li><strong>Modus:</strong> <code>Eco (Max. Eigenverbrauch)</code> &bull; Land <code>DE</code> für <strong>&sect;14a EnWG EMS-Steuerung</strong>, <strong>&sect;9 EEG 60&nbsp;%</strong> &amp; <strong>&sect;51 EEG</strong></li>
+          <li><strong>Aktive Abregelung:</strong> <code>Aktiv (&check;)</code> bei &sect;9 EEG / Negativpreisen, sonst optional <code>Inaktiv (&#9744;)</code>.</li>
+          <li><strong>Hauptsicherungsschutz:</strong> Exakten Nennstrom (<code>25A / 32A / 40A</code>) und <code>Zähler-Offline-Fallback = 0 A</code> setzen.</li>
+          <li><strong>Funktion:</strong> Autonomer Eigenverbrauch: Enerlution priorisiert den Speicher, GEMS lenkt Überschüsse in Wallbox &amp; Wärmepumpe und schützt den Hausanschluss rund um die Uhr.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">5.2 Koordination von Enerlution-Speichern mit EV-Wallboxen (Raedian)</h2>
+    <ul>
+      <li><strong>Priorität für PV-Überschuss am Tag:</strong> Stellen Sie Ihre <strong>Raedian NEO / NEX / Gemini</strong>-Wallbox auf dem GEMS-Dashboard auf <strong><code>Nur PV (Solar)</code></strong> oder <strong><code>Eco</code></strong>. Da Enerlutions lokale Regelung den ersten PV-Überschuss direkt im Speicher aufnimmt, wartet GEMS automatisch, bis der Überschuss Ihre EV-Startschwelle (z.&nbsp;B. <code>1,4 kW</code> einphasig) übersteigt, bevor das Fahrzeug geladen wird &ndash; so entzieht die Wallbox einem leeren Heimspeicher keine Energie und es entsteht kein Pendeln!</li>
+      <li><strong>Günstigste-Stunden-Laden für E-Autos:</strong> Aktivieren Sie <strong>Smart EV Cheapest Hours</strong> (<code>Einstellungen &rarr; Strategie</code>, z.&nbsp;B. <code>3&ndash;4 günstigste Stunden</code>) zusammen mit Ihrem <strong>Stromvertrag</strong> (<code>Einstellungen &rarr; Stromvertrag</code>). Wenn Sie nächtliches Schnellladen planen und Ihren Enerlution-Speicher für die morgendliche Haushaltsspitze reservieren möchten, pausieren Sie in diesen Stunden optional das <em>Discharge Window</em> in der Enerlution-App oder begrenzen Sie den Ladestrom unterhalb Ihres Netzlimits.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 6 ==================== -->
+    <h1 class="section-title">Abschnitt 6: Prüf-Checkliste &amp; Fehlerbehebungsmatrix</h1>
+
+    <h2 class="subsection-title">6.1 6-Punkte-Übergabe-Checkliste nach der Inbetriebnahme</h2>
+    <div class="callout callout-tip">
+      <div class="callout-title">✅ Verbindliche Vor-Ort-Prüfung vor Verlassen der Anlage</div>
+      <div>
+        <ol style="margin: 4px 0 0 0; padding-left: 18px;">
+          <li><strong>BMS- &amp; SOH-Prüfung:</strong> Prüfen Sie, dass an keinem <code>LFPWall</code>-, <code>Roller</code>- oder <code>GroundHV</code>-Modul eine rote <code>ALM</code>-LED leuchtet und Live-<code>SOC %</code> sowie <code>SOH %</code> in der Enerlution-App erscheinen (<code>Battery State = Charging / Discharging / Standby</code>).</li>
+          <li><strong>GEMS Online &amp; Debug-Modal:</strong> Prüfen Sie unter <strong>Einstellungen &rarr; Verbundene Geräte</strong>, ob <code>Enerlution Hybrid Inverter</code> <span class="val-good">● Online</span> anzeigt. Klicken Sie auf <strong>Debug</strong> und kontrollieren Sie ~230&nbsp;V Netzspannung, plausible PV-Leistung und Live-Batterie-SOC&nbsp;%.</li>
+          <li><strong>Freigabeprüfung 1-Watt-Abregelung:</strong> Bestätigen Sie im Tab <strong>Logger</strong>, dass GEMS bei regulären positiven Preisen <code>Released active power limit (40400=0)</code> ohne Schreibfehler protokolliert.</li>
+          <li><strong>Wasserkocher-Polaritätstest:</strong> Schalten Sie einen ~2-kW-Wasserkocher ein und prüfen Sie auf dem GEMS-Dashboard, dass der Hausverbrauch um ~2&nbsp;kW steigt und die Enerlution-Batterie sanft zur Deckung entlädt.</li>
+          <li><strong>Konfigurationssicherung exportieren:</strong> Klicken Sie unter <strong>Einstellungen &rarr; Systeminfo</strong> auf <strong>Konfigurationsbackup exportieren (.json)</strong>.</li>
+          <li><strong>Installateurmodus sperren:</strong> Klicken Sie in der Kopfzeile der Einstellungen auf das Schloss-Symbol 🔒, um kritische Geräte- und Sicherungsparameter zu schützen.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">6.2 Diagnose- &amp; Fehlerbehebungsmatrix</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26%;">Beobachtetes Symptom</th>
+          <th style="width: 34%;">Wahrscheinliche Ursache</th>
+          <th style="width: 40%;">Abhilfemaßnahme vor Ort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Batteriestatus zeigt <code>Offline (7)</code> oder <code>Fault (6)</code></strong></td>
+          <td>CAN-Kabel steckt im Port <code>Link/RS485</code> statt <code>CAN</code>, falsches BMS-Protokoll oder DIP-Schalter im laufenden Betrieb verstellt.</td>
+          <td>Alle Module ausschalten, eindeutige <code>ADD</code>-DIP-Schalter einstellen, RJ45-Kabel (<code>Pin 4 CAN-H</code>, <code>Pin 5 CAN-L</code>) strikt zwischen Master/PDU <code>CAN</code> und Wechselrichter <code>BMS</code> stecken und in der Enerlution-App <code>Lithium-Ion (CAN)</code> wählen.</td>
+        </tr>
+        <tr>
+          <td><strong>HV-Wechselrichter <code>HYTH</code> erkennt <code>GroundHV-2500</code>-Turm nicht</strong></td>
+          <td>Zu wenige HV-Module in Reihe montiert, HV-MSD-Stecker nicht eingerastet oder PDU-Schalter AUS.</td>
+          <td>Mindestanzahl für Startspannung prüfen (<code>&ge; 3&ndash;4 Module</code>), orangefarbenen MSD-Stecker fest einrasten, PDU-HV-Schalter auf EIN und anschließend PDU-Taste <code>POWER</code> zum Aufwecken drücken.</td>
+        </tr>
+        <tr>
+          <td><strong>GEMS meldet <code>Connection refused</code> oder <code>i/o timeout</code> auf <code>:502</code></strong></td>
+          <td>WLAN-Stick aus 5-GHz-Band gefallen, IP per DHCP gewechselt oder falsche Slave-ID.</td>
+          <td>Stick strikt mit einer <strong>2,4-GHz-WLAN</strong>-SSID verbinden (oder LAN-Kabel / direktes USB-RS485 <code>9600 8N1</code> nutzen), feste DHCP-Reservierung im Router anlegen und <code>Modbus ID = 1</code> prüfen.</td>
+        </tr>
+        <tr>
+          <td><strong>Wechselrichter drosselt PV trotz positiver Spotpreise</strong></td>
+          <td>Statische Nulleinspeisung / Active Power Limit blieb in der Enerlution-App aktiviert.</td>
+          <td>In der Enerlution-App &rarr; <code>Active Power / Export Control</code> auf <strong><code>Disabled / Unlimited</code></strong> stellen, damit GEMS die Abregelung dynamisch freigeben (<code>40400=0</code>) und aktivieren (<code>40400=1</code>) kann.</td>
+        </tr>
+        <tr>
+          <td><strong>Batterie lädt aus dem Netz, wenn Hauslast eingeschaltet wird</strong></td>
+          <td><code>DTSU666</code>-/<code>SDM630</code>-Stromwandler (CTs) verkehrt herum montiert oder <code>RS485-A/B</code> bzw. Phasenspannungen vertauscht.</td>
+          <td>Prüfen, dass CT-Pfeile Richtung <strong>Netz &rarr; Haus/Verbraucher</strong> zeigen, <code>DTSU666</code>-Klemmen <code>24 (A+)</code> &amp; <code>25 (B-)</code> kontrollieren und <code>L1/L2/L3</code>-Spannungsabgriffe mit <code>CT1/CT2/CT3</code> abgleichen.</td>
+        </tr>
+        <tr>
+          <td><strong>Abregelung begrenzt auf falsche Wattzahl</strong></td>
+          <td><code>Nennleistung (kW)</code> auf der GEMS-Gerätekarte nicht exakt eingetragen.</td>
+          <td>Enerlution-Gerät unter <strong>Einstellungen &rarr; Geräte</strong> bearbeiten und exakte AC-Nennleistung laut Typenschild eintragen (z.&nbsp;B. <code>5.0</code>, <code>8.0</code>, <code>10.0</code>, <code>12.0</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title">6.3 Live-Prüfung im Diagnose-Logger</h2>
+    <p>Installateure können die Live-Enerlution-Telemetrie sowie die 1-Watt-Abregelbefehle direkt im GEMS-Tab <strong>Logger</strong> überprüfen.</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title">📞 Flottenmonitoring &amp; Installateur-Support</div>
+      <div>
+        Koppeln Sie Ihren GEMS-Controller unter <strong>Einstellungen &rarr; Cloud-Server</strong> mit <strong>GRID-EMS-SERVER</strong> (<code>https://ems.newenergygrid.com</code>) &ndash; für Remote-24-Stunden-Prognosediagnose, Live-Telemetrieprüfung und zentrales Flottenmanagement durch <strong>New Energy Grid</strong> &amp; <strong>The Charge Grid</strong>.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

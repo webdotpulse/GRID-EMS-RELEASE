@@ -1,6 +1,6 @@
 # 📖 GEMS - Advanced Operational Manual
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/advanced_manual.md) | [Français](fr/advanced_manual.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/advanced_manual.md) | [Français](fr/advanced_manual.md) | [Deutsch](de/advanced_manual.md)
 
 Welcome to the **GEMS Advanced Operational Manual**. This document provides an exhaustive, step-by-step guide explaining how every feature, configuration setting, regional strategy, automation rule, dynamic contract engine, and diagnostic tool in GEMS functions.
 
@@ -41,7 +41,7 @@ graph TD
     end
 
     subgraph Controller ["GEMS Local Edge Controller"]
-        Poller["Device Coordinator (180 Registered Templates)"]
+        Poller["Device Coordinator (194 Registered Templates)"]
         Strategy["Regional Optimization Engine"]
         Pricing["EPEX Spot & Regional Contracts"]
         Storage["Local Time-Series History"]
@@ -125,15 +125,20 @@ flowchart TD
 
 ### 3.3 Netherlands Smart Saldering & Zero-Export (`netherlands`)
 * Addresses Dutch grid congestion and feed-in penalty fees.
-* **Smart Saldering Sub-Setting:** Evaluates real-time EPEX spot prices against `min_profitable_export_price`.
+* **Smart Saldering Sub-Setting:** Evaluates real-time EPEX spot prices against `min_profitable_export_price` (and optional annual export bracket caps *Terugleverstaffel*).
 * When injection prices fall below the threshold (or go negative), the strategy curtails solar inverter active power to match household consumption, eliminating unprofitable grid feed-in.
 
-### 3.4 Dynamic Price Arbitrage & Battery Wear Modeling
+### 3.4 Germany Grid Code, §14a EnWG, *Solarspitzengesetz* & VDE-AR-N 4105 (`country: DE`)
+* **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung* (`steuve_mode: "ems"` vs `"direct"`):** Guarantees `4.2 kW` minimum grid import scaled by the statutory BNetzA simultaneity factor (*Gleichzeitigkeitsfaktor*, `GZF`) across `n` registered controllable loads (*SteuVE*), offsets the grid cap in real time with local rooftop PV surplus so solar continues charging EVs and batteries unimpeded, and commands SG-Ready heat pumps into **State 1 (*EVU-Sperre*)** upon EEBUS `CS-LPC` or **FNN Steuerbox** (`fnn_steuerbox`) dimming signals.
+* **February 2025 *Solarspitzengesetz* (§9 & §51 EEG):** Caps net grid export at `60%` of installed PV `kWp` (`de_eeg_60pct_cap_enabled`) after sinking surplus into local batteries, EVs, and heat pumps, and sets negative EPEX Spot DE-LU feed-in remuneration to `€0.00/kWh` with automatic local sinking/curtailment (`de_solarspitzen_neg_curtail`).
+* **VDE-AR-N 4105 *Schieflastbegrenzung* (`de_schieflast_limit_enabled`):** Limits single-phase EV chargers and single-phase storage inverters to `≤ 4.6 kVA` (`20.0 A`) asymmetrical phase unbalance on 3-phase connections.
+
+### 3.5 Dynamic Price Arbitrage & Battery Wear Modeling
 * Calculates optimal battery charging windows using Day-Ahead EPEX spot prices.
 * **Battery Degradation Wear Cost:** Factors configured battery cycle wear costs ($€/\text{kWh}$) into arbitrage spread calculations, ensuring a discharge cycle is executed only when price spreads exceed battery degradation costs.
 
-### 3.5 3-Phase Phase-Aware Load Balancing
-* Monitors per-phase currents ($L_1, L_2, L_3$) from 3-phase P1/Modbus smart meters.
+### 3.6 3-Phase Phase-Aware Load Balancing
+* Monitors per-phase currents ($L_1, L_2, L_3$) from 3-phase P1, German SML/D0 IR, or Modbus smart meters.
 * Enforces `phase_limit_amps` (e.g., $25\text{A}$ per phase). If any single phase nears the breaker limit, EV chargers are immediately throttled regardless of total aggregate 3-phase power.
 
 ---
@@ -173,20 +178,22 @@ GEMS calculates real-time effective energy pricing by applying regional tax and 
 | ![Energy Contract Tab](../screenshots/settings_contract.png) | ![Tariff Visualizer](../screenshots/settings_contract_tariffs.png) |
 
 ### 5.1 Supported Regional Provider Presets
+* **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU — Germany):** Presets for Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE, and E.ON / Vattenfall / EnBW Dynamic DE with 2026 statutory levies, **`19% MwSt`**, and flat or **§14a EnWG Modul 3 time-variable *Netzentgelte*** (`NT` `00:00–06:00` & `11:00–15:00`, `ST`, `HT` `17:00–21:00`).
+* **Vattenfall Nederland FlexPrijs, Eneco Dynamic & Frank Energie (NL):** EPEX Spot NL (`15m`/`60m`) + statutory 2026/2027 *Energiebelasting* + `21%` BTW.
 * **TotalEnergies Pixel Dynamic (BE):** EPEX Spot BE + multiplier + markup + base subscription fee.
 * **Mega Smart / Cosy Dynamic (BE):** Configurable consumption multiplier, retail markup, and injection fees.
 * **Bolt Dynamisch (BE):** 100% local green dynamic contract with pass-through spot pricing.
 * **Engie Dynamic & Flextime (BE):** Spot pass-through and multi-tier time-of-use markups.
 * **Luminus, Eneco, Frank Energie, Ecopower, Dats 24, Octa+, Trevion, Aspiravi:** Regional Belgian formulas.
-* **Belgian Dual-Tariff (Piek/Dal):** Standard peak/off-peak rates with 6% BTW and DNO presets.
+* **Belgian Dual-Tariff (Piek/Dal):** Standard peak/off-peak rates (including mandatory 7d/7 Walloon Classic Bihoraire) with 6% BTW and DNO presets.
 * **Enovos (Luxembourg):** Dynamic pricing with Creos distribution fees.
 
 ### 5.2 Live 24-Hour Effective Tariff Curve Visualizer
-The embedded visualizer breaks down electricity costs into 4 stacked components for every hour:
+The embedded visualizer breaks down electricity costs into 4 stacked components for every quarter-hour / hour:
 1. **Raw EPEX Spot Wholesale**
 2. **Supplier Markup & Base Fee**
-3. **DNO Grid & Transmission (Fluvius / ORES / RESA / SIBELGA)**
-4. **Taxes & 6% VAT (BTW)**
+3. **DNO Grid & Transmission (Fluvius / ORES / RESA / SIBELGA / German *Netzentgelte* incl. §14a Modul 3 `NT`/`ST`/`HT`)**
+4. **Statutory Taxes & Regional VAT (`6%` BE / `21%` NL / `19%` DE)**
 Plus an overlaid stepped curve of **Solar Injection Return** with automated **Negative Price Curtailment Warnings**.
 
 ---
@@ -201,7 +208,7 @@ Manage all system hardware from **Settings &rarr; Devices**.
 
 ### 6.1 Serial Bus & Network Scanner
 * Click **Scanner** in the sidebar to discover both physical USB / RS-485 serial hardware and IP endpoints across your local subnet.
-* **Serial Port & RS-485 Bus Discovery:** Automatically detects DSMR / e-MUCS P1 smart meters and RS-485 Modbus RTU inverters, EV chargers, and energy meters (including baud rate, parity, Slave ID, and persistent `/dev/serial/by-id/*` paths), with one-click **+ Configure** prefill and an **Advanced RS-485 Bus Sweep** for custom multi-drop Slave ID ranges.
+* **Serial Port & RS-485 Bus Discovery:** Automatically detects DSMR / e-MUCS P1 smart meters, German mME / iMSys USB optical SML/D0 IR read-heads (`sml_usb_ir`), and RS-485 Modbus RTU inverters, EV chargers, and energy meters (including baud rate, parity, Slave ID, and persistent `/dev/serial/by-id/*` paths), with one-click **+ Configure** prefill and an **Advanced RS-485 Bus Sweep** for custom multi-drop Slave ID ranges.
 * **Local Subnet Scanner:** Automatically recognizes the GEMS controller itself (`THIS GEMS CONTROLLER`) and discovers solar inverters, home batteries, smart meters, smart relays, and EV chargers across the local network—even when connected via generic Wi-Fi/Ethernet dongles.
 
 ![Hardware Scanner](../screenshots/scanner.png)

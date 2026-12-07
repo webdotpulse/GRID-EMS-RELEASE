@@ -389,6 +389,7 @@
         <a href="gems-fleet-dlb-manual.html" class="active" aria-current="page">EN</a>
         <a href="nl/gems-fleet-dlb-manual-nl.html">NL</a>
         <a href="fr/gems-fleet-dlb-manual-fr.html">FR</a>
+        <a href="de/gems-fleet-dlb-manual-de.html">DE</a>
       </nav>
     </div>
 
@@ -414,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Applicable Release</span>
-            <span class="cover-meta-val">v9.68.0-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.69.0-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balancing Engine Cycle</span>
@@ -441,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Confidential Field Reference</span>
-        <span>Documentation v9.68.0</span>
+        <span>Documentation v9.69.0</span>
       </div>
     </div>
 
@@ -701,6 +702,7 @@
       <li>GEMS monitors live grid export from the P1/Modbus meter. When export exceeds <strong>1,400 Watts</strong> (6A single-phase minimum), the DLB engine allocates surplus solar current to charging bays.</li>
       <li>If solar export increases (e.g. passing clouds clear), Amperes ramp up instantaneously. If export drops below 1,400W, non-VIP bays are paused.</li>
       <li><strong>VIP Override:</strong> Stations assigned to <strong>VIP Priority</strong> retain full access to grid power even in Solar First mode, ensuring critical vehicles are charged regardless of weather.</li>
+      <li><strong>🇩🇪 German &sect;14a EnWG BNetzA BK6-22-300 Multi-SteuVE GZF &amp; VDE-AR-N 4105 Schieflast:</strong> On German multi-charger sites, GEMS automatically scales the guaranteed &sect;14a grid allowance across <code>n</code> registered controllable wallboxes/heat pumps using the statutory BNetzA simultaneity factor (<code>P<sub>min</sub> = 4.2 kW + (n - 1) &times; GZF &times; 4.2 kW</code>, e.g. <code>n=2 &rarr; 7.56 kW</code>, <code>n=4 &rarr; 13.02 kW</code>, <code>n=8 &rarr; 18.90 kW</code>) triggered by an <strong>FNN Steuerbox (<code>fnn_steuerbox</code>)</strong>, dynamically adds local PV generation on top in <em>EMS-Steuerung</em> mode, and enforces VDE-AR-N 4105 single-phase asymmetry limits (<code>&le; 20.0 A / 4.6 kVA</code>) across mixed 1-phase/3-phase sessions.</li>
     </ul>
 
     <div class="manual-screenshot">

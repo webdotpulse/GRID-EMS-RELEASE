@@ -1,6 +1,6 @@
 # Manuel Utilisateur GEMS
 
-> 🌐 **Langue / Taal / Language:** [English](../user_manual.md) | [Nederlands](../nl/user_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../user_manual.md) | [Nederlands](../nl/user_manual.md) | **Français** | [Deutsch](../de/user_manual.md)
 
 Bienvenue dans le manuel utilisateur complet de GEMS (Grid Energy Management System par New Energy Grid). GEMS est un système de gestion de l'énergie léger, ultra-réactif et entièrement piloté par interface web, optimisé pour les contrôleurs basse consommation tels que le GEMS Controller. Ce manuel détaille l'installation, la configuration et l'optimisation quotidienne de votre écosystème énergétique domestique ou tertiaire.
 
@@ -19,7 +19,7 @@ GEMS agit comme le cerveau central de votre installation énergétique en unifia
 
 ### Philosophie Fondamentale
 * **100 % Piloté par l'Interface Web :** Aucun fichier YAML ou texte à éditer. Chaque appareil matériel et chaque règle d'automatisation se configurent directement depuis le navigateur.
-* **180 Modèles Matériels :** Prise en charge native de 174 profils d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires, batteries domestiques (BESS), bornes VE (Modbus TCP/RTU, OCPP 1.6-J, REST), compteurs numériques P1 & Modbus, routeurs solaires linéaires, pompes à chaleur SG-Ready et relais intelligents.
+* **194 Modèles Matériels :** Prise en charge native de 188 profils d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires, batteries domestiques (BESS), bornes VE (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), compteurs numériques P1, optiques IR allemands SML/D0, EEBUS & Modbus, relais GRD FNN Steuerbox, routeurs solaires linéaires, pompes à chaleur SG-Ready & EEBUS et relais intelligents.
 * **Interface Temps Réel :** Interface navigateur moderne offrant une actualisation fluide à la seconde sur ordinateur et mobile.
 * **Stockage Local Haute Fiabilité :** Conçu pour un fonctionnement commercial continu 24h/24 et 7j/7 avec historique énergétique local.
 * **Confidentialité Locale :** Toutes les données énergétiques sont traitées et conservées localement chez vous.
@@ -29,10 +29,10 @@ GEMS agit comme le cerveau central de votre installation énergétique en unifia
 ## 2. Mise en Route du Contrôleur & Premier Accès
 
 1. **Positionner le Contrôleur GEMS** : Installez le Contrôleur GEMS préconfiguré dans un endroit sec et ventilé près du tableau électrique.
-2. **Raccorder les Câbles Terrain (Hors Tension)** : Branchez votre câble actif P1 (USB vers RJ12) et/ou votre adaptateur USB-RS485 isolé sur les ports USB du contrôleur.
+2. **Raccorder les Câbles Terrain (Hors Tension)** : Branchez votre câble actif P1 (USB vers RJ12), votre tête optique USB IR allemande SML/D0 (`9600 8N1`) et/ou votre adaptateur USB-RS485 isolé sur les ports USB du contrôleur.
 3. **Connecter Ethernet & Alimentation Fournie** : Reliez un câble Ethernet Cat5e/Cat6 au routeur ou switch local, puis branchez l'adaptateur secteur officiel GEMS fourni.
 4. **Ouvrir `http://ems.local`** : Depuis tout navigateur sur le même réseau local, ouvrez `http://ems.local` (ou l'adresse IP locale du contrôleur).
-5. **Suivre l'Assistant Guidé** : Au premier accès, l'assistant en 4 étapes configure la langue & localisation (`NL`, `FR`, `EN`), les limites réseau (disjoncteur principal, schéma électrique, plafond régional), la détection du compteur, l'ajout des appareils et le contrat d'énergie.
+5. **Suivre l'Assistant Guidé** : Au premier accès, l'assistant en 4 étapes configure la langue & localisation (`NL`, `FR`, `EN`, `DE`), les limites réseau (disjoncteur principal, schéma électrique, plafond régional), la détection du compteur, l'ajout des appareils et le contrat d'énergie.
 
 ---
 
@@ -101,15 +101,20 @@ Ouvrez la vue **Paramètres** depuis le menu latéral (réductible via le bouton
 | :---: | :---: |
 | ![Onglet Contrat d'énergie](../../screenshots/settings_contract.png) | ![Visualiseur Tarifaire](../../screenshots/settings_contract_tariffs.png) |
 
-* **`contract_type`** : Préréglages natifs pour les contrats dynamiques néerlandais (**Vattenfall Nederland — FlexPrijs, Eneco Dynamic, Frank Energie Dynamic**), les contrats dynamiques belges (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), le Bi-horaire belge (Plein/Creux + TVA 6 %), Enovos Dynamic (Luxembourg) et les tarifs fixes/dynamiques (incluant aux Pays-Bas les frais d'injection post-2027 `fixed_feed_in_cost_kwh`, le contrôle du plancher légal `>= 50 %` et le choix de règlement spot `15m` / `60m`).
-* **Préréglages GRD & Taxes Légales** : Profils intégrés pour la taxe néerlandaise *Energiebelasting* HTVA (**2026 : `0,09161 €/kWh`** / **2027 : `0,08802 €/kWh`** + TVA 21 %), Fluvius (Flandre), ORES & RESA (Wallonie fixe ou grille CWaPE 7j/7 **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Bruxelles) et l'accise fédérale spéciale belge 2027 (`0,0392 €/kWh` HTVA 6 %).
-* **Visualiseur Tarifaire 24h en Direct** : Courbe `15m` / `60m` empilée détaillant le prix de gros EPEX spot, la marge fournisseur, les frais de distribution GRD / taxes (codés par couleur `ECO`/`MEDIUM`/`PIC` en Wallonie), la TVA (`6 %` BE / `21 %` NL), la rémunération d'injection solaire et les alertes d'écrêtement à prix négatif.
+* **`contract_type`** : Préréglages natifs pour les contrats dynamiques allemands (**`Dynamic-DE` §41a EnWG EPEX Spot DE-LU** couvrant Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE et E.ON / Vattenfall / EnBW Dynamic DE), les contrats dynamiques néerlandais (**Vattenfall Nederland — FlexPrijs, Eneco Dynamic, Frank Energie Dynamic**), les contrats dynamiques belges (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), le Bi-horaire belge (Plein/Creux + TVA 6 %), Enovos Dynamic (Luxembourg) et les tarifs fixes/dynamiques (incluant aux Pays-Bas les frais d'injection post-2027 `fixed_feed_in_cost_kwh`, le contrôle du plancher légal `>= 50 %` et le choix de règlement spot `15m` / `60m`).
+* **Préréglages GRD & Taxes Légales** : Profils intégrés pour les taxes légales allemandes 2026 + ***Netzentgelte* variables §14a EnWG Modul 3** (`NT`/`ST`/`HT` + `19 % MwSt`), la taxe néerlandaise *Energiebelasting* HTVA (**2026 : `0,09161 €/kWh`** / **2027 : `0,08802 €/kWh`** + TVA 21 %), Fluvius (Flandre), ORES & RESA (Wallonie fixe ou grille CWaPE 7j/7 **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Bruxelles) et l'accise fédérale spéciale belge 2027 (`0,0392 €/kWh` HTVA 6 %).
+* **Visualiseur Tarifaire 24h en Direct** : Courbe `15m` / `60m` empilée détaillant le prix de gros EPEX spot, la marge fournisseur, les frais de distribution GRD / taxes (codés par couleur `NT`/`ST`/`HT` en Allemagne et `ECO`/`MEDIUM`/`PIC` en Wallonie), la TVA (`6 %` BE / `21 %` NL / `19 %` DE), la rémunération d'injection solaire et les alertes d'écrêtement à prix négatif.
+
+### 4.4 Conseiller Stratégique Guidé & Sauvegarde Automatique du Premier Profil
+
+* **Sauvegarde Initiale Automatique** : La **toute première fois** que vous appliquez un plan via le **Conseiller Stratégique** sur un contrôleur ne possédant pas encore de profil enregistré, GEMS crée automatiquement un **profil de sauvegarde nommé et daté** dans **Paramètres → Profils Enregistrés** (sans jamais créer de doublon lors des applications suivantes). Vous pouvez restaurer cette configuration initiale en un clic à tout moment.
+* **§14a EnWG Allemagne — Signaux Réseau Automatiques vs. Forçage Manuel / Test** : Sur les sites allemands (`DE`), la modulation §14a s'active automatiquement dès que votre gestionnaire de réseau envoie un signal via **EEBUS (LPC)** ou la **FNN Steuerbox (`fnn_steuerbox`)**. Laissez le commutateur **Forçage Manuel / Test** sur **Auto (Veille)** en exploitation normale — activez **Actif Maintenant (24/7)** uniquement pour la mise en service ou les essais.
 
 ---
 
 ## 5. Gestion des Appareils & Intégration Pas à Pas
 
-GEMS embarque **174 modèles matériels physiques natifs** (plus 6 profils de simulation — **180 au total**). L'ajout d'équipements s'effectue intégralement via l'interface web.
+GEMS embarque **188 modèles matériels physiques natifs** (plus 6 profils de simulation — **194 au total**). L'ajout d'équipements s'effectue intégralement via l'interface web.
 
 | Gestion des Appareils Configurés | Assistant de Catégorie d'Appareil |
 | :---: | :---: |
@@ -139,12 +144,15 @@ GEMS embarque **174 modèles matériels physiques natifs** (plus 6 profils de si
 
 ---
 
-### 5.1 Onduleurs Solaires & Hybrides (40+ Modèles)
+### 5.1 Onduleurs Solaires & Hybrides (44 Modèles — Plus 22 Modèles BESS Dédiés)
 
 | Modèle (`template_id`) | Marque & Série | Protocole | Port par Défaut | Slave ID | Écrêtement & Pilotage BESS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `solis_hybrid` / `solis_inverter` | **Solis Hybride (S5 / S6 Mono & Triphasé)** *(Référence Principale)* | Modbus TCP | `502` / `8899` | `1` | Oui (Vérifié) |
 | `solis_retrofit` | **Onduleur Solis Retrofit (RAI / S6-EA1P Stockage AC)** *(Référence Principale)* | Modbus TCP | `502` / `8899` | `1` | Oui (Vérifié) |
+| `e3dc_hauskraftwerk` | E3/DC S10 Hauskraftwerk (E / X / SE / PRO / MINI) | Modbus TCP (Simple-Mode) | `502` | `1` | Télémétrie seule (Lecture seule ; port RSCP `5033` requis pour pilotage) |
+| `rct_power` | RCT Power Storage DC / Storage AC | Binary TCP natif | `8899` | — | Oui (Batterie + Limite PV) |
+| `senec_home` *(BESS)* | SENEC.Home V2.1 / V3 hybrid / P4 | HTTPS JSON local (`/lala.cgi`) | `443` / `80` | — | Oui (BESS Vérifié) |
 | `huawei_inverter` | Huawei SUN2000 (L1/M1/M2/M3/MB0 + LUNA2000) | Modbus TCP | `502` | `1` (ou `2`) | Oui (Vérifié) |
 | `sma_inverter` | SMA Sunny Boy / Tripower / Storage | Modbus TCP | `502` | `126` (ou `3`) | Oui (Vérifié) |
 | `fronius_inverter` | Fronius Gen24 Plus / Symo / Primo | Modbus TCP SunSpec | `502` | `1` | Oui (M123 + M124 StorCtl) |
@@ -225,9 +233,11 @@ Pour les bornes sans Modbus TCP ou les installations résidentielles autonomes s
 
 ---
 
-### 5.3 Compteurs Réseau & Analyseurs d'Énergie (40 Modèles)
+### 5.3 Compteurs Réseau & Analyseurs d'Énergie (43 Modèles)
 
 * **Compteur Communicant P1 (USB / Série) :** Modèle `p1_serial`. Port série `/dev/serial/by-id/...` (ou `/dev/ttyUSB0`), Débit `115200` (DSMR 4/5) ou `9600` (DSMR 2/3). Branchez la fiche RJ12 sur le compteur et l'USB sur le Contrôleur GEMS.
+* **Tête Optique IR Allemande mME / iMSys (USB SML & IEC 62056-21 D0) :** Modèle `sml_usb_ir`. Tête optique IR USB magnétique DIN 43863-5 sur `/dev/serial/by-id/...`, Débit `9600` (`8N1`). Décode automatiquement les télégrammes binaires SML v1 et ASCII D0 OBIS (`16.7.0` / `1.7.0` / `2.7.0` W, `1.8.0` / `2.8.0` kWh et L1–L3 V/A).
+* **Compteur Intelligent EEBUS / SMGW (`MA-MGCP` / `MA-MPC`) :** Modèle `eebus_meter`. Jumelé via SKI à 40 caractères.
 * **Compteur Communicant P1 (Passerelle Réseau / TCP) :** Modèle `p1_network`. Adresse IP et Port (ex. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter :** Modèle `homewizard_meter`. Adresse IP, Port `80` (activez l'*API locale* dans l'application HomeWizard Energy).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2) :** Modèle `kostal_ksem`. Modbus TCP Port `502`, Slave ID `71` (SunSpec + flottants natifs).
@@ -243,11 +253,15 @@ Pour les bornes sans Modbus TCP ou les installations résidentielles autonomes s
 
 ---
 
-### 5.4 Relais Intelligents, Routeurs Solaires & Pompes à Chaleur SG-Ready (12 Modèles)
+### 5.4 Relais Intelligents, Steuerbox GRD, Routeurs Solaires & Pompes à Chaleur SG-Ready (16 Modèles)
 
 | Gestion des Relais & Commutateurs | Règles d'Automatisation des Relais |
 | :---: | :---: |
 | ![Onglet Relais](../../screenshots/settings_relays.png) | ![Règles Relais](../../screenshots/settings_relays_rules.png) |
+
+* **FNN Steuerbox / Rundsteuerempfänger (Entrée Numérique 4 Relais) :** Modèle `fnn_steuerbox`. Lit 4 contacts secs GRD via entrées discrètes Modbus TCP/RTU (`FC02`/`FC03`) ou Shelly HTTP RPC (`K1`/`K2` -> paliers d'injection PV §9 EEG `100 % / 60 % / 30 % / 0 %` ; `K3`/`K4` -> modulation *SteuVE* §14a EnWG).
+* **Viessmann Vitocal 200-S / 250-A One Base & Vaillant aroTHERM plus / Bosch Compress :** Modèles `viessmann_heatpump` et `vaillant_heatpump`. Modbus TCP Port `502`. Pilotage SG-Ready complet 4 états (incluant §14a EnWG État 1 *EVU-Sperre*) et consigne confort/boost du ballon ECS.
+* **Pompe à Chaleur / Charge Pilotable EEBUS (`EG-LPC`) :** Modèle `eebus_heatpump`. Jumelée via SKI à 40 caractères.
 
 * **Routeur Solaire Linéaire my-PV AC•THOR / AC•THOR 9s / AC ELWA 2 :** Modèle `mypv_acthor`. Modbus TCP Port `502`. Modulation continue au Watt près (`0–9000 W`) du surplus PV et consigne de température ECS.
 * **Thermoplongeur PV Askoma ASKOHEAT+ Modbus TCP :** Modèle `askoheat_diverter`. Modbus TCP Port `502`.
@@ -289,9 +303,13 @@ Si vous ou votre installateur souhaitez superviser l'installation à distance :
 * **Appairage Rapide :** Allez dans **Paramètres &rarr; Serveur Cloud**, saisissez le jeton d'appairage à 16 caractères fourni par votre installateur et cliquez sur **Appairer & Connecter**.
 * **Supervision & Télédiagnostic :** Suivez en direct vos flux énergétiques, recevez des alertes proactives et ajustez vos modes de stratégie depuis n'importe quel navigateur ou mobile.
 
-### 7.2 Intelligence Régionale : Pays-Bas vs Belgique
+### 7.2 Intelligence Régionale : Allemagne, Pays-Bas & Belgique
 
 GEMS adapte automatiquement son moteur d'optimisation et son interface selon votre pays et votre contrat d'énergie :
+* **🇩🇪 Mode Allemagne (`country: 'DE'`) :**
+  * Applique la régulation **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung*** (base `4,2 kW` pondérée par le facteur de simultanéité *GZF*, ajout en temps réel du surplus PV local et modulation coordonnée SG-Ready État 1 des pompes à chaleur via EEBUS `CS-LPC` ou **FNN Steuerbox**).
+  * Implémente le ***Solarspitzengesetz* de février 2025** (**plafond d'injection à 60 % §9 EEG** après stockage local batterie/VE et **rémunération nulle sur prix spot négatif §51 EEG** avec écrêtement PV) ainsi que la limitation **VDE-AR-N 4105 *Schieflastbegrenzung*** (`≤ 4,6 kVA` / `20 A`).
+  * Prend en charge les contrats **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU)** avec `19 % MwSt` et les ***Netzentgelte* variables §14a EnWG Modul 3** (`NT` / `ST` / `HT`).
 * **🇳🇱 Mode Pays-Bas (`country: 'NL'` / `strategy_mode: 'netherlands'`) :**
   * Optimise les contrats dynamiques Day-Ahead néerlandais sur la zone de marché EPEX Spot NL.
   * Intègre automatiquement la taxe énergétique légale (*Energiebelasting*) et les marges fournisseurs.

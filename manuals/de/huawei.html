@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huawei SUN2000, LUNA2000 &amp; FusionSolar Konfigurationshandbuch - GEMS</title>
+  <meta name="description" content="Vollständiges Schritt-für-Schritt-Handbuch zur Konfiguration von Huawei SUN2000 Hybridwechselrichtern, LUNA2000 Heimspeichern, SDongleA-05 und EMMA-A02 in der FusionSolar-App sowie zur optimalen GEMS-Einrichtung.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü öffnen oder schließen">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Huawei &amp; FusionSolar Leitfaden</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>FusionSolar, LUNA2000, SDongle, EMMA, GEMS-Parameter suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="gems-huawei-manual-de.pdf" class="nav-link-btn" target="_blank">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Huawei PDF</span>
+      </a>
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../huawei.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/huawei.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/huawei.html" hreflang="fr" title="Français">FR</a>
+        <a href="huawei.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Erste Schritte</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationszentrum</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Alle Gerätevorlagen</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Huawei &amp; FusionSolar Leitfaden</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#topologies" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-grid"></use></svg>
+              <span>1. Hardware &amp; Topologien</span>
+            </a>
+          </li>
+          <li>
+            <a href="#prerequisites" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>2. Firmware &amp; LAN-Regeln</span>
+            </a>
+          </li>
+          <li>
+            <a href="#fusionsolar-app" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>3. FusionSolar-App Einstellungen</span>
+            </a>
+          </li>
+          <li>
+            <a href="#luna2000-settings" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>3.3 LUNA2000-Parameter</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-onboarding" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>4. Einbindung in GEMS</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-optimization" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>5. Optimale GEMS-Strategie</span>
+            </a>
+          </li>
+          <li>
+            <a href="#ev-coordination" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>5.4 Wallbox &amp; Heimspeicher</span>
+            </a>
+          </li>
+          <li>
+            <a href="#troubleshooting" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>6. Prüfung &amp; Fehlerbehebung</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-enerlution-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Enerlution Handbuch (PDF)</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-solis-easyway-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Solis &amp; Easyway (PDF)</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-huawei-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Huawei Handbuch (PDF)</span>
+              <span class="badge" style="background:#dc2626; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Smart-Meter-Handbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-fleet-dlb-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>EV-Flotte &amp; DLB (PDF)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+          <a href="index.html">Docs</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="devices.html">Geräte</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Huawei SUN2000, LUNA2000 &amp; FusionSolar</span>
+        </nav>
+
+        <h1>Huawei SUN2000, LUNA2000 &amp; FusionSolar Inbetriebnahmehandbuch</h1>
+        <p class="hero-lead">
+          Vollständiges Praxishandbuch für Elektrofachkräfte und Anlagenbetreiber mit sämtlichen Parametern in der <strong>Huawei FusionSolar-App</strong> (SDongleA-05, EMMA-A02, LUNA2000-S0/S1 und Wirkleistungsbegrenzung) sowie der optimalen Einrichtung von <strong>GEMS</strong> für §14a EnWG / Solarspitzengesetz (§9 &amp; §51 EEG), <code>Dynamic-DE</code> Modul 3, Spitzenlastkappung, maximalen PV-Eigenverbrauch und Day-Ahead-Arbitrage.
+        </p>
+
+        <div class="alert alert-tip" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">📕 Druckfähiges A4-Feldhandbuch verfügbar</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">Laden Sie das druckoptimierte Vektor-PDF-Handbuch herunter oder öffnen Sie das A4-Drucklayout mit Verdrahtungstabellen und Abnahmechecklisten.</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="gems-huawei-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #dc2626; color: #fff; text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>PDF herunterladen</span>
+            </a>
+            <a href="gems-huawei-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm);">A4-Druckansicht öffnen</a>
+          </div>
+        </div>
+
+        <!-- SECTION 1 -->
+        <h2 id="topologies">1. Unterstütztes Huawei-Ökosystem &amp; Anschlusstopologien</h2>
+        <p>GEMS führt sämtliche Telemetrieabfragen, LUNA2000-Lade-/Entladebefehle sowie die dynamische Einspeisebegrenzung vollständig lokal über Ihr LAN oder den RS-485-Bus aus, während das gewohnte FusionSolar-Cloud-Monitoring uneingeschränkt aktiv bleibt.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Topologie</th>
+                <th>Physische Verbindung</th>
+                <th>Praxisempfehlung für Elektrofachkräfte</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Topologie A: SDongleA-05 (WLAN-FE)</strong></td>
+                <td>Schließen Sie ein RJ45-Ethernet-Kabel im Gehäuse des <code>SDongleA-05</code> an. GEMS verbindet sich mit TCP-Port <code>502</code> (Modbus-ID <code>1</code>). Kombinieren Sie dies am Hausanschluss mit einem optischen USB-IR-Lesekopf (<code>sml_usb_ir</code>) oder P1-Smart-Meter an GEMS.</td>
+                <td><strong>Empfohlener Goldstandard.</strong> Bevorzugen Sie stets kabelgebundenes Ethernet am SDongleA-05 gegenüber 2,4-GHz-WLAN, um Funklatenzen und Timeouts im Zählerschrank auszuschließen.</td>
+              </tr>
+              <tr>
+                <td><strong>Topologie B: Huawei EMMA-A02</strong></td>
+                <td>Verbinden Sie die <code>EMMA-A02</code> per Ethernet mit dem LAN. Binden Sie sowohl <code>huawei_emma</code> (Zähler) als auch <code>huawei_inverter</code> (Slave-ID <code>1</code>) mit der IP-Adresse der EMMA auf Port <code>502</code> ein.</td>
+                <td><strong>Ideal für LUNA2000-S1 / MAP0 / MB0-Anlagen.</strong> GEMS bündelt beide Geräte sauber über eine gemeinsame gepoolte TCP-Verbindung.</td>
+              </tr>
+              <tr>
+                <td><strong>Topologie C: Direktes USB-zu-RS485</strong></td>
+                <td>Geschirmte verdrillte Zweidrahtleitung (<code>9600 bps, 8N1</code>, Slave-ID <code>1</code>) vom GEMS USB-RS485-Adapter zum SUN2000-COM-Stecker (<code>L1</code>: Pin 2=A+, Pin 1=B-; <code>M1</code>: Pin 1=A+, Pin 3=B-).</td>
+                <td><strong>Nur zulässig, wenn KEIN SDongleA-05 oder EMMA-A02 gesteckt ist</strong> (ein gesteckter Dongle beansprucht die Master-Hoheit auf dem internen RS-485-Bus).</td>
+              </tr>
+              <tr>
+                <td><strong>Topologie D: Smart-Meter-geführter LUNA2000 (ohne EMMA / ohne Huawei-Zähler)</strong></td>
+                <td>SUN2000 + LUNA2000 ohne DTSU666-H oder EMMA, kombiniert mit einem optischen SML-Zählerlesekopf / P1-Smart-Meter an GEMS (<code>Grid Meter Connected? = Deaktiviert</code>).</td>
+                <td>GEMS regelt PV-Überschussladung, Hauslastentladung und Spotpreis-Arbitrage des LUNA2000 aktiv anhand der Zählerwerte am Hausanschluss. Setzen Sie <code>Charge from AC = Enable</code> in FusionSolar; falls Self-Consumption ohne Huawei-Zähler gesperrt ist, wählen Sie <code>Fixed Charge/Discharge</code> (0 Zeitfenster).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <h2 id="prerequisites">2. Zwingende Firmware- &amp; Netzwerkregeln</h2>
+        <ul>
+          <li><strong>Mindest-Firmwareständen:</strong> Stellen Sie sicher, dass der <code>SDongleA-05</code> mindestens mit <code>V100R001C00SPC126</code> oder <code>V200R022C10SPC108+</code> läuft (empfohlen <code>V200R022C10SPC118+</code>), <code>SUN2000-L1</code> mit <code>SPC130+</code>, <code>SUN2000-M1</code> mit <code>SPC153+</code>, <code>LUNA2000</code> mit <code>SPC119+ / SPC624+</code> und <code>EMMA-A02</code> mit <code>V100R023C10SPC100+</code>.</li>
+          <li><strong>Einzelner Modbus-TCP-Master:</strong> Sowohl der <code>SDongleA-05</code> als auch die <code>EMMA-A02</code> akzeptieren <strong>nur einen einzigen gleichzeitigen TCP-Client auf Port 502</strong>. Beenden Sie jegliche sekundären externen Modbus-Abfrageskripte oder direkte Wallbox-Abfragen, bevor Sie GEMS verbinden.</li>
+          <li><strong>Feste IPv4- / DHCP-Reservierungen:</strong> Hinterlegen Sie für Ihren GEMS-Controller sowie für den Huawei <code>SDongleA-05</code> / die <code>EMMA-A02</code> feste DHCP-Reservierungen in Ihrem Router.</li>
+        </ul>
+
+        <!-- SECTION 3 -->
+        <h2 id="fusionsolar-app">3. Schritt-für-Schritt-Einstellungen in der Huawei FusionSolar-App</h2>
+
+        <div class="alert alert-warning">
+          <strong>Lokale Geräteinbetriebnahme (Installateur-Login für Elektrofachkräfte) verwenden:</strong> Betreiberkonten blenden Modbus-TCP- und Netzsteuerungsparameter aus. Schalten Sie am Smartphone <strong>mobile Daten AUS</strong> (WLAN AN lassen), öffnen Sie die <strong>FusionSolar-App &rarr; Ich / Me (oder Services) &rarr; Geräteinbetriebnahme (Device Commissioning)</strong>, scannen Sie den QR-Code am Hybridwechselrichter (bzw. an der EMMA-A02) und melden Sie sich als <strong>Installer (Installateur)</strong> an.
+        </div>
+
+        <h3>3.1 Modbus TCP am SDongleA-05 freischalten</h3>
+        <ol>
+          <li>Navigieren Sie zu <code>Settings &rarr; Communication Configuration &rarr; Dongle Parameter Settings &rarr; Modbus-TCP</code>.</li>
+          <li>Stellen Sie <strong>Connection</strong> auf <strong><code>Enable (unrestricted)</code></strong> (oder <em>Enable (restricted)</em> mit der statischen IPv4-Adresse Ihres GEMS-Controllers) und tippen Sie auf <strong>Confirm</strong>.</li>
+          <li>Prüfen Sie unter <code>Settings &rarr; Communication Configuration &rarr; RS485_1</code>, dass <strong>Protocol</strong> = <code>MODBUS</code>, <strong>Baud Rate</strong> = <code>9600</code> eingestellt ist, und notieren Sie die <strong>Communication Address</strong> (Standard <code>1</code>).</li>
+          <li><em>Alternative über das FusionSolar-Webportal aus der Ferne:</em> Als Installateur in FusionSolar Web anmelden &rarr; <strong>Plants &rarr; Device Management &rarr; SDongle auswählen &rarr; Configuration &rarr; Connection Parameters &rarr; Modbus TCP &rarr; Enable (unrestricted)</strong>.</li>
+        </ol>
+
+        <h3>3.2 Modbus TCP an der Huawei EMMA-A02 freischalten</h3>
+        <ol>
+          <li>Verbinden Sie sich über <strong>Device Commissioning</strong> als <strong>Installer</strong> mit der <strong>EMMA-A02</strong>.</li>
+          <li>Navigieren Sie zu <code>Settings &rarr; Communication Configuration &rarr; Modbus TCP</code>.</li>
+          <li>Setzen Sie <strong>Connection</strong> = <strong><code>Enable</code></strong> und <strong>TLS Encryption</strong> = <strong><code>Disable (OFF)</code></strong>.</li>
+          <li>Tragen Sie unter <strong>Client IP Address</strong> die <strong>exakte statische IPv4-Adresse Ihres GEMS-Controllers</strong> ein (z.&nbsp;B. <code>192.168.1.50</code>). <em>Tragen Sie niemals <code>0.0.0.0</code> ein — die EMMA-A02 lehnt Wildcard-Adressen ab!</em></li>
+          <li>Lassen Sie den internen Cloud-KI- / Time-of-Use-Speicherplaner der EMMA auf <strong>Disabled (Deaktiviert)</strong> und belassen Sie den Batteriemodus auf <strong>Maximum Self-Consumption</strong>.</li>
+        </ol>
+
+        <h3 id="luna2000-settings">3.3 Vollständige Checkliste für LUNA2000-Heimspeicher &amp; Wirkleistungsregelung in FusionSolar</h3>
+        <p>Prüfen Sie unter <code>Settings &rarr; Energy Control</code> sowie <code>Settings &rarr; Power Adjustment &rarr; Active Power Control</code> sämtliche nachfolgenden Parameter:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>FusionSolar-Parameter</th>
+                <th>Erforderlicher Wert</th>
+                <th>Technische Begründung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Working Mode</strong></td>
+                <td><code>Maximum Self-Consumption</code></td>
+                <td>Autonomer Hardware-Basismodus, in den der Wechselrichter automatisch zurückkehrt, sobald GEMS eine aktive Zwangsbeladung/-entladung freigibt. Wählen Sie niemals <em>Time-of-Use (TOU)</em>, damit interne Huawei-Timer nicht gegen GEMS arbeiten.</td>
+              </tr>
+              <tr>
+                <td><strong>Charge from AC</strong></td>
+                <td><code>Enable</code></td>
+                <td>Erteilt GEMS die Freigabe für günstiges/negatives Spotpreis-Netzladen (z.&nbsp;B. in <code>Dynamic-DE</code> NT-Fenstern) und die Winter-Notladung (verursacht im normalen Eigenverbrauchsbetrieb kein spontanes Netzladen).</td>
+              </tr>
+              <tr>
+                <td><strong>Grid Charge Cutoff SOC</strong></td>
+                <td><code>100 %</code></td>
+                <td>Verhindert, dass die Huawei-Firmware GEMS vorzeitig blockiert, bevor bei negativen Strompreisen 95 %–100 % SOC erreicht werden.</td>
+              </tr>
+              <tr>
+                <td><strong>Max Charge / Discharge Power</strong></td>
+                <td><strong>Maximale Nennleistung</strong><br><em>(2500 / 5000 / 10500 W)</em></td>
+                <td>Stellt die volle Leistung für PV-Überschussaufnahme, Abendspitzenabdeckung und 15-Minuten-Spitzenlastkappung bereit.</td>
+              </tr>
+              <tr>
+                <td><strong>End-of-Charge SOC</strong></td>
+                <td><code>100 %</code></td>
+                <td>Erforderlich für das regelmäßige Top-Balancing der LiFePO<sub>4</sub>-Zellen und eine präzise BMS-SOC-Kalibrierung.</td>
+              </tr>
+              <tr>
+                <td><strong>End-of-Discharge SOC</strong></td>
+                <td><code>5 % – 10 %</code> <em>(Standard)</em><br><code>15 % – 20 %</code> <em>(Backup Box)</em></td>
+                <td>Im Sommer auf <code>5 %</code>, im Winter auf <code>10 %</code> oder in Kombination mit einer Huawei Backup Box / SmartGuard auf <code>15 %–20 %</code> einstellen.</td>
+              </tr>
+              <tr>
+                <td><strong>Active Power Control Mode</strong></td>
+                <td><code>Unlimited (No Limit)</code></td>
+                <td>Vermeiden Sie statische Nulleinspeisung in FusionSolar, damit GEMS in profitablen Stunden frei einspeisen kann und die Einspeisebegrenzung (z.&nbsp;B. nach §9 / §51 EEG Solarspitzengesetz oder bei negativen Erlösen) dynamisch übernimmt.</td>
+              </tr>
+              <tr>
+                <td><strong>Closed-Loop Controller</strong></td>
+                <td><code>Inverter</code> <em>(Einzelgerät)</em> / <code>SDongle</code> <em>(Kaskade)</em></td>
+                <td>Bei Einzelwechselrichtern <code>Inverter</code> für verzögerungsfreie Hardware-Ausregelung wählen; <code>SDongle / SmartLogger</code> nur bei mehreren kaskadierten Wechselrichtern.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 4 -->
+        <h2 id="gems-onboarding">4. Huawei-Hardware in GEMS einbinden</h2>
+        <p>Entsperren Sie den <strong>Installateurmodus</strong> für Elektrofachkräfte über das Schlosssymbol 🔒 unter <strong>Einstellungen</strong>, binden Sie zuerst Ihren primären Zähler am Hausanschluss ein (optischer USB-IR-Lesekopf <code>sml_usb_ir</code>, <code>P1 Serial Meter</code> oder <code>Huawei EMMA-A02</code>, optional ergänzt durch <code>fnn_steuerbox</code> für §14a EnWG / §9 EEG) und fügen Sie anschließend den Hybridwechselrichter unter <strong>Einstellungen &rarr; Geräte &rarr; Inverter / Solar &rarr; Huawei Hybrid Inverter</strong> hinzu:</p>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_devices_add_modal.png" alt="Gerätekategorie auswählen" loading="lazy">
+            <div class="doc-screenshot-caption">Schritt 1: Kategorie Wechselrichter / Solar unter Neues Energiegerät hinzufügen wählen</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="Konfigurationsformular Hybridwechselrichter" loading="lazy">
+            <div class="doc-screenshot-caption">Schritt 2: Host-IP, Port 502, Modbus-ID 1, Nennleistung kW, Abfrage 10s &amp; Hybrid-Optionen eintragen</div>
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>IP-Adresse / TCP-Port / Modbus-ID:</strong> Geben Sie die statische IP Ihres SDongleA-05 bzw. Ihrer EMMA-A02, Port <code>502</code> und Modbus-ID <code>1</code> ein (bei kaskadierten Wechselrichtern ein zweites Gerät mit Modbus-ID <code>2</code> anlegen).</li>
+          <li><strong>Nennleistung (Rated Power kW) &amp; Allow Curtailment:</strong> Tragen Sie die exakte AC-Typenschildleistung ein (z.&nbsp;B. <code>4.6</code>, <code>5.0</code>, <code>10.0</code>) und aktivieren Sie <strong>Allow Curtailment</strong>, damit GEMS Wirkleistungs-Sollwerte mit <code>0,1 %</code> Auflösung zur Einspeisebegrenzung senden kann.</li>
+          <li><strong>Poll Interval (Abfrageintervall):</strong> Belassen Sie den automatisch gesetzten Wert von <strong><code>10 Sekunden</code></strong> beim <code>SDongleA-05</code> (<code>5 Sekunden</code> nur bei kabelgebundener <code>EMMA-A02</code> oder direktem RS-485).</li>
+          <li><strong>Grid Meter Connected?:</strong> Aktivieren Sie <strong>✓</strong>, sobald ein Huawei <code>DTSU666-H</code>, <code>DDSU666-H</code> oder eine <code>EMMA-A02</code> am Huawei-System verdrahtet ist. Lassen Sie das Feld <em>nur</em> dann deaktiviert, wenn kein Huawei-Leistungssensor verbaut ist, damit GEMS den LUNA2000-Eigenverbrauch direkt über Ihren Zähler am Hausanschluss führt.</li>
+          <li><strong>Battery Connected? &amp; Capacity (kWh):</strong> Aktivieren Sie <strong>✓</strong> und tragen Sie die gesamte nutzbare LUNA2000-Speicherkapazität ein (z.&nbsp;B. <code>5.0</code>, <code>10.0</code>, <code>15.0</code>, <code>6.9</code>, <code>13.8</code>, <code>20.7</code> kWh).</li>
+        </ul>
+
+        <!-- SECTION 5 -->
+        <h2 id="gems-optimization">5. GEMS für optimale Betriebsbedingungen konfigurieren</h2>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_strategy_modes.png" alt="Strategie- und Optimierungsmodi" loading="lazy">
+            <div class="doc-screenshot-caption">Regionale Netzregeln (§14a EnWG / Solarspitzengesetz, Spitzenlastkappung &amp; Einspeiseschutz)</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_strategy_battery.png" alt="Heimspeicher-Netzladen und Arbitrage" loading="lazy">
+            <div class="doc-screenshot-caption">Dynamische 24h-Prognose, 0,04 €/kWh Verschleißkosten &amp; Winter-Notladung</div>
+          </div>
+        </div>
+
+        <ol>
+          <li><strong>Standort &amp; PV-Prognose (<code>Einstellungen &rarr; Strategie</code>):</strong> Wählen Sie die <code>Time Zone</code> (z.&nbsp;B. <code>Europe/Berlin</code>), klicken Sie bei Ihrer Objektadresse auf <strong>Lookup Lat/Lon</strong> und aktivieren Sie <strong>Open-Meteo Solar Forecast Ingestion</strong>, damit der LUNA2000 nachts niemals unnötig aus dem Netz lädt, wenn ein sonniger Vormittag bevorsteht.</li>
+          <li><strong>Regionaler Betriebsmodus &amp; Netzkonformität:</strong>
+            <ul>
+              <li><strong>Deutschland (<code>DE</code> — §14a EnWG, Solarspitzengesetz &amp; <code>Dynamic-DE</code> Modul 3):</strong> Aktivieren Sie für steuerbare Verbrauchseinrichtungen (<em>SteuVE</em>) die <strong>§14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> (<code>4,2 kW + GZF</code> Mindestnetzbezug zuzüglich lokalem PV-Überschuss über <code>fnn_steuerbox</code>) sowie die <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em></strong> (<code>&le; 4,6 kVA / 20 A</code> bei einphasigen <code>SUN2000-L1</code>-Systemen). Für Neuanlagen gemäß <strong>Solarspitzengesetz</strong> setzt GEMS die <strong>§9 EEG <code>60 %</code>-Einspeisebegrenzung</strong> am Netzverknüpfungspunkt sowie die dynamische <strong>§51 EEG-Abregelung</strong> bei negativen EPEX-Spotpreisen um, nachdem LUNA2000 und Wallbox den PV-Überschuss aufgenommen haben. Wählen Sie unter <strong>Stromvertrag</strong> die Vorlage <strong><code>Dynamic-DE</code></strong> mit zeitvariablen Netzentgelten nach <strong>§14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong>, um den LUNA2000 gezielt in günstigen <code>NT</code>-Schwachlastfenstern zu laden und teure <code>HT</code>-Abendspitzen (z.&nbsp;B. <code>17:00–21:00 Uhr</code>) vollständig aus dem Heimspeicher zu decken.</li>
+              <li><strong>Flandern (<code>BE</code>):</strong> <code>Flanders Mode (Peak Shaving)</code>, <code>Capacity Peak Limit = 2.5 kW</code> (bzw. <code>3.0–3.5 kW</code> mit Wärmepumpe + EV), <code>Peak Shaving Buffer = 200 W</code> (<code>250 W</code> bei WLAN-SDongle), <code>Ramp-up Hysteresis = 500 W</code> sowie exakter <strong>GSC</strong>-Wert (<code>€0</code>, <code>€250</code>, <code>€350</code>, <code>€450</code>).</li>
+              <li><strong>Niederlande (<code>NL</code>):</strong> <code>Netherlands Mode (Smart Saldering)</code> + <code>Active Inverter Curtailment</code> ab <code>0.00 €/kWh</code>.</li>
+              <li><strong>Fest- / Doppeltarif:</strong> <code>Eco (Max Self-Consumption)</code> für reinen PV-Eigenverbrauch.</li>
+            </ul>
+          </li>
+          <li><strong>LUNA2000 Arbitrage &amp; Zelllebensdauer:</strong> Wählen Sie unter <strong>Einstellungen &rarr; Stromvertrag</strong> Ihren Lieferantenvertrag (z.&nbsp;B. <code>Dynamic-DE</code>), setzen Sie <strong>Charging Strategy Mode</strong> auf <code>Dynamic 24h Forecast</code>, <strong>Battery Wear Cost</strong> auf <strong><code>0.04 €/kWh</code></strong> (verhindert unrentable Mikrozyklen), <strong>Grid Charge Ceiling</strong> auf <code>0.08 €/kWh</code>, <strong>Grid Discharge Floor</strong> auf <code>0.35 €/kWh</code> und aktivieren Sie <strong>Winter / Low-Solar Grid Charge Fallback</strong> (<code>Trigger 25%</code> &rarr; <code>Target 65%</code> über die <code>2–3 günstigsten Stunden</code>).</li>
+        </ol>
+
+        <h3 id="ev-coordination">5.4 Wallboxen (Raedian) koordinieren, ohne den LUNA2000 zu entleeren</h3>
+        <p>
+          Binden Sie Ihre Wallbox (z.&nbsp;B. eine <strong>Raedian NEO / NEX / Gemini</strong>) direkt per Modbus TCP in GEMS ein. Wählen Sie tagsüber für reines PV-Überschussladen <code>PV Only</code> oder <code>Eco</code>. Wenn Sie Ihr Elektrofahrzeug in günstigen Nacht- bzw. §14a-Modul-3-<code>NT</code>-Stunden aus dem Netz nachladen und verhindern möchten, dass sich der LUNA2000-Heimspeicher in das Fahrzeug entlädt, fügen Sie eine <strong>Regelbasierte Batterie-Kostenoptimierung</strong> mit <strong>Action = <code>Hold (Idle / No Export)</code></strong> für Ihr nächtliches EV-Ladefenster hinzu (z.&nbsp;B. <code>01:00 – 05:00 Uhr</code>), sodass 100 % Ihrer Speicherkapazität für die morgendliche Haushaltsspitze erhalten bleibt.
+        </p>
+
+        <!-- SECTION 6 -->
+        <h2 id="troubleshooting">6. Kurzreferenz zur Fehlerbehebung</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Wahrscheinliche Ursache</th>
+                <th>Abhilfe durch die Elektrofachkraft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>Connection refused</code> / <code>TCP RST</code> auf <code>:502</code></strong></td>
+                <td>Modbus TCP deaktiviert oder EMMA-A02 TLS AN / falsche Client-IP</td>
+                <td>Am SDongle <code>Modbus-TCP = Enable (unrestricted)</code> setzen; an der EMMA-A02 TLS deaktivieren und die exakte statische IPv4 von GEMS freigeben (niemals <code>0.0.0.0</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Sporadische <code>i/o timeout</code> / <code>request timed out</code> / <code>server device busy</code></strong></td>
+                <td>Zweiter Modbus-Master auf Port <code>502</code>, schwaches WLAN oder Abfrage &lt; 8s</td>
+                <td>Andere Abfrage-Clients beenden, RJ45-Ethernet-Kabel im SDongleA-05 anschließen und das GEMS Poll Interval auf <code>10s</code> belassen.</td>
+              </tr>
+              <tr>
+                <td><strong>LUNA2000 ignoriert erzwungenes Netzladen oder meldet <code>server device failure</code></strong></td>
+                <td><code>Charge from AC</code> in FusionSolar deaktiviert, zählerlose Topologie D in einem zählerabhängigen Modus gesperrt oder veraltete SDongle-Firmware</td>
+                <td><code>Charge from AC</code> aktivieren, <code>Grid Charge Cutoff SOC = 100%</code> setzen, ohne Huawei-Zähler in GEMS <code>Grid Meter Connected?</code> deaktivieren (bei gesperrtem Self-Consumption <code>Fixed Charge/Discharge</code> mit 0 Zeitfenstern nutzen) und SDongle-Firmware aktualisieren.</td>
+              </tr>
+              <tr>
+                <td><strong>Heimspeicher lädt, sobald die Hauslast steigt</strong></td>
+                <td>Umgekehrte <code>DTSU666-H</code>-Stromwandlerklemmen (CT) oder vertauschte Phasenabgriffe</td>
+                <td>Sicherstellen, dass die CT-Pfeile (<code>K &rarr; L</code>) vom <strong>Hausanschluss &rarr; Hausverteilung</strong> zeigen und die Phasenspannungen im Zählerschrank exakt den zugehörigen CT-Phasen entsprechen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suchfenster schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">&uarr;</kbd> <kbd class="kbd-shortcut">&darr;</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

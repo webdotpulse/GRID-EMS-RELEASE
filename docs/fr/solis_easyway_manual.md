@@ -1,6 +1,6 @@
 # GEMS : Manuel de Câblage & de Mise en Service des Onduleurs Solis Retrofit / Hybrides & Batteries Easyway 5200 (`UNIV5200`)
 
-> 🌐 **Langue / Taal / Language:** [English](../solis_easyway_manual.md) | [Nederlands](../nl/solis_easyway_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../solis_easyway_manual.md) | [Nederlands](../nl/solis_easyway_manual.md) | **Français** | [Deutsch](../de/solis_easyway_manual.md)
 
 Ce guide complet destiné aux électriciens et aux particuliers détaille **le câblage de puissance DC, l'équilibrage parallèle diagonal ou sur jeu de barres, le brochage RJ45 CAN et les commutateurs DIP `ADD`** entre la **batterie Easyway 5200 (`UNIV5200`, 51,2V 102Ah LiFePO4)** et les **onduleurs basse tension Solis Retrofit / Hybrides**, le raccordement et la configuration des compteurs **Eastron `SDM72D-M` & `SDM630-M`**, les réglages requis dans l'**application SolisCloud** et l'optimisation dans **GRID-EMS (GEMS)**.
 

@@ -1,8 +1,8 @@
-# GEMS P1 Slimme Meter & Kabelhandleiding
+# GEMS P1 & Optische SML/D0 Slimme Meter Handleiding
 
-> 🌐 **Taal / Langue / Language:** [English](../p1_port_manual.md) | **Nederlands** | [Français](../fr/p1_port_manual.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../p1_port_manual.md) | **Nederlands** | [Français](../fr/p1_port_manual.md) | [Deutsch](../de/p1_port_manual.md)
 
-Deze handleiding biedt volledige richtlijnen voor het aansluiten van de **GEMS Controller** op digitale elektriciteitsmeters via de **P1-poort** (DSMR 5.0.2 / Belgische e-MUCS v1.4), inclusief ondersteunde meters, RJ12 pinout, de officiële actieve P1-kabel, poortactivatie en GEMS UI-configuratie.
+Deze handleiding biedt volledige richtlijnen voor het aansluiten van de **GEMS Controller** op digitale elektriciteitsmeters in de Benelux en Duitsland — zowel via de **P1-poort** (DSMR 5.0.2 / Belgische e-MUCS v1.4 RJ12) als via **Duitse optische IR-slimme meters** (*moderne Messeinrichtung* `mME` & *intelligentes Messsystem* `iMSys` met USB SML v1 / IEC 62056-21 Mode D0), inclusief ondersteunde meters, pinouts, PIN-/poortactivatie en GEMS UI-configuratie.
 
 ---
 
@@ -34,6 +34,7 @@ De P1-poort stuurt officiële, facturatienauwkeurige energiemetingen rechtstreek
 | **ORES / RESA (Wallonië, BE)** | Sagemcom T211 / Landis+Gyr E360 | e-MUCS v1.4 / DSMR 5.0.2 | **115.200 baud** (8N1) |
 | **Nederland (NL)** | Landis+Gyr E350/E360, Kaifa MA105/MA304, Iskra ME382 | DSMR 5.0.2 / DSMR 4.x | **115.200 baud** (DSMR 5)<br>**9.600 baud** (DSMR 4/3/2) |
 | **Creos (Luxemburg)** | Sagemcom T210-D Smarty | e-MUCS / DSMR 5.0 | **115.200 baud** (8N1) |
+| **Duitsland (`DE` — MSB mME / iMSys)** | Holley DTZ541, ISKRAEMECO MT681/MT175, EMH eHZ/mME4.0, Easymeter Q3A, Landis+Gyr E320, Hager eHZ | DIN 43863-5 Optisch IR (Binair **SML v1** & **IEC 62056-21 D0**) | **9.600 baud** (8N1; optioneel 7E1 D0) |
 
 ---
 
@@ -93,6 +94,17 @@ In België is de P1-poort bij plaatsing standaard elektronisch vergrendeld ter b
 
 ---
 
+## 5b. Duitse mME / iMSys Optische IR-leeskop & PIN-ontgrendeling (`sml_usb_ir`)
+
+Duitse digitale elektriciteitsmeters (*moderne Messeinrichtungen* `mME` en *intelligente Messsysteme* `iMSys`) hebben geen RJ12 P1-poort, maar een ronde **magnetische optische infraroodinterface (IR) conform DIN 43863-5** op de voorzijde die elke seconde binaire **SML v1**- (Smart Message Language) of **IEC 62056-21 Mode D0** ASCII OBIS-telegrammen verstuurt.
+
+1. **Vraag uw gratis 4-cijferige meter-PIN aan:** Neem contact op met uw *Messstellenbetreiber (MSB)* / lokale netbeheerder voor de 4-cijferige PIN van de meter.
+2. **Ontgrendel uitgebreide `INFO`-telemetrie met lichtpulsen:** Standaard zenden Duitse meters enkel afgeronde kWh-telwerken (`1.8.0` / `2.8.0`) uit en blijft het actuele actieve vermogen (`16.7.0` / `15.7.0` in watt) verborgen. Geef met een zaklamp op de optische sensor van de meter de 4-cijferige PIN in, navigeer naar **`InF`** -> zet **`InF = On`**, en zet **`PIn = OFF`** zodat de live watt-telemetrie ook na een stroomonderbreking permanent actief blijft.
+3. **Plaats de magnetische USB IR-leeskop:** Klik een compatibele optische USB IR-leeskop op de ronde stalen ring aan de voorzijde van de meter met de kabel recht naar beneden (`6 uur`-positie) en steek de USB-stekker in de **GEMS Controller**.
+4. **Selecteer template `sml_usb_ir` in GEMS:** Kies onder **Instellingen &rarr; Toestellen &rarr; + Toestel toevoegen &rarr; Slimme Meter** voor **German mME / iMSys Optical IR Head (USB SML & IEC 62056-21 D0)**, selecteer het vaste USB-pad `/dev/serial/by-id/...`, controleer baudrate **`9600`** (`8N1`) en stel het uitleesinterval in op **`1` seconde**. GEMS decodeert automatisch het netto actieve vermogen (`16.7.0`, `15.7.0` of `1.7.0 - 2.7.0`), totaal afname/injectie (`1.8.0` / `2.8.0`) en de stromen/spanningen per fase (`31.7.0`/`51.7.0`/`71.7.0`, `32.7.0`/`52.7.0`/`72.7.0`) voor realtime §14a EnWG *EMS-Steuerung*, *Solarspitzengesetz* 60% terugleverbeperking en VDE-AR-N 4105 *Schieflast*-beveiliging.
+
+---
+
 ## 6. De Slimme Meter Configureren in de GEMS-interface
 
 1. Open uw webbrowser en ga naar `http://ems.local`.
@@ -115,3 +127,4 @@ In België is de P1-poort bij plaatsing standaard elektronisch vergrendeld ter b
 | **Meter Offline / geen data** | P1-poort nog vergrendeld bij de netbeheerder of stekker los | Controleer of het hangslotje (🔒) weg is en het driehoekje (▼) op het meterscherm staat. Klik RJ12 opnieuw vast en start **Scanner &rarr; Seriële Poorten Scannen**. |
 | **Poort wisselt na herstart** | Meerdere USB-seriële adapters aangesloten | Koppel altijd via **Scanner &rarr; Seriële Poorten Scannen** zodat GEMS het vaste `/dev/serial/by-id/...` pad vastlegt. |
 | **Af en toe `DSMR CRC mismatch`** | Elektromagnetische storing of passieve P1-splitter | Houd de P1-kabel weg van AC-kabels en gebruik een actieve gevoede P1-splitter wanneer u de poort deelt. |
+| **Duitse SML/D0-meter toont `kWh` maar `0 W` live vermogen** | Het `INFO`-menu van de meter is nog PIN-vergrendeld (`InF = OFF`) of IR-leeskop staat gedraaid | Ontgrendel de 4-cijferige MSB-PIN met zaklamppulsen (`InF = On`, `PIn = OFF`) en lijn de magnetische USB IR-leeskop uit met de kabel recht naar beneden (`6 uur`). |

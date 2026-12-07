@@ -1,6 +1,6 @@
 # GEMS: Solis Retrofit / Hybride Omvormers & Easyway 5200 (`UNIV5200`) Inbedrijfstellings- & Bekabelingshandleiding
 
-> 🌐 **Taal / Langue / Language:** [English](../solis_easyway_manual.md) | **Nederlands** | [Français](../fr/solis_easyway_manual.md)
+> 🌐 **Taal / Langue / Language / Sprache:** [English](../solis_easyway_manual.md) | **Nederlands** | [Français](../fr/solis_easyway_manual.md) | [Deutsch](../de/solis_easyway_manual.md)
 
 Deze uitgebreide handleiding voor elektriciens en woningeigenaren behandelt de **fysieke DC-vermogensbekabeling, diagonale/busbar-balancering bij parallelschakeling, CAN RJ45-pinbezetting en binaire `ADD` DIP-switches** tussen de **Easyway 5200 thuisbatterij (`UNIV5200`, 51,2V 102Ah LiFePO4)** en **Solis laagspannings-retrofit- en hybride omvormers**, de aansluiting en instelling van **Eastron `SDM72D-M` & `SDM630-M` slimme energiemeters**, alle verplichte instellingen in de **SolisCloud App** en optimale sturing binnen **GRID-EMS (GEMS)**.
 

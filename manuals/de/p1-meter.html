@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SML-IR-, FNN-Steuerbox- &amp; P1-Smart-Meter-Handbuch - GEMS</title>
+  <meta name="description" content="Offizielles Handbuch zum Anschluss des GEMS Controllers an deutsche mME/iMSys-Zähler (optischer SML/D0 USB-IR-Lesekopf sml_usb_ir), FNN Steuerbox (fnn_steuerbox) und P1-DSMR-Zähler.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Smart-Meter-Handbuch</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Ctrl+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>SML-IR-Lesekopf, mME/iMSys, FNN Steuerbox, P1, RJ12 suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="installation.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Installation</span>
+      </a>
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../p1-meter.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/p1-meter.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/p1-meter.html" hreflang="fr" title="Français">FR</a>
+        <a href="p1-meter.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Erste Schritte</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Smart-Meter-Handbuch</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#p1-overview" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>SML-IR &amp; P1 Übersicht</span>
+            </a>
+          </li>
+          <li>
+            <a href="#supported-meters" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-grid"></use></svg>
+              <span>Unterstützte Zähler</span>
+            </a>
+          </li>
+          <li>
+            <a href="#german-sml-ir" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>DE: SML-IR &amp; FNN Steuerbox</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pinout-specs" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-terminal"></use></svg>
+              <span>RJ12 vs. RJ11 Pinbelegung</span>
+            </a>
+          </li>
+          <li>
+            <a href="#active-cable" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Offizielles Aktives P1-Kabel</span>
+            </a>
+          </li>
+          <li>
+            <a href="#port-activation" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-check"></use></svg>
+              <span>MSB-PIN &amp; Port-Aktivierung</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-ui-setup" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Einrichtung in der GEMS UI</span>
+            </a>
+          </li>
+          <li>
+            <a href="#troubleshooting" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-alert"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Smart-Meter-Handbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+          <a href="index.html">Docs</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">SML- &amp; P1-Smart-Meter-Handbuch</span>
+        </nav>
+
+        <h1 id="p1-overview">SML-IR- (mME/iMSys) &amp; P1-Smart-Meter-Handbuch</h1>
+        <p class="hero-lead">
+          Verbinden Sie Ihr GEMS Energiemanagementsystem direkt mit dem offiziellen Zweirichtungszähler Ihres Messstellenbetreibers — über einen magnetischen optischen USB-IR-Lesekopf (<code>sml_usb_ir</code>) an deutschen <em>mME / iMSys</em>-Zählern oder das aktive P1-Kabel an DSMR-/e-MUCS-Zählern — inklusive direkter Einbindung einer 4-Relais <strong>FNN Steuerbox (<code>fnn_steuerbox</code>)</strong>.
+        </p>
+
+        <div class="callout callout-tip" style="margin-bottom: 2rem;">
+          <div class="callout-title">⚡ Warum die direkte Zählerschnittstelle (SML-IR / P1) der ideale Netzsensor ist</div>
+          <p>
+            Während Hutschienen-Modbus-Zähler (wie Eastron SDM630, KOSTAL KSEM oder Shelly Pro 3EM) hervorragend arbeiten, liefert die offizielle <strong>optische INFO-Schnittstelle (SML/D0)</strong> bzw. der <strong>P1-Port</strong> exakt jene geeichten Messwerte am Netzverknüpfungspunkt, nach denen Ihr Stromlieferant und Verteilnetzbetreiber abrechnen.
+          </p>
+          <p>
+            Dadurch regelt GEMS §14a-EnWG-SteuVE-Budgets, die §9-EEG-60-%-Einspeisegrenze, den Hausanschlussschutz und flämische 15-Minuten-Leistungsspitzen (<code>OBIS 1-0:1.6.0</code>) ohne jede Abweichung zur Abrechnung.
+          </p>
+        </div>
+
+        <div class="doc-screenshot-card" style="margin-bottom: 2rem;">
+          <img src="../assets/screenshots/settings_devices_meter_form.png" alt="GEMS Smart Meter Formular" loading="lazy">
+          <div class="doc-screenshot-caption">Smart-Meter-Konfiguration in der GEMS Geräteverwaltung (persistenter Pfad /dev/serial/by-id/* für SML-IR 9.600 Baud oder P1 115.200 Baud).</div>
+        </div>
+
+        <!-- Section 1: Supported Meters -->
+        <h2 id="supported-meters">1. Unterstützte Stromzähler &amp; Regionale Standards</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Region / Netz- &amp; Messstellenbetreiber</th>
+                <th>Zähler-Hardware</th>
+                <th>Protokollstandard</th>
+                <th>Serielle Baudrate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deutschland (Westnetz, Bayernwerk, Netze BW, E.DIS, Avacon, SH Netz u. a.)</strong></td>
+                <td><em>moderne Messeinrichtung</em> (mME) &amp; <em>intelligentes Messsystem</em> (iMSys): Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320, DZG DVS74</td>
+                <td>Binäres SML v1.04 / IEC 62056-21 Mode D0 (Optischer INFO-IR-Port)</td>
+                <td><strong>9.600 Baud</strong> (8N1) über USB-IR-Lesekopf (<code>sml_usb_ir</code>) oder Tasmota SML / EcoTracker</td>
+              </tr>
+              <tr>
+                <td><strong>Fluvius (Flandern, Belgien)</strong></td>
+                <td>Sagemcom T211 (3-phasig) / S211 (1-phasig), Landis+Gyr E360</td>
+                <td>e-MUCS v1.4 / DSMR 5.0.2</td>
+                <td><strong>115.200 Baud</strong> (8N1)</td>
+              </tr>
+              <tr>
+                <td><strong>Sibelga, ORES &amp; RESA (Brüssel &amp; Wallonie)</strong></td>
+                <td>Sagemcom T211 / S211, Landis+Gyr E360</td>
+                <td>e-MUCS v1.4 / DSMR 5.0.2</td>
+                <td><strong>115.200 Baud</strong> (8N1)</td>
+              </tr>
+              <tr>
+                <td><strong>Liander, Enexis, Stedin (Niederlande) &amp; Creos (LU)</strong></td>
+                <td>Landis+Gyr E350/E360, Kaifa MA105/MA304, Iskra ME382, Smarty T210-D</td>
+                <td>DSMR 5.0.2 (aktuell)<br>DSMR 4.0 / 4.2 (Bestand)</td>
+                <td><strong>115.200 Baud</strong> (DSMR 5)<br><strong>9.600 Baud</strong> (DSMR 4/3/2)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- German SML IR & FNN Steuerbox Deep-Dive -->
+        <h2 id="german-sml-ir">2. Deutschland: Optischer USB-IR-Lesekopf (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>)</h2>
+        <p>
+          Deutsche Haushalts- und Gewerbezähler (mME/iMSys) besitzen an der Frontseite eine magnetische optische Infrarot-Schnittstelle (<strong>INFO-DSS</strong>). GEMS liest diese Schnittstelle ohne Zusatz-Gateways direkt über USB oder LAN aus:
+        </p>
+        <ul>
+          <li><strong>Direkter USB-IR-Lesekopf (<code>sml_usb_ir</code> — Empfohlen):</strong> Setzen Sie einen magnetischen USB-Lesekopf (z. B. Weidmann Elektronik, Hichi USB IR oder Volkszähler USB; Kabelabgang meist nach unten auf 6-Uhr-Position) auf den Zählerring und stecken Sie ihn in GEMS ein. Der Treiber <code>sml_usb_ir</code> erkennt vollautomatisch sowohl binäre <strong>SML-v1-Telegramme</strong> (<code>1B 1B 1B 1B 01 01 01 01</code>) als auch <strong>IEC-62056-21-Mode-D0-ASCII-OBIS</strong>-Zeilen mit <code>9.600 Baud (8N1)</code> und liefert Netto-Wirkleistung (<code>1-0:16.7.0</code> / <code>1.7.0</code> / <code>2.7.0</code>), Bezugs-/Einspeisezählerstände (<code>1.8.0</code> / <code>2.8.0</code>) sowie Phasenströme und Phasenspannungen (<code>31.7.0/51.7.0/71.7.0</code> &amp; <code>32.7.0/52.7.0/72.7.0</code>).</li>
+          <li><strong>WLAN/LAN-Alternative (Tasmota SML &amp; EcoTracker):</strong> Ist zwischen Zählerschrank und GEMS kein USB-Kabel möglich, unterstützt GEMS ebenso lokale HTTP-Leseköpfe mit Tasmota-SML-Skript sowie den everHome EcoTracker über das lokale Netzwerk.</li>
+          <li><strong>4-Relais FNN Steuerbox / Rundsteuerempfänger (<code>fnn_steuerbox</code>):</strong> Für steuerbare Verbrauchseinrichtungen (§14a EnWG) und PV-Anlagen (§9 EEG) liest die Vorlage <code>fnn_steuerbox</code> die 4 potenzialfreien Steuerkontakte einer FNN Steuerbox oder eines Rundsteuerempfängers über ein Hutschienen-Modbus-4-DI-Modul (Waveshare, WAGO, Phoenix Contact) bzw. Shelly Pro/Plus HTTP RPC (<code>input:0..input:3</code>):
+            <ul>
+              <li><code>K1=0, K2=0</code> &rarr; <strong>100 %</strong> (freie PV-Einspeisung)</li>
+              <li><code>K1=1, K2=0</code> &rarr; <strong>60 %</strong> (§9 EEG Stufe 1)</li>
+              <li><code>K1=0, K2=1</code> &rarr; <strong>30 %</strong> (§9 EEG Stufe 2)</li>
+              <li><code>K1=1, K2=1</code> &rarr; <strong>0 %</strong> (§9 EEG Einspeisestopp)</li>
+              <li><code>K3=1</code> oder <code>K4=1</code> &rarr; <strong>§14a EnWG SteuVE-Dimmung aktiv</strong> (GEMS aktiviert sofort BNetzA BK6-22-300 <em>EMS-Steuerung</em> mit <code>4,2 kW + GZF</code> + lokaler PV-Überschussverrechnung + SG-Ready Zustand 1).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Section 3: Pinouts -->
+        <h2 id="pinout-specs">3. RJ12 (6P6C) vs. RJ11 (6P4C) Pinbelegung (Benelux / LU P1-Zähler)</h2>
+        <p>
+          Bei Zählern mit P1-Buchse (Belgien, Niederlande, Luxemburg) kommt eine 6-polige Modularbuchse zum Einsatz. Auch ein 4-adriges RJ11-Kabel (<strong>6P4C</strong>) kontaktiert direkt die mittleren 4 Pins:
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Buchsen-Pin</th>
+                <th>Signal</th>
+                <th>Elektrische Funktion</th>
+                <th>RJ12 (6P6C)</th>
+                <th>RJ11 (6P4C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pin 1</strong></td>
+                <td><strong>+5V Versorgung</strong></td>
+                <td>+5 VDC Ausgang (bis 250 mA bei DSMR 5.0) zur Versorgung externer Dongles.</td>
+                <td>Ader 1</td>
+                <td><em>Nicht genutzt (USB-versorgt)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 2</strong></td>
+                <td><strong>Data Request (RTS)</strong></td>
+                <td>Steuereingang. <strong>Muss auf HIGH (+5V)</strong> liegen, um Telegramme anzufordern.</td>
+                <td>Ader 2</td>
+                <td><strong>Ader 1</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 3</strong></td>
+                <td><strong>Data Ground (GND)</strong></td>
+                <td>Signalmasse.</td>
+                <td>Ader 3</td>
+                <td><strong>Ader 2</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 4</strong></td>
+                <td><strong>Reserviert (NC)</strong></td>
+                <td>Nicht belegt.</td>
+                <td>Ader 4</td>
+                <td>Ader 3</td>
+              </tr>
+              <tr>
+                <td><strong>Pin 5</strong></td>
+                <td><strong>Data Output (TxD)</strong></td>
+                <td>Invertierte Open-Collector-Datenleitung.</td>
+                <td>Ader 5</td>
+                <td><strong>Ader 4</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 6</strong></td>
+                <td><strong>Power Ground (GND)</strong></td>
+                <td>Versorgungsmasse (intern mit Pin 3 verbunden).</td>
+                <td>Ader 6</td>
+                <td><em>Nicht genutzt</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section 4: Active P1 Cable -->
+        <h2 id="active-cable">4. Anschluss des Offiziellen Aktiven P1-Kabels (DSMR / e-MUCS)</h2>
+        <p>
+          P1-Zähler senden ein <strong>invertiertes Open-Collector-Signal</strong> auf Pin 5 und erwarten +5 V auf Pin 2 (RTS). Passive Telefonkabel können P1-Telegramme nicht lesen. Verbinden Sie daher bei P1-Zählern stets das <strong>offizielle aktive GEMS P1-Kabel</strong> (USB-auf-RJ12 mit integrierter Signalinvertierung) mit einem freien USB-Port des GEMS Controllers.
+        </p>
+
+        <!-- Section 5: Port Activation -->
+        <h2 id="port-activation">5. Zähler-PIN eingeben (Deutschland mME/iMSys) &amp; P1-Port aktivieren (Belgien)</h2>
+        <h3>Deutschland: 4-stellige Zähler-PIN per Taschenlampe freischalten</h3>
+        <ol>
+          <li>Fordern Sie die kostenlose 4-stellige PIN Ihrer Zählernummer bei Ihrem <strong>Messstellenbetreiber (MSB)</strong> bzw. Verteilnetzbetreiber an.</li>
+          <li>Leuchten Sie zweimal kurz mit einer Taschenlampe auf den optischen Fotosensor des Zählers, bis <code>PIN ----</code> im Display erscheint.</li>
+          <li>Geben Sie jede Ziffer durch entsprechende Lichtimpulse ein (3 Sekunden Pause wechselt zur nächsten Stelle).</li>
+          <li>Navigieren Sie anschließend im Zählermenü durch kurze Lichtimpulse bis zu <code>InF = On</code> (erweiterter INFO-Datensatz aktiv) und <code>PIn = oFF</code>, damit die Echtzeit-Wirkleistung (<code>1-0:16.7.0</code>) auch nach einem Stromausfall dauerhaft ausgegeben wird.</li>
+        </ol>
+        <h3>Belgien (Fluvius / ORES / RESA / Sibelga): P1-Kundenport freischalten</h3>
+        <p>Melden Sie sich im VNB-Portal (z. B. <strong>Mijn Fluvius</strong> &rarr; <em>Meters &amp; Aansluitingen</em> &rarr; <em>Activeer gebruikerspoorten P1 en S1</em>) an. Nach 15 Minuten bis 72 Stunden erlischt das Schlosssymbol (🔒) über „P1“ und ein Dreieck (▼) signalisiert den aktiven Datenstrom.</p>
+
+        <!-- Section 6: GEMS Setup -->
+        <h2 id="gems-ui-setup">6. Smart Meter in der GEMS Weboberfläche einrichten</h2>
+        <ol>
+          <li>Öffnen Sie <code>http://ems.local</code> &rarr; <strong>Einstellungen</strong> &rarr; <strong>Geräte</strong> (entsperren Sie den <strong>Installateurmodus</strong> über das Schlosssymbol 🔒).</li>
+          <li>Klicken Sie auf <strong>Serielle Geräte automatisch erkennen</strong> (oder nutzen Sie <strong>Scanner &rarr; Serielle Ports scannen &rarr; + Konfigurieren</strong>). GEMS erkennt Ihren USB-IR-Lesekopf (<code>9600</code> Baud SML/D0) bzw. Ihr P1-Kabel (<code>115200</code> / <code>9600</code> Baud) samt persistentem Pfad <code>/dev/serial/by-id/*</code> vollautomatisch.</li>
+          <li>Alternativ wählen Sie manuell <strong>Smart Meter</strong> &rarr; <strong>German mME / iMSys Optical IR Head (<code>sml_usb_ir</code>)</strong> bzw. <strong>DSMR P1 RJ12 Serial Dongle</strong> und stellen das Abfrageintervall auf <strong>1s</strong>.</li>
+          <li>Klicken Sie auf <strong>Gerät hinzufügen</strong>, prüfen Sie den grünen Status <span style="color:#10b981; font-weight:bold;">● Online</span> und kontrollieren Sie den Echtzeit-Leistungsfluss auf dem Dashboard.</li>
+        </ol>
+
+        <!-- Section 7: Troubleshooting -->
+        <h2 id="troubleshooting">7. Fehlerbehebung &amp; Typische Stolpersteine</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Ursache</th>
+                <th>Lösung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SML-Zähler zeigt Zählerstand (kWh), aber 0 W Wirkleistung</strong></td>
+                <td>mME/iMSys-Zähler ist noch PIN-geschützt oder <code>InF</code> steht auf <code>oFF</code></td>
+                <td>4-stellige MSB-PIN per Taschenlampe eingeben und im Zählermenü <code>InF = On</code> sowie <code>PIn = oFF</code> aktivieren, damit <code>OBIS 1-0:16.7.0</code> gesendet wird.</td>
+              </tr>
+              <tr>
+                <td><strong>Keine SML-/D0-Telegramme vom USB-IR-Lesekopf</strong></td>
+                <td>Lesekopf verdreht aufgesetzt oder falsche serielle Schnittstelle</td>
+                <td>Positionierung am Magnetring prüfen (Kabelabgang i. d. R. 6-Uhr-Position; Sendediode/Empfangsdiode nicht vertauscht) und persistenten Pfad <code>/dev/serial/by-id/...</code> wählen.</td>
+              </tr>
+              <tr>
+                <td><strong>Unleserliche Zeichen am P1-Port</strong></td>
+                <td>Passives Telefonkabel ohne Signalinvertierung oder falsche Baudrate</td>
+                <td>Offizielles aktives P1-USB-Kabel verwenden und Baudrate auf <code>115200</code> (DSMR 5.0) bzw. <code>9600</code> (DSMR 4) stellen.</td>
+              </tr>
+              <tr>
+                <td><strong>USB-Port wechselt nach Neustart</strong></td>
+                <td>Mehrere USB-Seriell-Adapter gleichzeitig angeschlossen (z. B. IR-Lesekopf + USB-RS485)</td>
+                <td>Immer den persistenten Hardwarepfad <code>/dev/serial/by-id/...</code> aus <strong>Scanner &rarr; Serielle Ports scannen</strong> verwenden.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">&uarr;</kbd> <kbd class="kbd-shortcut">&darr;</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Öffnen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

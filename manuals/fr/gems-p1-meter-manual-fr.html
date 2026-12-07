@@ -352,6 +352,7 @@
       <a href="../gems-p1-meter-manual.html">EN</a>
       <a href="../nl/gems-p1-meter-manual-nl.html">NL</a>
       <a href="gems-p1-meter-manual-fr.html" class="active" aria-current="page">FR</a>
+      <a href="../de/gems-p1-meter-manual-de.html">DE</a>
     </nav>
   </div>
 
@@ -368,7 +369,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Micrologiciel Système</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.68.0-release (Version Officielle)</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Version Officielle)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Normes Prises en Charge</span>
@@ -512,8 +513,21 @@
         <td>e-MUCS / DSMR 5.0</td>
         <td><strong>115 200 bauds</strong> (8N1)</td>
       </tr>
+      <tr>
+        <td><strong>GRD / MSB Allemands (Allemagne)</strong></td>
+        <td><em>mME / iMSys</em> : Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320</td>
+        <td>SML v1.04 binaire / IEC 62056-21 Mode D0 (Optique IR)</td>
+        <td><strong>9 600 bauds</strong> (8N1, modèle <code>sml_usb_ir</code>)</td>
+      </tr>
     </tbody>
   </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">🇩🇪 Tête Optique IR USB SML/D0 (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>) en Allemagne</div>
+    <p>
+      En Allemagne, les compteurs communicants (<em>moderne Messeinrichtung / intelligentes Messsystem</em>) offrent une interface optique infrarouge magnétique <strong>INFO</strong> au lieu d'une prise RJ12 P1. Raccordez une tête optique IR USB filaire (Weidmann, Hichi USB IR, Volksz&auml;hler) sur un port USB GEMS avec le modèle <strong><code>sml_usb_ir</code></strong> (<code>9600 8N1</code>, décodage automatique SML v1 binaire &amp; IEC 62056-21 Mode D0 ; Tasmota SML / EcoTracker sur LAN également supporté). Déverrouillez la puissance instantanée 1 s (<code>OBIS 1-0:16.7.0</code>) et les courants de phase via le code PIN gratuit à 4 chiffres du <em>Messstellenbetreiber</em>. En présence d'une <strong>FNN Steuerbox / Rundsteuerempf&auml;nger</strong>, ajoutez le modèle <strong><code>fnn_steuerbox</code></strong> (4 entrées relais) pour les paliers &sect;9 EEG (<code>100/60/30/0 %</code>) et l'<em>EMS-Steuerung</em> &sect;14a EnWG BK6-22-300 (<code>4,2 kW + GZF</code> + surplus PV local).
+    </p>
+  </div>
 
   <!-- ==================== 3. RJ12 VS RJ11 PINOUT & ELECTRICAL SPECS ==================== -->
   <div class="page-break"></div>

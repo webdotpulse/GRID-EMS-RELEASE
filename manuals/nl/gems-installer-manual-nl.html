@@ -399,6 +399,7 @@
       <a href="../gems-installer-manual.html">EN</a>
       <a href="gems-installer-manual-nl.html" class="active">NL</a>
       <a href="../fr/gems-installer-manual-fr.html">FR</a>
+      <a href="../de/gems-installer-manual-de.html">DE</a>
     </div>
   </div>
 
@@ -410,12 +411,12 @@
         <div class="cover-badge" style="margin-bottom: 0;">⚡ VELDINSTALLATIE- &amp; INBEDRIJFSTELLINGSHANDLEIDING</div>
       </div>
       <h1 class="cover-title">GEMS Installateurshandleiding</h1>
-      <div class="cover-subtitle">Volledige Veldgids voor Inbedrijfstelling: Plug-and-Play Controlleropstart, Lokale Netwerk- &amp; Seriële Detectie, 184 Ondersteunde Toesteltemplates, Meerfasige Netlimieten, Dynamische Contractwizards en Optimalisatiestrategie</div>
+      <div class="cover-subtitle">Volledige Veldgids voor Inbedrijfstelling: Plug-and-Play Controlleropstart, Lokale Netwerk- &amp; Seriële Detectie, 194 Ondersteunde Toesteltemplates, Meerfasige Netlimieten, Dynamische Contractwizards en Optimalisatiestrategie</div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.68.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.69.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Productplatform</span>
@@ -427,7 +428,7 @@
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Documentatierevisie</span>
-          <span class="cover-meta-val">November 2026 • Editie met 184 Templates</span>
+          <span class="cover-meta-val">November 2026 • Editie met 194 Templates</span>
         </div>
       </div>
 
@@ -449,12 +450,12 @@
       <li><strong>1.</strong> <a href="#sec-overview">Controlleroverzicht &amp; Plaatsing op Locatie</a></li>
       <li><strong>2.</strong> <a href="#sec-access">Lokale Webinterface &amp; Cloudportaal</a></li>
       <li><strong>3.</strong> <a href="#sec-scanner">Subnet- &amp; Seriële Hardwaredetectie (De Scanner)</a></li>
-      <li><strong>4.</strong> <a href="#sec-devices">Toestellen Koppelen &amp; De 184 Templates</a></li>
+      <li><strong>4.</strong> <a href="#sec-devices">Toestellen Koppelen &amp; De 194 Templates</a></li>
       <li><strong>5.</strong> <a href="#sec-grid">Netaansluiting, Faselimieten &amp; Netstelsels</a></li>
-      <li><strong>6.</strong> <a href="#sec-contracts">Energiecontracten &amp; De 5 Tariefwizards</a></li>
+      <li><strong>6.</strong> <a href="#sec-contracts">Energiecontracten &amp; De 6 Tariefwizards (incl. Dynamic-DE)</a></li>
       <li><strong>7.</strong> <a href="#sec-strategy">Optimalisatiestrategie &amp; Vlaamse Piekbewaking</a></li>
       <li><strong>8.</strong> <a href="#sec-gsc">Vlaamse Groenestroomcertificaten (GSC) Bescherming</a></li>
-      <li><strong>9.</strong> <a href="#sec-iec104">Fluvius Telecontrole (IEC 60870-5-104)</a></li>
+      <li><strong>9.</strong> <a href="#sec-iec104">Belgische IEC-104 Telecontrole &amp; Duitse &sect;14a EnWG / EEG</a></li>
       <li><strong>10.</strong> <a href="#sec-battery-rules">Batterij-arbitrage &amp; Prioriteitsregels</a></li>
       <li><strong>11.</strong> <a href="#sec-ev">EV-laden: Modbus TCP vs. Native OCPP</a></li>
       <li><strong>12.</strong> <a href="#sec-relays">Slimme Relais &amp; Warmtepomp SG-Ready Sturing</a></li>
@@ -632,9 +633,9 @@
 
   <!-- ==================== 6. ADDING & CONFIGURING DEVICES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-devices">4. Toestellen Koppelen &amp; De 184 Hardwaretemplates</h1>
+  <h1 class="section-title" id="sec-devices">4. Toestellen Koppelen &amp; De 194 Hardwaretemplates</h1>
   <p>
-    GEMS beschikt over een ingebouwde bibliotheek van <strong>184 native hardwaretemplates</strong> voor alle gangbare Europese zonne-omvormers, thuisbatterijen, slimme meters, EV-laadpalen, lineaire zonneboilers/diverters, SG-Ready warmtepompen en slimme relais. Alle configuratie gebeurt 100% via de grafische webinterface zonder handmatige tekstbestanden.
+    GEMS beschikt over een ingebouwde bibliotheek van <strong>194 native hardwaretemplates</strong> voor alle gangbare Europese zonne-omvormers, thuisbatterijen, slimme meters, EV-laadpalen, lineaire zonneboilers/diverters, SG-Ready warmtepompen en slimme relais. Alle configuratie gebeurt 100% via de grafische webinterface zonder handmatige tekstbestanden.
   </p>
 
   <div class="manual-screenshot-grid">
@@ -1311,6 +1312,17 @@
     <li><strong>📉 Limiet 4.0 kW (ASDU 50):</strong> Injecteert een actief vermogensplafond van 4,0 kW dat proportioneel naar nominaal vermogen over meerdere PV-omvormers wordt verdeeld én geforceerde batterij-export begrenst.</li>
     <li><strong>⚡ Zet +2.0 kVAr Q (ASDU 50):</strong> Stuurt een reactief vermogenssetpoint van +2,0 kVAr proportioneel naar Q-geschikte omvormers (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO en Custom Modbus).</li>
     <li><strong>Vrijgave Alle Setpoints:</strong> Geeft het volledige actieve en reactieve vermogen opnieuw vrij.</li>
+  </ul>
+
+  <h2 class="subsection-title">Duitse Marktregels: &sect;14a EnWG BNetzA BK6-22-300, Solarspitzengesetz &amp; VDE-AR-N 4105</h2>
+  <p>
+    Wanneer <strong>Land = Duitsland (<code>DE</code>)</strong> is geselecteerd, isoleert GEMS automatisch de Duitse netregels van Benelux-instellingen en activeert het volledige DACH-conformiteit:
+  </p>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em> &amp; FNN Steuerbox (<code>fnn_steuerbox</code>):</strong> Leest 4 potentiaalvrije relaiscontacten van een Duitse <strong>FNN Steuerbox / Rundsteuerempf&auml;nger</strong> (via DIN-rail Modbus 4-DI of Shelly Pro/Plus HTTP RPC: <code>K1/K2</code> = &sect;9 EEG <code>100/60/30/0%</code>; <code>K3/K4</code> = &sect;14a <em>SteuVE</em>-dimming). In <em>EMS-Steuerung</em> garandeert GEMS <code>P<sub>min</sub> = 4,2 kW + (n - 1) &times; GZF &times; 4,2 kW</code>, telt <strong>100% van het lokale PV-overschot daar bovenop</strong> zodat <strong>Raedian</strong>-laadpalen en <strong>Solis</strong>-thuisbatterijen op zonnestroom blijven doorladen, en schakelt warmtepompen naar <strong>SG-Ready Stand 1</strong>. Laat de schakelaar <strong>Handmatige / Test-override</strong> na oplevering op <em>Auto (Stand-by)</em> staan &mdash; gebruik <em>Nu Actief (24/7)</em> uitsluitend tijdens functietests. Let op: <code>e3dc_hauskraftwerk</code> werkt uitsluitend als <strong>alleen-lezen Simple-Mode Modbus TCP-telemetrie</strong> (registers <code>40068&ndash;40083</code>). Bij de allereerste toepassing van de <strong>Strategie-Adviseur</strong> wordt bovendien automatisch een benoemd en gedateerd back-upprofiel bewaard onder <strong>Instellingen &rarr; Opgeslagen Profielen</strong>.</li>
+    <li><strong><em>Solarspitzengesetz</em> (&sect;9 EEG 60%-limiet &amp; &sect;51 EEG negatieve-spot terugregeling):</strong> Begrenst netto netinjectie op <strong>60% van het geïnstalleerde kWp-vermogen</strong> (na lokale opslag in EV/batterij/warmtepomp) voor nieuwe PV vanaf feb. 2025 en zet de EEG-vergoeding op <code>0,00 &euro;/kWh</code> tijdens negatieve EPEX DE-LU-uren.</li>
+    <li><strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4,6 kVA / 20,0 A) &amp; <code>Dynamic-DE</code> Wizard:</strong> Beperkt 1-fasige onbalans op 3-fase aansluitingen tot <code>20,0 A</code> en biedt de <strong><code>Dynamic-DE</code></strong>-contractwizard (<code>19% MwSt</code>, heffingen 2026 <code>0,06656 &euro;/kWh</code> excl. MwSt en tijdvariabele <strong>&sect;14a Modul 3</strong> <em>Netzentgelte</em> <code>NT / ST / HT</code> voor Westnetz, Bayernwerk &amp; Netze BW).</li>
+    <li><strong>Optische SML/D0 USB-IR-Leeskop (<code>sml_usb_ir</code>) &amp; DACH-Hardware:</strong> Ondersteunt Duitse <em>mME / iMSys</em>-meters via USB-IR-leeskoppen (<code>9600 8N1</code> binair SML v1 &amp; Mode D0; 4-cijferige MSB-PIN geeft 1-s <code>1-0:16.7.0</code> vrij) plus native templates voor <strong>E3/DC S10 Hauskraftwerk</strong>, <strong>RCT Power</strong>, <strong>SENEC.Home</strong>, <strong>KOSTAL Plenticore &amp; KSEM</strong>, <strong>Fronius Gen24</strong>, <strong>SMA</strong>, <strong>sonnenBatterie</strong>, <strong>Viessmann Vitocal One Base</strong>, <strong>Vaillant aroTHERM plus / Bosch Compress</strong> en <strong>Stiebel Eltron / Tecalor ISG</strong>.</li>
   </ul>
 
   <h2 class="subsection-title">Externe Aggregator / VPP Flexibiliteits-enveloppe (BRP/BSP)</h2>

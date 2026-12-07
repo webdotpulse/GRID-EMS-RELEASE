@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unterstützte Gerätevorlagen &amp; Schritt-für-Schritt-Hardwarehandbuch - GEMS</title>
+  <meta name="description" content="Vollständige Schritt-für-Schritt-Anleitungen für über 190 unterstützte Hardware-Vorlagen in GEMS: Solis, RAEDIAN, Huawei, SMA, Fronius, SolarEdge, Sungrow, Victron, KOSTAL, E3/DC, RCT Power, SENEC, EVBox, Mennekes, go-e, SML IR-Lesekopf, P1 DSMR, HomeWizard, Shelly, Eastron, Viessmann, Vaillant, Stiebel Eltron und mehr.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">190+ Vorlagen</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>190+ Hardware-Vorlagen, Ports, Modbus-IDs, OCPP suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <a href="user-manual.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+        <span>Benutzerhandbuch</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../devices.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/devices.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/devices.html" hreflang="fr" title="Français">FR</a>
+        <a href="devices.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Gerätehandbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="devices.html#onboarding-workflow" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Inbetriebnahme-Ablauf</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html#inverters" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Wechselrichter &amp; Speicher</span>
+              <span class="badge">24</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html#ev-chargers" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-charger"></use></svg>
+              <span>EV-Wallboxen</span>
+              <span class="badge">38</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html#smart-meters" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Smart Meter &amp; Netz</span>
+              <span class="badge">26</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html#smart-relays" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-relay"></use></svg>
+              <span>Relais &amp; Aktoren</span>
+              <span class="badge">2</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html#diagnostics" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-check"></use></svg>
+              <span>Live-Statusprüfung</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Konfigurationsreferenz</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Benutzerhandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="p1-meter.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>SML- &amp; P1-Smart-Meter</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="solis.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Solis &amp; Easyway UNIV5200</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="huawei.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Huawei &amp; FusionSolar</span>
+              <span class="badge" style="background:#dc2626; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="enerlution.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Enerlution &amp; Speicher</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>SML- &amp; P1-Zähler (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-supported-hardware-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Hardwarereferenz (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-solis-easyway-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Solis &amp; Easyway (PDF)</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-huawei-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Huawei &amp; FusionSolar (PDF)</span>
+              <span class="badge" style="background:#dc2626; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-enerlution-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Enerlution &amp; Speicher (PDF)</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+        
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <a href="index.html">Dokumentation</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Gerätevorlagen &amp; Konfiguration</span>
+        </nav>
+
+        <h1>Unterstützte Gerätevorlagen &amp; Schritt-für-Schritt-Anleitungen</h1>
+        <p class="hero-lead">
+          GEMS umfasst <strong>über 190 native Hardware-Integrationsvorlagen</strong> von mehr als 100 führenden Herstellern &ndash; für PV-Wechselrichter, Heimspeicher, EV-Ladestationen, digitale Smart Meter, lineare Solar-Heizstäbe, SG-Ready-Wärmepumpen, FNN-Steuerboxen und smarte Relais.
+        </p>
+
+        <!-- PDF Field Manual Callout Banner -->
+        <div class="alert alert-tip" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">📕 Offizielle Hardware-Kompatibilitätsreferenz (PDF)</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">Laden Sie das vollständige Nachschlagewerk mit allen unterstützten nativen Vorlagen herunter: ausgelesene Telemetriewerte, steuerbare Sollwerte und Automatisierungsrollen.</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="gems-supported-hardware-manual-de.pdf" target="_blank" class="tab-btn active" style="background: var(--brand-primary); color: #fff; text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>PDF herunterladen (DE)</span>
+            </a>
+            <a href="gems-supported-hardware-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm);">A4-Handbuch öffnen</a>
+          </div>
+        </div>
+
+        <div class="alert alert-note" style="margin: 1.25rem 0; border-radius: var(--radius-md);">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-shield"></use></svg>
+            <span>🇩🇪 Deutschland- &amp; DACH-Hardware-Suite (&sect;14a EnWG, Solarspitzengesetz &amp; mME/iMSys bereit)</span>
+          </div>
+          <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem;">
+            Neben unseren primären Referenzplattformen (<strong>Solis</strong> Hybrid-/Speicherwechselrichter und <strong>Raedian</strong> EV-Wallboxen) bietet GEMS verifizierte Vorlagen für den deutschen und DACH-Markt: <strong>Deutscher mME-/iMSys optischer USB-IR-Lesekopf (<code>sml_usb_ir</code>)</strong> &amp; Tasmota SML / EcoTracker, <strong>4-Relais FNN-Steuerbox / Rundsteuerempfänger (<code>fnn_steuerbox</code>)</strong>, <strong>E3/DC S10 Hauskraftwerk (<code>e3dc_hauskraftwerk</code>)</strong>, <strong>RCT Power Storage DC/AC (<code>rct_power</code>)</strong>, <strong>SENEC.Home V2.1/V3/P4 (<code>senec_home</code>)</strong>, <strong>KOSTAL Plenticore &amp; KSEM</strong>, <strong>Fronius Symo/Verto Gen24 &amp; Smart Meter IP</strong>, <strong>SMA Sunny Tripower / Home Storage</strong>, <strong>sonnenBatterie</strong> sowie direkte Modbus-/SG-Ready-Wärmepumpen für <strong>Viessmann Vitocal One Base (<code>viessmann_heatpump</code>)</strong>, <strong>Vaillant aroTHERM plus / Bosch Compress (<code>vaillant_heatpump</code>)</strong> und <strong>Stiebel Eltron / Tecalor ISG (<code>stiebel_eltron</code>)</strong>.
+          </p>
+        </div>
+
+        <!-- Device Management UI Overview -->
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_devices.png" alt="Aktive Geräteverwaltung in GEMS" loading="lazy">
+            <div class="doc-screenshot-caption">Geräteübersicht: Kategorisierte aktive Geräte mit IP-/Seriell-Endpunkten, Modbus-Slave-IDs, Live-Online-Status und Schnellaktionen.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/settings_devices_add_modal.png" alt="Assistent zum Hinzufügen neuer Geräte" loading="lazy">
+            <div class="doc-screenshot-caption">Geräte-Assistent: Interaktive Kategoriekarten, Vorlagen-Auswahl, protokollspezifische Felder und sofortige Eingabeprüfung.</div>
+          </div>
+        </div>
+
+        <!-- Universal 4-Step Onboarding Workflow -->
+        <h2 id="onboarding-workflow">Universeller 4-Schritte-Inbetriebnahmeablauf</h2>
+        <p>Jedes Gerät wird in GEMS über einen einheitlichen, vollständig UI-gesteuerten 4-Schritte-Prozess ohne Konfigurationsdateien eingebunden:</p>
+
+        <div class="workflow-steps">
+          <div class="workflow-step-card">
+            <div class="step-badge">Schritt 1</div>
+            <h4>Physischer Anschluss &amp; lokales Netzwerk</h4>
+            <p>Verbinden Sie Ihr Gerät per Ethernet-LAN, WLAN, RS-485-Bus, optischem USB-IR-Lesekopf (SML) oder USB-P1-Kabel. Stellen Sie sicher, dass Gerät und GEMS im selben lokalen Subnetz liegen. Nutzen Sie den integrierten <strong>Scanner</strong> in der Seitenleiste, um IP-Adresse und MAC-Hersteller sofort zu ermitteln.</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">Schritt 2</div>
+            <h4>Vorbereitung in Hersteller-App / Hardware</h4>
+            <p>Aktivieren Sie am Gerät oder in der Hersteller-App das Kommunikationsprotokoll: z.&nbsp;B. <em>Modbus TCP</em> (in Huawei FusionSolar, SMA Speedwire oder SolarEdge SetApp), hinterlegen Sie die <em>OCPP-Server-URL</em> von GEMS in Ihrer Wallbox oder schalten Sie die <em>Lokale API</em> bei HomeWizard bzw. Shelly ein.</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">Schritt 3</div>
+            <h4>Gerät in der GEMS-Weboberfläche anlegen</h4>
+            <p>Öffnen Sie in GEMS <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>. Wählen Sie die Kategorie (<em>Solar &amp; Wechselrichter</em>, <em>EV-Wallboxen</em>, <em>Netz &amp; Smart Meter</em> oder <em>Smarte Relais</em>), selektieren Sie die Hardware-Vorlage, geben Sie IP/Port bzw. ChargeBox-ID ein und klicken Sie auf <strong>Gerät speichern</strong>.</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">Schritt 4</div>
+            <h4>Live-Abfragestatus prüfen</h4>
+            <p>Der Hintergrund-Poller fragt Ihre Hardware sofort ab. Prüfen Sie, ob die Gerätekarte den grünen Status <span class="badge-pill badge-green">● Online</span> zeigt. Wechseln Sie ins <strong>Dashboard</strong>, um die animierten Energieflüsse zu beobachten, und prüfen Sie die Messwerte im <strong>Logger</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Protocol Ranking & Recommended Polling Intervals -->
+        <h2 id="protocol-polling">Protokoll-Rangfolge &amp; empfohlene Abfrageintervalle</h2>
+        <p>
+          Schnelleres Polling verbessert die Energiesteuerung <strong>nur dann, wenn die physische Verbindung und die Geräte-Hardware mithalten</strong>. GEMS führt seine Regelschleife alle <strong>2 Sekunden</strong> aus. Ein schneller <strong>1&ndash;2-s</strong>-Hauptzähler verbessert Überlastschutz, &sect;14a-EnWG-Regelung und Peak Shaving unmittelbar &ndash; während zu aggressives Polling eines WLAN-Dongles zu Socket-Timeouts und automatischen Backoff-Pausen führt. GEMS wendet automatisch sichere Standardwerte an, zeigt <strong>Verbindungs-Tier-Badges</strong> und überwacht Live-Latenz (ms) sowie Timeout-Hinweise pro Gerät.
+        </p>
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Stufe (Tier)</th>
+                <th>Protokoll / Verbindung</th>
+                <th>Empfohlenes Intervall</th>
+                <th>Sicheres Min.</th>
+                <th>Einsatzbereich &amp; Referenzhardware</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1 &bull; Optimal</strong></td>
+                <td>SML IR / P1 Seriell (USB), OCPP WebSocket (Ethernet), EEBUS (LAN)</td>
+                <td><strong>1&nbsp;s</strong> (SML/P1) &bull; <strong>5&nbsp;s</strong> Status (OCPP Push) &bull; <strong>2&ndash;5&nbsp;s</strong> (EEBUS)</td>
+                <td>1&ndash;2&nbsp;s</td>
+                <td>Hauptzähler (mME SML / P1 USB), <strong>Raedian</strong> EV-Wallboxen (OCPP Ethernet), EEBUS-Wärmepumpen/Gateways.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2 &bull; Sehr gut</strong></td>
+                <td>Modbus RTU (RS-485 verdrahtet), Modbus TCP / lokales REST (Ethernet RJ45)</td>
+                <td><strong>1&ndash;2&nbsp;s</strong> (Netzzähler) &bull; <strong>2&ndash;5&nbsp;s</strong> (Anlagen)</td>
+                <td>1&nbsp;s (Zähler) &bull; 2&nbsp;s (Anlagen)</td>
+                <td>Deterministische, offline-sichere Verbindung für <strong>Solis</strong> Hybridwechselrichter/Speicher, <strong>Raedian</strong> Modbus-Wallboxen und Hutschienenzähler.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3 &bull; Vorsicht</strong></td>
+                <td>WLAN-P1, lokales WLAN-REST &amp; WLAN-Modbus-Dongles</td>
+                <td><strong>2&ndash;3&nbsp;s</strong> (WLAN-P1) &bull; <strong>5&ndash;10&nbsp;s</strong> (Dongles)</td>
+                <td>2&ndash;3&nbsp;s (REST) &bull; 8&ndash;10&nbsp;s (Single-Socket-Dongle)</td>
+                <td>Gute Nachrüstlösung ohne Kabelverlegung; Mindestintervalle einhalten, um Dongle-Abbrüche zu vermeiden.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4 &bull; Notlösung</strong></td>
+                <td>Hersteller-Cloud-REST-API</td>
+                <td><strong>20&ndash;60&nbsp;s</strong></td>
+                <td>15&nbsp;s (erzwungen)</td>
+                <td>Internetabhängig und ratenbegrenzt. Nicht für Hauptzähler oder aktiven Überlastschutz verwenden.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1. Solar & Hybrid Inverters -->
+        <h2 id="inverters">1. PV- &amp; Hybrid-Wechselrichter (24 Kernvorlagen)</h2>
+        <p>
+          Wechselrichter-Vorlagen kommunizieren direkt per Modbus TCP (Ethernet / WLAN-Dongle), Modbus RTU (RS-485), SunSpec oder lokalen HTTP-APIs. Sie erfassen Echtzeit-PV-Erzeugung, Batterieladezustand (SOC&nbsp;%), Lade-/Entladeleistung und unterstützen aktive Wirkleistungsabregelung.
+        </p>
+
+        <div class="doc-screenshot-card" style="margin-bottom:1.5rem;">
+          <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="Konfigurationsformular für Wechselrichter und Solar" loading="lazy">
+          <div class="doc-screenshot-caption">Wechselrichter-Konfiguration: Modbus-TCP-Host-IP, Port, Slave-ID, Nennleistung (kW), Abregelfreigabe und angeschlossene Batteriekapazität.</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Marke / Modell</th>
+                <th>Protokoll</th>
+                <th>Standard-Port</th>
+                <th>Standard-Slave-ID</th>
+                <th>Batteriesupport</th>
+                <th>Abregelung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Huawei SUN2000</strong> (L1/M1/M2/M3/MB0)</td>
+                <td>Modbus TCP (SDongleA/SmartLogger)</td>
+                <td><code>502</code></td>
+                <td><code>1</code> (oder <code>2</code>)</td>
+                <td><span class="badge-pill badge-green">Ja (LUNA2000)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SMA Sunny Boy / Tripower / Storage</strong></td>
+                <td>Modbus TCP (Speedwire / SunSpec)</td>
+                <td><code>502</code></td>
+                <td><code>126</code> (oder <code>3</code>)</td>
+                <td><span class="badge-pill badge-green">Ja (BYD/LG)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Solis Hybrid</strong> (S5 / S6 1- &amp; 3-phasig) <span class="badge-pill badge-green">Primäre Referenz</span></td>
+                <td>Modbus TCP</td>
+                <td><code>502</code> (oder <code>8899</code>)</td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Solis Retrofit</strong> (RAI / S6-EA AC-Speicher) <span class="badge-pill badge-green">Primäre Referenz</span></td>
+                <td>Modbus TCP</td>
+                <td><code>502</code> (oder <code>8899</code>)</td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (Easyway 5200 / 48V LV)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Fronius Gen24 / Symo / Primo</strong></td>
+                <td>Modbus TCP (SunSpec)</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (BYD HVS/HVM)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>GoodWe Hybrid</strong> (ET / EH / ES / EM)</td>
+                <td>Modbus TCP / UDP</td>
+                <td><code>502</code> (oder <code>8899</code>)</td>
+                <td><code>247</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Growatt</strong> (SPH / MIN / MOD / MID)</td>
+                <td>Modbus TCP (ShineLAN-X)</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SolarEdge 3-phasig &amp; 1-phasig</strong></td>
+                <td>Modbus TCP (SunSpec SetApp)</td>
+                <td><code>1502</code> (oder <code>502</code>)</td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (Energy Bank)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SolaX Hybrid</strong> (X1 / X3 Gen 2/3/4)</td>
+                <td>Modbus TCP (Pocket LAN/Wi-Fi)</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (Triple Power)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SofarSolar</strong> (HYD / G3 / AMASS)</td>
+                <td>Modbus TCP</td>
+                <td><code>8899</code> (oder <code>502</code>)</td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sungrow Hybrid</strong> (SH5.0 &ndash; SH10RT)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (SBR096-256)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Victron GX / MultiPlus-II</strong></td>
+                <td>Modbus TCP (Venus OS)</td>
+                <td><code>502</code></td>
+                <td><code>100</code> (GX) / <code>228</code></td>
+                <td><span class="badge-pill badge-green">Ja (Victron ESS)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Deye / Sunsynk Hybrid</strong></td>
+                <td>Modbus TCP (LAN/WLAN-Stick)</td>
+                <td><code>502</code> (oder <code>8899</code>)</td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>FoxESS Hybrid</strong> (H1 / H3 / H3-Pro)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code> (oder <code>247</code>)</td>
+                <td><span class="badge-pill badge-green">Ja (ECS/Mira)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SAJ eSolar</strong> (H1 / H2 / R5 / R6)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (B1/B2)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Senergy Hybrid</strong> (SE-Serie)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sigenergy SigenStor</strong> (5-in-1 ESS)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja (Sigen Battery)</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Enerlution Hybrid ESS</strong></td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Alpha ESS Storion</strong> (SMILE5/T10)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code> (oder <code>8502</code>)</td>
+                <td><code>85</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Anker SOLIX X1 Hybrid</strong></td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Afore Hybrid</strong> (AF-T / AF-S)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Marstek Storage</strong> (Venus / Jupiter)</td>
+                <td>Modbus TCP</td>
+                <td><code>502</code></td>
+                <td><code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>LG ESS Home</strong> (8 / 10 / 15)</td>
+                <td>Lokales HTTP REST</td>
+                <td><code>80</code> / <code>443</code></td>
+                <td>&mdash;</td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Enphase IQ Gateway / Envoy</strong></td>
+                <td>Lokales HTTPS REST (Auto-JWT)</td>
+                <td><code>443</code> / <code>80</code></td>
+                <td>&mdash;</td>
+                <td><span class="badge-pill badge-green">Ja (IQ Battery)</span></td>
+                <td><span class="badge-pill">Nur Monitoring</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detailed Inverter Step-by-Step Guides -->
+        <h3>Schritt-für-Schritt-Konfigurationsanleitungen für verbreitete Wechselrichter</h3>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Solis S5 / S6 Hybrid- &amp; Retrofit-Wechselrichter (Primäre Referenzplattform)</h4>
+            <span class="badge-pill badge-green">Vorlage: solis_hybrid / solis_retrofit</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Physische / LAN-Verbindung:</strong> Verbinden Sie den Solis COM RS-485-Port direkt mit einem USB-RS485-Adapter am GEMS-Controller (empfohlen für Reaktionszeiten unter einer Sekunde) oder nutzen Sie einen kabelgebundenen Solis <code>S2-WL-ST</code> LAN-Stick mit aktiviertem lokalem Modbus TCP auf Port <code>502</code> (oder <code>8899</code>), Slave-ID <code>1</code>.</li>
+              <li><strong>Speicher-Fernsteuerung aktivieren:</strong> Prüfen Sie im Solis-Display oder im lokalen SolisCloud-Inbetriebnahmemenü die Slave-Adresse <code>1</code> (<code>9600 8N1</code> für RS-485) und stellen Sie sicher, dass externe EMS-Speichersteuerung zulässig ist.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Navigieren Sie zu <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
+                <ul>
+                  <li><strong>Kategorie:</strong> <em>Wechselrichter &amp; Solar</em></li>
+                  <li><strong>Vorlage:</strong> <em>Solis S5/S6 Hybrid Inverter &amp; Storage</em> (bzw. <em>Solis Retrofit</em> für AC-gekoppelte Speicher)</li>
+                  <li><strong>Gerätename:</strong> <code>Solis S6 Hybrid Inverter</code></li>
+                  <li><strong>Endpunkt:</strong> LAN-IP eingeben (z.&nbsp;B. <code>192.168.1.120:502</code>) oder persistenten <code>/dev/serial/by-id/*</code>-Pfad wählen &nbsp;|&nbsp; <strong>Modbus-ID:</strong> <code>1</code></li>
+                  <li><strong>Nennleistung &amp; Batteriekapazität:</strong> AC-Nennleistung eintragen (z.&nbsp;B. <code>10.0 kW</code>), <strong>Batterie angeschlossen</strong> aktivieren und nutzbare Kapazität (kWh) eingeben.</li>
+                </ul>
+              </li>
+              <li><strong>Prüfen:</strong> Klicken Sie auf <strong>Gerät speichern</strong>. Der Status wechselt auf <span class="badge-pill badge-green">● Online</span> mit Live-PV-Leistung, Batterie-SOC&nbsp;%, dynamischen BMS-Grenzen und aktiver Abregelung.</li>
+            </ol>
+            <div style="margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: var(--radius-md); background: rgba(234, 88, 12, 0.08); border-left: 3px solid #ea580c; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+              <span style="font-size: 0.85rem;"><strong>🔋 Eigenes Solis &amp; Easyway UNIV5200 Handbuch:</strong> Vollständige DC-/CAN-Batterieverdrahtung, parallele DIP-Schalter, Eastron SDM72D-M / SDM630-M Zähler-Setup, SolisCloud-App-Parameter und GEMS-Optimierungsrezepte.</span>
+              <span style="display: inline-flex; gap: 0.5rem;">
+                <a href="solis.html" class="tab-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">Web-Leitfaden öffnen</a>
+                <a href="gems-solis-easyway-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #ea580c; color: #fff; text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">PDF herunterladen</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Huawei SUN2000 Hybrid-Wechselrichter (mit LUNA2000-Speicher)</h4>
+            <span class="badge-pill badge-blue">Vorlage: huawei_inverter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Modbus TCP am SDongleA aktivieren:</strong> Öffnen Sie die Huawei <em>FusionSolar</em>-App als Installateur. Navigieren Sie zu <strong>Geräteverwaltung &rarr; Dongle &rarr; Parameter einstellen &rarr; Modbus TCP</strong>. Setzen Sie die Option auf <em>Aktivieren (uneingeschränkt)</em> und prüfen Sie Port <code>502</code>.</li>
+              <li><strong>Netzwerkverbindung:</strong> Verbinden Sie den SDongleA per Ethernet oder WLAN mit Ihrem Router. Ermitteln Sie die IP-Adresse (z.&nbsp;B. <code>192.168.1.105</code>) im GEMS-Tab <em>Scanner</em>.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Klicken Sie in GEMS auf <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
+                <ul>
+                  <li><strong>Kategorie:</strong> <em>Wechselrichter &amp; Solar</em></li>
+                  <li><strong>Vorlage:</strong> <em>Huawei Hybrid Inverter</em></li>
+                  <li><strong>Gerätename:</strong> <code>Huawei SUN2000</code></li>
+                  <li><strong>Host-IP:</strong> <code>192.168.1.105</code> &nbsp;|&nbsp; <strong>Port:</strong> <code>502</code> &nbsp;|&nbsp; <strong>Modbus-ID:</strong> <code>1</code> (oder <code>2</code> bei Kaskade)</li>
+                  <li><strong>Nennleistung (kW):</strong> AC-Nennleistung des Wechselrichters eintragen (z.&nbsp;B. <code>6.0</code>)</li>
+                  <li><strong>Abregelung erlauben:</strong> Aktivieren bei &sect;9 EEG 60&nbsp;%, Nulleinspeisung oder Negativpreis-Abregelung</li>
+                </ul>
+              </li>
+              <li><strong>Prüfen:</strong> Klicken Sie auf <strong>Gerät speichern</strong>. Innerhalb von 5 Sekunden wechselt der Status auf grün <span class="badge-pill badge-green">● Online</span>. PV-Erzeugung, Batterie-SOC&nbsp;% und Lade-/Entladeleistung erscheinen direkt im Dashboard.</li>
+            </ol>
+            <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <span style="font-size: 0.82rem; color: var(--text-secondary);">📖 Benötigen Sie die genauen <strong>FusionSolar-App</strong>-Einstellungen (SDongleA-05, EMMA-A02, LUNA2000 Laden aus AC &amp; GEMS-Optimierungsrezepte)?</span>
+              <div style="display: flex; gap: 0.5rem;">
+                <a href="huawei.html" class="tab-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">Huawei-Leitfaden lesen</a>
+                <a href="gems-huawei-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #dc2626; color: #fff; text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">PDF herunterladen</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Enerlution Hybrid-Wechselrichter &amp; LiFePO<sub>4</sub>-Batteriespeicher (LV &amp; HV)</h4>
+            <span class="badge-pill badge-green">Vorlage: enerlution_inverter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Batterie- &amp; Smart-Meter-Verdrahtung:</strong> Schließen Sie 51,2-V-Niedervolt-Module (<code>LFPWall-5000</code>, <code>LFPWall-10K-V2</code>, <code>Roller-16K</code>) parallel an einphasige <code>HY / L3&ndash;L6</code>-Wechselrichter an, oder stapeln Sie Hochvolt-Module (<code>GroundHV-2500</code>, <code>GH02-5324</code> + PDU/BCU) an dreiphasigen <code>HYTH</code>-Wechselrichtern. Verbinden Sie Master/PDU <code>CAN</code> (Pin 4 <code>CAN-H</code>, Pin 5 <code>CAN-L</code>) mit dem Wechselrichter-Port <code>BMS</code> und verdrahten Sie <code>CHINT DTSU666</code> (Klemmen 24/25) oder <code>Eastron SDM630</code> auf Adresse <code>1</code>.</li>
+              <li><strong>Enerlution-App-Inbetriebnahme:</strong> Wählen Sie <code>Lithium-Ion (CAN)</code>, setzen Sie <code>EMS Mode = Self-Consumption</code>, <code>Minimum SOC = 10%</code> und belassen Sie die statische <code>Active Power / Export Control = Disabled / Unlimited</code>, damit GEMS dynamisch auf 1&nbsp;Watt genau abregeln kann.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Automatisch per <strong>Scanner</strong> erkennen (IEEE-MAC-OUIs <code>70:B3:D5</code> / <code>E4:5F:01</code>) oder <strong>Wechselrichter &amp; Solar &rarr; <em>Enerlution Hybrid Inverter</em></strong> auf Port <code>502</code> (bzw. USB-RS485 <code>9600 8N1</code>), Slave-ID <code>1</code> wählen, exakte AC-Nennleistung (kW) eintragen, <strong>Abregelung erlauben</strong> anhaken und Batteriekapazität (kWh) hinterlegen.</li>
+            </ol>
+            <div style="margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: var(--radius-md); background: rgba(13, 148, 136, 0.08); border-left: 3px solid #0d9488; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+              <span style="font-size: 0.85rem;"><strong>🔋 Eigenes Enerlution Hybrid- &amp; Speicherhandbuch:</strong> Komplette LV-Parallel- &amp; HV-Turm-Schaltpläne, CAN-Pinbelegung, DIP-Schalter, Enerlution-App-Setup und GEMS-Optimierung.</span>
+              <span style="display: inline-flex; gap: 0.5rem;">
+                <a href="enerlution.html" class="tab-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">Web-Leitfaden öffnen</a>
+                <a href="gems-enerlution-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0d9488; color: #fff; text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">PDF herunterladen</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>SMA Sunny Boy / Sunny Tripower / Sunny Island</h4>
+            <span class="badge-pill badge-blue">Vorlage: sma_inverter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Modbus &amp; SunSpec aktivieren:</strong> Öffnen Sie die SMA-Weboberfläche im Browser mit Ihrem Installateurpasswort. Gehen Sie zu <strong>Geräteparameter &rarr; Externe Kommunikation &rarr; Modbus &rarr; TCP-Server</strong>. Aktivieren Sie <em>TCP-Server</em>, prüfen Sie <em>Port 502</em> und stellen Sie die <em>Unit-ID</em> auf <code>126</code> (Standard) oder <code>3</code>.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Navigieren Sie zu <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
+                <ul>
+                  <li><strong>Kategorie:</strong> <em>Wechselrichter &amp; Solar</em></li>
+                  <li><strong>Vorlage:</strong> <em>SMA Sunny Boy / Tripower</em></li>
+                  <li><strong>Host:</strong> IP des SMA-Wechselrichters (z.&nbsp;B. <code>192.168.1.110</code>) &nbsp;|&nbsp; <strong>Port:</strong> <code>502</code> &nbsp;|&nbsp; <strong>Modbus-ID:</strong> <code>126</code></li>
+                  <li><strong>Nennleistung (kW):</strong> z.&nbsp;B. <code>8.0</code></li>
+                </ul>
+              </li>
+              <li><strong>Prüfen:</strong> Der Status wechselt auf <span class="badge-pill badge-green">● Online</span>. Live-Erzeugung und angeschlossene Batterietelemetrie werden ins Dashboard übertragen.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>SolarEdge Wechselrichter (1- &amp; 3-phasig mit SetApp)</h4>
+            <span class="badge-pill badge-blue">Vorlage: solaredge_inverter / solaredge_3phase</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>SunSpec in SetApp aktivieren:</strong> Öffnen Sie die mobile App <em>SolarEdge SetApp</em>, verbinden Sie sich mit dem WLAN-Hotspot des Wechselrichters und navigieren Sie zu <strong>Kommunikation &rarr; Modbus TCP</strong>. Aktivieren Sie die Schnittstelle auf Port <code>1502</code> (SolarEdge-Standard) oder <code>502</code>. Prüfen Sie, ob die Geräte-ID auf <code>1</code> steht.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie die Vorlage <em>SolarEdge Inverter</em> (einphasig) oder <em>SolarEdge 3-Phase Inverter</em>. Geben Sie Host-IP, Port <code>1502</code> und Modbus-ID <code>1</code> ein.</li>
+              <li><strong>Prüfen:</strong> Die SunSpec-Echtzeitdaten stehen unmittelbar in GEMS bereit.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Victron GX (Cerbo GX / MultiPlus-II / Venus OS)</h4>
+            <span class="badge-pill badge-blue">Vorlage: victron_inverter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Modbus TCP in Venus OS aktivieren:</strong> Öffnen Sie die Victron Remote Console (Browser oder Touch 50/70). Gehen Sie zu <strong>Einstellungen &rarr; Dienste &rarr; Modbus TCP</strong> und schalten Sie den Dienst auf <em>EIN</em>.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Vorlage <em>Victron Inverter/GX</em> wählen. Host-IP, Port <code>502</code> und Modbus-ID <code>100</code> (Systemübersicht) oder <code>228</code> (Netzwechselrichter) eintragen.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Sungrow Hybrid-Wechselrichter (SH5.0 &ndash; SH10RT)</h4>
+            <span class="badge-pill badge-blue">Vorlage: sungrow_inverter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Direkter LAN-Port:</strong> Für schnelles und stabiles Modbus-TCP-Polling schließen Sie das Ethernet-Kabel direkt an den internen LAN-RJ45-Port des Wechselrichters (unter der unteren Abdeckung) an &ndash; nicht nur über den externen WiNet-S-Dongle.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie <em>Sungrow Inverter</em> mit Host-IP, Port <code>502</code> und Modbus-ID <code>1</code>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Enphase IQ Gateway / Envoy-S (Firmware D5, D7 &amp; D8)</h4>
+            <span class="badge-pill badge-blue">Vorlage: enphase_envoy (Nur Monitoring)</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>100&nbsp;% lokale LAN-Telemetrie (keine Cloud-Developer-API nötig):</strong> GEMS fragt das Enphase IQ Gateway direkt im lokalen Netzwerk per HTTPS ab (Port <code>443</code> ab Firmware D7/D8; Port <code>80</code> bei älterem Envoy-S D5) &ndash; für Live-PV-Erzeugung der Mikrowechselrichter, CT-Netzsaldo, 3-Phasen-Ströme/-Spannungen sowie IQ Battery 3T/10T/5P Leistung &amp; SOC.</li>
+              <li><strong>Automatischer lokaler JWT-Abruf &amp; 1-Jahres-Verlängerung (Firmware D7 / D8):</strong> Geben Sie im Geräteformular E-Mail und Passwort des <strong>Enphase-App (Enlighten)</strong>-Kontos ein. GEMS liest die Seriennummer lokal über <code>/info.xml</code> aus, bezieht ein signiertes 1-Jahres-JWT-Token, speichert es lokal über Neustarts und Internetausfälle hinweg und verlängert es vor Ablauf automatisch (manuelles Einfügen eines JWT wird ebenfalls unterstützt).</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie <em>Wechselrichter / Solar &rarr; Enphase IQ Gateway / Envoy</em>, geben Sie die LAN-IP, Port <code>443</code> sowie Enphase-App-Zugangsdaten ein und aktivieren Sie bei Bedarf <strong>Netzzähler verbunden?</strong> / <strong>Batterie verbunden?</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 2. EV Charging Stations -->
+        <h2 id="ev-chargers">2. EV-Ladestationen &amp; Wallboxen (38 Vorlagen)</h2>
+        <p>
+          GEMS unterstützt EV-Wallboxen über <strong>Modbus TCP/RTU (bevorzugt)</strong>, den universellen <strong>nativen OCPP-1.6-J-WebSocket-Server</strong> sowie <strong>lokale REST-APIs</strong>. Unterstützt werden automatisches Eco-Laden (PV-Überschuss), &sect;14a-EnWG-EMS-Steuerung, Flandern-Peak-Shaving, phasenweiser Hauptsicherungsschutz sowie optionale 1-/3-Phasenumschaltung bei kompatibler Hardware.
+        </p>
+
+        <div class="doc-screenshot-card" style="margin-bottom:1.5rem;">
+          <img src="../assets/screenshots/settings_devices_charger_form.png" alt="Konfigurationsformular für EV-Wallboxen" loading="lazy">
+          <div class="doc-screenshot-caption">Wallbox-Konfiguration: Lademodi (Eco, Nur PV, Schnell, Aus), maximaler Ladestrom (A), Modbus-TCP-Parameter und native OCPP-Servereinstellungen.</div>
+        </div>
+
+        <!-- Preferred Modbus TCP Setup Banner -->
+        <div class="alert-box alert-success" style="border-left: 4px solid #10b981; background: var(--bg-card, #f0fdf4); margin-bottom: 1.25rem;">
+          <div class="alert-header" style="color: #059669;">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-charger"></use></svg>
+            <strong>⚡ Modbus-TCP-Integration (Empfohlen &amp; bevorzugt)</strong>
+          </div>
+          <div class="alert-content">
+            <p><strong>Modbus TCP ist die bevorzugte Verbindungsart für EV-Wallboxen</strong> &ndash; mit klaren technischen Vorteilen:</p>
+            <ul style="margin: 6px 0 10px 18px;">
+              <li><strong>Echtzeit-Drosselung unter einer Sekunde:</strong> Direkte Modbus-Registerschreibvorgänge ermöglichen sofortige Stromanpassungen (6&nbsp;A bis 32&nbsp;A) &ndash; entscheidend für Hausanschlussschutz, &sect;14a EnWG und Spitzenlastkappung.</li>
+              <li><strong>Koexistenz mit CPO- &amp; Arbeitgeber-Erstattung:</strong> Ist Ihre Wallbox per OCPP mit einer externen CPO-Abrechnungsplattform oder einem Arbeitgeber-Erstattungsdienst verbunden, regelt GEMS den Ladestrom lokal per Modbus TCP, <em>ohne die Abrechnungsverbindung zu trennen oder zu stören</em>.</li>
+              <li><strong>Robuster Lokalbetrieb:</strong> Deterministische Kommunikation mit geringem Overhead über Standard-TCP-Port 502 &ndash; ganz ohne Cloud-Abhängigkeit.</li>
+            </ul>
+            <p><strong>Einrichtung:</strong> Aktivieren Sie Modbus TCP im Webportal oder in der Installateur-App Ihrer Wallbox. Klicken Sie in GEMS auf <strong>Gerät hinzufügen &rarr; EV-Wallbox</strong>, wählen Sie Ihre Markenvorlage (z.&nbsp;B. <em>Raedian Gemini/Neo</em>, <em>Alfen Eve</em>, <em>Keba KeContact P30</em>, <em>Mennekes Amtron</em>, <em>Webasto Live/Next</em>, <em>ABB Terra AC</em>, <em>Phoenix Contact Charx</em>, <em>Veton</em>, <em>SolarEdge Home EVSE</em> oder <em>Generic Modbus TCP Charger</em>) und tragen Sie IP-Adresse, Port <code>502</code> sowie Modbus-Slave-ID (meist <code>1</code>) ein.</p>
+          </div>
+        </div>
+
+        <!-- Native OCPP Setup Banner -->
+        <div class="alert-box alert-note">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-charger"></use></svg>
+            <strong>Nativer OCPP-1.6-J-Server (Port 8887 &amp; 8080) (Alternative)</strong>
+          </div>
+          <div class="alert-content">
+            Für Wallboxen ohne Modbus TCP oder eigenständige Privatanlagen ohne externe CPO-Abrechnungsplattform betreibt GEMS einen integrierten OCPP-1.6-J-WebSocket-Server auf Port 8887 und Port 8080:
+            <div class="code-block" style="margin-top:8px;">
+              <code>ws://&lt;GEMS-IP&gt;:8887/&lt;ChargePointID&gt;</code> &nbsp;oder&nbsp; <code>ws://&lt;GEMS-IP&gt;:8080/api/ocpp/&lt;ChargePointID&gt;</code>
+            </div>
+            <em>Beispiel:</em> Lautet die GEMS-IP <code>192.168.1.188</code> und Ihre Wallbox-ID <code>EVB-P201948</code>, tragen Sie <code>ws://192.168.1.188:8887/EVB-P201948</code> (oder <code>ws://192.168.1.188:8080/api/ocpp/EVB-P201948</code>) ein. Wählen Sie in GEMS die Vorlage <em>OCPP 1.6-J Smart EV Charger</em> mit derselben ID.
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Marke / Modell</th>
+                <th>Typ</th>
+                <th>Verbindungsmethode</th>
+                <th>Standard-Port / URL</th>
+                <th>Dynamische Stromregelung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RAEDIAN NEO / NEX / Gemini</strong> <span class="badge-pill badge-green">Primäre Referenz</span></td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN/WLAN</td>
+                <td>Port <code>502</code>, ID <code>1</code> (oder <code>2</code>)</td>
+                <td><span class="badge-pill badge-green">Ja (6&nbsp;A &ndash; 32&nbsp;A)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Huawei FusionCharge</strong> (SCharger-7KS/22KT)</td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>EVBox Elvi / Livo / BusinessLine</strong></td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mennekes AMTRON</strong> (4You/4Business/ACU)</td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mennekes AMTRON</strong> (Xtra / Premium / HCC3)</td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN</td>
+                <td>Port <code>502</code>, ID <code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>go-e Charger Gemini / HOMEfix / PRO</strong></td>
+                <td>Lokales REST</td>
+                <td>HTTP API v2</td>
+                <td>Port <code>80</code> (lokale IP)</td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SMA EV Charger</strong> (7.4 / 22 / eCharger)</td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Schneider Electric EVlink</strong> (Wallbox/Pro AC)</td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Siemens VersiCharge GEN3</strong></td>
+                <td>OCPP 1.6-J</td>
+                <td>Nativer WebSocket</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Elli / VW / Skoda / SEAT</strong> (ID. Charger)</td>
+                <td>OCPP 1.6-J</td>
+                <td>Configuration Manager</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>KEBA KeContact P30 / P40</strong></td>
+                <td>Modbus TCP / UDP</td>
+                <td>Direktes LAN</td>
+                <td>Port <code>502</code>, ID <code>255</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>ABB Terra AC Wallbox</strong></td>
+                <td>OCPP 1.6-J</td>
+                <td>TerraConfig App</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Alpitronic Hypercharger (HYC)</strong></td>
+                <td>OCPP 1.6-J</td>
+                <td>Direktes LAN</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Autel MaxiCharger AC</strong></td>
+                <td>OCPP 1.6-J</td>
+                <td>Autel Charge App</td>
+                <td><code>ws://&lt;EMS-IP&gt;:8887/&lt;ID&gt;</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Peblar EV Charger</strong> (Home / Business / Plus)</td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN</td>
+                <td>Port <code>502</code>, ID <code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Phoenix Contact EV-CC / CHARX</strong></td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN</td>
+                <td>Port <code>502</code>, ID <code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Veton / Phoenix CharX</strong></td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN</td>
+                <td>Port <code>502</code>, ID <code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Webasto Next / Live</strong></td>
+                <td>Modbus TCP</td>
+                <td>Direktes LAN / WLAN</td>
+                <td>Port <code>502</code>, ID <code>1</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>SmartEVSE v2 / v3</strong></td>
+                <td>Lokales REST / Modbus</td>
+                <td>HTTP API (<code>/add</code>)</td>
+                <td>Port <code>80</code></td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Wallbox Pulsar Plus / Commander</strong></td>
+                <td>Cloud REST</td>
+                <td>Wallbox Cloud API</td>
+                <td>Cloud-Zugangsdaten</td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Zaptec Go / Pro</strong></td>
+                <td>Cloud REST</td>
+                <td>Zaptec Cloud API</td>
+                <td>Cloud-Zugangsdaten</td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+              <tr>
+                <td><strong>Easee Home / Charge</strong></td>
+                <td>Cloud REST</td>
+                <td>Easee Cloud API</td>
+                <td>Cloud-Zugangsdaten</td>
+                <td><span class="badge-pill badge-green">Ja</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detailed EV Charger Step-by-Step Guides -->
+        <h3>Schritt-für-Schritt-Anleitungen für EV-Wallboxen</h3>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>RAEDIAN NEO / NEX / Gemini AC-Wallbox (Modbus TCP)</h4>
+            <span class="badge-pill badge-blue">Vorlage: raedian_charger / raedian_gemini</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Netzwerkverbindung:</strong> Verbinden Sie Ihre RAEDIAN-Wallbox mit Ihrem Heim-WLAN oder Ethernet. Prüfen Sie die lokale IP-Adresse in der RAEDIAN-App (z.&nbsp;B. <code>192.168.1.120</code>). Modbus-TCP-Port <code>502</code> ist bei NEO/NEX ab Werk aktiv; bei der <strong>RAEDIAN Gemini</strong> öffnen Sie das lokale Gemini-WebConfig und aktivieren <strong>Load management with EMS</strong>, um die Modbus-TCP-Stromregelung freizuschalten (andernfalls arbeitet GEMS im schreibgeschützten HTTPS-Telemetriemodus).</li>
+              <li><strong>In GEMS hinzufügen:</strong> Navigieren Sie zu <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
+                <ul>
+                  <li><strong>Kategorie:</strong> <em>EV-Wallboxen</em></li>
+                  <li><strong>Vorlage:</strong> <em>RAEDIAN NEO / NEX AC Wallbox</em> (einzelner Ladepunkt) oder <em>RAEDIAN Gemini AC Wallbox</em> (Doppellader) wählen.</li>
+                  <li><strong>Gerätename:</strong> <code>RAEDIAN Wallbox</code></li>
+                  <li><strong>Host-IP:</strong> <code>192.168.1.120</code> &nbsp;|&nbsp; <strong>Port:</strong> <code>502</code> &nbsp;|&nbsp; <strong>Modbus-ID:</strong> <code>1</code></li>
+                  <li><strong>Lademodus:</strong> <em>Eco (Solar-Priorität)</em> oder <em>Schnell</em> auswählen.</li>
+                </ul>
+              </li>
+              <li><strong>Prüfen:</strong> Klicken Sie auf <strong>Gerät speichern</strong>. Der Status wechselt auf <span class="badge-pill badge-green">● Online</span>. Sobald ein Fahrzeug angesteckt wird, überwacht GEMS die Live-Ladeleistung und moduliert den Ladestrom automatisch (6&nbsp;A&ndash;32&nbsp;A bei NEO/NEX, 0&nbsp;A&ndash;64&nbsp;A bei Gemini) gemäß PV-Überschuss, &sect;14a EnWG, Schieflast- und Spitzenlastgrenzen.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Universelle OCPP-1.6-J-Wallbox (Huawei FusionCharge, EVBox, Mennekes, SMA, Siemens)</h4>
+            <span class="badge-pill badge-blue">Vorlage: ocpp / huawei_scharger / evbox_charger / mennekes_ocpp</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>ChargePoint-ID festlegen:</strong> Ermitteln Sie die eindeutige ChargePoint-ID Ihrer Wallbox (z.&nbsp;B. Seriennummer oder freie Kennung wie <code>WALLBOX-01</code>).</li>
+              <li><strong>CSMS-Backend in der Wallbox einstellen:</strong> Setzen Sie in der Wallbox-App oder Weboberfläche die Central-System-URL auf:
+                <div class="code-block" style="margin:6px 0;"><code>ws://192.168.1.188:8887/WALLBOX-01</code></div>
+                <em>(Ersetzen Sie <code>192.168.1.188</code> durch die IP Ihres GEMS-Controllers und <code>WALLBOX-01</code> durch Ihre ChargePoint-ID.)</em>
+              </li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong> &rarr; <em>EV-Wallboxen</em> &rarr; Ihre Markenvorlage (z.&nbsp;B. <em>EVBox Elvi</em> oder <em>Huawei FusionCharge</em>) und tragen Sie die <strong>ChargePoint-ID</strong> ein.</li>
+              <li><strong>Prüfen:</strong> GEMS akzeptiert den WebSocket-Handshake, registriert den Heartbeat der Wallbox und zeigt die Live-Ladedaten an.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>go-e Charger Gemini / HOMEfix / PRO (Lokales HTTP REST)</h4>
+            <span class="badge-pill badge-blue">Vorlage: goe_charger</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Lokale HTTP API v2 aktivieren:</strong> Öffnen Sie die go-e-Charger-App &rarr; <strong>Einstellungen &rarr; Verbindung &rarr; Erweitert &rarr; Lokale HTTP API v2</strong> und schalten Sie die Option auf <em>Aktiviert</em>.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie <em>go-e Charger Gemini</em> und geben Sie lokale IP-Adresse (z.&nbsp;B. <code>192.168.1.125</code>) sowie Port <code>80</code> ein.</li>
+              <li><strong>Prüfen:</strong> 3-Phasen-Ströme, Leistung und Autorisierungsstatus aktualisieren sich automatisch in Echtzeit.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 3. Smart Meters & Grid -->
+        <h2 id="smart-meters">3. Netz- &amp; Smart Meter (26 Vorlagen)</h2>
+        <p>
+          Netzzähler liefern Echtzeit-Bezug und -Einspeisung des Haushalts, 3-Phasen-Ströme (L1, L2, L3), Spannungen und Zählerstände. Eine schnelle Abfrage im Sekundentakt ist entscheidend für präzises Lastmanagement, &sect;14a EnWG, Peak Shaving und Nulleinspeisung.
+        </p>
+
+        <div class="doc-screenshot-card" style="margin-bottom:1.5rem;">
+          <img src="../assets/screenshots/settings_devices_meter_form.png" alt="Konfigurationsformular für Smart Meter" loading="lazy">
+          <div class="doc-screenshot-caption">Smart-Meter-Konfiguration: Auswahl des seriellen Ports (<code>/dev/ttyUSB0</code>), Baudrate (115200 / 9600) oder Netzwerk-TCP-Bridge (Host &amp; Port).</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Marke / Modell</th>
+                <th>Schnittstelle</th>
+                <th>Port / Anschluss</th>
+                <th>Baudrate / Slave-ID</th>
+                <th>Phasenmodus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>mME / iMSys SML optischer USB-IR-Lesekopf</strong></td>
+                <td>Serielles SML (DE/DACH)</td>
+                <td><code>/dev/serial/by-id/*</code></td>
+                <td><code>9600</code> (8N1, OBIS SML)</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>P1 Smart Meter (USB / Seriell)</strong></td>
+                <td>Serielles DSMR (auto-erkannt)</td>
+                <td><code>/dev/serial/by-id/*</code> (oder <code>/dev/ttyUSB0</code>)</td>
+                <td><code>115200</code> (DSMR 5/4) / <code>9600</code> (DSMR 2/3)</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>P1 Smart Meter (Netzwerk / TCP-Bridge)</strong></td>
+                <td>Netzwerk-TCP-Bridge</td>
+                <td>IP:Port (z.&nbsp;B. <code>23</code>, <code>8088</code>, <code>8234</code>)</td>
+                <td>Roher DSMR-Telegramm-Stream</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>HomeWizard Wi-Fi P1 Meter</strong></td>
+                <td>Lokales HTTP REST</td>
+                <td>Port <code>80</code> (<code>/api/v1/data</code>)</td>
+                <td>Lokale REST-API</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>Homey Energy Dongle (P1)</strong></td>
+                <td>Lokaler Netzwerk-Broadcast</td>
+                <td>Port <code>80</code> / Broadcast</td>
+                <td>UDP / HTTP</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>Shelly 3EM (Gen 1, 3-phasig)</strong></td>
+                <td>Lokales HTTP REST</td>
+                <td>Port <code>80</code> (<code>/status</code>)</td>
+                <td>Lokale REST-API</td>
+                <td>3-phasig (CT-Klemmen)</td>
+              </tr>
+              <tr>
+                <td><strong>Shelly Pro 3EM / Gen3 3EM-63T</strong></td>
+                <td>Lokales Gen 2/3 REST</td>
+                <td>Port <code>80</code> (<code>/rpc/EM.GetStatus</code>)</td>
+                <td>Lokale REST-API</td>
+                <td>3-phasig (CT-Klemmen)</td>
+              </tr>
+              <tr>
+                <td><strong>Eastron SDM120 / SDM220 / SDM230</strong></td>
+                <td>Modbus TCP / RTU-Gateway</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code> (Baud <code>9600</code>)</td>
+                <td>1-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>Eastron SDM630 / SDM72D / SMART X96</strong></td>
+                <td>Modbus TCP / RTU-Gateway</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code> (Baud <code>9600</code>)</td>
+                <td>3-phasig Direkt / CT</td>
+              </tr>
+              <tr>
+                <td><strong>Carlo Gavazzi EM112 / EM340 / EM540</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code> (Baud <code>9600</code>)</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>ABB A43 / A44 / B23 / B24 Zähler</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direkt / CT</td>
+              </tr>
+              <tr>
+                <td><strong>Schneider Electric Acti9 iEM3000 / PM3200</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direkt / CT</td>
+              </tr>
+              <tr>
+                <td><strong>Siemens SENTRON PAC2200 / 7KT1665</strong></td>
+                <td>Modbus TCP</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>SMA Energy Meter 2.0 / Data Manager M</strong></td>
+                <td>Modbus TCP</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>2</code></td>
+                <td>3-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>Socomec COUNTIS E24/E34/E44 / DIRIS A-40</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direkt / CT</td>
+              </tr>
+              <tr>
+                <td><strong>WAGO 879 Serie</strong> (879-3000 / 3020 / 3040)</td>
+                <td>Modbus TCP</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>Eltako DSZ15DZMOD / DSZ16 Zähler</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>Finder 7M.24 / 7M.38 Zähler</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direktmessung</td>
+              </tr>
+              <tr>
+                <td><strong>Inepro PRO380-MOD / PRO1-MOD</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>Lovato DMG610 3-Phasen-Zähler</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Direkt / CT</td>
+              </tr>
+              <tr>
+                <td><strong>Acrel ADW300 3-Phasen-Zähler</strong></td>
+                <td>Modbus TCP / RS-485</td>
+                <td>Port <code>502</code></td>
+                <td>Slave-ID <code>1</code></td>
+                <td>3-phasig Funk/LAN</td>
+              </tr>
+              <tr>
+                <td><strong>ESPHome DSMR / DLMS Smart Meter</strong></td>
+                <td>Lokales HTTP REST</td>
+                <td>Port <code>80</code></td>
+                <td>JSON-Telemetrie</td>
+                <td>1-phasig / 3-phasig</td>
+              </tr>
+              <tr>
+                <td><strong>Loxone Miniserver</strong></td>
+                <td>Lokales HTTP JSON</td>
+                <td>Port <code>80</code> / <code>443</code></td>
+                <td>Miniserver-API</td>
+                <td>Multi-Zonen-Unterzähler</td>
+              </tr>
+              <tr>
+                <td><strong>Niko Home Control (NHC II)</strong></td>
+                <td>Lokale Hobby-API</td>
+                <td>Port <code>8884</code> / <code>80</code></td>
+                <td>NHC JSON-Telemetrie</td>
+                <td>Energiemodul</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detailed Smart Meter Guides -->
+        <h3>Schritt-für-Schritt-Anleitungen für Smart Meter</h3>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>P1 Smart Meter (USB / Serielles Kabel für Fluvius &amp; niederländisches DSMR)</h4>
+            <span class="badge-pill badge-blue">Vorlage: p1_serial</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Hardware-Anschluss:</strong> Stecken Sie das RJ12-P1-Kabel in den P1-Port des Digitalzählers (Fluvius Belgien, Enexis/Liander Niederlande). Verbinden Sie das USB-Ende mit einem freien USB-Port am GEMS-Controller. (Für deutsche mME-Zähler befestigen Sie den magnetischen USB-IR-Lesekopf auf der optischen Schnittstelle und wählen <code>sml_usb_ir</code> &ndash; Details im <a href="p1-meter.html">SML- &amp; P1-Zähler-Leitfaden</a>.)
+                <div class="tip-box" style="margin-top:6px;">
+                  <strong>Hinweis für Fluvius-Kunden (Belgien):</strong> Stellen Sie sicher, dass der P1-Benutzerport im Online-Portal <em>Mijn Fluvius</em> aktiviert ist!
+                </div>
+              </li>
+              <li><strong>In GEMS hinzufügen:</strong> Klicken Sie auf <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
+                <ul>
+                  <li><strong>Kategorie:</strong> <em>Netz &amp; Smart Meter</em></li>
+                  <li><strong>Vorlage:</strong> <em>P1 Smart Meter (USB/Serial)</em></li>
+                  <li><strong>Serieller Port:</strong> <code>/dev/ttyUSB0</code> wählen (automatisch von GEMS erkannt)</li>
+                  <li><strong>Baudrate:</strong> <code>115200</code> (Standard für DSMR 4.x &amp; 5.x) oder <code>9600</code> (ältere DSMR 2.x/3.x)</li>
+                  <li><strong>Abfrageintervall:</strong> <code>2</code> Sekunden</li>
+                </ul>
+              </li>
+              <li><strong>Prüfen:</strong> Der Status wechselt auf <span class="badge-pill badge-green">● Online</span>. Netzbezug/-einspeisung, Phasenspannungen und kWh-Gesamtzähler erscheinen am Netzknoten im Dashboard.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>HomeWizard Wi-Fi P1 Meter &amp; Energy Socket</h4>
+            <span class="badge-pill badge-blue">Vorlage: homewizard_meter</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Lokale API in der HomeWizard-App aktivieren:</strong> Gehen Sie in der HomeWizard-Energy-App zu <strong>Einstellungen &rarr; Zähler &rarr; Ihr P1-Meter &rarr; Lokale API</strong> und schalten Sie den Regler auf <strong>EIN</strong>.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie die Vorlage <em>HomeWizard Meter</em> und geben Sie die IP-Adresse (z.&nbsp;B. <code>192.168.1.130</code>) sowie Port <code>80</code> ein.</li>
+              <li><strong>Prüfen:</strong> GEMS liest <code>/api/v1/data</code> alle 2 Sekunden direkt ohne Cloud-Latenz aus.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Shelly Pro 3EM / Gen3 3EM-63T (3-Phasen-Unterzähler)</h4>
+            <span class="badge-pill badge-blue">Vorlage: shelly_pro_3em</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>Physische Installation:</strong> Klemmen Sie die Stromwandler (CTs) in korrekter Stromflussrichtung (K &rarr; L) um die Phasen A, B und C. Verbinden Sie das Gerät per Ethernet oder WLAN.</li>
+              <li><strong>In GEMS hinzufügen:</strong> Wählen Sie die Vorlage <em>Shelly Pro 3EM / Gen3 3EM-63T</em>. Geben Sie IP-Adresse (z.&nbsp;B. <code>192.168.1.140</code>) und Port <code>80</code> ein.</li>
+              <li><strong>Prüfen:</strong> Die Wirkleistung über alle 3 Phasen wird unmittelbar über Gen-2/3-RPC ausgelesen.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 4. Smart Relays & Contactors -->
+        <h2 id="smart-relays">4. Smarte Relais &amp; Aktoren (2 Kernvorlagen)</h2>
+        <p>
+          Smarte Relais schalten thermische Verbraucher (Wärmepumpen über SG-Ready-Kontakte, Warmwasserboiler, Heizstäbe und Poolpumpen) dynamisch auf Basis von PV-Überschuss und dynamischen EPEX-Spotpreisschwellen.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Marke / Modell</th>
+                <th>Protokoll</th>
+                <th>Port</th>
+                <th>Endpunkte</th>
+                <th>Leistungsmessung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shelly Plus 1PM / Pro 1PM / Plug S</strong></td>
+                <td>Lokales Gen 2 REST</td>
+                <td><code>80</code></td>
+                <td><code>/rpc/Switch.Set</code>, <code>/rpc/Switch.GetStatus</code></td>
+                <td><span class="badge-pill badge-green">Ja (Echtzeit-Watt &amp; Gesamt-kWh)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Generisches HTTP-Relais</strong> (ESP / Tasmota / Custom)</td>
+                <td>REST JSON</td>
+                <td><code>80</code> / <code>8080</code></td>
+                <td>Konfigurierbare Status- &amp; Schalt-URLs</td>
+                <td>Optional</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>Shelly Plus 1PM / Pro 1PM (SG-Ready-Wärmepumpenkontakt)</h4>
+            <span class="badge-pill badge-blue">Vorlage: shelly_plus_1pm</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>SG-Ready-Eingang verdrahten:</strong> Schließen Sie den potenzialfreien Relaiskontakt (Shelly Pro 1PM oder Koppelrelais am Plus 1PM) an die SG-Ready-Klemmen der Wärmepumpe an (Betriebszustand 3: Solar-Boost).</li>
+              <li><strong>In GEMS hinzufügen:</strong> Navigieren Sie zu <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong> &rarr; <em>Smarte Relais &amp; Schütze</em> &rarr; <em>Shelly Plus 1PM / Pro 1PM</em>. Geben Sie Host-IP (z.&nbsp;B. <code>192.168.1.150</code>) und Port <code>80</code> ein.</li>
+              <li><strong>Automatisierungsschwellen setzen:</strong> Legen Sie unter <strong>Einstellungen &rarr; Strategie &rarr; Relais-Einstellungen</strong> die <em>Einschaltschwelle PV-Überschuss</em> (z.&nbsp;B. <code>1500 W</code>) sowie die <em>thermische Hysterese</em> (z.&nbsp;B. <code>15 Minuten</code>) fest, um häufiges Takten zu vermeiden.</li>
+              <li><strong>Prüfen:</strong> Das Relais schaltet automatisch ein, sobald der Solarüberschuss 2 Minuten lang über 1500&nbsp;W liegt, und lädt Ihren Warmwasserspeicher mit 100&nbsp;% kostenlosem Solarstrom!</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 5. Diagnostics & Health -->
+        <h2 id="diagnostics">5. Live-Statusprüfung &amp; Diagnose-Logger</h2>
+        <p>GEMS bietet bei jedem Kommunikationszyklus eine transparente Echtzeitdiagnose:</p>
+
+        <div class="doc-screenshot-card" style="margin-bottom:24px;">
+          <img src="../assets/screenshots/logger.png" alt="Diagnose-Logger" loading="lazy">
+          <div class="doc-screenshot-caption">Diagnose-Logger: Farbcodierter Live-Logstream mit Modbus-Registerpaketen, OCPP-WebSocket-Heartbeats, Strategie-Sollwerten und Fehlercodes.</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Statusanzeige</th>
+                <th>Bedeutung</th>
+                <th>Empfohlene Maßnahme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge-pill badge-green">● Online</span></td>
+                <td>Das Gerät antwortet regulär innerhalb des Abfrage-Timeouts (&lt; 1000&nbsp;ms).</td>
+                <td>Keine Maßnahme erforderlich. Das System arbeitet einwandfrei.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-pill badge-red">● Fehler</span></td>
+                <td>Mehrere aufeinanderfolgende Timeouts oder Verbindung abgelehnt (TCP-Reset).</td>
+                <td>IP-Adresse, physisches Kabel bzw. WLAN-Signal und Modbus-ID prüfen. Detailmeldungen im Tab <em>Logger</em> auswerten.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-pill" style="background:#64748b; color:#fff;">● Offline</span></td>
+                <td>Gerät deaktiviert oder Initialisierung läuft.</td>
+                <td>Stromversorgung der Hardware prüfen und Erreichbarkeit des Routers sicherstellen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="190+ Hardware-Vorlagen, Modbus-IDs, OCPP durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">&uarr;</kbd> <kbd class="kbd-shortcut">&darr;</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

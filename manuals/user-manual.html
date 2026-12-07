@@ -46,6 +46,7 @@
         <a href="user-manual.html" class="active" hreflang="en" title="English">EN</a>
         <a href="nl/user-manual.html" hreflang="nl" title="Nederlands">NL</a>
         <a href="fr/user-manual.html" hreflang="fr" title="Français">FR</a>
+        <a href="de/user-manual.html" hreflang="de" title="Deutsch">DE</a>
       </nav>
       <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme">
         <svg width="18" height="18"><use href="assets/icons.svg#icon-sun"></use></svg>
@@ -248,7 +249,7 @@
 
         <h3>Dynamic Node Visibility &amp; Stale/Offline Telemetry Safeguards</h3>
         <p>
-          In accordance with strict UI directives, hardware nodes (Grid, Solar Inverters, Battery Storage, EV Chargers, Heat Pump, Smart Relays) appear <strong>only when configured and physically communicating</strong>. If your installation has no battery or EV charger, those cards are cleanly hidden, keeping your dashboard clutter-free. Whenever live telemetry turns stale or a device goes offline, GEMS displays a prominent warning banner, excludes offline devices from live power aggregates, and enforces safe EV fallback limits across <code>1×230V</code>, <code>3×230V</code> Delta, and <code>3×400V+N</code> supplies. Clicking the Battery node also reveals the 24-hour peak-aware forecast (including morning <code>solar_hold</code> headroom), while EV wallboxes (such as <strong>Raedian</strong>) support optional charger-side departure targets (<code>+kWh by HH:MM</code>, zero vehicle APIs).
+          In accordance with strict UI directives, hardware nodes (Grid, Solar Inverters, Battery Storage, EV Chargers, Heat Pump, Smart Relays) appear <strong>only when configured and physically communicating</strong>. If your installation has no battery or EV charger, those cards are cleanly hidden, keeping your dashboard clutter-free. Whenever live telemetry turns stale or a device goes offline, GEMS displays a prominent warning banner, excludes offline devices from live power aggregates, and enforces safe EV fallback limits across <code>1×230V</code>, <code>3×230V</code> Delta, and <code>3×400V+N</code> supplies (including German <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> &le; 20 A</strong>, <strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> with live local PV surplus offset, and <strong><em>Solarspitzengesetz</em> &sect;9 60% / &sect;51 EEG</strong> export protection on <code>DE</code> sites). Clicking the Battery node also reveals the 24-hour peak-aware forecast (including morning <code>solar_hold</code> headroom and German <code>Dynamic-DE</code> &sect;14a Modul 3 <code>NT/ST/HT</code> tariff windows), while EV wallboxes (such as <strong>Raedian</strong>) support optional charger-side departure targets (<code>+kWh by HH:MM</code>, zero vehicle APIs).
         </p>
 
         <!-- Historical Charts & Overlays -->

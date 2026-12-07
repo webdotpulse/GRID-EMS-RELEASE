@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS - Handbuch EV-Flottencluster &amp; Dynamisches Lastmanagement (DLB)</title>
+  <meta name="description" content="Offizielles Planungs-, Installations- und Betriebshandbuch für EV-Ladecluster, autonomes Edge-Lastmanagement (DLB), phasenweise Hausanschlussüberwachung, §14a EnWG EMS-Steuerung und Straight-Through OCPP-Proxying in GEMS.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 12mm 16mm 12mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt;
+      line-height: 1.5;
+    }
+
+    .manual-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 980px;
+      padding: 24px 16px 16px 16px;
+      page-break-after: always;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.25);
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 27pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 16px 0 8px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 11.5pt;
+      color: #475569;
+      margin: 0 0 18px 0;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-meta-label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-val {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .cover-hero-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px -4px rgba(0,0,0,0.08);
+      margin: 12px 0;
+    }
+
+    .cover-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-footer {
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Section Styles */
+    h1.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #7c3aed;
+      padding-bottom: 5px;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3.step-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    /* Screenshot Container */
+    .manual-screenshot {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manual-screenshot img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+
+    .manual-screenshot-caption {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .callout-info {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #166534;
+    }
+
+    .callout-purple {
+      background: #f5f3ff;
+      border-left: 4px solid #7c3aed;
+      color: #5b21b6;
+    }
+
+    .callout-tip {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      color: #0369a1;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .callout-danger {
+      background: #fef2f2;
+      border-left: 4px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8pt;
+      page-break-inside: avoid;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Terminal & Code Blocks */
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 7.5pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      margin: 8px 0;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: 'Fira Code', monospace;
+      font-size: 8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Architecture / ASCII Box */
+    .arch-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: 'Fira Code', monospace;
+      font-size: 7pt;
+      line-height: 1.3;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .math-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #6366f1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 8pt;
+      color: #1e293b;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .badge-vip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .badge-high {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .badge-norm {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .badge-low {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .badge-solar {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      .no-print, .lang-switcher {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manual-page">
+
+    <div class="no-print" style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+      <nav class="lang-switcher" aria-label="Sprachauswahl">
+        <a href="../gems-fleet-dlb-manual.html">EN</a>
+        <a href="../nl/gems-fleet-dlb-manual-nl.html">NL</a>
+        <a href="../fr/gems-fleet-dlb-manual-fr.html">FR</a>
+        <a href="gems-fleet-dlb-manual-de.html" class="active" aria-current="page">DE</a>
+      </nav>
+    </div>
+
+    <!-- ==================== COVER PAGE ==================== -->
+    <div class="cover-page">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <img src="../assets/new_energy_grid_logo.png" alt="New Energy Grid Logo" style="height: 38px; width: auto; object-fit: contain;">
+          <div class="cover-badge">
+            <span>⚡ Handbuch EV-Flottencluster &amp; Dynamisches Lastmanagement</span>
+          </div>
+        </div>
+
+        <h1 class="cover-title">GEMS EV-Flottencluster &amp;<br>Dynamisches Lastmanagement (DLB)</h1>
+        <div class="cover-subtitle">
+          Umfassendes Planungs-, Installations- und Inbetriebnahmehandbuch für Multi-Wallbox-Ladecluster, autonomes 1-Sekunden-Edge-Lastmanagement (DLB), phasenweisen Hausanschlussschutz, §14a EnWG EMS-Steuerung, PV-Überschussladen und Straight-Through OCPP-Proxying.
+        </div>
+
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Dokumentreferenz</span>
+            <span class="cover-meta-val">GEMS-MAN-FLT-2026</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Gültige Softwareversion</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.69.0-release (Offizielle Ausgabe)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Regelzyklus Lastmanagement</span>
+            <span class="cover-meta-val">1,0 s Autonomer Edge-Zyklus (100 % Ausfallsicher bei Internetstörung)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Maximale Clusterkapazität</span>
+            <span class="cover-meta-val">Bis zu 256 OCPP 1.6-J Ladepunkte (64 Modbus TCP auf GEMS Pro Fleet)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Empfohlene Referenzhardware</span>
+            <span class="cover-meta-val">Raedian Smart Wallboxen (OCPP 1.6-J &amp; Modbus TCP)</span>
+          </div>
+          <div class="cover-meta-item">
+            <span class="cover-meta-label">Straight-Through Proxy-Unterstützung</span>
+            <span class="cover-meta-val">Bidirektionale Weiterleitung mit autonomer DLB-Profilarbitrierung</span>
+          </div>
+        </div>
+
+        <div class="cover-hero-img">
+          <img src="../assets/screenshots/fleet_dashboard.png" alt="GEMS EV-Flottencluster Cockpit-Benutzeroberfläche">
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>© 2026 New Energy Grid • Vertrauliche Fachreferenz</span>
+        <span>Dokumentation v9.69.0</span>
+      </div>
+    </div>
+
+    <!-- ==================== TABLE OF CONTENTS ==================== -->
+    <h1 class="section-title" id="toc">Handbuchübersicht &amp; Inhaltsverzeichnis</h1>
+    <p>Dieses technische Praxishandbuch richtet sich an eingetragene Elektrofachkräfte, gewerbliche Elektroinstallateure, Ladepunktbetreiber (Charge Point Operators, CPOs), Anlagenbetreiber und Facility-Manager. Es erläutert die Systemarchitektur, die elektrotechnischen Auslegungsgrundlagen, die Softwarekonfiguration, das Straight-Through OCPP-Proxying sowie die Prüf- und Diagnoseverfahren für das <strong>GEMS Autonome EV-Flottencluster &amp; Dynamische Lastmanagement (DLB)</strong>.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">Kapitel</th>
+          <th style="width: 50%;">Thema</th>
+          <th style="width: 35%;">Zielgruppe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kapitel 1</strong></td>
+          <td>Architektonische Grundlagen &amp; Kommunikationstopologie</td>
+          <td>Systemingenieure, Fachplaner Elektrotechnik</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 2</strong></td>
+          <td>Elektrotechnik, Hausanschlussschutz, VDE-AR-N 4105 &amp; Normen</td>
+          <td>Elektrofachkräfte, Inbetriebnahmeingenieure</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 3</strong></td>
+          <td>Dynamisches Lastmanagement (DLB), §14a EnWG &amp; Betriebsmodi</td>
+          <td>Energiemanager, Anlagenbetreiber</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 4</strong></td>
+          <td>Straight-Through OCPP Smart Forwarder (Proxy-Engine)</td>
+          <td>Fuhrparkleiter, CPO-Integratoren</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 5</strong></td>
+          <td>Zero-Touch Auto-Onboarding &amp; Raedian-Referenzkonfiguration</td>
+          <td>Servicetechniker, Elektroinstallateure</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 6</strong></td>
+          <td>Flotten-Cockpit-Oberfläche &amp; Steuerung pro Ladepunkt</td>
+          <td>Facility-Manager, Fuhrparkdisponenten</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 7</strong></td>
+          <td>Inbetriebnahme vor Ort, Abnahmeprüfung &amp; Überlasttest</td>
+          <td>Verantwortliche Elektrofachkräfte (VEFK)</td>
+        </tr>
+        <tr>
+          <td><strong>Kapitel 8</strong></td>
+          <td>Fehlerbehebung, Echtzeit-Diagnose &amp; Sicherheitscodes</td>
+          <td>Technischer Außendienst, Support-Ingenieure</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-purple">
+      <div class="callout-title">
+        <span>🛡️ Vollständige Edge-Autonomie am Hausanschluss</span>
+      </div>
+      <div>
+        Die GEMS Dynamic Load Balancing Engine arbeitet zu <strong>100 % lokal auf dem Edge-Controller</strong> (GEMS Controller im Zählerschrank oder Technikraum). Im Gegensatz zu rein cloudbasierten Lastmanagementsystemen, bei denen ein Internetausfall zum Auslösen der Hauptsicherung führen kann, berechnet und überträgt GEMS die zulässigen Ladeströme im Sekundentakt direkt im lokalen Netzwerk (LAN) an alle angeschlossenen Wallboxen – völlig unabhängig von einer aktiven Internetverbindung.
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <h1 class="section-title" id="section-1">Kapitel 1: Architektonische Grundlagen &amp; Systemtopologie</h1>
+    
+    <h2 class="subsection-title" id="section-1-1">1.1 Multi-Wallbox-Flottenclustering mit GEMS</h2>
+    <p>Der <strong>GEMS Pro Fleet Controller</strong> ist ein industrietauglicher Mehrpunkt-Ladecontroller für Wohnanlagen, Tiefgaragen und Gewerbefuhrparks. Ein einziger GEMS Pro Fleet Controller steuert bis zu <strong>256 OCPP 1.6-J Ladestationen</strong> (bzw. bis zu <strong>64 Modbus-TCP-Wallboxen</strong>; die Standardobergrenze liegt bei 32 und lässt sich in den Clustereinstellungen nahtlos auf bis zu 256 skalieren) unter einer gemeinsamen elektrischen Leistungsobergrenze.</p>
+    <p>Der Cluster-Controller erfasst den gesamten Netzbezug am Hausanschluss in Echtzeit über einen kompatiblen Netzzähler – etwa per <strong>optischem SML/D0 USB-IR-Lesekopf (<code>sml_usb_ir</code>)</strong> an modernen Messeinrichtungen (mME/iMSys) im Zählerschrank, per P1-Telegramm, KOSTAL Smart Energy Meter (KSEM), Fronius Smart Meter IP oder RS485/TCP-Modbus-Energiezähler. Daraus ermittelt GEMS sekündlich die aktuelle Gebäudegrundlast und verteilt die verbleibende Anschlussreserve dynamisch auf alle aktiven Ladepunkte.</p>
+
+    <h2 class="subsection-title" id="section-1-2">1.2 Abzug der Gebäudegrundlast &amp; Phasenweise Stromverteilung</h2>
+    <p>Jede elektrische Anlage weist schwankende Grundlasten außerhalb der Ladeinfrastruktur auf: Wärmepumpen, Klimaanlagen, Gebäudebeleuchtung, Aufzüge, Gewerbeküchen und Maschinen. GEMS zieht diese Grundlasten phasengetrennt in Echtzeit ab, sodass die E-Flotte jedes verfügbare Ampere sicher ausnutzen kann, ohne die Vorsicherung am Hausanschluss (HAK) oder im Zählerschrank zu überlasten.</p>
+
+    <div class="arch-box">┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                     PHYSISCHE ELEKTRO- &amp; DATENTOPOLOGIE VOR ORT                        │
+├────────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                        │
+│   [ ÖFFENTLICHES STROMNETZ ] ─── 3-Phasen-Hausanschluss (z. B. 3x63A / 400V)           │
+│           │                                                                            │
+│   [ HAUPTSICHERUNG / SLS ]                                                             │
+│           │                                                                            │
+│   [ SML-IR / P1 / MODBUS-ZÄHLER ] ── Echtzeitstrom L1/L2/L3 (alle 1 s) ┐               │
+│           │                                                            │               │
+│           ├───────────────── Gebäude- / Haushaltsgrundlast &amp; Wärmepumpe│               │
+│           │                                                            │               │
+│   [ UNTERVERTEILUNG LADEFLOTTE ] ─── Gruppensicherung EV (z. B. 50A)   │               │
+│           │                                                            │               │
+│           ├────── Bay 01: Raedian Smart Wallbox (3-Phasig / 16A) ──────┼─ Modbus/OCPP  │
+│           ├────── Bay 02: Raedian Smart Wallbox (3-Phasig / 16A) ──────┼─ Modbus/OCPP  │
+│           ├────── Bay 03: Raedian Smart Wallbox (3-Phasig / 16A) ──────┼─ Modbus/OCPP  │
+│           ├────── Bay 04: Raedian Smart Wallbox (1-Phasig / 16A) ──────┼─ Modbus/OCPP  │
+│           └────── Bay 05: Raedian Smart Wallbox (1-Phasig / 16A) ──────┼─ Modbus/OCPP  │
+│                                                                        │               │
+│                                              Lokales Netzwerk (LAN)    │               │
+│                                         ┌──────────────────────────────┴───────────┐   │
+│                                         │   GEMS EDGE-CONTROLLER (Zählerschrank)   │   │
+│                                         │   • Autonomer 1-Sekunden-DLB-Regelkreis  │   │
+│                                         │   • Phasenweiser Schutz &amp; VDE-Schieflast │   │
+│                                         │   • §14a EnWG FNN-Steuerbox-Integration  │   │
+│                                         │   • Straight-Through OCPP Proxy-Server   │   │
+│                                         └──────────────────────────────┬───────────┘   │
+│                                                                        │ Ausgehend TLS │
+│                                                                        ▼               │
+│                                             [ EXTERNE CPO-ABRECHNUNGSPLATTFORM ]       │
+│                                             (RFID-Freigabe &amp; Dienstwagenabrechnung)    │
+└────────────────────────────────────────────────────────────────────────────────────────┘</div>
+
+    <h2 class="subsection-title" id="section-1-3">1.3 Unterstützte Kommunikationsprotokolle</h2>
+    <p>GEMS unterstützt eine hybride, herstellerübergreifende Kommunikationsarchitektur über alle Ladepunkte eines Clusters hinweg:</p>
+    <ul>
+      <li><strong>OCPP 1.6-J (JSON über WebSockets):</strong> Nativer lokaler OCPP-Server auf dem dedizierten Port <code>8887</code> (<code>ws://&lt;gems-ip&gt;:8887/{chargePointId}</code>) sowie über den Reverse-Proxy-Port <code>8080</code> (<code>ws://&lt;gems-ip&gt;:8080/api/ocpp/{chargePointId}</code>). Vollständige Unterstützung für Smart-Charging-Profile (einschließlich <code>0,0 A</code> Ladepause), Zählerwerte (<code>MeterValues</code>), optionale HTTP Basic Authentication und transparente CPO-Proxy-Weiterleitung.</li>
+      <li><strong>Modbus TCP / RTU:</strong> Direkte registerbasierte Lese- und Schreibzugriffe für Ladestromvorgaben (Holding-Register) bei gewerblichen Wallboxen wie <strong>Raedian</strong> (Modbus TCP), Alfen Eve, KEBA KeContact P30/P40, Mennekes AMTRON oder Phoenix Contact Ladecontrollern.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <h1 class="section-title" id="section-2">Kapitel 2: Elektrotechnik, Sicherungsschutz &amp; Normenkonformität</h1>
+
+    <h2 class="subsection-title" id="section-2-1">2.1 Echtzeit-Sicherungsschutz &amp; Phasenweise Reservezuteilung</h2>
+    <p>Um ein thermisches Auslösen des SLS-Schalters oder der Hauptsicherung zuverlässig zu verhindern und gleichzeitig den Ladedurchsatz bei gemischten 3-phasigen und phasenrotierten 1-phasigen Elektrofahrzeugen zu maximieren, bewertet GEMS im Sekundentakt die Lastströme auf allen drei Außenleitern <code>L1</code>, <code>L2</code> und <code>L3</code>:</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title">⚡ Mehrstufige Elektrische Schutzarchitektur</div>
+      <ol style="margin: 6px 0 0 18px; padding: 0;">
+        <li><strong>Sicherheitsreserve am Hausanschluss:</strong> Hält auf jedem einzelnen Außenleiter (<code>L1</code>, <code>L2</code>, <code>L3</code>) einen Schutzabstand unterhalb des Nennstroms der Hauptsicherung (<code>PhaseLimitAmps</code>) ein.</li>
+        <li><strong>Isolierung der Gebäudegrundlast:</strong> Subtrahiert alle aktiven Nicht-EV-Verbraucher (Wärmepumpe, HLK, Aufzüge, Beleuchtung) phasenweise, um die tatsächlich verfügbare Netzreserve exakt zu bestimmen.</li>
+        <li><strong>Begrenzung der Lade-Unterverteilung:</strong> Begrenzt den Summenstrom der Tiefgaragen- oder Parkplatz-Unterverteilung auf den konfigurierten Zuleitungswert (<code>FleetMaxCurrentA</code>), während phasenrotierte einphasige Fahrzeuge auf getrennten Außenleitern parallel unabhängige Phasenreserven nutzen können.</li>
+        <li><strong>PV-Überschuss- &amp; Heimspeicher-Integration:</strong> Addiert lokale PV-Überschüsse hinter dem Zähler (z. B. von gewerblichen <strong>Solis</strong>-Hybridwechselrichtern oder DACH-Systemen wie E3/DC, Fronius, KOSTAL, SMA und RCT Power) dynamisch zum Ladebudget berechtigter Eco- und Solar-Wallboxen (z. B. <strong>Raedian</strong>) – einschließlich aktiver Verwertung oberhalb der <strong>60-%-Einspeisebegrenzung (§9 EEG Solarspitzengesetz)</strong>.</li>
+      </ol>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Parameter</th>
+          <th style="width: 20%;">Standardwert</th>
+          <th style="width: 55%;">Elektrotechnische Funktion &amp; Beschreibung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>PhaseLimitAmps</code></td>
+          <td>40,0 A</td>
+          <td>Nennstrom der physischen Hauptsicherung / des SLS-Schalters am Hausanschluss pro Außenleiter (konfiguriert unter Systemeinstellungen).</td>
+        </tr>
+        <tr>
+          <td><code>SafeLimitA</code></td>
+          <td>36,0 A (0,90×)</td>
+          <td>Dauerhafte Sicherheitsschwelle. Der Sicherheitsabstand von 10 % fängt induktive Einschaltspitzen im Gebäude zuverlässig ab.</td>
+        </tr>
+        <tr>
+          <td><code>FleetMaxCurrentA</code></td>
+          <td>32,0 A</td>
+          <td>Globale Stromobergrenze der EV-Unterverteilung. Begrenzt den gleichzeitigen Summenstrom aller Ladepunkte im Strang.</td>
+        </tr>
+        <tr>
+          <td><code>MinStationAmps</code></td>
+          <td>6,0 A</td>
+          <td>Verbindlicher Mindestladestrom gemäß <strong>IEC 61851-1</strong>. Ein Sollwert unter 6 A darf einem Elektrofahrzeug nicht vorgegeben werden.</td>
+        </tr>
+        <tr>
+          <td><code>PhaseMultiplier</code></td>
+          <td>1,0 oder 3,0</td>
+          <td>Phasenfaktor abhängig vom einphasigen (230 V) oder dreiphasigen (400 V Drehstrom) Ladebetrieb des angeschlossenen Fahrzeugs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title" id="section-2-2">2.2 Normkonformität nach IEC 61851-1 &amp; Lastabwurf-Schutzlogik</h2>
+    <p>Die internationale Norm <strong>IEC 61851-1</strong> (DIN EN 61851-1) schreibt vor, dass das PWM-Tastverhältnis auf dem Control Pilot (CP) mindestens <strong>6,0 Ampere</strong> (ca. 10 % Tastgrad) entsprechen muss, damit ein Elektrofahrzeug den Ladevorgang startet oder aufrechterhält. Eine Wallbox darf weder normativ noch technisch 2 A, 3 A oder 5 A vorgeben.</p>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">
+        <span>⚠️ Kritische Regel: Die 6-Ampere-Mindestschwelle</span>
+      </div>
+      <div>
+        Sinkt die verfügbare Clusterreserve unter <code>6,0 A × Anzahl aktiver Ladepunkte</code>, regelt der GEMS-Algorithmus Wallboxen <strong>niemals unter 6,0 A</strong> ab, da Onboard-Lader von Fahrzeugen sonst auf Störung gehen oder einschlafen. Stattdessen pausiert GEMS intelligent die Ladepunkte mit der niedrigsten Priorität (Sollwert <code>0,0 A</code>), während die verbleibenden aktiven Wallboxen stabil mit mindestens 6,0 A weiterladen.
+      </div>
+    </div>
+
+    <h2 class="subsection-title" id="section-2-3">2.3 Phasenunsymmetrie &amp; VDE-AR-N 4105 Schieflastbegrenzung (≤ 4,6 kVA / 20,0 A)</h2>
+    <p>In gemischten Ladeclustern laden einige Fahrzeuge lediglich einphasig (z. B. mit 16 A oder 32 A nur auf L1), während andere Fahrzeuge dreiphasig (L1, L2, L3) angeschlossen sind. Ohne phasenweise Überwachung würde Außenleiter L1 überlasten und außerdem gegen die in Deutschland verbindliche <strong>VDE-AR-N 4105 Schieflastbegrenzung</strong> verstoßen.</p>
+    <p>GEMS wertet in jedem 1-Sekunden-Zyklus sowohl die höchstbelastete Phase <code>MaxPhaseA = max(L1_A, L2_A, L3_A)</code> am Zähler als auch die Differenz zwischen maximalem und minimalem Außenleiterstrom aus. Auf deutschen Anlagen begrenzt GEMS einphasige Ladeleistungen und asymmetrische Phasenströme aktiv auf maximal <strong>20,0 A bzw. 4,6 kVA Schieflast</strong> am Netzverknüpfungspunkt, sodass sowohl die thermische Sicherungskennlinie als auch die TAB des Verteilnetzbetreibers jederzeit eingehalten werden.</p>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <h1 class="section-title" id="section-3">Kapitel 3: Dynamisches Lastmanagement (DLB), §14a EnWG &amp; Betriebsmodi</h1>
+
+    <p>GEMS stellt drei praxiserprobte Lastverteilungsstrategien für Mehrfamilienhäuser, Firmenfuhrparks, Besucherparkplätze und PV-geführte Gewerbestandorte bereit.</p>
+
+    <h2 class="subsection-title" id="section-3-1">3.1 Modus 1: Equal Share (Gleichmäßige Aufteilung)</h2>
+    <p><strong>Zielsetzung:</strong> Gleichberechtigte Versorgung aller angeschlossenen Fahrzeuge. Ideal für Wohnungseigentümergemeinschaften (WEG), Mitarbeiterparkplätze und Kundenstellplätze.</p>
+    <ul>
+      <li>Berechnet sekündlich <code>ShareA = VerfügbareClusterReserveA / AktiveLadepunkte</code>.</li>
+      <li>Steht lokaler PV-Überschuss zur Verfügung, wird der Solarstrom gleichmäßig zusätzlich zur Netzreserve auf alle aktiven Ladepunkte verteilt.</li>
+      <li><strong>Automatischer Phasen- &amp; Mindeststromschutz:</strong> Fällt <code>ShareA &lt; 6,0 A</code>, ermittelt GEMS <code>MaxUnterstützt = floor(VerfügbareClusterReserveA / 6,0 A)</code>, versorgt die ersten <em>MaxUnterstützt</em> Ladepunkte mit gültigem Ladestrom und versetzt die übrigen Ladepunkte sauber in den Pausenzustand, bis wieder ausreichend Leistung frei wird.</li>
+    </ul>
+
+    <h2 class="subsection-title" id="section-3-2">3.2 Modus 2: Priority Queue (Prioritätssteuerung / VIP zuerst)</h2>
+    <p><strong>Zielsetzung:</strong> Garantierte Schnellladung für geschäftskritische Fahrzeuge (z. B. Lieferfahrzeuge, Bereitschaftsdienst oder Geschäftsführung), während nachrangige Fahrzeuge die verbleibende Restkapazität nutzen.</p>
+    <p>GEMS sortiert sämtliche verbundenen Ladepunkte in jedem Regelzyklus nach ihrer Prioritätsstufe:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 15%;">Prioritätsstufe</th>
+          <th style="width: 15%;">Gewichtung</th>
+          <th style="width: 35%;">Zuteilungsverhalten</th>
+          <th style="width: 35%;">Typischer Anwendungsfall</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-vip">VIP</span></td>
+          <td>Stufe 5 (Höchste)</td>
+          <td>Erhält zuerst den vollen Nennstrom der Wallbox. Wird nur gedrosselt, wenn die Hauptsicherung des Gesamtgebäudes gefährdet ist.</td>
+          <td>Liefertransporter mit engem Zeitfenster, Notdienst-/Bereitschaftsfahrzeuge, Geschäftsführung.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-high">HIGH</span></td>
+          <td>Stufe 4</td>
+          <td>Erhält Ladeleistung unmittelbar nachdem alle VIP-Ladepunkte vollständig bedient wurden.</td>
+          <td>Außendienstmitarbeiter, fest disponierte Poolfahrzeuge.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-norm">NORMAL</span></td>
+          <td>Stufe 3</td>
+          <td>Teilt die verbleibende Clusterreserve gleichmäßig unter allen Normal-Stellplätzen auf. Wird bei Gebäudespitzenlast gedrosselt oder pausiert.</td>
+          <td>Reguläre Mitarbeiterstellplätze, Besucherparkplätze, Tiefgaragenstellplätze über Nacht.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-low">LOW</span></td>
+          <td>Stufe 2</td>
+          <td>Weicht bei Engpässen zugunsten von Normal-Ladepunkten zurück, nutzt jedoch freie Netz- und Schwachlastfenster (z. B. §14a Modul 3 NT-Zeiten).</td>
+          <td>Nicht zeitkritische Flottenfahrzeuge, Langzeitparker oder Zweitfahrzeuge.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-solar">SOLAR ONLY</span></td>
+          <td>Stufe 1 (Niedrigste)</td>
+          <td>Bezieht 0 A aus dem Netz. Lädt ausschließlich dann, wenn der lokale PV-Überschuss mindestens 1.400 W übersteigt.</td>
+          <td>Tagesparker ohne Eilbedarf, Hotel- oder Langzeitstellplätze mit Fokus auf 100 % Eigenstrom.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title" id="section-3-3">3.3 Modus 3: Solar First, §14a EnWG EMS-Steuerung &amp; Solarspitzengesetz</h2>
+    <p><strong>Zielsetzung:</strong> Maximierung des PV-Eigenverbrauchs, Vermeidung von Abregelungsverlusten und rechtskonforme Umsetzung deutscher Netzbetreiber-Steuerbefehle.</p>
+    <ul>
+      <li><strong>PV-Überschussladen ab 1.400 W:</strong> GEMS überwacht die Netto-Einspeisung am SML-IR-, P1- oder Modbus-Zähler. Übersteigt der Überschuss <strong>1.400 Watt</strong> (6 A einphasiges Minimum), weist die DLB-Engine den überschüssigen Solarstrom unmittelbar den Ladepunkten zu und regelt bei Wolkenzug sekundenschnell nach.</li>
+      <li><strong>VIP-Vorrangschaltung:</strong> Wallboxen mit <strong>VIP-Priorität</strong> behalten auch im Modus <em>Solar First</em> vollen Zugriff auf Netzstrom, damit dringend benötigte Fahrzeuge witterungsunabhängig abfahrbereit sind.</li>
+      <li><strong>🇩🇪 §14a EnWG BNetzA BK6-22-300 Multi-SteuVE <em>EMS-Steuerung</em> (<code>4,2 kW + GZF</code>):</strong> Empfängt GEMS über eine <strong>4-Relais FNN Steuerbox (<code>fnn_steuerbox</code>)</strong> ein Dimmsignal des Verteilnetzbetreibers, skaliert der Controller den gesetzlich garantierten Mindestnetzbezug automatisch über alle <code>n</code> registrierten <em>Steuerbaren Verbrauchseinrichtungen (SteuVE)</em> (Wallboxen, Wärmepumpen wie Viessmann Vitocal One Base, Vaillant aroTHERM plus / Bosch Compress oder Stiebel Eltron / Tecalor ISG sowie Heimspeicher) mittels BNetzA-Gleichzeitigkeitsfaktor: <code>P<sub>min</sub> = 4,2 kW + (n - 1) &times; GZF &times; 4,2 kW</code> (z. B. <code>n=2 &rarr; 7,56 kW</code>, <code>n=4 &rarr; 13,02 kW</code>, <code>n=8 &rarr; 18,90 kW</code>). Im Modus <em>EMS-Steuerung</em> wird die lokale PV-Erzeugung in Echtzeit auf dieses Netzbudget aufgeschlagen, während Wärmepumpen geordnet auf <strong>SG-Ready Stufe 1</strong> gedimmt werden.</li>
+      <li><strong>🇩🇪 Solarspitzengesetz (§9 EEG 60-%-Einspeisebegrenzung &amp; §51 EEG Negativpreis-Abregelung) &amp; <code>Dynamic-DE</code>:</strong> Anstatt Solarstrom oberhalb der gesetzlichen 60-%-Einspeisegrenze (§9 EEG) oder während negativer EPEX-Börsenstrompreise (§51 EEG) auf dem Dach zu verwerfen, leitet GEMS diese Leistung vorrangig in die <strong>Raedian</strong>-Wallboxflotte und den <strong>Solis</strong>-Heimspeicher (bzw. DACH-Speicher von E3/DC, RCT Power, SENEC, KOSTAL, Fronius, SMA oder sonnenBatterie) um. In Kombination mit dem Tarifassistenten <strong><code>Dynamic-DE</code></strong> (19 % MwSt., gesetzliche Umlagen 2026 von <code>0,06656 €/kWh</code> netto sowie zeitvariable <strong>§14a Modul 3 <code>NT / ST / HT</code> Netzentgelte</strong>) verschiebt GEMS Netzladungen gezielt in die günstigsten Niedriglastfenster.</li>
+    </ul>
+
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/fleet_dashboard.png" alt="GEMS Flotten-Cockpit mit 6 Raedian-Ladepunkten">
+      <div class="manual-screenshot-caption">Abbildung 3.1: GEMS EV-Flotten-Cockpit mit Echtzeit-Ladeleistung pro Stellplatz, verfügbarer Stromreserve (18,5 A), Phasenströmen L1–L3 und Direktwahl der Ladepunkt-Priorität.</div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <h1 class="section-title" id="section-4">Kapitel 4: Straight-Through OCPP Smart Forwarder (Proxy)</h1>
+
+    <h2 class="subsection-title" id="section-4-1">4.1 Die Integrationsherausforderung bei Dienstwagen &amp; Gewerbeflotten</h2>
+    <p>In gewerblichen Fuhrparks und Dienstwagenprogrammen authentifizieren sich Fahrer per RFID-Ladekarte an der Wallbox, damit Ladevorgänge über eine externe CPO-Abrechnungsplattform oder einen Arbeitgeber-Abrechnungsdienst erfasst und erstattet werden. Externe Cloud-CPO-Systeme kennen jedoch die lokale elektrische Auslastung des Gebäudes nicht: Sie sehen weder das Einschalten einer Wärmepumpe noch einen Wolkenbruch über der PV-Anlage oder einen aktiven §14a-EnWG-Steuerbefehl. Gibt das externe CPO-Backend ungebremst 32 A frei, löst vor Ort die Hauptsicherung aus.</p>
+
+    <h2 class="subsection-title" id="section-4-2">4.2 Die transparente Proxy-Lösung von GEMS</h2>
+    <p>GEMS löst diesen Zielkonflikt mit dem integrierten <strong>Straight-Through OCPP Smart Forwarder (Proxy-Engine)</strong>:</p>
+    <ul>
+      <li>Die physische Wallbox verbindet ihre OCPP-WebSocket-URL lokal im LAN direkt mit dem GEMS-Controller.</li>
+      <li>GEMS baut parallel eine verschlüsselte Upstream-WebSocket-Verbindung zur externen CPO-Abrechnungsplattform auf (z. B. <code>wss://cpo.thechargegrid.com/ocpp/{chargePointId}</code>).</li>
+      <li>RFID-Autorisierungen (<code>Authorize</code>), Abrechnungstransaktionen (<code>StartTransaction</code>, <code>StopTransaction</code>) und geeichte Zählerwerte (<code>MeterValues</code>) werden unverändert und transparent durchgeleitet.</li>
+      <li><strong>Autonome DLB-Profilarbitrierung:</strong> Sendet die externe CPO-Plattform ein <code>SetChargingProfile</code>-Kommando, prüft GEMS das Paket in Echtzeit. Fordert das Backend 32 A an, obwohl Hausanschluss oder §14a-EnWG-Budget aktuell nur 14,5 A zulassen, begrenzt GEMS den Sollwert sicher auf 14,5 A, bevor das Ladeprofil an die Wallbox übergeben wird.</li>
+      <li><strong>100 % Ausfallsicherheit:</strong> Fällt die Internetverbindung des Standorts aus oder ist der externe CPO-Server vorübergehend nicht erreichbar, regelt GEMS das lokale Lastmanagement ohne jede Unterbrechung weiter.</li>
+    </ul>
+
+    <div class="arch-box">┌────────────────────────────────────────────────────────────────────────────────────────┐
+│              STRAIGHT-THROUGH OCPP PROXY DATENFLUSS &amp; PROFILARBITRIERUNG               │
+├────────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                        │
+│   [ RAEDIAN WALLBOX ]            [ GEMS EDGE-CONTROLLER ]           [ EXTERNE CPO ]    │
+│          │                                   │                              │          │
+│          │─── Authorize.req (RFID-Karte) ───►│─── Transparente Durchleitung►│          │
+│          │                                   │                              │          │
+│          │◄── Authorize.conf (Accepted) ─────│◄── Transparente Durchleitung─│          │
+│          │                                   │                              │          │
+│          │─── StartTransaction.req ─────────►│─── Transparente Durchleitung►│          │
+│          │                                   │                              │          │
+│          │                                   │◄── SetChargingProfile (32A) ─│          │
+│          │                                   │                              │          │
+│          │                            [ PRÜFEN &amp; BEGRENZEN ]                │          │
+│          │                            Lokale Reserve = 14,5 A               │          │
+│          │                            32 A &gt; 14,5 A -&gt; DECKELUNG AUF 14,5 A │          │
+│          │                                   │                              │          │
+│          │◄── SetChargingProfile (14.5A) ────│                              │          │
+│          │                                   │                              │          │
+│          │─── MeterValues (alle 10 s) ──────►│─── Auswertung für lokales DLB│          │
+│          │                                   │─── Upstream-Weiterleitung ──►│          │
+│                                                                                        │
+└────────────────────────────────────────────────────────────────────────────────────────┘</div>
+
+    <h2 class="subsection-title" id="section-4-3">4.3 Einrichtung des Straight-Through Proxys in GEMS</h2>
+    <p>Öffnen Sie im GEMS-Dashboard den Bereich <strong>EV-Flottencluster</strong> und klicken Sie auf <strong>Clustereinstellungen</strong> (<em>Cluster Settings</em>):</p>
+    <ol>
+      <li>Aktivieren Sie <strong>Straight-Through OCPP Smart Forwarder (Proxy)</strong>.</li>
+      <li>Tragen Sie die <strong>Upstream CPO WebSocket-URL</strong> ein. Verwenden Sie den Platzhalter <code>{chargePointId}</code>, den GEMS automatisch durch die jeweilige Seriennummer bzw. ChargePoint-ID jeder Wallbox ersetzt:
+        <pre class="code-block">wss://cpo.thechargegrid.com/ocpp/{chargePointId}</pre>
+      </li>
+      <li>Hinterlegen Sie optional einen <strong>Authorization Header</strong>, sofern das übergeordnete CPO-System eine Token- oder Basic-Authentifizierung verlangt:
+        <pre class="code-block">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</pre>
+      </li>
+      <li>Klicken Sie auf <strong>Konfiguration speichern</strong>. GEMS verbindet alle angelegten Wallboxen innerhalb von 5 Sekunden mit dem externen CPO-Endpunkt.</li>
+    </ol>
+
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/fleet_settings_modal.png" alt="GEMS EV-Flottencluster Konfigurationsdialog">
+      <div class="manual-screenshot-caption">Abbildung 4.1: Konfigurationsfenster des GEMS EV-Flottenclusters mit maximalem Clusterstrom, DLB-Strategie, Zero-Touch Auto-Onboarding und Straight-Through OCPP-Proxy-Parametern.</div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <h1 class="section-title" id="section-5">Kapitel 5: Zero-Touch Auto-Onboarding &amp; Raedian-Referenzkonfiguration</h1>
+
+    <h2 class="subsection-title" id="section-5-1">5.1 Ablauf des Zero-Touch Auto-Onboardings</h2>
+    <p>Bei der Inbetriebnahme größerer Tiefgaragen oder Firmenparkplätze entfällt mit GEMS die zeitaufwendige Einzelpflege von Seriennummern. Ist <strong>Zero-Touch Auto-Onboarding</strong> in den Clustereinstellungen aktiviert:</p>
+    <ol>
+      <li>Schaltet die Elektrofachkraft eine neu montierte, im lokalen Netzwerk (LAN/WLAN) eingebundene Wallbox ein.</li>
+      <li>Die Wallbox ist mit ihrer Central-System-URL auf den GEMS-Controller gerichtet (<code>ws://&lt;GEMS_IP&gt;:8080/api/ocpp/CP_SERIENNUMMER</code> oder Port <code>8887</code>).</li>
+      <li>Beim Start sendet die Wallbox automatisch ein OCPP-<code>BootNotification</code>-Telegramm mit Hersteller und Modellkennung.</li>
+      <li>GEMS wertet die Herstellerkennung aus: Handelt es sich um eine <strong>Raedian</strong>-Wallbox, wird automatisch die passende Hardwarevorlage <code>raedian_gemini</code> zugewiesen.</li>
+      <li>GEMS vergibt die nächste freie Stellplatznummer (z. B. <code>Bay 07</code>), setzt standardmäßig eine Obergrenze von 16 A im Modus <code>eco</code> mit Priorität <code>normal</code> und nimmt den Ladepunkt sofort in die aktive 1-Sekunden-Lastregelung auf.</li>
+    </ol>
+
+    <h2 class="subsection-title" id="section-5-2">5.2 Assistent zur Stapel-Einrichtung (Bulk Station Provisioning)</h2>
+    <p>Für Ladecluster, bei denen zahlreiche Ladepunkte vorab in einem Schritt angelegt werden sollen (bis zu 32 Ladepunkte pro Stapel, beliebig wiederholbar bis zur konfigurierten Obergrenze von <strong>256 Ladepunkten</strong>), nutzen Sie im Flotten-Cockpit den Assistenten <strong>Stationen im Stapel hinzufügen</strong> (<em>Bulk Add Stations</em>):</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Formularfeld</th>
+          <th style="width: 25%;">Empfohlene Einstellung</th>
+          <th style="width: 50%;">Beschreibung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stationsnamen-Präfix</td>
+          <td><code>Raedian Bay</code></td>
+          <td>Namenspräfix für alle erzeugten Ladepunkte, automatisch ergänzt um fortlaufende Nummern (01, 02, 03 …).</td>
+        </tr>
+        <tr>
+          <td>Hardware-Vorlage</td>
+          <td><code>Raedian (OCPP 1.6-J / Modbus)</code></td>
+          <td>Empfohlene Referenzvorlage mit feingranularer Stromvorgabe und automatischer Phasenerkennung.</td>
+        </tr>
+        <tr>
+          <td>Anzahl Ladepunkte</td>
+          <td>z. B. <code>8</code></td>
+          <td>Anzahl der Stellplätze, die in einem Durchgang im Cluster erzeugt und provisioniert werden.</td>
+        </tr>
+        <tr>
+          <td>Start-Port / Modbus-ID</td>
+          <td><code>8887</code> (bzw. <code>1</code> bei Modbus)</td>
+          <td>Basis-Port oder Start-Modbus-Unit-ID, die pro nachfolgendem Ladepunkt automatisch hochgezählt wird.</td>
+        </tr>
+        <tr>
+          <td>Max. Ladestrom pro Punkt</td>
+          <td><code>16 A</code> (oder <code>32 A</code>)</td>
+          <td>Nennstrom des jeweiligen Leitungsschutzschalters (LS), der die einzelne Wallbox absichert.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title" id="section-5-3">5.3 Konfiguration der Raedian-Referenzhardware</h2>
+    <p><strong>Raedian</strong> ist die empfohlene Referenzhardware für GEMS-Ladecluster dank ihrer äußerst stabilen OCPP-1.6-J-Implementierung, verzögerungsfreien Modbus-TCP-Sollwertübernahme und reibungslosen Koexistenz mit externen CPO-Abrechnungsplattformen.</p>
+
+    <div class="manual-screenshot">
+      <img src="../assets/screenshots/settings_devices_charger_form.png" alt="Raedian Hardware-Konfigurationsformular">
+      <div class="manual-screenshot-caption">Abbildung 5.1: Gerätekonfiguration einer RAEDIAN Smart Wallbox mit IP-Adresse, Modbus-/OCPP-Parametern und maximalen Ladestromgrenzen.</div>
+    </div>
+
+    <h3 class="step-title">Schritte zur Anbindung einer Raedian-Wallbox an GEMS:</h3>
+    <ol>
+      <li>Verbinden Sie Laptop, Tablet oder Smartphone mit dem Installateur-WLAN bzw. der lokalen Weboberfläche der Raedian-Wallbox.</li>
+      <li>Öffnen Sie das Menü <strong>Network / Central System Settings</strong>.</li>
+      <li>Wählen Sie als <strong>Protocol</strong> die Einstellung <code>OCPP 1.6-J</code>.</li>
+      <li>Hinterlegen Sie unter <strong>Server URL / WebSocket Endpoint</strong> eine der beiden folgenden lokalen Adressen:
+        <pre class="code-block">ws://&lt;GEMS_LOKALE_IP&gt;:8887/{chargePointId}
+ws://&lt;GEMS_LOKALE_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
+        <em>(Beispiel: <code>ws://192.168.1.150:8887/RD-NEO-08412</code> oder <code>ws://192.168.1.150:8080/api/ocpp/RD-NEO-08412</code>)</em>
+      </li>
+      <li>Deaktivieren Sie ein eventuell vorhandenes wallboxinternes Standalone-Lastmanagement, damit GEMS als alleinige übergeordnete Instanz die Stromzuteilung koordiniert.</li>
+      <li>Starten Sie die Wallbox neu. Innerhalb von 15 Sekunden erscheint der Ladepunkt aktiv im GEMS Flotten-Cockpit.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 6 ==================== -->
+    <h1 class="section-title" id="section-6">Kapitel 6: Bedienung des Flotten-Cockpits &amp; Steuerung pro Ladepunkt</h1>
+
+    <h2 class="subsection-title" id="section-6-1">6.1 Übersicht der oberen Kennzahlenleiste</h2>
+    <p>Das GEMS Flotten-Cockpit (erreichbar über die linke Seitenleiste oder direkt unter <code>/#fleet</code>) bietet Anlagenbetreibern und Fuhrparkmanagern einen vollständigen Echtzeitüberblick über die elektrische Auslastung:</p>
+    <ul>
+      <li><strong>Gesamtleistung Flotte (kW):</strong> Momentane kumulierte Wirkleistung aller aktiv ladenden Elektrofahrzeuge.</li>
+      <li><strong>Verfügbare Stromreserve (A):</strong> Verbleibende Ampere bis zum Erreichen der Unterverteilungs- oder Hausanschlussgrenze inklusive farbcodierter Auslastungsanzeige.</li>
+      <li><strong>Phasenströme (L1 / L2 / L3):</strong> Echtzeitmessung jedes einzelnen Außenleiters zur sofortigen Erkennung von Phasenunsymmetrien und VDE-AR-N 4105 Schieflastgrenzen.</li>
+      <li><strong>DLB-Verteilungsmodus:</strong> Direkter Umschalter zwischen <em>Equal Share</em>, <em>Priority First</em> und <em>Solar First</em> im laufenden Betrieb ohne Systemneustart.</li>
+    </ul>
+
+    <h2 class="subsection-title" id="section-6-2">6.2 Telemetrie &amp; Bedienelemente der Ladepunktkarten</h2>
+    <p>Jede eingerichtete Ladestation wird als interaktive Stellplatzkarte dargestellt:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 20%;">Anzeigeelement</th>
+          <th style="width: 30%;">Mögliche Zustände</th>
+          <th style="width: 50%;">Bedeutung &amp; Bedienaktion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Status-Badge</strong></td>
+          <td>
+            <span style="color: #16a34a; font-weight: bold;">CHARGING</span><br>
+            <span style="color: #2563eb; font-weight: bold;">AVAILABLE</span><br>
+            <span style="color: #d97706; font-weight: bold;">SUSPENDED</span><br>
+            <span style="color: #64748b; font-weight: bold;">OFFLINE</span>
+          </td>
+          <td>
+            <strong>CHARGING:</strong> Fahrzeug verbunden und bezieht aktiv Ladestrom.<br>
+            <strong>AVAILABLE:</strong> Wallbox betriebsbereit, kein Ladekabel gesteckt.<br>
+            <strong>SUSPENDED:</strong> Durch DLB-Engine oder §14a-Dimmung vorübergehend pausiert.<br>
+            <strong>OFFLINE:</strong> Netzwerkverbindung zur Wallbox unterbrochen.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Wirkleistung (kW)</strong></td>
+          <td>0,0 kW bis 22,0 kW</td>
+          <td>Aktuelle Ladewirkleistung, die an das Fahrzeug abgegeben wird.</td>
+        </tr>
+        <tr>
+          <td><strong>Ist-Strom &amp; Sollwert</strong></td>
+          <td>z. B. <code>10.7 A / 11.0 A (SP)</code></td>
+          <td>Zeigt den real gemessenen Ladestrom im Vergleich zum durch die DLB-Engine vorgegebenen Sollwert (Setpoint).</td>
+        </tr>
+        <tr>
+          <td><strong>Phasenbetrieb</strong></td>
+          <td><code>1-Phase</code> oder <code>3-Phase</code></td>
+          <td>Wird automatisch anhand der anliegenden Phasenspannungen und -ströme erkannt.</td>
+        </tr>
+        <tr>
+          <td><strong>Energie Heute</strong></td>
+          <td>kWh (Kumulativ)</td>
+          <td>Geladene Energiemenge seit Mitternacht (00:00 Uhr); wird täglich automatisch zurückgesetzt.</td>
+        </tr>
+        <tr>
+          <td><strong>Prioritäts-Tasten</strong></td>
+          <td><code>VIP</code> | <code>HIGH</code> | <code>NORM</code> | <code>LOW</code> | <code>SOLAR</code></td>
+          <td>Sofortige Prioritätsänderung pro Stellplatz. Ein Fahrzeug lässt sich mit einem Klick auf VIP hochstufen.</td>
+        </tr>
+        <tr>
+          <td><strong>Modus-Tasten</strong></td>
+          <td><code>Eco</code> | <code>Solar</code> | <code>Boost</code> | <code>Off</code></td>
+          <td>
+            <strong>Eco:</strong> Folgt dem globalen DLB- und Tarifzeitplan (inkl. <code>Dynamic-DE</code>).<br>
+            <strong>Solar:</strong> Reines PV-Überschussladen.<br>
+            <strong>Boost:</strong> Sofortiges Laden mit maximal zulässiger Leistung.<br>
+            <strong>Off:</strong> Sperrt die Leistungsfreigabe des Ladepunkts vollständig.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>💡 Sofortige Priorisierung per Smartphone oder Tablet</span>
+      </div>
+      <div>
+        Fuhrparkleiter oder Facility-Manager können jedes Fahrzeug direkt über Smartphone oder Tablet auf <strong>VIP-Priorität</strong> setzen, indem sie auf der jeweiligen Stellplatzkarte auf <code>VIP</code> tippen. GEMS berechnet die Stromverteilung bereits im nächsten 1-Sekunden-Takt neu und regelt nachrangige Ladepunkte ab, um dem priorisierten Fahrzeug die maximale Ladeleistung zuzuweisen.
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 7 ==================== -->
+    <h1 class="section-title" id="section-7">Kapitel 7: Inbetriebnahme vor Ort, Abnahmeprüfung &amp; Überlasttest</h1>
+
+    <h2 class="subsection-title" id="section-7-1">7.1 Mechanische &amp; Elektrische Checkliste vor dem Einschalten</h2>
+    <ul>
+      <li>[ ] Prüfen Sie, ob alle Leitungsschutzschalter und Fehlerstromschutzschalter (RCD) der Wallboxen zum verlegten Leitungsquerschnitt passen (mind. 2,5 mm² bei 16 A, mind. 6,0 mm² bei 32 A gemäß <strong>DIN VDE 0100-722</strong> und <strong>VDE-AR-N 4100</strong>).</li>
+      <li>[ ] Prüfen Sie, ob die Phasenfolge bzw. eine geplante Phasenrotation (L1, L2, L3) über alle Wallboxen im Zählerschrank und in der Unterverteilung sauber dokumentiert und verdrahtet ist.</li>
+      <li>[ ] Stellen Sie sicher, dass der optische SML/D0 USB-IR-Lesekopf (<code>sml_usb_ir</code>), das P1-Kabel oder der RS485/TCP-Modbus-Zähler am GEMS Controller angeschlossen ist und im Dashboard plausible Echtzeitwerte für Spannung und Strom liefert.</li>
+      <li>[ ] Kontrollieren Sie bei steuerbaren Verbrauchseinrichtungen nach §14a EnWG die Verdrahtung der <strong>4-Relais FNN Steuerbox (<code>fnn_steuerbox</code>)</strong> sowie den aktivierten Modus <em>EMS-Steuerung</em>.</li>
+      <li>[ ] Bestätigen Sie, dass <code>PhaseLimitAmps</code> unter <strong>Einstellungen &rarr; Vertrag &amp; Netz</strong> exakt mit dem Nennstrom der physischen Hauptsicherung / des SLS-Schalters am Hausanschluss übereinstimmt.</li>
+    </ul>
+
+    <h2 class="subsection-title" id="section-7-2">7.2 Schritt-für-Schritt-Inbetriebnahme</h2>
+    <ol>
+      <li><strong>GEMS Edge-Controller starten:</strong> Prüfen Sie, ob der GEMS Controller hochgefahren ist und die grüne Systemanzeige im Dashboard einen fehlerfreien Betrieb signalisiert.</li>
+      <li><strong>Flottencluster aktivieren:</strong> Wechseln Sie zu <code>/#fleet</code>, öffnen Sie <strong>Clustereinstellungen</strong> und aktivieren Sie das Ladecluster. Tragen Sie den zulässigen Summenstrom der gemeinsamen EV-Unterverteilung ein (z. B. <code>50 A</code>).</li>
+      <li><strong>Wallboxen zuschalten:</strong> Schalten Sie die erste Raedian-Wallbox ein und prüfen Sie im GEMS Flotten-Cockpit, ob Zero-Touch Auto-Onboarding das Gerät automatisch als <code>Bay 01</code> registriert. Wiederholen Sie den Vorgang für alle weiteren Ladepunkte.</li>
+      <li><strong>Upstream-Proxy konfigurieren (falls erforderlich):</strong> Erfolgt die Abrechnung über eine externe CPO-Plattform, hinterlegen Sie die Upstream-WebSocket-URL und speichern Sie. Prüfen Sie, ob das Status-Badge <span style="color: #0284c7; font-weight: bold;">Proxy Active</span> anzeigt.</li>
+    </ol>
+
+    <h2 class="subsection-title" id="section-7-3">7.3 Praxis-Belastungstest des Überlastschutzes</h2>
+    <p>Vor der Übergabe an den Anlagenbetreiber muss die verantwortliche Elektrofachkraft die aktive Überlastregelung unter realer Last überprüfen:</p>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">
+        <span>🛑 Verbindliche Sicherheitsprüfung bei der Abnahme</span>
+      </div>
+      <div>
+        <ol style="margin: 4px 0 0 0; padding-left: 18px;">
+          <li>Schließen Sie gleichzeitig Prüfadapter mit Lastbank oder Elektrofahrzeuge an mindestens drei Ladepunkte an.</li>
+          <li>Beobachten Sie im Flotten-Cockpit, wie alle drei Ladepunkte auf ihren Nennstrom hochfahren (z. B. je 16 A = 48 A Summenstrom).</li>
+          <li>Schalten Sie nun einen leistungsstarken Gebäudeverbraucher zu (z. B. Heizstab der Wärmepumpe, Elektroherd oder Lastwiderstand) mit ca. 20 A auf Außenleiter L1.</li>
+          <li><strong>Reaktion von GEMS prüfen:</strong> Innerhalb von 1 bis 2 Sekunden muss GEMS die geschrumpfte Phasenreserve erkennen und die Wallboxen automatisch herunterregeln (z. B. von 16 A auf 10 A oder 8 A), sodass der Gesamtbezug am Hausanschluss sicher unterhalb von <code>PhaseLimitAmps * 0.90</code> bleibt.</li>
+          <li>Schalten Sie die Gebäudelast wieder ab. GEMS muss die Ladepunkte selbsttätig wieder auf die volle freigegebene Ladeleistung hochfahren.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 8 ==================== -->
+    <h1 class="section-title" id="section-8">Kapitel 8: Fehlerbehebung, Diagnose &amp; Sicherheitscodes</h1>
+
+    <h2 class="subsection-title" id="section-8-1">8.1 Störungs- und Abhilfematrix</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Beobachtetes Symptom</th>
+          <th style="width: 35%;">Wahrscheinliche Ursache</th>
+          <th style="width: 40%;">Abhilfemaßnahme vor Ort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wallbox verharrt trotz gestecktem Kabel bei <strong>0 A (Suspended)</strong>.</td>
+          <td>Verfügbare Clusterreserve liegt unter der verbindlichen IEC-61851-1-Mindestschwelle von <strong>6,0 A</strong> oder VDE-Schieflastgrenze ist erreicht.</td>
+          <td>Aktuelle Gebäudegrundlast und Phasenverteilung prüfen. Kontrollieren, ob <code>FleetMaxCurrentA</code> zu niedrig gesetzt ist oder VIP-Ladepunkte die gesamte Reserve beanspruchen.</td>
+        </tr>
+        <tr>
+          <td>Wallbox bleibt konstant bei exakt <strong>6,0 A</strong> stehen und regelt nicht höher.</td>
+          <td>Betriebsmodus steht auf <code>Solar First</code> ohne ausreichenden PV-Überschuss, oder der Onboard-Lader des Fahrzeugs lädt nur einphasig.</td>
+          <td>Modus testweise auf <code>Eco</code> oder <code>Boost</code> umschalten. Aktuelle PV-Erzeugung und Einspeisung auf dem GEMS-Hauptdashboard prüfen.</td>
+        </tr>
+        <tr>
+          <td>OCPP-Proxy meldet <strong>Disconnected / 0 active</strong>.</td>
+          <td>Upstream-CPO-URL fehlerhaft, lokale Firewall blockiert ausgehenden Port 443 oder ungültiges Authentifizierungs-Token.</td>
+          <td>Prüfen, ob die Upstream-URL den Platzhalter <code>{chargePointId}</code> enthält. Netzwerkverbindung über die Diagnosekonsole mittels <code>curl -I https://...</code> testen.</td>
+        </tr>
+        <tr>
+          <td>Hauptsicherung / SLS löst bei gleichzeitigem Laden aus.</td>
+          <td><code>PhaseLimitAmps</code> ist höher eingestellt als die reale Vorsicherung, oder der Smart-Meter-Lesekopf liefert verzögerte Messwerte.</td>
+          <td><code>PhaseLimitAmps</code> in den Einstellungen sofort auf den korrekten Sicherungswert reduzieren. Sitz und Sekundentakt des SML-IR-Lesekopfs bzw. P1-/Modbus-Zählers prüfen.</td>
+        </tr>
+        <tr>
+          <td>Neue Wallbox wird nicht automatisch per Auto-Onboarding angelegt.</td>
+          <td>Zero-Touch Auto-Onboarding ist deaktiviert, oder die eingestellte Obergrenze <code>Max Fleet Stations</code> (Standard 32, bis 256 erweiterbar) wurde erreicht.</td>
+          <td>Unter Einstellungen &rarr; Geräte (Flottenmodul) prüfen, ob <em>Zero-Touch Auto-Onboarding</em> aktiviert ist, und <em>Max Fleet Stations</em> bei Bedarf auf bis zu 256 erhöhen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="subsection-title" id="section-8-2">8.2 Echtzeit-Diagnose über das GEMS-Systemprotokoll (Logger)</h2>
+    <p>Sämtliche DLB-Arbitrierungsentscheidungen, §14a-EnWG-Steuersignale, Strombegrenzungen und OCPP-Proxy-Pakete werden in GEMS präzise mit Zeitstempel protokolliert. Elektrofachkräfte und Servicetechniker können die Live-Protokolle direkt in der Weboberfläche unter dem Reiter <strong>Protokoll (Logger)</strong> einsehen:</p>
+
+    <pre class="code-block">
+# Live-Diagnose der GEMS Flotten- &amp; DLB-Protokolle direkt in der GEMS-Weboberfläche:
+# http://ems.local öffnen -&gt; Reiter "Logger" -&gt; Filtern nach "Fleet", "DLB", "OCPP" oder "Proxy"
+
+# Beispielausgabe während einer aktiven DLB-Strombegrenzung:
+[INFO] ⚡ Fleet Auto-Onboarding: Registered new station 'Raedian Bay 04' (Bay 4, CPID: RD-NEO-08412)
+[INFO] OCPP Straight-Through Proxy CP RD-NEO-08412 connected to external CPO (subprotocol: ocpp1.6)
+[INFO] DLB Safety Arbitration: Capping external CPO limit (32.0 A) to local fuse headroom (13.5 A)
+[INFO] Cluster Setpoints Dispatched: Bay 01=16.0A, Bay 02=16.0A, Bay 03=11.0A, Bay 04=13.5A
+    </pre>
+
+    <div class="callout callout-tip">
+      <div class="callout-title">
+        <span>📞 Technischer Support &amp; Firmware-Updates</span>
+      </div>
+      <div>
+        Für technische Unterstützung, zertifizierte Hardwarevorlagen oder Firmware-Aktualisierungen besuchen Sie das zentrale Flottenmanagement-Portal unter <strong>ems.newenergygrid.com</strong> oder öffnen Sie das offizielle GEMS-Dokumentationsportal.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

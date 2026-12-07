@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solis Retrofit / Hybridwechselrichter &amp; Easyway UNIV5200 Heimspeicher Handbuch - GEMS</title>
+  <meta name="description" content="Vollständiges Schritt-für-Schritt-Handbuch für Verdrahtung, DIP-Schalter, CAN-Pinbelegung, Eastron SDM72D-M &amp; SDM630-M Smart Meter, SolisCloud-App und GEMS-Optimierung für Solis Retrofit- &amp; Hybridwechselrichter mit Easyway 5200 (UNIV5200) LiFePO4-Heimspeichern.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü öffnen oder schließen">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Solis &amp; Easyway UNIV5200 Leitfaden</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Solis, Easyway UNIV5200, SDM72D-M, SDM630-M, CAN-Pinout, DIP-Schalter suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="gems-solis-easyway-manual-de.pdf" class="nav-link-btn" target="_blank">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Solis &amp; UNIV5200 PDF</span>
+      </a>
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../solis.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/solis.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/solis.html" hreflang="fr" title="Français">FR</a>
+        <a href="solis.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Erste Schritte</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationszentrum</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Alle Gerätevorlagen</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Solis &amp; Easyway Leitfaden</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#compatibility" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>1. LV-Kompatibilität &amp; Auslegung</span>
+            </a>
+          </li>
+          <li>
+            <a href="#battery-wiring" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>2. DC- &amp; CAN-Batterieverdrahtung</span>
+            </a>
+          </li>
+          <li>
+            <a href="#dip-switches" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-grid"></use></svg>
+              <span>2.3 Parallele DIP-Schalter</span>
+            </a>
+          </li>
+          <li>
+            <a href="#eastron-meter" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>3. SDM72D-M &amp; SDM630-M Zähler</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-connection" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg>
+              <span>4. RS-485 &amp; S2-WL-ST Anbindung</span>
+            </a>
+          </li>
+          <li>
+            <a href="#soliscloud-settings" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>5. SolisCloud-App Einstellungen</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-onboarding" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>6. Hybrid vs. Retrofit in GEMS</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gems-optimization" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>7. Optimale GEMS-Strategie</span>
+            </a>
+          </li>
+          <li>
+            <a href="#troubleshooting" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>8. Prüfung &amp; Fehlerbehebung</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-solis-easyway-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Solis &amp; Easyway (PDF)</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-enerlution-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Enerlution Handbuch (PDF)</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-huawei-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Huawei Handbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Smart-Meter-Handbuch (PDF)</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-fleet-dlb-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>EV-Flotte &amp; DLB (PDF)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+          <a href="index.html">Docs</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="devices.html">Geräte</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Solis &amp; Easyway UNIV5200 Leitfaden</span>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-banner">
+          <h1 class="hero-title">Solis Retrofit / Hybrid &amp; Easyway UNIV5200 Leitfaden</h1>
+          <p class="hero-lead">
+            Vollständiges Referenzhandbuch für Elektrofachkräfte und Anlagenbetreiber zur Verdrahtung von <strong>Easyway 5200 (<code>UNIV5200</code>, 51,2 V 102 Ah LiFePO<sub>4</sub>)</strong> Heimspeichern und <strong>Eastron <code>SDM72D-M</code> / <code>SDM630-M</code></strong> Smart Metern im Zählerschrank an <strong>Solis Niedervolt-Retrofit- &amp; Hybridwechselrichtern</strong>, zu sämtlichen Parametern am Zähler-LCD &amp; in der <strong>SolisCloud-App</strong> sowie zur Optimierung von <strong>GRID-EMS (GEMS)</strong> für §14a EnWG, Solarspitzengesetz, <code>Dynamic-DE</code> Modul 3, Spitzenlastkappung und maximale Zelllebensdauer.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="gems-solis-easyway-manual-de.pdf" target="_blank" class="tab-btn active" style="border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.5rem; background:#ea580c; color:#ffffff; padding:0.6rem 1.2rem; text-decoration:none;">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Druckfähiges A4-Handbuch herunterladen (PDF)</span>
+            </a>
+            <a href="gems-solis-easyway-manual-de.html" target="_blank" class="tab-btn" style="border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; text-decoration:none;">
+              <span>Druckoptimierte HTML-Ansicht öffnen</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SECTION 1 -->
+        <h2 id="compatibility">1. LV-Spannungsgrenzen, kompatible Solis-Modelle &amp; Speicherauslegung</h2>
+        <p>
+          Das <strong>Easyway 5200 Energiespeichermodul (<code>UNIV5200</code>)</strong> ist ein <strong>51,2 V Nennspannungs-Modul (48-V-Klasse) auf LiFePO<sub>4</sub>-Basis</strong> mit <code>102 Ah</code> (<code>5,22 kWh</code> brutto / <code>~4,70 kWh</code> nutzbar bei 90 % DoD, <code>50 A</code> empfohlener Dauerlade-/Entladestrom pro Modul, erweiterbar auf bis zu <strong>16 parallele Module = 83,52 kWh</strong>).
+        </p>
+
+        <div class="callout callout-warning">
+          <strong>KRITISCHER SPANNUNGSSCHUTZ — Ausschließlich für Niedervolt- (<code>-L</code> / <code>48V</code>) Solis-Wechselrichter:</strong>
+          <ul>
+            <li><strong>Schalten Sie <code>UNIV5200</code>-Module niemals in Reihe!</strong> Mehrere Module müssen strikt in <strong>51,2 V Parallelschaltung</strong> verdrahtet werden (<code>P+</code> an <code>P+</code>, <code>P-</code> an <code>P-</code>).</li>
+            <li><strong>Schließen Sie <code>UNIV5200</code>-Speicher niemals an Hochvolt- (<code>-H</code>) Solis-Modelle an</strong> (wie <code>S6-EH3P-H</code> oder <code>RHI-3P-HVES</code>, die mit 160–600 Vdc arbeiten). Prüfen Sie stets das Typenschild-Suffix <strong><code>-L</code></strong> bzw. <strong><code>48ES</code></strong> am Wechselrichter!</li>
+          </ul>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Solis LV-Wechselrichterserie</th>
+                <th>Architektur &amp; GEMS-Vorlage</th>
+                <th>Max. Batteriestrom</th>
+                <th>Empfohlene UNIV5200-Anzahl</th>
+                <th>Haupt-DC-Leitung &amp; Schutzorgan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Solis RAI-3K-48ES-5G</strong> (3,0 kW 1P)</td>
+                <td>AC-Retrofit (<code>solis_retrofit</code>)</td>
+                <td><code>60 A</code> (~3,0 kW)</td>
+                <td><strong>1 – 3× UNIV5200</strong> (5,22–15,66 kWh)</td>
+                <td><code>25 mm²</code> • <strong>100 A</strong> DC-MCCB</td>
+              </tr>
+              <tr>
+                <td><strong>Solis S6-EA1P(3.6–6)K-L</strong> (1P)</td>
+                <td>AC-Retrofit (<code>solis_retrofit</code>)</td>
+                <td><code>75 – 125 A</code></td>
+                <td><strong>2 – 4× UNIV5200</strong> (≥2 Module für volle 5 kW+)</td>
+                <td><code>35 mm²</code> • <strong>125–160 A</strong> DC-MCCB</td>
+              </tr>
+              <tr>
+                <td><strong>Solis S5-EH1P(3–6)K-L</strong> (1P)</td>
+                <td>PV + Speicher (<code>solis_hybrid</code>)</td>
+                <td><code>62.5 – 100 A</code></td>
+                <td><strong>2 – 4× UNIV5200</strong> (1× begrenzt auf ~2,56 kW dauerhaft)</td>
+                <td><code>25–35 mm²</code> • <strong>125 A</strong> DC-MCCB</td>
+              </tr>
+              <tr>
+                <td><strong>Solis S6-EH1P(3–8)K-L-PLUS/PRO</strong></td>
+                <td>PV + Speicher (<code>solis_hybrid</code>)</td>
+                <td><code>70 – 190 A</code></td>
+                <td><strong>2 – 6× UNIV5200</strong> (≥3 Module für 8 kW dauerhaft)</td>
+                <td><code>35–50 mm²</code> • <strong>160–250 A</strong> DC-MCCB</td>
+              </tr>
+              <tr>
+                <td><strong>Solis S6-EH3P(5–10)K-L / NV-YD-L</strong></td>
+                <td>3P LV-Hybrid (<code>solis_hybrid</code>)</td>
+                <td><code>120 – 290 A</code></td>
+                <td><strong>3 – 8× UNIV5200</strong> (über Kupfer-DC-Sammelschiene)</td>
+                <td><code>50–70 mm²</code> • <strong>200–300 A</strong> DC-MCCB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <h2 id="battery-wiring">2. Schritt-für-Schritt-Verdrahtung: Easyway UNIV5200 an Solis-Wechselrichter</h2>
+        <p>
+          Führen Sie sämtliche Leistungs-, Schutzleiter-, DIP-Schalter- und Kommunikationsarbeiten durch, während alle AC-Leitungsschutzschalter, PV-DC-Trennschalter, externen DC-MCCB-Schutzschalter und Batterieschalter <strong>AUSGESCHALTET</strong> sind.
+        </p>
+
+        <h3>2.1 DC-Leistung, ungepolter DC-MCCB &amp; Diagonal- / Sammelschienenregeln</h3>
+        <ol>
+          <li><strong>Externer 2-poliger ungepolter DC-Leistungsschalter:</strong> Installieren Sie einen dedizierten <strong>ungepolten 2-poligen DC-MCCB oder NH-gBat-DC-Sicherungslasttrennschalter</strong> (<code>≥ 80 Vdc</code>, <code>100 A – 300 A</code> gemäß obiger Tabelle) zwischen der Batteriebank und den Solis-Klemmen <code>BAT+</code> / <code>BAT-</code>. Verwenden Sie niemals gepolte AC-Leitungsschutzschalter in bidirektionalen Batteriekreisen.</li>
+          <li><strong>2 bis 3 parallele Module — Diagonale Abgriffregel (Tichelmann-Prinzip):</strong> Verbinden Sie <code>P+</code> mit <code>P+</code> und <code>P-</code> mit <code>P-</code> über exakt gleich lange Brückenkabel. Schließen Sie die Hauptleitung <strong><code>BAT+</code></strong> des Wechselrichters an <strong>Modul 1 (Master) <code>P+</code></strong> und die Hauptleitung <strong><code>BAT-</code></strong> an <strong><code>P-</code> des LETZTEN Moduls</strong> (Modul 2 bzw. Modul 3) an. Durch den identischen Schleifenwiderstand teilen alle Module Lade- und Entladeströme exakt symmetrisch auf!</li>
+          <li><strong>4 bis 16 parallele Module — Kupfer-DC-Sammelschienenregel:</strong> Führen Sie ab 4 Modulen von jedem <code>UNIV5200</code> gleich lange abgesicherte <code>25 mm²</code>-Abgangsleitungen auf eine positive und negative <strong>verzinnte Kupfer-DC-Sammelschiene</strong> (<code>250–400 A</code>) und speisen Sie den Solis-Wechselrichter von dieser Sammelschiene.</li>
+          <li><strong>Schutzpotentialausgleich (<code>⏚ PE</code>):</strong> Verbinden Sie jede Erdungsschraube am <code>UNIV5200</code>-Gehäuse und Batterierack über einen grün-gelben Kupfer-Schutzleiter <code>≥ 6 mm²</code> mit der PE-Schiene des Solis-Wechselrichters.</li>
+        </ol>
+
+        <h3>2.2 BMS-CAN-RJ45-Pinbelegung (Master-Modul 1 <code>CAN</code> &harr; Solis <code>BMS</code>-Port)</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>RJ45-Pin</th>
+                <th>T568B-Aderfarbe</th>
+                <th>Solis <code>BMS / CAN</code>-Port</th>
+                <th>Easyway UNIV5200 <code>CAN</code>-Port</th>
+                <th>Verdrahtungsaktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pin 1 – 3</strong></td>
+                <td>Weiß-Orange / Orange / Weiß-Grün</td>
+                <td>NC / Enable GND / RS485-B</td>
+                <td>Reserviert / Interner Bus</td>
+                <td><strong>Offen / Nicht belegt lassen</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 4</strong></td>
+                <td><strong>Blau</strong></td>
+                <td><strong><code>CAN-H</code> (CAN High)</strong></td>
+                <td><strong><code>CAN-H</code> (CAN High)</strong></td>
+                <td><strong>Pin 4 &harr; Pin 4 verbinden</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 5</strong></td>
+                <td><strong>Weiß / Blau</strong></td>
+                <td><strong><code>CAN-L</code> (CAN Low)</strong></td>
+                <td><strong><code>CAN-L</code> (CAN Low)</strong></td>
+                <td><strong>Pin 5 &harr; Pin 5 verbinden</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pin 6 – 8</strong></td>
+                <td>Grün / Weiß-Braun / Braun</td>
+                <td>RS485-A / <strong>Pin 7: +12V Enable</strong></td>
+                <td>Reserviert / Interner Bus</td>
+                <td><strong>Offen / Nicht belegt lassen</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <em>Praxistipp für Elektrofachkräfte:</em> Indem Sie <strong>ausschließlich Pin 4 (<code>CAN-H</code>) und Pin 5 (<code>CAN-L</code>)</strong> durchverbinden, verhindern Sie zuverlässig, dass Pin 7 (<code>+12V Enable</code>) oder die RS-485-Adern auf Pin 3/6 des Solis auf reservierte Pins des Batterie-BMS rückspeisen!
+        </p>
+
+        <h3 id="dip-switches">2.3 Parallele Inter-Pack-Linkkabel &amp; binäre <code>ADD</code>-DIP-Schaltertabelle</h3>
+        <p>
+          Verbinden Sie ungekreuzte Standard-CAT5e/CAT6-Patchkabel von <strong>Modul 1 (Master) <code>RS485-B / Link Out</code> &rarr; Modul 2 <code>RS485-A / Link In</code> &rarr; Modul 3 In</strong>. Lassen Sie den <code>CAN</code>-Port an allen Slave-Modulen frei. Stellen Sie die <strong><code>ADD</code>-DIP-Schalter im ausgeschalteten Zustand aller Module ein</strong> (<code>ON = 1</code>, <code>OFF = 0</code>, von links nach rechts SW1..SW4):
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>UNIV5200 Modulrolle</th>
+                <th>SW 1</th>
+                <th>SW 2</th>
+                <th>SW 3</th>
+                <th>SW 4</th>
+                <th>Binär</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Einzelmodul oder Master (Modul 1)</strong></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><strong><code>0000</code></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Slave 1 (Modul 2 — 10,44 kWh)</strong></td>
+                <td><strong><code>ON</code></strong></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>1000</code></td>
+              </tr>
+              <tr>
+                <td><strong>Slave 2 (Modul 3 — 15,66 kWh)</strong></td>
+                <td><code>OFF</code></td>
+                <td><strong><code>ON</code></strong></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>0100</code></td>
+              </tr>
+              <tr>
+                <td><strong>Slave 3 (Modul 4 — 20,88 kWh)</strong></td>
+                <td><strong><code>ON</code></strong></td>
+                <td><strong><code>ON</code></strong></td>
+                <td><code>OFF</code></td>
+                <td><code>OFF</code></td>
+                <td><code>1100</code></td>
+              </tr>
+              <tr>
+                <td><strong>Slaves 4 – 15 (Modul 5 – 16)</strong></td>
+                <td colspan="4">Binäre Folge fortsetzen: Modul 5 = <code>0010</code>, Modul 6 = <code>1010</code>, Modul 7 = <code>0110</code> &hellip; Modul 16 = <code>1111</code></td>
+                <td><code>0010..1111</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.4 Sichere Soft-Start-Einschaltreihenfolge (Vorladung / Pre-Charge)</h3>
+        <ol>
+          <li>Prüfen Sie im spannungslosen Zustand die DC-Polarität mit einem Multimeter (alle Schalter AUS).</li>
+          <li>Schalten Sie die einzelnen <code>UNIV5200</code>-Schutzschalter <strong>EIN</strong> und schließen Sie den externen <strong>2-poligen DC-MCCB</strong>, solange sich die BMS-LEDs noch im Ruhezustand befinden.</li>
+          <li>Halten Sie an <strong>Modul 1 (Master) die Taste <code>SW / POWER</code></strong> für <code>2–3 Sekunden</code> gedrückt, damit der interne Vorladewiderstand die DC-Zwischenkreiskondensatoren des Solis sanft auflädt (<code>RUN</code>-LED grün, <code>ALM</code>-LED aus; die Slave-Module wachen automatisch nacheinander auf).</li>
+          <li>Schalten Sie den Solis PV-DC-Lasttrennschalter <strong>EIN</strong> (bei Hybridwechselrichtern) und anschließend den AC-Leitungsschutzschalter im Zählerschrank <strong>EIN</strong>.</li>
+        </ol>
+
+        <!-- SECTION 3 -->
+        <h2 id="eastron-meter">3. Eastron SDM72D-M oder SDM630-M Smart Meter verdrahten &amp; konfigurieren</h2>
+        <p>
+          Die 4-TE-Hutschienenzähler für dreiphasige Zweirichtungsmessung per Modbus RTU von Eastron — der <strong><code>SDM72D-M</code></strong> (sowie der aktualisierte <strong><code>SDM72D-M-2</code></strong>, direktmessend bis <code>80 A / 100 A</code>) und der <strong><code>SDM630-M</code></strong> (<strong><code>SDM630-Modbus V2/V3</code></strong> <code>80 A / 100 A</code> direktmessend oder <strong><code>SDM630MCT</code></strong> mit Stromwandlern) — teilen sich dieselbe IEEE-754 <code>Float32</code>-Registertabelle (<code>0x0000–0x004A</code>) und arbeiten nahtlos mit Solis-Wechselrichtern und GEMS zusammen.
+        </p>
+
+        <div class="callout callout-warning">
+          <strong>EINZELNER RS-485-MASTER — Wählen Sie Topologie 1 ODER Topologie 2 (niemals beide gleichzeitig an einem Zähler!):</strong>
+          <ul>
+            <li><strong>Topologie 1 (Empfohlener Standard — Verdrahtet am Solis <code>Meter</code>-RJ45-Port):</strong> Schließen Sie den <code>SDM72D-M</code> / <code>SDM630-M</code> am <code>Meter</code>-Port des Solis an. Dies ermöglicht dem Solis eine autonome Hardware-<code>Self-Use</code>-Regelung und überträgt gleichzeitig die Echtzeit-Netzleistung + 3-Phasen-Ströme an GEMS, sobald <code>Grid Meter Connected? = Aktiviert</code> gesetzt ist.</li>
+            <li><strong>Topologie 2 (Direkt an GEMS — Anlagen ohne optischen SML-Lesekopf / ohne P1-Port):</strong> Schließen Sie einen dedizierten <code>SDM72D-M</code> / <code>SDM630-M</code> direkt per USB-zu-RS485 (oder RS-485-TCP-Gateway auf <code>:502</code>) mit der Vorlage <code>eastron_sdm72_x96</code> bzw. <code>eastron_sdm630</code> an GEMS an. <em>(Kann sich einen GEMS USB-RS485-Bus mit Solis Option A teilen, indem Zähler <code>Addr = 002</code> und Solis <code>Addr = 001</code> gesetzt werden).</em></li>
+            <li><strong>Regel für dreiphasige Hausanschlüsse:</strong> Installieren Sie selbst bei einem <strong>einphasigen</strong> Solis-Wechselrichter (<code>RAI-3K</code>, <code>S6-EA1P</code>, <code>S5-EH1P</code>, <code>S6-EH1P</code>) an einem dreiphasigen Hausanschluss stets einen dreiphasigen <strong><code>SDM630-M</code> oder <code>SDM72D-M-2</code></strong> (bevorzugen Sie die V2 <code>-2</code> gegenüber älteren V1-Geräten für vollständige phasenweise <code>V/I</code>-Register zur Schieflastbegrenzung sowie Unterstützung von <code>3×230V</code>-Dreiecknetzen <code>3P3W</code>!).</li>
+          </ul>
+        </div>
+
+        <h3>3.1 Anschluss: Haupt-AC-Leistung, Einbauort im Zählerschrank &amp; RS-485-Pinbelegung</h3>
+        <ul>
+          <li><strong>Einbauort im Zählerschrank (entscheidend für Retrofit und Hybrid):</strong> Montieren Sie den Zähler <strong>unmittelbar hinter dem offiziellen Messstellenbetreiber-Zähler / Hauptschalter</strong>, strikt <strong>netzseitig (stromaufwärts)</strong> vor sämtlichen Hausstromkreisen, Wärmepumpen, <strong>Raedian</strong>-Wallboxen, bestehenden PV-Wechselrichtern und dem AC-Leitungsschutzschalter des Solis.</li>
+          <li><strong>Direktmessende AC-Käfigklemmen (<code>SDM72D-M</code> / <code>SDM72D-M-2</code> &amp; <code>SDM630-M</code>, bis 100 A):</strong>
+            <ul>
+              <li><strong>Obere Klemmen (Netzanschluss EINGANG):</strong> <code>1 = L1 IN</code>, <code>2 = L2 IN</code>, <code>3 = L3 IN</code>, <code>4 = N IN</code>.</li>
+              <li><strong>Untere Klemmen (Hausverteilung / PV / Solis / Wallbox AUSGANG):</strong> <code>5 = L1 OUT</code>, <code>6 = L2 OUT</code>, <code>7 = L3 OUT</code>, <code>8 = N OUT</code>. <em>(Bei <code>3×230V</code>-Dreiecknetzen <code>3P3W</code> mit <code>SDM630-M</code> / <code>SDM72D-M-2</code> Klemmen <code>4 &amp; 8</code> frei lassen; Eingang OBEN und Ausgang UNTEN niemals vertauschen!).</em></li>
+            </ul>
+          </li>
+          <li><strong>Stromwandler-Variante (<code>SDM630MCT</code>):</strong> Sichern Sie die Spannungsabgriffe ab (<code>0,5 A–2 A</code>) auf <code>V1/V2/V3/VN</code> (<code>Klemmen 4, 3, 2, 1</code>) und verdrahten Sie <code>CT1 (20/19)</code>, <code>CT2 (18/17)</code>, <code>CT3 (16/15)</code> phasengleich mit korrekt ausgerichteten Wandlerpfeilen.</li>
+        </ul>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>RS-485-Signal</th>
+                <th>Eastron-Zählerklemme (<code>SDM72D-M</code> &amp; <code>SDM630-M</code>)</th>
+                <th>Topologie 1: Solis <code>Meter</code>-RJ45 (T568B)</th>
+                <th>Topologie 2: GEMS USB-RS485 / Gateway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>RS485-A (+)</code></strong></td>
+                <td><strong><code>A</code> / <code>A+</code> / <code>485A</code></strong> <em>(Pin <code>10</code> beim SDM630-V2 Direkt; Pin <code>14</code> beim SDM630MCT; beschriftet mit <code>A</code> beim SDM72D-M)</em></td>
+                <td><strong>RJ45 Pin 1 (Weiß/Orange)</strong><br><em>(oder Schraubklemme <code>MTR485A</code>)</em></td>
+                <td>Adapter <strong><code>A+</code> / <code>D+</code> / <code>T/R+</code></strong></td>
+              </tr>
+              <tr>
+                <td><strong><code>RS485-B (-)</code></strong></td>
+                <td><strong><code>B</code> / <code>B-</code> / <code>485B</code></strong> <em>(Pin <code>9</code> beim SDM630-V2 Direkt; Pin <code>13</code> beim SDM630MCT; beschriftet mit <code>B</code> beim SDM72D-M)</em></td>
+                <td><strong>RJ45 Pin 2 (Orange)</strong><br><em>(oder Schraubklemme <code>MTR485B</code>)</em></td>
+                <td>Adapter <strong><code>B-</code> / <code>D-</code> / <code>T/R-</code></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Schirm / GND</strong></td>
+                <td><strong><code>G</code> / <code>GND</code></strong> <em>(Niemals die S0-Impulsausgänge <code>+ / -</code> verwenden!)</em></td>
+                <td><strong>RJ45 Pin 3 – 8 offen lassen</strong></td>
+                <td>Adapter <strong><code>GND</code></strong> (<code>120 &Omega;</code> falls &gt; 30 m)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.2 Konfiguration: Zähler-LCD (Passwort <code>1000</code>), SolisCloud &amp; GEMS</h3>
+        <ol>
+          <li><strong>Am Frontdisplay des Zählers (Standardpasswort = <code>1000</code>):</strong>
+            <ul>
+              <li><em>Entsperren:</em> Halten Sie am <code>SDM630-M</code> die Taste <strong><code>E</code></strong> für <code>3 s</code> gedrückt &rarr; <code>1000</code> eingeben &rarr; <code>E</code> gedrückt halten. Halten Sie am <code>SDM72D-M</code> / <code>SDM72D-M-2</code> die Fronttaste <code>3 s</code> lang gedrückt &rarr; kurzer Druck zum Erhöhen der Ziffer / langer Druck zum Weiterschalten für <code>1000</code>.</li>
+              <li><em>Parameter:</em> Setzen Sie <strong>Adresse (<code>Addr</code> / <code>Add</code>) = <code>001</code></strong> (oder <code>002</code> ausschließlich auf einem geteilten GEMS RS-485-Bus neben Solis ID <code>1</code>), <strong>Baudrate (<code>bAud</code> / <code>baud</code>) = <code>9600</code></strong>, <strong>Parität (<code>PrtY</code> / <code>Par</code>) = <code>nO</code> / <code>none</code> (<code>8N1</code>)</strong> und <strong>Netzsystem (<code>SYS</code>) = <code>3P4</code></strong> (<code>3×400V+N</code>), <strong><code>3P3</code></strong> (<code>3×230V</code> Dreieck) oder <strong><code>1P2</code></strong> (<code>1×230V</code>). Prüfen Sie, ob das <strong>Telefonhörer-Symbol (<code>📞</code>)</strong> im LCD erscheint, sobald die Abfrage startet!</li>
+            </ul>
+          </li>
+          <li><strong>In der SolisCloud-App (Topologie 1 — Verdrahtet am Solis <code>Meter</code>-Port):</strong> Wählen Sie unter <code>Advanced Settings &rarr; Storage Energy Set &rarr; Meter Set</code> den Typ <strong><code>Eastron 3P</code></strong> (bzw. <strong><code>SDM630</code></strong> — funktioniert identisch für <code>SDM630-M</code> und <code>SDM72D-M</code>!) sowie <strong>Placement = <code>Meter in Grid</code></strong>. Prüfen Sie unter <code>Information &rarr; Meter Info</code>, dass kein <code>Meter_Comm_FAIL</code> anliegt.</li>
+          <li><strong>In GEMS (<code>Einstellungen &rarr; Geräte</code>):</strong>
+            <ul>
+              <li><em>Topologie 1 (Am Solis verdrahtet):</em> Aktivieren Sie einfach <strong><code>Grid Meter Connected? = Aktiviert</code></strong> auf Ihrer Solis Hybrid- / Retrofit-Gerätekarte (legen Sie keine doppelte Eastron-Karte an).</li>
+              <li><em>Topologie 2 (Direkt an GEMS verdrahtet):</em> Fügen Sie einen <strong>Smart Meter</strong> mit der Vorlage <strong><code>Eastron SDM72D / SMART X96 3-Phase Meter</code></strong> (<code>eastron_sdm72_x96</code>) bzw. <strong><code>Eastron SDM630 3-Phase Meter</code></strong> (<code>eastron_sdm630</code>) auf dem persistenten Pfad <code>/dev/serial/by-id/...</code> (<code>9600 None</code>) oder TCP <code>:502</code> hinzu, <code>Modbus ID = 1</code> (bzw. <code>2</code> auf geteiltem Bus), <code>Poll Interval = 2s</code>, <code>Phase Wiring = L1-L2-L3</code>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <!-- SECTION 4 -->
+        <h2 id="gems-connection">4. Solis mit GEMS verbinden (RS-485 vs. S2-WL-ST LAN-Stick)</h2>
+        <ul>
+          <li><strong>Option A (Empfohlener Goldstandard — Direktes USB-RS485 oder industrielles RS-485-Ethernet-Gateway):</strong> Verdrahten Sie eine geschirmte verdrillte Zweidrahtleitung (<code>9600 bps, 8N1</code>, Slave-ID <code>1</code>) an den dedizierten internen <code>RS485 / Modbus</code>-Port des Solis S6 — oder verbinden Sie am 4-poligen runden <code>COM</code>-Stecker <strong>Pin 3 (Gelb) = <code>RS485A+</code></strong> und <strong>Pin 4 (Blau) = <code>RS485B-</code></strong> (optional Pin 2 Schwarz = <code>GND</code>; <strong>Pin 1 Rot +5V niemals anschließen!</strong>). Bietet deterministische <code>2–3 s</code> Regelung völlig unabhängig von Cloud-Sticks.</li>
+          <li><strong>Option B (Kabelgebundener <code>S2-WL-ST</code> Dual-Wi-Fi/LAN-Stick oder <code>DLS-L</code>):</strong> Stecken Sie ein RJ45-Ethernet-Kabel in den <code>S2-WL-ST</code>, vergeben Sie im Router eine feste DHCP-IP und verbinden Sie GEMS per Modbus TCP über Port <code>502</code> (<code>5 s</code> Abfrageintervall). <em>Hinweis: Einfache reine WLAN-Sticks vom Typ <code>S3-WiFi-ST</code> senden nur ausgehend in die Cloud und verwerfen lokale Verbindungen auf Port <code>502</code> (<code>i/o timeout</code> trotz Sichtbarkeit in ARP/DHCP); <code>S2-WL-ST</code>-Sticks mit älterer Firmware (<code>&lt; 100121cf</code> / <code>100141dx</code>) benötigen ein Remote-Modbus-TCP-Firmwareupdate über den Solis-Support — oder nutzen Sie Option A.</em></li>
+        </ul>
+
+        <!-- SECTION 5 -->
+        <h2 id="soliscloud-settings">5. Exakte Parameter in der SolisCloud-App (Lokale Bluetooth-Inbetriebnahme)</h2>
+        <p>
+          Öffnen Sie die <strong>SolisCloud-App</strong> unmittelbar neben dem Wechselrichter, tippen Sie auf <strong>Me &rarr; More Tools &rarr; Local Operation / Local Debugging &rarr; Connect with Bluetooth</strong>, melden Sie sich als <strong>Installer</strong> an und prüfen Sie jede nachfolgende Einstellung:
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Menüpfad in SolisCloud</th>
+                <th>Erforderliche Einstellung</th>
+                <th>Technische Begründung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Storage Energy Set &rarr; Battery Select</code></td>
+                <td><strong><code>Lithium Battery</code> &rarr; Model: <code>Lithium Battery LV</code></strong><br><strong style="color:#dc2626;">(NICHT <code>PYLON LV</code> wählen!)</strong></td>
+                <td>Aktiviert die Closed-Loop 500-kbps-CAN-Kopplung mit dem Easyway <code>UNIV5200</code>. <strong>Wählen Sie NICHT <code>PYLON LV</code></strong> — dieses Profil funktioniert nicht mit dem Easyway <code>UNIV5200</code>-Heimspeicher. Prüfen Sie <code>BMS Info = Normal</code> mit Live-SOC % und Stromgrenzen!</td>
+              </tr>
+              <tr>
+                <td><code>Battery Select &rarr; Overdischarge SOC</code></td>
+                <td><strong><code>10 %</code></strong> <em>(<code>15–20 %</code> bei Notstromkreisen)</em></td>
+                <td>Entspricht der 90-%-DoD-Spezifikation von Easyway und schützt die Lebensdauer der LiFePO<sub>4</sub>-Zellen.</td>
+              </tr>
+              <tr>
+                <td><code>Battery Select &rarr; Forcecharge SOC</code></td>
+                <td><strong><code>5 %</code></strong> <em>(Mindestens 5 % unter Overdischarge halten!)</em></td>
+                <td>Verhindert, dass Solis jede Nacht unerwünschte Netz-Notladungen startet, sobald der Ruhe-SOC um 1 % absinkt!</td>
+              </tr>
+              <tr>
+                <td><code>Battery Select &rarr; Max Charge / Discharge A</code></td>
+                <td><strong><code>50 A × Modulanzahl</code></strong><br><em>(bis zum Wechselrichter-Maximum)</em></td>
+                <td>Schöpft die volle Speicherleistung aus (<code>50 A</code> = 1 Modul, <code>100 A</code> = 2 Module, <code>150 A</code> = 3 Module).</td>
+              </tr>
+              <tr>
+                <td><code>Storage Mode Select</code></td>
+                <td><strong><code>Self-Use = ON</code></strong><br><em>(Alle TOU-Timer, Backup Reserve &amp; Feed-in Priority = OFF)</em></td>
+                <td>Gewährleistet reinen autonomen Eigenverbrauch ohne interne Timerkonflikte mit GEMS (GEMS bereinigt beim Verbinden einmalig auch kollidierende <code>TOU</code>-, <code>Backup Reserve</code>- und <code>Feed-in Priority</code>-Bits).</td>
+              </tr>
+              <tr>
+                <td><code>Storage Mode Select &rarr; Allow Grid Charging</code></td>
+                <td><strong><code>Allow / Enable</code></strong></td>
+                <td>Erforderlich, damit GEMS in günstigen/negativen Day-Ahead- bzw. §14a-Modul-3-<code>NT</code>-Stunden sowie für die Winter-Notladung aus dem Netz laden darf.</td>
+              </tr>
+              <tr>
+                <td><code>Meter Set</code> &amp; <code>Internal EPM</code></td>
+                <td><strong><code>Eastron 3P</code> (<code>SDM630 / SDM72D-M</code>) oder <code>Acrel</code> • <code>Meter in Grid</code></strong><br><strong><code>Internal EPM = OFF</code></strong></td>
+                <td>Garantiert exakte Bezugs-/Einspeisemessung am Hausanschluss (Zähler direkt hinter dem MSB-Zähler und vor Bestands-PV bei Retrofit montieren!), während GEMS die Einspeisebegrenzung dynamisch übernimmt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 6 -->
+        <h2 id="gems-onboarding">6. Solis Hybrid vs. Solis Retrofit in GEMS einbinden</h2>
+        <ul>
+          <li><strong>Solis Hybridwechselrichter (<code>S5-EH1P</code>, <code>S6-EH1P</code>, <code>S6-EH3P-L</code> mit PV-Strings + UNIV5200):</strong> Binden Sie unter <strong>Einstellungen &rarr; Geräte</strong> (im entsperrten Installateurmodus) zuerst Ihren Zähler am Hausanschluss ein (optischer USB-IR-Lesekopf <code>sml_usb_ir</code>, <code>p1_serial</code> oder GEMS-verdrahteter <strong>Eastron <code>SDM72D-M / SDM630-M</code></strong>) und wählen Sie danach <strong>Inverter / Solar &rarr; <code>Solis S5/S6 Hybrid Inverter</code></strong> (<code>solis_hybrid</code>). Setzen Sie <code>Port = 502</code> (oder <code>/dev/serial/by-id/...</code> mit <code>9600 8N1</code>), <code>Modbus ID = 1</code>, exakte <code>Rated Power (kW)</code>, <code>Allow Curtailment = Aktiviert</code>, <code>Poll Interval = 2–3s</code> (RS-485) bzw. <code>5s</code> (<code>S2-WL-ST</code>), exakte <code>Phase Wiring</code>, <code>Grid Meter Connected? = Aktiviert</code> (falls am Solis verdrahtet), <code>Battery Connected? = Aktiviert</code> sowie die gesamte <code>Battery Capacity (kWh)</code> (<code>5.2</code>, <code>10.4</code>, <code>15.7</code>, <code>20.9</code>...).</li>
+          <li><strong>Solis AC-gekoppelter Retrofit (<code>RAI-3K-48ES-5G</code>, <code>S6-EA1P-L</code> mit UNIV5200 neben bestehendem PV-Wechselrichter):</strong> Binden Sie zuerst Ihren Smart Meter am Hausanschluss (<code>sml_usb_ir</code>, <code>p1_serial</code> oder GEMS-verdrahteten <strong><code>SDM72D-M / SDM630-M</code></strong>) + Ihren <strong>bestehenden PV-Wechselrichter</strong> ein und fügen Sie das Solis-Gerät anschließend unter <strong>Battery &rarr; <code>Solis Retrofit Storage System</code></strong> (<code>solis_retrofit_battery</code>, oder unter <strong>Inverter / Solar &rarr; <code>Solis Retrofit Inverter (AC Storage)</code></strong>) mit exakter <code>Phase Wiring</code> (<code>L1</code>, <code>L2</code> oder <code>L3</code> — wichtig für VDE-AR-N 4105 Schieflastbegrenzung!), gesamter UNIV5200-Kapazität (<code>kWh</code>) und <code>Grid Meter Connected? = Aktiviert</code> hinzu, sofern der Eastron-Zähler direkt am Solis <code>Meter</code>-Port hängt.</li>
+          <li><strong>Automatische Badges für Firmware, Modell &amp; BMS-Profil:</strong> Sobald das Gerät <code>● Online</code> ist, erkennt und zeigt GEMS automatisch das <strong>Solis-Hardwaremodell</strong>, die <strong>Seriennummer</strong>, die <strong>Wechselrichter</strong>-DSP/HMI-Firmwareversion (z.&nbsp;B. <code>4C0050 (DSP 50 / HMI 4C)</code>) sowie das aktive <strong>BMS</strong>-Batterieprofil (<code>Lithium Battery LV</code> gegenüber <code>PYLON_LV</code>) direkt auf der Gerätekarte unter <strong>Einstellungen &rarr; Geräte</strong>, im <strong>Debug</strong>-Dialog und in <strong>GRID-EMS-SERVER</strong> an.</li>
+        </ul>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/settings_devices_inverter_form.png" alt="GEMS Solis Hybrid und Speicher Konfigurationsformular" loading="lazy">
+          <div class="doc-screenshot-caption">Konfiguration von Solis-Endpunkt, Nennleistung, Phasenanschluss und gesamter Easyway UNIV5200-Speicherkapazität in GEMS.</div>
+        </div>
+
+        <!-- SECTION 7 -->
+        <h2 id="gems-optimization">7. Optimale GEMS-Strategie &amp; Koordination mit Wallboxen</h2>
+        <ol>
+          <li><strong>Open-Meteo PV-Prognose aktivieren (<code>Einstellungen &rarr; Strategie</code>):</strong> Hinterlegen Sie die Standortkoordinaten und aktivieren Sie <strong>Enable Open-Meteo Solar Forecast Ingestion</strong>, damit GEMS nachts kein Geld für Netzladen des UNIV5200 ausgibt, wenn ein sonniger Vormittag prognostiziert ist.</li>
+          <li><strong>Regionalen Betriebsmodus &amp; Netzregeln wählen:</strong>
+            <ul>
+              <li><strong>Deutschland (<code>DE</code> — §14a EnWG, Solarspitzengesetz &amp; <code>Dynamic-DE</code> Modul 3):</strong> Kombinieren Sie für steuerbare Verbrauchseinrichtungen (<em>SteuVE</em>) eine <code>fnn_steuerbox</code> für die <strong>§14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> (<code>4,2 kW + GZF</code> + lokaler PV-Überschuss) mit der <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em></strong> (<code>&le; 4,6 kVA / 20 A</code> — entscheidend bei einphasigen <code>S6-EA1P</code> / <code>S6-EH1P</code> Wechselrichtern!). Gemäß <strong>Solarspitzengesetz</strong> überwacht GEMS die <strong>§9 EEG <code>60 %</code>-Einspeisebegrenzung</strong> und regelt bei negativen EPEX-Spotpreisen nach <strong>§51 EEG</strong> dynamisch ab, sobald die Easyway <code>UNIV5200</code>-Speicher voll sind. Wählen Sie unter <strong>Stromvertrag</strong> das Profil <strong><code>Dynamic-DE</code></strong> inkl. <strong>§14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong>, um günstige <code>NT</code>-Netzentgeltfenster optimal zu nutzen.</li>
+              <li><strong>Flandern (<code>Flanders Mode</code>):</strong> Setzen Sie <code>Capacity Peak Limit = 2.5 kW</code> (oder Ihre historische Spitze) und <code>Buffer = 150–200 W</code> und tragen Sie etwaige <strong>GSC-Zertifikate</strong> (<code>€/MWh</code>) ein — besonders wichtig bei Solis-Retrofit-Nachrüstungen auf Bestandsdächern!</li>
+              <li><strong>Niederlande (<code>Netherlands Mode</code>):</strong> Aktivieren Sie <code>Active Inverter Curtailment</code> (Schwelle <code>0.00 €/kWh</code>), um Easyway-Speicher + EV-Ladung zu priorisieren und Einspeisekosten bei negativen Preisen zu vermeiden.</li>
+            </ul>
+          </li>
+          <li><strong>Easyway UNIV5200 Arbitrage &amp; Zellschutz:</strong> Setzen Sie <strong>Charging Strategy Mode</strong> auf <code>Dynamic 24h Forecast</code>, <strong>Battery Wear Cost</strong> auf <strong><code>0.04 €/kWh</code></strong> und aktivieren Sie <strong>Winter / Low-Solar Grid Charge Fallback</strong> (<code>Trigger 25%</code> &rarr; <code>Target 65%</code> verteilt über die <code>2–3 günstigsten Stunden</code>).</li>
+          <li><strong>Verhindern, dass Wallboxen (Raedian) den UNIV5200 entleeren &amp; Spitzen-Netzladeschutz:</strong> GEMS schaltet automatisch eine aktive <code>0 W</code> Remote-Control-Sperre (<code>43135=1, 43136=0, 43129=0</code>) scharf, sobald eine gesteuerte <strong>Raedian</strong>-Wallbox aus dem Netz lädt (<code>Now</code> oder Günstigste-Stunden-<code>Eco</code>) oder wenn ungeplantes Netzladen ab <code>&ge; 10% SOC</code> außerhalb freigegebener Niedertariffenstern auftritt (während die Eigenverbrauchsentladung oberhalb des Reserve-SOC sofort übernimmt und der BMS-Tiefentladeschutz <code>&lt; 10% SOC</code> unberührt bleibt). Für nicht eingebundene Ladegeräte fügen Sie eine <strong>Regelbasierte Batterie-Kostenoptimierung</strong> mit <strong>Action = <code>Hold (Idle / No Export)</code></strong> während Ihres Nachtfensters (z.&nbsp;B. <code>01:00 – 05:00 Uhr</code>) hinzu, um 100 % Ihrer Easyway-Speicherladung für die Morgenspitze zu sichern!</li>
+        </ol>
+
+        <!-- SECTION 8 -->
+        <h2 id="troubleshooting">8. Kurzreferenz zur Fehlerbehebung</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Wahrscheinliche Ursache</th>
+                <th>Abhilfe durch die Elektrofachkraft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>CAN_Comm_FAIL</code> / <code>BatName-FAIL</code></strong></td>
+                <td>Falsches Batteriemodell (z.&nbsp;B. <code>PYLON LV</code> gewählt — funktioniert NICHT mit Easyway <code>UNIV5200</code>) oder fehlerhaftes CAN-Kabel / falscher Port</td>
+                <td>CAN-Kabel (nur Pin 4 &amp; 5 belegt) vom <code>CAN</code>-Port des Master-Moduls 1 (<code>ADD=0000</code>) zum Solis <code>BMS</code>-Port führen; <code>Lithium Battery &rarr; Model: Lithium Battery LV</code> wählen (<strong>nicht</strong> <code>PYLON LV</code>).</td>
+              </tr>
+              <tr>
+                <td><strong><code>Meter_Comm_FAIL</code> (oder Eastron in GEMS offline)</strong></td>
+                <td><code>A/B</code> vertauscht, Parität auf <code>Even</code>, falsche Slave-ID, an Impulsausgang <code>+/-</code> angeschlossen oder zwei Master gleichzeitig</td>
+                <td>Zähler entsperren (<code>PASS 1000</code>): <code>Addr = 001</code>, <code>9600</code>, <code>Parity = None (8N1)</code> setzen; Solis RJ45 Pin 1 (Weiß-Orange) &rarr; <code>A+</code> &amp; Pin 2 (Orange) &rarr; <code>B-</code> verbinden; in SolisCloud <code>Eastron 3P</code> wählen.</td>
+              </tr>
+              <tr>
+                <td><strong>Speicher speist ins Netz ein, sobald Hauslast eingeschaltet wird</strong></td>
+                <td><code>SDM72D-M / SDM630-M</code> Oben (<code>1–4</code> IN) &amp; Unten (<code>5–8</code> OUT) vertauscht oder CT-Wandlerpfeil umgekehrt</td>
+                <td>Hausanschluss-Netzseite oben auf <strong><code>1–4</code> (IN)</strong> einspeisen und Hausverteilung/PV/Solis unten auf <strong><code>5–8</code> (OUT)</strong> abführen; beim <code>SDM630MCT</code> Wandlerrichtung prüfen.</td>
+              </tr>
+              <tr>
+                <td><strong>Kurzes nächtliches Nachladen aus dem Netz bei ca. 10 % SOC</strong></td>
+                <td><code>Forcecharge SOC</code> liegt zu nah an <code>Overdischarge SOC</code></td>
+                <td>Unter SolisCloud <code>Battery Select</code> den Wert <code>Overdischarge SOC = 10%</code> und <code>Forcecharge SOC = 5%</code> einstellen.</td>
+              </tr>
+              <tr>
+                <td><strong>5-kW-Wechselrichter begrenzt Speicherleistung auf ~2,55 kW</strong></td>
+                <td>50-A-Dauerstromgrenze des BMS bei einem einzelnen <code>UNIV5200</code> (<code>50 A &times; 51,2 V</code>)</td>
+                <td>Normaler Zellschutz bei Einzelmodul; installieren Sie ein zweites paralleles <code>UNIV5200</code>-Modul (<code>100 A = 5,12 kW</code>) für volle 5 kW Dauerleistung.</td>
+              </tr>
+              <tr>
+                <td><strong>Erzwungenes Netzladen wird ignoriert</strong></td>
+                <td><code>Allow Grid Charging</code> deaktiviert oder interne TOU-Zeitfenster aktiv</td>
+                <td><code>Self-Use = ON</code> und <code>Allow Grid Charging = Allow</code> setzen sowie alle internen Solis-TOU-Zeitfenster deaktivieren, damit lokale Uhren niemals gegen die Halte- oder Entladesteuerung von GEMS arbeiten.</td>
+              </tr>
+              <tr>
+                <td><strong><code>i/o timeout</code> oder <code>Connection refused</code> auf Port <code>502</code></strong></td>
+                <td>Reiner Cloud-Stick <code>S3-WiFi-ST</code>, <code>S2-WL-ST</code>-Firmware ohne lokales Modbus TCP oder blockierter WLAN-Logger</td>
+                <td>Option A nutzen (USB-RS485 oder RS-485-Ethernet-Gateway am Solis RS-485-Port), einen <code>S3-WiFi-ST</code> durch einen kabelgebundenen <code>S2-WL-ST</code> ersetzen oder beim Solis-Support die lokale Modbus-TCP-Logger-Firmware (<code>&ge; 100121cf</code> / <code>100141dx</code>) anfordern.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suchfenster schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">&uarr;</kbd> <kbd class="kbd-shortcut">&darr;</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

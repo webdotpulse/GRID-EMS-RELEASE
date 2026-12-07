@@ -79,6 +79,20 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["epex", "day-ahead", "dynamische tarieven", "spotprijzen", "arbitrage", "batterijslijtage", "wear cost", "force_charge_below_euro"]
   },
   {
+    title: "Duitse Marktregels: §14a EnWG, Solarspitzengesetz & VDE-AR-N 4105",
+    category: "Configuratie",
+    url: "configuration.html#germany-enwg-eeg",
+    snippet: "BNetzA BK6-22-300 EMS-Steuerung (4,2 kW + GZF + lokale PV-verrekening + SG-Ready Stand 1), §9 EEG 60% terugleverlimiet, §51 EEG negatieve-spot terugregeling, VDE-AR-N 4105 Schieflast (<= 4,6 kVA / 20 A) en Dynamic-DE (19% MwSt + §14a Modul 3 NT/ST/HT).",
+    keywords: ["duitsland", "14a enwg", "bk6-22-300", "ems-steuerung", "steuve", "gzf", "solarspitzengesetz", "60%", "51 eeg", "schieflast", "vde-ar-n 4105", "dynamic-de", "modul 3", "netzentgelte", "fnn_steuerbox"]
+  },
+  {
+    title: "Duitse mME / iMSys Optische SML/D0 USB-IR-Leeskop & FNN Steuerbox",
+    category: "P1-meter",
+    url: "p1-meter.html#german-sml-ir",
+    snippet: "Aansluiten van optische USB-IR-leeskoppen (sml_usb_ir, 9600 8N1 SML v1 / IEC 62056-21 D0, MSB PIN) en 4-relais FNN Steuerbox / Rundsteuerempfänger (fnn_steuerbox).",
+    keywords: ["sml_usb_ir", "sml", "d0", "optische ir", "lesekopf", "mme", "imsys", "fnn_steuerbox", "steuerbox", "rundsteuerempfänger", "1-0:16.7.0"]
+  },
+  {
     title: "Energiecontracten & Leveranciersformules",
     category: "Configuratie",
     url: "configuration.html#energy-contracts",

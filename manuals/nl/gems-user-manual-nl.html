@@ -726,6 +726,7 @@
           <a href="../gems-user-manual.html" style="color: #cbd5e1;">EN</a>
           <a href="gems-user-manual-nl.html" class="active" style="background: #10b981; color: #ffffff;">NL</a>
           <a href="../fr/gems-user-manual-fr.html" style="color: #cbd5e1;">FR</a>
+          <a href="../de/gems-user-manual-de.html">DE</a>
         </div>
       </div>
     </div>
@@ -785,7 +786,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemversie</span>
-          <span class="cover-meta-val">GEMS v9.68.0</span>
+          <span class="cover-meta-val">GEMS v9.69.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Voor Wie Is Deze Gids</span>
@@ -1317,7 +1318,7 @@
     <div class="setting-card emerald">
       <div class="setting-name"><span>Begeleide Strategie-Adviseur (Aparte 1-Klik Pagina)</span> <span class="setting-default-pill">Auto-Land &amp; Toestellen</span></div>
       <div class="setting-meta-row"><span class="badge-what">Wat Het Doet</span> Rechtstreeks bereikbaar via het hoofdmenu (<strong>Configuratie &rarr; Strategie-Adviseur</strong>) of de banner bovenaan <strong>Instellingen &rarr; Strategie</strong>. Herkent automatisch uw <strong>Land</strong>, <strong>Netbeheerregio</strong>, <strong>Tijdzone</strong> en <strong>Zonnecoördinaten</strong> uit uw adres, doorloopt uw netaansluiting, energiecontract en aanwezige toestellen, en activeert alle instellingen met één klik.</div>
-      <div class="setting-meta-row"><span class="badge-when">Wanneer Gebruiken</span> Open de <strong>Strategie-Adviseur</strong> bij oplevering of bij wijziging van uw energiecontract of hardware, en klik op <strong>Strategie met 1 Klik Toepassen</strong>.</div>
+      <div class="setting-meta-row"><span class="badge-when">Wanneer Gebruiken</span> Open de <strong>Strategie-Adviseur</strong> bij oplevering of bij wijziging van uw energiecontract of hardware, en klik op <strong>Strategie met 1 Klik Toepassen</strong>. Bij de <strong>allereerste toepassing</strong> (wanneer er nog geen opgeslagen profielen zijn) slaat GEMS automatisch een <strong>benoemd en gedateerd back-upprofiel</strong> op onder <strong>Instellingen &rarr; Opgeslagen Profielen</strong> zonder duplicaten bij latere wijzigingen, zodat u uw beginconfiguratie altijd met één klik kunt herstellen.</div>
     </div>
   </div>
 
@@ -1364,9 +1365,10 @@
         </div>
       </div>
       <div class="decision-item" style="border-top: 3px solid #f59e0b;">
-        <div class="decision-item-title">3. Nederland (Slimme Saldering &amp; 3×25A)</div>
+        <div class="decision-item-title">3. Nederland &amp; Duitsland (Landgeïsoleerde Regels)</div>
         <div class="decision-item-desc">
-          <strong>Kies wanneer:</strong> U in Nederland woont. Beschermt <code>3×25A</code> hoofdzekeringen tegen dure <code>3×35A</code> vastrechtverzwaring (€1.000+/jr), vermijdt <em>terugleverkosten</em> via lokale PV-opslag/EV-laden, regelt terug bij negatieve EPEX NL-uren en schakelt Vlaamse <em>Capaciteitstarief</em>- / GSC- / Elia-regels volledig uit.
+          <strong>Nederland:</strong> Beschermt <code>3×25A</code> hoofdzekeringen, vermijdt <em>terugleverkosten</em> en schakelt Vlaamse limieten uit.<br>
+          <strong>Duitsland (<code>DE</code>):</strong> Activeert <strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> (<code>4,2 kW + GZF</code> + lokale PV-verrekening + SG-Ready Stand 1 via <code>fnn_steuerbox</code>; laat de <strong>Handmatige / Test-override</strong> tijdens normaal bedrijf op <em>Auto (Stand-by)</em> zodat dimming automatisch via EEBUS / Steuerbox verloopt), het <strong><em>Solarspitzengesetz</em></strong> (<code>&sect;9 EEG 60%</code> injectieplafond &amp; <code>&sect;51 EEG</code> terugregeling) en <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4,6 kVA / 20 A)</strong>.
         </div>
       </div>
     </div>
@@ -1506,7 +1508,7 @@
 
   <!-- ==================== 9. SETTINGS TAB 3: ENERGY CONTRACT ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-tab-contract">9. Instellingentabblad 3: Energiecontract &amp; De 5 Tariefwizards</h1>
+  <h1 class="section-title" id="sec-tab-contract">9. Instellingentabblad 3: Energiecontract &amp; De 6 Tariefwizards</h1>
   <p>
     <strong>Instellingen &rarr; Energiecontract</strong> rekent ruwe groothandelsprijzen om naar uw exacte <strong>all-in consumentenprijs per kWh</strong> (inclusief leveranciersopslag, onbalanskosten, nettarieven, energiebelasting/accijnzen en BTW).
   </p>
@@ -1522,7 +1524,7 @@
     </div>
   </div>
 
-  <h2 class="subsection-title">Stap-voor-Stap: De Juiste Contractwizard Kiezen (Alle 5 Uitgelegd)</h2>
+  <h2 class="subsection-title">Stap-voor-Stap: De Juiste Contractwizard Kiezen (Alle 6 Uitgelegd)</h2>
   <table class="data-table">
     <thead>
       <tr>
@@ -1579,6 +1581,14 @@
           &nbsp;&nbsp;– <code>Inkoopvergoeding Afname / Teruglevering (€/kWh)</code><br>
           &nbsp;&nbsp;– <code>Energiebelasting (€/kWh, excl. 21% BTW)</code> (presets voor 2026 <code>0,09161</code> en 2027 <code>0,08802 €/kWh</code>)<br>
           &nbsp;&nbsp;– <code>Terugleverkosten (€/kWh)</code> &amp; <code>Vastrecht (€/jr)</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>6. Dynamic-DE (Duitse 15m / 60m EPEX &amp; &sect;14a Modul 3)</strong></td>
+        <td>Duitse huishoudens met een dynamisch &sect;41a EnWG-contract (Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE, E.ON/Vattenfall/EnBW).</td>
+        <td>
+          • <strong>EPEX Spot DE-LU (15m / 60m) + 19% MwSt:</strong> Kwartier- of uurspotprijzen plus leveranciersopslag, jaarlijkse <em>Grundpreis</em> (€/jr) en vaste EEG-terugleververgoeding.<br>
+          • <strong>Duitse Heffingen 2026 &amp; &sect;14a EnWG Modul 3 <em>Netzentgelte</em>:</strong> 1-klik preset voor wettelijke heffingen 2026 (<code>0,06656 €/kWh</code> excl. MwSt) met vlakke <em>Netzentgelte</em> (<code>0,15556 €/kWh</code>) of tijdvariabele <strong>&sect;14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong> VNB-schema's (Westnetz, Bayernwerk, Netze BW) voor voordelig laden in <code>NT</code>-uren en overbrugging van <code>17:00–21:00 HT</code>-avondpieken.
         </td>
       </tr>
     </tbody>

@@ -79,6 +79,20 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["epex", "day-ahead", "tarifs dynamiques", "prix spot", "arbitrage", "dégradation batterie", "coût d'usure", "force_charge_below_euro"]
   },
   {
+    title: "Conformité Allemagne : §14a EnWG, Solarspitzengesetz & VDE-AR-N 4105",
+    category: "Configuration",
+    url: "configuration.html#germany-enwg-eeg",
+    snippet: "Pilotage EMS BNetzA BK6-22-300 (4,2 kW + GZF + surplus PV local + SG-Ready État 1), limite d'injection §9 EEG 60 %, bridage prix négatifs §51 EEG, Schieflast VDE-AR-N 4105 (<= 4,6 kVA / 20 A) et Dynamic-DE (TVA 19 % + §14a Modul 3 NT/ST/HT).",
+    keywords: ["allemagne", "14a enwg", "bk6-22-300", "ems-steuerung", "steuve", "gzf", "solarspitzengesetz", "60%", "51 eeg", "schieflast", "vde-ar-n 4105", "dynamic-de", "modul 3", "netzentgelte", "fnn_steuerbox"]
+  },
+  {
+    title: "Tête Optique IR USB SML/D0 (mME / iMSys) & FNN Steuerbox",
+    category: "Compteur P1",
+    url: "p1-meter.html#german-sml-ir",
+    snippet: "Mise en service des têtes optiques IR USB (sml_usb_ir, 9600 8N1 SML v1 / IEC 62056-21 D0, code PIN MSB) et FNN Steuerbox 4 relais (fnn_steuerbox) pour compteurs allemands.",
+    keywords: ["sml_usb_ir", "sml", "d0", "tête optique ir", "lesekopf", "mme", "imsys", "fnn_steuerbox", "steuerbox", "rundsteuerempfänger", "1-0:16.7.0"]
+  },
+  {
     title: "Contrats d'Énergie & Formules Fournisseurs",
     category: "Configuration",
     url: "configuration.html#energy-contracts",

@@ -1,8 +1,8 @@
-# GEMS P1 Smart Meter & Cable Manual
+# GEMS P1 & Optical SML/D0 Smart Meter Manual
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/p1_port_manual.md) | [Français](fr/p1_port_manual.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/p1_port_manual.md) | [Français](fr/p1_port_manual.md) | [Deutsch](de/p1_port_manual.md)
 
-This manual provides complete guidance for connecting the **GEMS Controller** to digital utility smart meters via the **P1 Port** (DSMR 5.0.2 / Belgian e-MUCS v1.4), covering supported meters, RJ12 pinouts, the official active P1 cable, grid operator port activation, and GEMS UI configuration.
+This manual provides complete guidance for connecting the **GEMS Controller** to digital utility smart meters across Benelux and Germany—covering the **P1 Port** (DSMR 5.0.2 / Belgian e-MUCS v1.4 RJ12) as well as **German Optical IR Smart Meters** (*moderne Messeinrichtung* `mME` & *intelligentes Messsystem* `iMSys` via USB SML v1 / IEC 62056-21 Mode D0), supported meters, pinouts, PIN/port activation, and GEMS UI configuration.
 
 ---
 
@@ -34,6 +34,7 @@ The P1 port streams authoritative fiscal energy telemetry directly from the util
 | **ORES / RESA (Wallonia, BE)** | Sagemcom T211 / Landis+Gyr E360 | e-MUCS v1.4 / DSMR 5.0.2 | **115,200 baud** (8N1) |
 | **Netherlands (NL)** | Landis+Gyr E350/E360, Kaifa MA105/MA304, Iskra ME382 | DSMR 5.0.2 / DSMR 4.x | **115,200 baud** (DSMR 5)<br>**9,600 baud** (DSMR 4/3/2) |
 | **Creos (Luxembourg)** | Sagemcom T210-D Smarty | e-MUCS / DSMR 5.0 | **115,200 baud** (8N1) |
+| **Germany (`DE` — MSB mME / iMSys)** | Holley DTZ541, ISKRAEMECO MT681/MT175, EMH eHZ/mME4.0, Easymeter Q3A, Landis+Gyr E320, Hager eHZ | DIN 43863-5 Optical IR (Binary **SML v1** & **IEC 62056-21 D0**) | **9,600 baud** (8N1; optional 7E1 D0) |
 
 ---
 
@@ -93,6 +94,17 @@ In Belgium, the P1 port is electronically locked at installation for customer pr
 
 ---
 
+## 5b. German mME / iMSys Optical IR Read-Head & PIN Unlock (`sml_usb_ir`)
+
+German digital utility meters (*moderne Messeinrichtungen* `mME` and *intelligente Messsysteme* `iMSys`) do not use an RJ12 P1 socket; instead, they feature a circular **DIN 43863-5 magnetic optical infrared (IR) interface** on the front faceplate that pushes binary **SML v1** (Smart Message Language) or **IEC 62056-21 Mode D0** ASCII OBIS telegrams every second.
+
+1. **Request Your Free 4-Digit Meter PIN:** Contact your *Messstellenbetreiber (MSB)* / local distribution grid operator to obtain the meter's 4-digit PIN.
+2. **Unlock Extended `INFO` Telemetry via Flashlight Pulses:** By default, German meters transmit rounded kWh counters (`1.8.0` / `2.8.0`) only and hide instantaneous active power (`16.7.0` / `15.7.0` in Watts). Use a flashlight against the meter's optical light sensor to enter the 4-digit PIN, navigate to **`InF`** -> set **`InF = On`**, and set **`PIn = OFF`** so live Watt telemetry remains permanently unlocked across power cycles.
+3. **Attach the Magnetic USB IR Read-Head:** Snap a compatible USB optical IR read-head onto the circular steel ring on the meter front with the cable exiting straight downward (`6 o'clock` orientation) and plug the USB connector into the **GEMS Controller**.
+4. **Select Template `sml_usb_ir` in GEMS:** In **Settings &rarr; Devices &rarr; + Add Device &rarr; Smart Meter**, choose **German mME / iMSys Optical IR Head (USB SML & IEC 62056-21 D0)**, select the persistent `/dev/serial/by-id/...` USB path, verify Baud Rate **`9600`** (`8N1`), and set Poll Interval to **`1` second**. GEMS automatically decodes active net power (`16.7.0`, `15.7.0`, or `1.7.0 - 2.7.0`), total import/export (`1.8.0` / `2.8.0`), and per-phase currents/voltages (`31.7.0`/`51.7.0`/`71.7.0`, `32.7.0`/`52.7.0`/`72.7.0`) for real-time §14a EnWG *EMS-Steuerung*, *Solarspitzengesetz* 60% export capping, and VDE-AR-N 4105 *Schieflast* protection.
+
+---
+
 ## 6. Configuring the Smart Meter in GEMS UI
 
 1. Open your browser to `http://ems.local`.
@@ -115,3 +127,4 @@ In Belgium, the P1 port is electronically locked at installation for customer pr
 | **Meter Offline / no data** | P1 user port is still locked by the grid operator, or plug not seated | Confirm the padlock icon (🔒) is gone and the triangle (▼) appears on the meter LCD. Re-seat RJ12 and run **Scanner &rarr; Scan Serial Ports**. |
 | **Port swaps after reboot** | Multiple USB serial adapters connected | Always onboard via **Scanner &rarr; Scan Serial Ports** so GEMS binds the persistent `/dev/serial/by-id/...` cable path. |
 | **Intermittent `DSMR CRC mismatch`** | Electromagnetic interference or passive P1 splitter | Route the P1 cable away from AC power cables and use an active powered P1 splitter if sharing the port. |
+| **German SML/D0 meter shows `kWh` but `0 W` live power** | Meter `INFO` menu is still PIN-locked (`InF = OFF`) or IR head rotated | Unlock the 4-digit MSB PIN via flashlight pulses (`InF = On`, `PIn = OFF`) and align the magnetic USB IR head with cable pointing straight down (`6 o'clock`). |

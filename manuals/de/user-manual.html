@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benutzerhandbuch &amp; Dashboard-Bedienung - GEMS</title>
+  <meta name="description" content="Vollständiges Benutzerhandbuch für GEMS: Interaktives PowerFlow-Dashboard, Verlaufsdiagramme, Spitzenlastmonitor, Netzwerk-Scanner, nativer OCPP-Ladeserver und PDF-Berichte.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Benutzerhandbuch</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Dashboard, PowerFlow, OCPP, Diagramme suchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <a href="devices.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+        <span>Geräte</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../user-manual.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/user-manual.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/user-manual.html" hreflang="fr" title="Français">FR</a>
+        <a href="user-manual.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Benutzerhandbuch</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="user-manual.html#dashboard-powerflow" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Dashboard &amp; PowerFlow-Ansicht</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#historical-charts" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Verlaufsdiagramme &amp; Overlays</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#flanders-gauge" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Spitzenlast-Monitor (Flandern)</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#device-management" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Geräteverwaltung &amp; Assistent</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#network-scanner" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg>
+              <span>Netzwerk- &amp; Seriell-Scanner</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#modbus-probe" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Modbus-Erreichbarkeitstest</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#ev-charging" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-charger"></use></svg>
+              <span>Nativer OCPP-Wallbox-Server</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html#logs-updates" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-terminal"></use></svg>
+              <span>Logger, PDF-Berichte &amp; Updates</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Handbücher</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+          <li>
+            <a href="installation.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Konfigurationsreferenz</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Gerätevorlagen</span>
+              <span class="badge">190+</span>
+            </a>
+          </li>
+          <li>
+            <a href="p1-meter.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>SML- &amp; P1-Smart-Meter</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="cloud-server.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+              <span>Cloud-Server-Kopplung</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>SML- &amp; P1-Zähler (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+        
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <a href="index.html">Dokumentation</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Benutzerhandbuch</span>
+        </nav>
+
+        <h1>Benutzerhandbuch &amp; Dashboard-Bedienung</h1>
+        <p class="hero-lead">
+          Entdecken Sie den täglichen Betrieb von GEMS: die animierte PowerFlow-Übersicht, hochauflösende Verlaufs-Modals per Klick, die Einbindung von EV-Wallboxen über Modbus TCP oder natives OCPP sowie die Erstellung von PDF-Energieberichten.
+        </p>
+
+        <!-- PDF Manual Download Banner -->
+        <div class="alert alert-tip" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
+          <div>
+            <div class="alert-header">
+              <svg width="18" height="18"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Offizielles druckbares Benutzer- &amp; Endkundenhandbuch (PDF)</span>
+            </div>
+            <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem;">Bevorzugen Sie ein gedrucktes Handbuch oder eine Tablet-Referenz? Laden Sie das vollständige <strong>GEMS Benutzerhandbuch (PDF)</strong> mit hochauflösenden PowerFlow-Diagrammen, Detailansichten und EV-Lademodi herunter.</p>
+          </div>
+          <a href="gems-user-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #10b981; color: #fff; text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
+            <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+            <span>Benutzerhandbuch PDF (DE)</span>
+          </a>
+        </div>
+
+        <!-- Dashboard & Hero PowerFlow -->
+        <h2 id="dashboard-powerflow">1. Dashboard &amp; interaktive PowerFlow-Ansicht</h2>
+        <p>
+          Das <strong>Dashboard</strong> ist die zentrale Schaltstelle von GEMS und visualisiert Echtzeit-Energieflüsse mit animierten Partikellinien, die Flussrichtung und Leistungshöhe sofort erkennbar machen. Innerhalb der PowerFlow-Bühne zeigen eine dezente <strong>Living-Sky</strong>-Stimmung sowie eine rahmenlose Wetteranzeige oben links die aktuelle Temperatur, Himmelslage, Bewölkung und Sonneneinstrahlung für Ihren Standort (auf Mobilgeräten automatisch kompakt dargestellt; per Klick öffnet sich die 24-Stunden-Solarprognose).
+        </p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/dashboard.png" alt="GEMS Desktop PowerFlow Dashboard" loading="lazy">
+          <div class="doc-screenshot-caption">Desktop-Dashboard: Dynamische 5-Knoten-PowerFlow-Ansicht, Spitzenlast-Fortschrittsbalken und Echtzeit-Messanzeigen.</div>
+        </div>
+
+        <div class="doc-screenshot-card" style="max-width: 420px; margin: 1.5rem auto;">
+          <img src="../assets/screenshots/dashboard_mobile.png" alt="GEMS mobiles responsives Dashboard" loading="lazy">
+          <div class="doc-screenshot-caption">Mobile Ansicht (375&times;812): Vollständig responsive vertikale Darstellung für Smartphone und Touchscreen-Kioskbetrieb.</div>
+        </div>
+
+        <h3>Dynamische Knotensichtbarkeit &amp; Schutz bei veralteter/Offline-Telemetrie</h3>
+        <p>
+          Gemäß unseren klaren UI-Richtlinien erscheinen Hardware-Knoten (Stromnetz, PV-Wechselrichter, Batteriespeicher, EV-Wallboxen, Wärmepumpe, smarte Relais) <strong>nur dann, wenn sie konfiguriert sind und aktiv kommunizieren</strong>. Besitzt Ihre Anlage keinen Speicher oder keine Wallbox, werden diese Karten sauber ausgeblendet und das Dashboard bleibt aufgeräumt. Sobald Live-Telemetrie veraltet ist oder ein Gerät offline geht, zeigt GEMS ein deutliches Warnbanner, schließt Offline-Geräte aus den Live-Leistungssummen aus und erzwingt sichere EV-Rückfallgrenzen für <code>1&times;230V</code>, <code>3&times;230V</code> Dreieck und <code>3&times;400V+N</code> (einschließlich deutscher <strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> &le; 20&nbsp;A</strong>, <strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em></strong> mit dynamischer Anrechnung des lokalen PV-Überschusses und <strong><em>Solarspitzengesetz</em> &sect;9 60&nbsp;% / &sect;51 EEG</strong> Einspeiseschutz an <code>DE</code>-Standorten). Ein Klick auf den Batterieknoten öffnet zudem die spitzenlastbewusste 24-Stunden-Prognose (inklusive morgendlicher <code>solar_hold</code>-Ladereserve und deutscher <code>Dynamic-DE</code> &sect;14a-Modul-3-<code>NT/ST/HT</code>-Tariffenster), während EV-Wallboxen (wie <strong>Raedian</strong>) optionale wallboxseitige Abfahrtsziele (<code>+kWh bis HH:MM</code>, ganz ohne Fahrzeug-APIs) unterstützen.
+        </p>
+
+        <!-- Historical Charts & Overlays -->
+        <h2 id="historical-charts">2. Verlaufsdiagramme per Klick &amp; Netz-Overlays</h2>
+        <p>
+          Ein Klick direkt auf einen Knoten im PowerFlow-Diagramm (z.&nbsp;B. Solar oder Batterie) öffnet das hochauflösende <strong>Verlaufsanalyse-Modal</strong>.
+        </p>
+
+        <div class="doc-screenshot-grid">
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/dashboard_modal_battery.png" alt="Batterie-Telemetrie und Modus-Steuerungsmodal" loading="lazy">
+            <div class="doc-screenshot-caption">Batterie-Modal: SOC-Lade-/Entladeverlauf und direkte Modusumschaltung (Auto / Halten / Zwangsladung).</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/dashboard_modal_solar.png" alt="Solar-Erzeugungskurve Modal" loading="lazy">
+            <div class="doc-screenshot-caption">Solar-Modal: 24-Stunden-PV-Erzeugungskurve und DC-Spannungswerte des Wechselrichters.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/dashboard_modal_grid.png" alt="Netzbezug und Einspeisung Modal" loading="lazy">
+            <div class="doc-screenshot-caption">Netz-Modal: Bezugs-/Einspeisebilanz mit Überlagerung der Viertelstunden-Spitzenlast.</div>
+          </div>
+          <div class="doc-screenshot-card">
+            <img src="../assets/screenshots/dashboard_modal_charger.png" alt="EV-Wallbox Ladeverlaufs-Modal" loading="lazy">
+            <div class="doc-screenshot-caption">Wallbox-Modal: Aktueller Ladestrom, geladene kWh pro Sitzung und Eco-/Max-Lademodus-Übersteuerung.</div>
+          </div>
+        </div>
+
+        <div class="alert alert-tip">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-check"></use></svg>
+            <span>Overlay „Netzleistung vergleichen“</span>
+          </div>
+          <p>
+            Klicken Sie in einem beliebigen Verlaufs-Modal auf <strong>⚡ Netzleistung vergleichen</strong>, um Ihre Echtzeit-Netzbezugs- und Einspeisekurven direkt über die PV-Erzeugung oder Batterieladung zu legen. So erkennen Sie sofort, wie Lastspitzen im Haushalt mit Speicherentladung oder Netzbezug zusammenhängen.
+          </p>
+        </div>
+
+        <h3>Zeitraum- und Auflösungsauswahl</h3>
+        <ul>
+          <li><strong>Letzte 1 Stunde (1-Minuten-Auflösung):</strong> Hohe Detailtiefe zur Analyse kurzfristiger Lastspitzen und Anlaufströme einzelner Verbraucher.</li>
+          <li><strong>Letzte 24 Stunden (5-Minuten-Auflösung):</strong> Tägliche PV-Erzeugungskurve, Ladezustand (SOC) des Heimspeichers und EV-Ladevorgänge.</li>
+          <li><strong>Letzte 7 Tage (15-Minuten-Auflösung):</strong> Wöchentliche Eigenverbrauchstrends und Verteilung der Viertelstunden-Spitzenlasten.</li>
+          <li><strong>Letzte 30 Tage (1-Stunden-Auflösung):</strong> Monatliche Energiebilanzen sowie Bezugs- und Einspeisesummen pro Abrechnungszeitraum.</li>
+        </ul>
+
+        <!-- Flanders Peak Monitor -->
+        <h2 id="flanders-gauge">3. Viertelstunden-Spitzenlastmonitor (Flandern)</h2>
+        <p>
+          Direkt unterhalb der PowerFlow-Ansicht überwacht der Kapazitätsmonitor (bei belgischen Flandern-Standorten) in Echtzeit den 15-Minuten-Mittelwert Ihres digitalen Stromzählers.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Status-Badge</th>
+                <th>Bedingung</th>
+                <th>EMS-Reaktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge-pill badge-green">NORMAL</span></td>
+                <td>Prognostizierte Spitze &lt; 80&nbsp;% von <code>capacity_peak_limit_kw</code></td>
+                <td>Regelbetrieb. Alle EV-Wallboxen und Speicher arbeiten mit ihren konfigurierten Sollwerten.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-pill badge-amber">WARNUNG</span></td>
+                <td>Prognostizierte Spitze zwischen 80&nbsp;% und 99&nbsp;% des Limits</td>
+                <td>Proaktive Vorwarnung. Eine Erhöhung von Ladesollwerten wird pausiert, um eine Überschreitung zu verhindern.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-pill badge-red">GEDROSSELT</span></td>
+                <td>Prognostizierte Spitze &ge; 100&nbsp;% des Vertragslimits</td>
+                <td>Aktives Peak Shaving! EV-Wallboxen werden schrittweise heruntergeregelt (16&nbsp;A &rarr; 10&nbsp;A &rarr; 6&nbsp;A &rarr; 0&nbsp;A); der Heimspeicher entlädt zur Deckung der Haushaltsspitze.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Device Management -->
+        <h2 id="device-management">4. Geräteverwaltung &amp; Konfigurationsassistent</h2>
+        <p>
+          Um neue Hardware hinzuzufügen oder bestehende Geräte anzupassen, öffnen Sie <strong>Einstellungen &rarr; Geräteverwaltung</strong>.
+        </p>
+
+        <ol>
+          <li>Klicken Sie oben rechts auf <strong>Gerät hinzufügen</strong>.</li>
+          <li>Wählen Sie Ihre Hardware-Vorlage aus dem Katalog von über 190 vorkonfigurierten Herstellerprofilen (z.&nbsp;B. <em>Solis Hybrid-Wechselrichter</em>, <em>RAEDIAN Wallbox</em>, <em>SML IR-Lesekopf / Fluvius P1 Smart Meter</em>, <em>Shelly Pro 3EM</em>).</li>
+          <li>Geben Sie IP-Adresse oder Hostnamen, Port (standardmäßig <code>502</code> für Modbus TCP) und Modbus-Slave-ID ein. (<em>Hinweis: Bei OCPP-Wallboxen genügt die Eingabe der ChargePoint-ID.</em>)</li>
+          <li>Klicken Sie auf <strong>Verbindung testen</strong>, um die Erreichbarkeit zu prüfen.</li>
+          <li>Klicken Sie auf <strong>Gerät speichern</strong>. Der lokale GEMS-Poller startet sofort die zyklische Datenerfassung im Hintergrund.</li>
+        </ol>
+
+        <!-- Network & Serial Scanner -->
+        <h2 id="network-scanner">5. Lokaler Netzwerk- &amp; Seriell-Hardware-Scanner</h2>
+        <p>
+          Das Auffinden neu angeschlossener RS-485-, SML- oder P1-Geräte sowie der LAN-IP-Adressen von Wechselrichtern und Wallboxen übernimmt der integrierte Hardware-Scanner automatisch.
+        </p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/scanner.png" alt="Serieller Bus- und lokaler Netzwerk-Scanner" loading="lazy">
+          <div class="doc-screenshot-caption">Hardware-Scanner: Automatische Erkennung serieller Ports &amp; RS-485-Busse sowie Ein-Klick-Subnetz-Scan mit MAC-Herstellerkennung und offenen Ports.</div>
+        </div>
+
+        <ul>
+          <li><strong>Serielle Ports &amp; RS-485-Erkennung:</strong> Klicken Sie auf <strong>Serielle Ports scannen</strong>, um SML-IR-Leseköpfe, DSMR-/e-MUCS-P1-Smart-Meter und RS-485-Modbus-RTU-Geräte (wie <em>Solis</em>-Hybridwechselrichter, <em>RAEDIAN</em>-Wallboxen und Hutschienenzähler) samt persistentem <code>/dev/serial/by-id/*</code>-Adapterpfad, Baudrate, Parität und Modbus-Slave-ID automatisch zu identifizieren. Klicken Sie auf <strong>+ Konfigurieren</strong>, um das Formular mit einem Klick vorzufüllen, oder starten Sie einen <strong>erweiterten RS-485-Bus-Scan</strong> über benutzerdefinierte Slave-ID-Bereiche.</li>
+          <li><strong>Lokaler Subnetz-LAN-Scan:</strong> Klicken Sie auf <strong>Subnetz scannen</strong>, um aktive Ethernet- und WLAN-Energiegeräte in Ihrem lokalen Subnetz (z.&nbsp;B. <code>192.168.1.0/24</code>) samt Hersteller-MAC-Erkennung und Port-Badges (<code>502</code>, <code>80/443</code>, <code>8887</code>) zu finden.</li>
+        </ul>
+
+        <!-- Modbus Reachability Probe -->
+        <h2 id="modbus-probe">6. Modbus-TCP-Erreichbarkeitstest (<code>Verbindung testen</code>)</h2>
+        <p>
+          Vor dem Speichern einer Gerätekonfiguration führt GEMS auf Wunsch eine sofortige Verbindungsdiagnose durch:
+        </p>
+        <ul>
+          <li>Sendet einen gezielten TCP-Handshake an Ziel-IP und Port.</li>
+          <li>Misst die Antwortzeit (Round-Trip-Latenz) in Millisekunden (ms).</li>
+          <li>Liest die gemeinsame SunSpec-Modbus-Kennung (Register <code>40001</code> / <code>0x9C41</code>), um zu bestätigen, dass die eingestellte Slave-ID korrekt antwortet.</li>
+        </ul>
+
+        <!-- EV Charging: Modbus TCP (Preferred) & Native OCPP Server -->
+        <h2 id="ev-charging">7. EV-Laden: Modbus TCP (bevorzugt) &amp; nativer OCPP-Server</h2>
+        <p>
+          GEMS koordiniert das Laden von Elektrofahrzeugen in Echtzeit, um den PV-Eigenverbrauch zu maximieren, Netzanschlüsse zu schützen, &sect;14a-EnWG-Vorgaben einzuhalten und Spitzenlasten zu vermeiden. Wallboxen lassen sich per <strong>Modbus TCP (bevorzugt)</strong> oder über den integrierten <strong>nativen OCPP-Server</strong> anbinden.
+        </p>
+
+        <div class="alert alert-success" style="border-left: 4px solid #10b981; background: var(--bg-card, #f0fdf4); margin-bottom: 1.25rem;">
+          <div class="alert-header" style="color: #059669;">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-charger"></use></svg>
+            <strong>⚡ Modbus-TCP-Integration (Empfohlen &amp; bevorzugt)</strong>
+          </div>
+          <p>
+            <strong>Modbus TCP ist die bevorzugte Methode für die EV-Ladesteuerung:</strong>
+          </p>
+          <ul style="margin: 6px 0 10px 18px;">
+            <li><strong>Sekundenschnelle Drosselung:</strong> Über Modbus-Register liest GEMS Phasenströme aus und schreibt Stromgrenzen (6&nbsp;A bis 32&nbsp;A) sofort und ohne WebSocket-Latenz &ndash; ideal für Hausanschlussschutz und Spitzenlastkappung.</li>
+            <li><strong>Koexistenz mit Arbeitgeber-Abrechnung &amp; externen CPOs:</strong> Wenn Ihre Wallbox per OCPP mit einer externen CPO-Abrechnungsplattform oder einem Arbeitgeber-Erstattungsdienst verbunden ist, müssen Sie diese Verbindung <em>nicht</em> trennen. GEMS regelt die Ladeleistung lokal über Modbus TCP, während die Abrechnung ungestört über OCPP weiterläuft.</li>
+            <li><strong>Unterstützte Marken:</strong> Raedian Gemini/Neo, Alfen Eve, Keba KeContact P30, Mennekes Amtron, Webasto Live/Next, ABB Terra AC, Phoenix Contact Charx, Veton, SolarEdge Home EVSE sowie generische Modbus-TCP-Wallboxen.</li>
+          </ul>
+          <p style="margin-bottom: 0;">
+            So verbinden Sie die Wallbox: Aktivieren Sie Modbus TCP in der Wallbox-App bzw. im Installateurportal (Port <code>502</code>) und fügen Sie das Gerät anschließend in GEMS unter <strong>Einstellungen &rarr; Geräte &rarr; EV-Wallbox</strong> mit IP-Adresse und Modbus-Slave-ID (meist <code>1</code>) hinzu.
+          </p>
+        </div>
+
+        <div class="alert alert-important">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-charger"></use></svg>
+            <strong>Nativer OCPP-1.6-J-Server (Direkte Alternative)</strong>
+          </div>
+          <p>
+            Für Wallboxen ohne Modbus TCP oder eigenständige Privatanlagen ohne externe CPO-Abrechnungsplattform betreibt GEMS einen integrierten OCPP-1.6-J-WebSocket-Server auf Port <strong>8887</strong> (<code>ws://&lt;ip&gt;:8887/&lt;ID&gt;</code>) sowie Port <strong>8080</strong> (<code>ws://&lt;ip&gt;:8080/api/ocpp/&lt;ID&gt;</code>). Die Wallbox verbindet sich direkt über lokale WebSockets mit dem GEMS-Controller &ndash; völlig ohne Cloud-Abhängigkeit.
+          </p>
+        </div>
+
+        <h3>Wallbox über natives OCPP verbinden</h3>
+        <ol>
+          <li>Öffnen Sie die Installateur-App Ihrer EV-Wallbox (z.&nbsp;B. <em>RAEDIAN App</em>, <em>Alfen ACE Service Installer</em> oder <em>Wallbox App</em>).</li>
+          <li>Navigieren Sie zu <strong>Konnektivität &rarr; OCPP / CSMS-Einstellungen</strong>.</li>
+          <li>Setzen Sie die Server-URL / den WebSocket-Endpunkt auf:
+            <div class="code-block-wrapper">
+              <div class="code-header">
+                <span class="code-lang">OCPP-Endpunkt</span>
+                <button class="copy-code-btn" aria-label="Endpunkt kopieren">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
+                  <span>Kopieren</span>
+                </button>
+              </div>
+              <pre><code>ws://&lt;controller-local-ip&gt;:8887/&lt;Ihre-Wallbox-ID&gt;
+# Oder über Reverse-Proxy Port 8080:
+ws://&lt;controller-local-ip&gt;:8080/api/ocpp/&lt;Ihre-Wallbox-ID&gt;
+
+# Beispiel für Wallbox-ID "CP001" auf Controller-IP 192.168.1.50:
+ws://192.168.1.50:8887/CP001</code></pre>
+            </div>
+          </li>
+          <li>Fügen Sie in GEMS ein Gerät mit der Vorlage <strong>OCPP 1.6-J Smart EV Charger</strong> hinzu und tragen Sie <code>CP001</code> als ChargePoint-ID ein.</li>
+          <li>Speichern Sie das Gerät. Die Wallbox sendet eine <code>BootNotification</code> und zeigt die aktive Ladeleistung umgehend auf dem Dashboard an.</li>
+        </ol>
+
+        <!-- Logger, PDF Reports & Updates -->
+        <h2 id="logs-updates">8. Echtzeit-Logger, PDF-Energieberichte &amp; Systemupdates</h2>
+
+        <h3>Echtzeit-System-Logger</h3>
+        <p>
+          Öffnen Sie die Live-Systemdiagnose über den Tab <strong>Logger</strong> in der Navigationsleiste. Filtern Sie nach Schweregrad (<code>INFO</code>, <code>WARN</code>, <code>ERROR</code>, <code>DEBUG</code>) oder suchen Sie gezielt nach Gerätenamen. Mit <strong>Logs exportieren</strong> laden Sie einen strukturierten technischen <code>.txt</code>-Bericht herunter.
+        </p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/logger.png" alt="Echtzeit-System-Logger und Diagnosekonsole" loading="lazy">
+          <div class="doc-screenshot-caption">Live-Diagnose-Logger: Echtzeit-Telemetrie-Feed, Filter-Chips nach Schweregrad, Stream-Pause und technischer Textbericht-Export.</div>
+        </div>
+
+        <h3>Visuelle PDF-Energieberichte</h3>
+        <p>
+          Erstellen Sie übersichtliche PDF-Energieberichte direkt im Dashboard über <strong>PDF-Bericht exportieren</strong>. Wählen Sie <em>Letzte Woche</em>, <em>Letzter Monat</em>, <em>Letzte 12 Monate</em> oder <em>Gesamtzeitraum</em>, um Diagramme, PV-Ertragssummen und Eigenverbrauchsstatistiken zu exportieren.
+        </p>
+
+        <h3>Online- &amp; manuelle Software-Updates</h3>
+        <p>
+          GEMS bietet zwei komfortable Möglichkeiten, Ihr System auf die neueste Firmware-Version zu aktualisieren:
+        </p>
+        <ul>
+          <li><strong>Online-OTA-Updates (Over-The-Air):</strong> Prüft automatisch den offiziellen Update-Server von New Energy Grid auf neue Releases. Ist eine neue Version verfügbar, klicken Sie auf <strong>Herunterladen &amp; installieren</strong>. GEMS lädt das kryptografisch signierte Firmware-Paket herunter, verifiziert die Signatur und installiert es automatisch mit Live-Fortschrittsanzeige.</li>
+          <li><strong>Manueller Paket-Upload:</strong> In abgeschotteten oder Offline-Installationen können Sie eine offizielle signierte GEMS-Update-Datei (max. 64&nbsp;MB) per Drag-and-Drop in das Upload-Feld ziehen und auf <strong>Update hochladen &amp; installieren</strong> klicken.</li>
+        </ul>
+        <p>
+          Während des Update-Vorgangs zeigt das System die Live-Konsolenausgaben des Paket-Installers an. Nach Abschluss startet der Controller automatisch neu und lädt die Weboberfläche frisch.
+        </p>
+
+        <!-- Navigation Footer -->
+        <div class="page-nav-footer">
+          <a href="configuration.html" class="page-nav-card">
+            <span class="page-nav-label">Zurück</span>
+            <span class="page-nav-title">&larr; Konfigurationsreferenz</span>
+          </a>
+          <a href="devices.html" class="page-nav-card" style="text-align:right;">
+            <span class="page-nav-label">Nächster Leitfaden</span>
+            <span class="page-nav-title">Unterstützte Gerätevorlagen (190+) &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- On-This-Page Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">Auf dieser Seite</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#dashboard-powerflow" class="toc-link">Dashboard &amp; PowerFlow</a></li>
+        <li class="toc-item"><a href="#historical-charts" class="toc-link">Verlaufsdiagramme &amp; Overlays</a></li>
+        <li class="toc-item"><a href="#flanders-gauge" class="toc-link">Spitzenlastmonitor</a></li>
+        <li class="toc-item"><a href="#device-management" class="toc-link">Geräteverwaltung</a></li>
+        <li class="toc-item"><a href="#network-scanner" class="toc-link">Netzwerk- &amp; Seriell-Scanner</a></li>
+        <li class="toc-item"><a href="#modbus-probe" class="toc-link">Modbus-Erreichbarkeitstest</a></li>
+        <li class="toc-item"><a href="#ev-charging" class="toc-link">EV-Laden (Modbus TCP &amp; OCPP)</a></li>
+        <li class="toc-item"><a href="#logs-updates" class="toc-link">Logger, Berichte &amp; Updates</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>GEMS (New Energy Grid) Dokumentation &bull; Offizielle Kommerzielle Produkthandbücher</p>
+  </footer>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

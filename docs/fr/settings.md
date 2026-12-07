@@ -1,6 +1,6 @@
 # GEMS : Documentation des Paramètres
 
-> 🌐 **Langue / Taal / Language:** [English](../settings.md) | [Nederlands](../nl/settings.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../settings.md) | [Nederlands](../nl/settings.md) | **Français** | [Deutsch](../de/settings.md)
 
 Ce document présente une explication complète et détaillée de l'ensemble des paramètres de configuration de GEMS (Grid Energy Management System). Ces réglages déterminent la façon dont GEMS supervise, optimise et protège votre installation énergétique résidentielle ou tertiaire.
 
@@ -33,7 +33,15 @@ Ce groupe de paramètres définit le comportement fondamental de l'EMS : son int
 * **`active_inverter_curtailment`**
   * **Description :** Autorise l'EMS à brider activement la puissance de sortie des onduleurs solaires via registres Modbus pour suivre la consommation domestique lorsque le tarif net d'injection devient négatif. Disponible dans tous les modes de stratégie.
 * **`min_profitable_export_price`**
-  * **Description :** Seuil de base de rentabilité pour l'injection solaire (€/kWh). L'injection est autorisée tant que le revenu net égale ou dépasse ce seuil diminué de la compensation GSC. En dessous, l'excédent charge la batterie/VE, puis les onduleurs sont écrêtés une fois le stockage plein. Sur les sites néerlandais (`NL`), régler `min_profitable_export_price >= 99` (par ex. `999` via le profil **Pays-Bas Zéro Injection Nette**) avec `active_inverter_curtailment: true` impose une injection nette stricte à `0 W` sur les contrats fixes, variables ou dynamiques.
+  * **Description :** Seuil de base de rentabilité pour l'injection solaire (€/kWh). L'injection est autorisée tant que le revenu net égale ou dépasse ce seuil diminué de la compensation GSC. En dessous, l'excédent charge la batterie/VE, puis les onduleurs sont écrêtés une fois le stockage plein. Sur les sites néerlandais (`NL`) et allemands (`DE`), régler `min_profitable_export_price >= 99` (par ex. `999` via Zéro Injection Nette / *Nulleinspeisung*) avec `active_inverter_curtailment: true` impose une injection nette stricte à `0 W` sur les contrats fixes, variables ou dynamiques.
+* **`steuve_dimming_active`, `steuve_mode`, `steuve_count`, `steuve_limit_w`** *(Allemagne `DE` Uniquement)*
+  * **Description :** Configure la limitation de puissance des consommateurs pilotables (*SteuVE*) conformément au **§14a EnWG BNetzA BK6-22-300**. `steuve_mode` sélectionne `"ems"` (**EMS-Steuerung** : quota net réseau `4,2 kW + (n - 1) × GZF × 4,2 kW` sur `steuve_count` `1–32` unités *SteuVE* enregistrées, compensé automatiquement par le surplus PV local en temps réel + modulation coordonnée **SG-Ready État 1** des pompes à chaleur) ou `"direct"` (**Direktsteuerung** : plafond strict par appareil à `steuve_limit_w`, par défaut `4200` W). Également déclenché automatiquement via EEBUS `CS-LPC` ou contacts secs **FNN Steuerbox** (`K3`/`K4`). Strictement désactivé hors `DE`.
+* **`de_eeg_60pct_cap_enabled`** *(Allemagne `DE` Uniquement)*
+  * **Description :** Applique le **plafonnement d'injection nette à `60 %` du *Solarspitzengesetz* §9 EEG** (février 2025) par rapport à la puissance crête PV totale installée (`kWp`) après avoir donné priorité à l'autoconsommation batterie, VE et thermique (et active automatiquement `active_inverter_curtailment`). Strictement réinitialisé à `false` hors `DE`.
+* **`de_solarspitzen_neg_curtail`** *(Allemagne `DE` Uniquement)*
+  * **Description :** Implémente le ***Solarspitzengesetz* §51 EEG** : rémunération d'injection nulle (`0,00 €/kWh`) durant les heures EPEX Spot DE-LU négatives et priorité à l'absorption locale et à l'écrêtement PV. Strictement réinitialisé à `false` hors `DE`.
+* **`de_schieflast_limit_enabled`** *(Allemagne `DE` Uniquement)*
+  * **Description :** Applique la limitation de déséquilibre de phase **VDE-AR-N 4105 *Schieflastbegrenzung*** (`≤ 4,6 kVA` / `20,0 A`) sur les bornes VE monophasées et onduleurs de stockage monophasés raccordés en triphasé. Strictement réinitialisé à `false` hors `DE`.
 * **`gsc_value_eur_mwh`**
   * **Description :** Valeur garantie des Certificats Verts flamands/belges (GSC) en € par certificat ou €/MWh (par ex. 250, 350, 450). La production et l'injection restent rentables lors des prix spot négatifs tant que la pénalité ne dépasse pas la valeur du certificat. L'écrêtement ne s'active qu'en dessous de `min_profitable_export_price - (gsc_value_eur_mwh / 1000.0)` (par ex. à -251 €/MWh pour un GSC à 250 €/MWh).
 * **`battery_grid_charge_strategy`**
@@ -77,7 +85,7 @@ Paramètres relatifs à l'emplacement géographique, à la synchronisation horai
 ![Onglet Infos système](../../screenshots/settings_system_info.png)
 
 * **`timezone`**
-  * **Description :** Fuseau horaire de l'installation (par ex. `Europe/Brussels`, `Europe/Amsterdam`), indispensable pour synchroniser les prix Day-Ahead et les fenêtres quart-horaires.
+  * **Description :** Fuseau horaire de l'installation (par ex. `Europe/Brussels`, `Europe/Amsterdam`, `Europe/Berlin`), indispensable pour synchroniser les prix Day-Ahead et les fenêtres quart-horaires.
 * **`address`**
   * **Description :** Adresse postale du site.
 * **`latitude`** & **`longitude`**
@@ -85,7 +93,7 @@ Paramètres relatifs à l'emplacement géographique, à la synchronisation horai
 * **`log_level`**
   * **Description :** Niveau de détail des journaux de diagnostic backend (`INFO`, `DEBUG`, `WARN`, `ERROR`).
 * **`language`**
-  * **Description :** Langue de l'interface utilisateur (`nl`, `fr`, `en`).
+  * **Description :** Langue de l'interface utilisateur (`nl`, `fr`, `en`, `de`).
 * **`commissioning_completed`**
   * **Description :** Indique si l'**Assistant de mise en service initiale** en 5 étapes a été complété. L'installateur peut relancer cet assistant à tout moment depuis **Paramètres &rarr; Infos système**.
 * **Code d'accès installateur & Mode Particulier Épuré (`Paramètres -> Infos système`)**
@@ -114,6 +122,7 @@ Configure la formule contractuelle de votre fournisseur afin de calculer en temp
 | ![Onglet Contrat d'énergie](../../screenshots/settings_contract.png) | ![Visualiseur Tarifaire](../../screenshots/settings_contract_tariffs.png) |
 
 ### 3.1 Types de Contrats (`contract_type`)
+* `dynamic_de` : **Assistant Contrat Dynamique Allemand (§41a EnWG — EPEX Spot DE-LU)** couvrant **Tibber Deutschland**, **Ostrom SimplyDynamic**, **Octopus Energy Germany**, **Rabot Charge**, **aWATTar Hourly DE**, **E.ON / Vattenfall / EnBW Dynamic DE** et les tarifs dynamiques allemands personnalisés avec `19 % MwSt`, taxes légales allemandes 2026 (`0.15556` €/kWh forfaitaire tout compris ou `0.06656` €/kWh de base) et **§14a EnWG Modul 3** optionnel pour les *Netzentgelte* variables dans le temps.
 * `vattenfall_dynamic` : **Vattenfall Nederland — FlexPrijs** (EPEX Spot NL `1,00×` + marge `0,0211 €/kWh`, abonnement fixe `95,40 €/an`, préréglages légaux hors TVA de l'*Energiebelasting* néerlandaise pour **2026 (`0,09161 €/kWh` HTVA 21 %)** et **2027 (`0,08802 €/kWh` HTVA 21 %)**, TVA `21 %` et injection `1,00×` EPEX Spot NL).
 * `eneco_dynamic` : Eneco Dynamic (Pays-Bas / Belgique).
 * `frank_energie_dynamic` : Frank Energie Dynamic (NL / BE).
@@ -143,8 +152,10 @@ $$\text{Prix}_{\text{export}} = (\text{EPEX} \times \text{InjectMultiplier}) - \
 * **`spot_settlement_granularity`** : Sélectionne `"15m"` (règlement quart-horaire natif EPEX SDAC 15 min, par défaut) ou `"60m"` (moyenne arithmétique des quatre quarts d'heure de chaque heure d'horloge pour les fournisseurs facturant au tarif horaire moyen). Aux Pays-Bas, `EnergyZeroProvider` récupère nativement les courbes 15 minutes avec repli automatique sur les courbes horaires.
 * **`tax_kwh`** : Frais de réseau de distribution et taxes énergétiques légales HTVA par kWh consommé — incluant les préréglages d'*Energiebelasting* néerlandaise **2026 (`0.09161` €/kWh)** et **2027 (`0.08802` €/kWh)** HTVA 21 %, le **droit d'accise spécial fédéral belge par année (`2026` : `0.0422` €/kWh ; `2027+` : `0.0392` €/kWh = 39,20 €/MWh HTVA 6 %)** ainsi que les préréglages GRD 2026 vs. 2027 pour Fluvius Flandre, ORES/RESA Wallonie et SIBELGA Bruxelles. Toute valeur personnalisée enregistrée est intégralement préservée lors des mises à niveau.
 * **`fixed_feed_in_cost_kwh`** *(Pays-Bas `NL` Fixe/Variable Uniquement)* : Frais d'injection par kWh (*terugleverkosten*) soustraits de `fixed_inject_price_kwh` pour le calcul du revenu net d'exportation et de l'écrêtement `min_profitable_export_price` après la suppression du *salderingsregeling* au 1er janvier 2027, accompagnés d'un contrôle du plancher légal 2027–2029 (`>= 50 %` du tarif de fourniture hors taxes et TVA).
-* **`dno_tariff_mode`, `dno_impact_eco_kwh`, `dno_impact_medium_kwh`, `dno_impact_pic_kwh`** *(Belgique `BE` + `wallonia` Uniquement)* : Configure la grille officielle CWaPE **`Tarif Impact`** 7j/7 (`"flat"` par défaut | `"wallonia_impact"`) : **`ECO`** (`01:00–07:00` & `11:00–17:00`, ex. RESA `0.0252` / ORES `0.0284` €/kWh), **`MEDIUM`** (`07:00–11:00` & `22:00–01:00`, ex. RESA `0.0755` / ORES `0.0812` €/kWh) et **`PIC`** (`17:00–22:00`, ex. RESA `0.1258` / ORES `0.1345` €/kWh).
-* **`vat_rate`** : Taux de TVA saisi sous forme décimale (par ex. `0.21` pour 21 % aux Pays-Bas, `0.06` pour 6 % résidentiel en Belgique).
+* **`dno_tariff_mode`, `dno_impact_eco_kwh`, `dno_impact_medium_kwh`, `dno_impact_pic_kwh`** *(Wallonie `BE` & Allemagne `DE` Uniquement)* :
+  * Sur les sites en **Wallonie (`BE` + `wallonia`)** (`"wallonia_impact"`) : Configure la grille officielle CWaPE **`Tarif Impact`** 7j/7 : **`ECO`** (`01:00–07:00` & `11:00–17:00`, ex. RESA `0.0252` / ORES `0.0284` €/kWh), **`MEDIUM`** (`07:00–11:00` & `22:00–01:00`, ex. RESA `0.0755` / ORES `0.0812` €/kWh) et **`PIC`** (`17:00–22:00`, ex. RESA `0.1258` / ORES `0.1345` €/kWh).
+  * Sur les sites en **Allemagne (`DE`)** (`"de_modul3"`) : Configure les ***Netzentgelte* variables §14a EnWG Modul 3** (hors `19 % MwSt`) : **`NT` (Niedertarif)** `00:00–06:00` & `11:00–15:00` (`dno_impact_eco_kwh`, défaut `0.0178` €/kWh), **`ST` (Standardtarif)** `06:00–11:00`, `15:00–17:00` & `21:00–00:00` (`dno_impact_medium_kwh`, défaut `0.0890` €/kWh) et **`HT` (Hochtarif)** `17:00–21:00` (`dno_impact_pic_kwh`, défaut `0.1495` €/kWh). Strictement réinitialisé sur `"flat"` hors Wallonie et Allemagne.
+* **`vat_rate`** : Taux de TVA saisi sous forme décimale (par ex. `0.19` pour 19 % MwSt en Allemagne, `0.21` pour 21 % aux Pays-Bas, `0.06` pour 6 % résidentiel en Belgique).
 * **Multiplicateurs & Marges Fournisseurs** : Paramètres dédiés à chaque fournisseur (par ex. `vattenfall_multiplier`, `vattenfall_markup`, `vattenfall_base_fee`, `vattenfall_inject_multiplier`, `vattenfall_inject_markup`, `totalenergies_multiplier`, `totalenergies_markup`, `totalenergies_base_fee`, `totalenergies_inject_multiplier`, `totalenergies_inject_markup`).
 
 ---

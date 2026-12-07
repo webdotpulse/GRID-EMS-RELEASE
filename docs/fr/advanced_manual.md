@@ -1,6 +1,6 @@
 # 📖 GEMS - Manuel Opérationnel Avancé
 
-> 🌐 **Langue / Taal / Language:** [English](../advanced_manual.md) | [Nederlands](../nl/advanced_manual.md) | **Français**
+> 🌐 **Langue / Taal / Language / Sprache:** [English](../advanced_manual.md) | [Nederlands](../nl/advanced_manual.md) | **Français** | [Deutsch](../de/advanced_manual.md)
 
 Bienvenue dans le **Manuel Opérationnel Avancé de GEMS**. Ce document fournit un guide exhaustif expliquant étape par étape le fonctionnement de chaque fonctionnalité, paramètre de configuration, stratégie régionale, règle d'automatisation, moteur de contrat dynamique et outil de diagnostic intégré à GEMS.
 
@@ -40,7 +40,7 @@ graph TD
     end
 
     subgraph Controller ["Contrôleur Edge Local GEMS"]
-        Poller["Coordinateur Matériel (180 Modèles Enregistrés)"]
+        Poller["Coordinateur Matériel (194 Modèles Enregistrés)"]
         Strategy["Moteur d'Optimisation Régionale"]
         Pricing["EPEX Spot & Contrats Régionaux"]
         Storage["Historique Chronologique Local"]
@@ -124,15 +124,20 @@ flowchart TD
 
 ### 3.3 Stratégie Pays-Bas Smart Saldering & Zéro-Export (`netherlands`)
 * Répond à la congestion réseau néerlandaise et aux frais d'injection (*terugleverkosten*).
-* **Option Smart Saldering :** Compare en temps réel les prix spot EPEX au seuil `min_profitable_export_price`.
+* **Option Smart Saldering :** Compare en temps réel les prix spot EPEX au seuil `min_profitable_export_price` (ainsi que les plafonds annuels d'injection optionnels *Terugleverstaffel*).
 * Lorsque le tarif d'injection passe sous ce seuil (ou devient négatif), la stratégie bride la puissance active de l'onduleur solaire pour suivre exactement la consommation de la maison, supprimant toute injection à perte.
 
-### 3.4 Arbitrage Tarifaire Dynamique & Modélisation d'Usure Batterie
+### 3.4 Code Réseau Allemand, §14a EnWG, *Solarspitzengesetz* & VDE-AR-N 4105 (`country: DE`)
+* **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung* (`steuve_mode: "ems"` vs `"direct"`) :** Garantit un prélèvement réseau minimal de `4,2 kW` pondéré par le facteur de simultanéité légal BNetzA (*Gleichzeitigkeitsfaktor*, `GZF`) sur `n` consommateurs pilotables enregistrés (*SteuVE*), ajoute en temps réel le surplus photovoltaïque local à cette limite réseau afin que l'énergie solaire continue de recharger les VE et batteries sans entrave, et bascule les pompes à chaleur SG-Ready en **État 1 (*EVU-Sperre*)** sur signal de modulation EEBUS `CS-LPC` ou **FNN Steuerbox** (`fnn_steuerbox`).
+* ***Solarspitzengesetz* de février 2025 (§9 & §51 EEG) :** Plafonne l'injection nette sur le réseau à `60 %` de la puissance PV installée en `kWp` (`de_eeg_60pct_cap_enabled`) après absorption du surplus dans les batteries locales, VE et pompes à chaleur, et fixe à `0,00 €/kWh` la rémunération d'injection lors des heures EPEX Spot DE-LU négatives avec absorption locale / écrêtement automatique (`de_solarspitzen_neg_curtail`).
+* **VDE-AR-N 4105 *Schieflastbegrenzung* (`de_schieflast_limit_enabled`) :** Limite les bornes VE monophasées et onduleurs de stockage monophasés à `≤ 4,6 kVA` (`20,0 A`) de déséquilibre de phase sur les raccordements triphasés.
+
+### 3.5 Arbitrage Tarifaire Dynamique & Modélisation d'Usure Batterie
 * Détermine les créneaux optimaux de recharge batterie à partir des prix spot Day-Ahead EPEX.
 * **Coût d'Usure Cyclique :** Intègre le coût de dégradation configuré ($€/\text{kWh}$) dans le calcul d'écart tarifaire afin de ne déclencher un cycle de décharge que lorsque le gain net couvre largement l'usure batterie.
 
-### 3.5 Équilibrage de Charge Triphasé par Phase
-* Surveille les courants individuels par phase ($L_1, L_2, L_3$) issus des compteurs triphasés P1 ou Modbus.
+### 3.6 Équilibrage de Charge Triphasé par Phase
+* Surveille les courants individuels par phase ($L_1, L_2, L_3$) issus des compteurs triphasés P1, optiques allemands SML/D0 IR ou Modbus.
 * Impose la limite `phase_limit_amps` (par ex. $25\text{ A}$ par phase). Dès qu'une seule phase approche le calibre du disjoncteur, les bornes VE sont immédiatement réduites, quelle que soit la puissance globale triphasée disponible.
 
 ---
@@ -172,20 +177,22 @@ GEMS calcule en temps réel le prix effectif de l'électricité en appliquant le
 | ![Onglet Contrat d'énergie](../../screenshots/settings_contract.png) | ![Visualiseur Tarifaire](../../screenshots/settings_contract_tariffs.png) |
 
 ### 5.1 Préréglages Fournisseurs Régionaux Pris en Charge
+* **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU — Allemagne) :** Préréglages pour Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE et E.ON / Vattenfall / EnBW Dynamic DE avec taxes légales 2026, **`19 % MwSt`**, et frais réseau fixes ou **§14a EnWG Modul 3 variables (*Netzentgelte*)** (`NT` `00:00–06:00` & `11:00–15:00`, `ST`, `HT` `17:00–21:00`).
+* **Vattenfall Nederland FlexPrijs, Eneco Dynamic & Frank Energie (NL) :** EPEX Spot NL (`15m`/`60m`) + taxe légale *Energiebelasting* 2026/2027 + TVA `21 %`.
 * **TotalEnergies Pixel Dynamic (BE) :** EPEX Spot BE + multiplicateur + marge + redevance fixe.
 * **Mega Smart / Cosy Dynamic (BE) :** Multiplicateur de prélèvement, marge commerciale et formule d'injection configurables.
 * **Bolt Dynamisch (BE) :** Contrat dynamique 100 % vert local au prix spot réel.
 * **Engie Dynamic & Flextime (BE) :** Indexation spot directe et majorations multi-paliers horaires.
-* **Luminus, Eneco, Frank Energie, Ecopower, Dats 24, Octa+, Trevion, Aspiravi, Vattenfall FlexPrijs (NL) :** Formules régionales belges et néerlandaises.
-* **Bi-Horaire Belge (Plein/Creux) :** Tarifs jour/nuit fixes avec TVA 6 % et préréglages GRD.
+* **Luminus, Eneco, Frank Energie, Ecopower, Dats 24, Octa+, Trevion, Aspiravi :** Formules régionales belges.
+* **Bi-Horaire Belge (Plein/Creux) :** Tarifs jour/nuit fixes (y compris la grille obligatoire 7j/7 Bihoraire Classique Wallonne) avec TVA 6 % et préréglages GRD.
 * **Enovos (Luxembourg) :** Tarification dynamique intégrant les frais réseau Creos.
 
 ### 5.2 Visualiseur en Direct de la Courbe Tarifaire 24h
-Le graphique intégré décompose le coût horaire de l'électricité en 4 strates empilées :
+Le graphique intégré décompose le coût de l'électricité par quart d'heure / heure en 4 strates empilées :
 1. **Marché de gros EPEX Spot brut**
 2. **Marge fournisseur & abonnement**
-3. **Réseau GRD & Transport (Fluvius / ORES / RESA / SIBELGA / Taxe énergétique)**
-4. **Accises & TVA (6 % BE / 21 % NL)**
+3. **Réseau GRD & Transport (Fluvius / ORES / RESA / SIBELGA / *Netzentgelte* allemands incl. §14a Modul 3 `NT`/`ST`/`HT`)**
+4. **Taxes légales & TVA régionale (`6 %` BE / `21 %` NL / `19 %` DE)**
 Complété par la courbe en paliers du **Revenu d'Injection Solaire** et d'**Alertes Automatiques d'Écrêtement à Prix Négatif**.
 
 ---
@@ -200,7 +207,7 @@ Administrez l'ensemble du matériel depuis **Paramètres &rarr; Appareils**.
 
 ### 6.1 Scanner de Bus Série & Réseau Local
 * Cliquez sur **Scanner** dans la barre latérale pour détecter à la fois les adaptateurs physiques USB / RS-485 et les équipements IP sur votre sous-réseau local.
-* **Découverte Ports Série & Bus RS-485 :** Identifie automatiquement les compteurs intelligents P1 DSMR / e-MUCS ainsi que les onduleurs, bornes VE et compteurs Modbus RTU RS-485 (débit, parité, Slave ID et chemins persistants `/dev/serial/by-id/*`), avec pré-remplissage en un clic via **Configurer** et un **Balayage RS-485 avancé** pour les bus multi-esclaves.
+* **Découverte Ports Série & Bus RS-485 :** Identifie automatiquement les compteurs intelligents P1 DSMR / e-MUCS, les têtes de lecture optiques USB IR SML/D0 allemandes mME / iMSys (`sml_usb_ir`) ainsi que les onduleurs, bornes VE et compteurs Modbus RTU RS-485 (débit, parité, Slave ID et chemins persistants `/dev/serial/by-id/*`), avec pré-remplissage en un clic via **Configurer** et un **Balayage RS-485 avancé** pour les bus multi-esclaves.
 * **Scanner réseau local :** Reconnaît automatiquement le contrôleur GEMS lui-même (`THIS GEMS CONTROLLER`) et découvre les onduleurs solaires, batteries, compteurs intelligents, relais et bornes VE du réseau — y compris derrière des clés Wi-Fi/Ethernet génériques.
 
 ![Scanner Matériel](../../screenshots/scanner.png)

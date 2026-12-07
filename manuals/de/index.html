@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEMS (New Energy Grid) Dokumentationsportal</title>
+  <meta name="description" content="Umfassende technische Dokumentation, Installationsanleitung, Konfigurationsreferenz und Benutzerhandbücher für GEMS (New Energy Grid).">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">v9.69.0 Release</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Ctrl+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Dokumentation, Einstellungen, Geräte durchsuchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="installation.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Installation</span>
+      </a>
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../index.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/index.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/index.html" hreflang="fr" title="Français">FR</a>
+        <a href="index.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Erste Schritte</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="index.html" class="sidebar-link active">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg>
+              <span>Dokumentationsportal</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#architecture" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-grid"></use></svg>
+              <span>Plattform-Highlights</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#requirements" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-shield"></use></svg>
+              <span>Controller-Modelle</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#quickstart" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>5-Minuten-Schnellstart</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Handbücher &amp; Leitfäden</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="installation.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installationshandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuration.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+              <span>Konfigurationsreferenz</span>
+            </a>
+          </li>
+          <li>
+            <a href="user-manual.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+              <span>Benutzerhandbuch</span>
+            </a>
+          </li>
+          <li>
+            <a href="cloud-server.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+              <span>Cloud-Server-Kopplung</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="p1-meter.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>SML- &amp; P1-Smart-Meter</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="solis.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Solis &amp; Easyway UNIV5200</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="huawei.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Huawei &amp; FusionSolar</span>
+              <span class="badge" style="background:#dc2626; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="enerlution.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+              <span>Enerlution &amp; Speicher</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">NEU</span>
+            </a>
+          </li>
+          <li>
+            <a href="devices.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
+              <span>Gerätevorlagen</span>
+              <span class="badge">190+</span>
+            </a>
+          </li>
+          <li>
+            <a href="troubleshooting.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+              <span>Fehlerbehebung &amp; FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li>
+            <a href="../../docs/de/GRID-EMS-Quick-Start-Guide-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Schnellstartanleitung (PDF)</span>
+              <span class="badge" style="background:#0da195; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../docs/de/GRID-EMS-Return-On-Investment-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Wirtschaftlichkeit &amp; ROI (PDF)</span>
+              <span class="badge" style="background:#059669; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../docs/de/GRID-EMS-Strategy-Guide-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Strategieleitfaden (PDF)</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installateurhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Benutzerhandbuch (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Serverhandbuch (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-p1-meter-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>SML- &amp; P1-Zähler (PDF)</span>
+              <span class="badge" style="background:#10b981; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-supported-hardware-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Hardwarereferenz (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-fleet-dlb-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>EV-Flotte &amp; DLB (PDF)</span>
+              <span class="badge" style="background:#7c3aed; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-solis-easyway-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Solis &amp; Easyway (PDF)</span>
+              <span class="badge" style="background:#ea580c; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-huawei-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Huawei &amp; FusionSolar (PDF)</span>
+              <span class="badge" style="background:#dc2626; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+          <li>
+            <a href="gems-enerlution-manual-de.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Enerlution &amp; Speicher (PDF)</span>
+              <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">DE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Brotkrümelnavigation">
+          <span>Docs</span>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Portalübersicht</span>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-banner">
+          <h1 class="hero-title">GEMS Dokumentation</h1>
+          <p class="hero-lead">
+            GEMS (New Energy Grid) ist ein reaktionsschnelles, vollständig browsergesteuertes Energiemanagementsystem (EMS) für Eigenheime, Gewerbeobjekte und EV-Ladeflotten — inklusive vollständiger §14a-EnWG-, Solarspitzengesetz- und VDE-AR-N-4105-Unterstützung.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="installation.html" class="tab-btn active" style="border-radius:var(--radius-md); display:inline-flex; align-items:center; gap:0.5rem; background:var(--brand-primary); color:#ffffff; padding:0.6rem 1.2rem;">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+              <span>Installation starten</span>
+            </a>
+            <button class="search-trigger-btn" style="width:auto; padding:0.6rem 1.2rem;">
+              <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+              <span>Handbücher durchsuchen (Ctrl+K)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- UI Overview Screenshot -->
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/dashboard.png" alt="GEMS Echtzeit-PowerFlow-Dashboard" loading="lazy">
+          <div class="doc-screenshot-caption">GEMS Live-Dashboard &mdash; Animierter Echtzeit-Energiefluss zwischen Netz, PV-Anlage, Heimspeicher, Wallbox und Wärmepumpe mit sekündlicher lokaler Regelung.</div>
+        </div>
+
+        <!-- Official PDF Field Manuals Banner -->
+        <div style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(16, 185, 129, 0.08)); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin: 2rem 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <h2 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">📕 Offizielle Druckbare Praxis-Handbücher &amp; Broschüren (PDF)</h2>
+              <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--text-secondary);">Vollständige Vektor-PDF-Handbücher mit hochauflösenden Systemscreenshots, Anschlussplänen und Abnahme-Checklisten &mdash; verfügbar in <strong>EN | NL | FR | DE</strong>.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span class="badge" style="background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700;">EN | NL | FR | DE</span>
+              <span class="badge" style="background: var(--brand-primary); color: #fff; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;">v9.69.0 Ausgabe</span>
+            </div>
+          </div>
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0;">
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(5, 150, 105, 0.15); color: #059669;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Return on Investment (ROI) Broschüre</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Amortisation, Einsparungen &amp; Fallstudien (EN | NL | FR | DE)</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Wirtschaftlichkeitsstudie für Eigenheime und Gewerbe: PV-Eigenverbrauch, EPEX-Spot- &amp; §14a-Modul-3-Arbitrage, Hausanschlussschutz und Flotten-DLB-Amortisation.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                <a href="../../docs/de/GRID-EMS-Return-On-Investment-de.pdf" target="_blank" class="tab-btn active" style="background: #059669; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen (DE)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(13, 161, 149, 0.15); color: #0da195;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">GEMS Schnellstartanleitung</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Vom Auspacken zum aktiven Energiemanagement (EN | NL | FR | DE)</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Übersichtliche 4-Seiten-Kurzanleitung: Lieferumfang, 5-Punkte-Standortcheck, Plug-and-Play-Anschlussschema (SML-IR / P1 / RS485 / LAN), <code>http://ems.local</code> Assistent, Cloud-QR-Kopplung und Übergabeprotokoll.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                <a href="../../docs/de/GRID-EMS-Quick-Start-Guide-de.pdf" target="_blank" class="tab-btn active" style="background: #0da195; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen (DE)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(13, 148, 136, 0.15); color: #0d9488;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Leitfaden Optimale Strategie</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Je Land, Stromtarif &amp; Anlagenprofil (EN | NL | FR | DE)</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Visueller 4-Seiten-Praxisleitfaden: 10-Sekunden-Entscheidung, Länder- &times; Tarifmatrix (inkl. DE §14a EnWG &amp; Solarspitzengesetz), 6 1-Klick-Profile und Setups für PV, Solis-Heimspeicher, Raedian-Wallbox &amp; SG-Ready-Wärmepumpe.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+                <a href="../../docs/de/GRID-EMS-Strategy-Guide-de.pdf" target="_blank" class="tab-btn active" style="background: #0d9488; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen (DE)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(2, 132, 199, 0.15); color: #0284c7;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-tool"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Installations- &amp; Inbetriebnahmehandbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Hardware, §14a EnWG, Solarspitzengesetz &amp; Strategie</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Schritt-für-Schritt-Praxishandbuch für Elektrofachkräfte: Zählerschrank-Einbindung, SML-IR-Lesekopf &amp; P1-Zähler, FNN Steuerbox, Modbus TCP/RTU, OCPP und Hausanschlussschutz.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-installer-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="gems-installer-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-home"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Benutzer- &amp; Einstellungshandbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">24-h-Energietour, Alle 8 Einstellungs-Tabs &amp; 6 Tarifassistenten</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Komplettes Handbuch für Anlagenbetreiber: 24-Stunden-Ablauf, Ersteinrichtungs-Assistent, PowerFlow-Dashboard, Wallbox-Lademodi und Feld-für-Feld-Referenz inkl. <code>Dynamic-DE</code>.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-user-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #10b981; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="gems-user-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(56, 189, 248, 0.15); color: #0284c7;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">GRID-EMS-SERVER Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Flottenmanagement, Telemetrie &amp; Fernbefehle</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Technisches Handbuch zur Anbindung lokaler GEMS Controller an GRID-EMS-SERVER: ausgehende TLS-1.3-Architektur ohne Portfreigaben, Token-/QR-Kopplung und Fernbefehle.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-server-connection-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="cloud-server.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">SML- &amp; P1-Smart-Meter-Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">mME / iMSys Optischer IR-Lesekopf, FNN Steuerbox &amp; DSMR P1</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Spezialhandbuch für digitale Stromzähler: optischer USB-IR-Lesekopf (<code>sml_usb_ir</code>, MSB-PIN-Freischaltung), 4-Relais FNN Steuerbox (<code>fnn_steuerbox</code>), RJ12-P1-Pinbelegung und OBIS-Codes.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-p1-meter-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #10b981; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="p1-meter.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(2, 132, 199, 0.15); color: #0284c7;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-grid"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Handbuch Unterstützte Hardware</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">190+ Native Profile &bull; Wechselrichter, Heimspeicher, Wallboxen &amp; WP</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Komplette Hardwarereferenz: Echtzeit-Telemetrie, dynamische Stromregelung (6A&ndash;32A), 1P/3P-Phasenumschaltung, PV-Abregelung, Speicher-Arbitrage und SG-Ready-Wärmepumpen.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-supported-hardware-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="gems-supported-hardware-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">EV-Flottencluster &amp; DLB Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Dynamisches Lastmanagement &bull; Bis 256 Ladepunkte &bull; OCPP-Proxy</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Fachhandbuch für Ladeparks und Tiefgaragen: bis zu 256 OCPP-1.6-J- bzw. 64 Modbus-TCP-Stationen, §14a-GZF-Skalierung, 20-A-Schieflastschutz und Straight-Through-OCPP-Proxy für externe CPO-Abrechnung.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-fleet-dlb-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #7c3aed; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="gems-fleet-dlb-manual-de.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(234, 88, 12, 0.15); color: #ea580c;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Solis &amp; Easyway UNIV5200 Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">Retrofit &amp; Hybrid &bull; DC-/CAN-Verdrahtung &bull; SDM72D-M / SDM630-M</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Referenzhandbuch für Speicher &amp; Verdrahtung: DC-Sammelschienen, CAN-RJ45-Pinbelegung, ADD-DIP-Schalter, Eastron-Smart-Meter, SolisCloud-Bluetooth-Setup und GEMS-Parameter.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-solis-easyway-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #ea580c; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="solis.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(220, 38, 38, 0.15); color: #dc2626;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-sun"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Huawei &amp; FusionSolar Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">SUN2000 &bull; LUNA2000 &bull; SDongleA-05 &bull; EMMA-A02</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Konfigurationsleitfaden für die FusionSolar App (Modbus TCP uneingeschränkt, EMMA-A02 TLS/IP-Freigabe, LUNA2000 AC-Laden &amp; Betriebsmodus) sowie optimale GEMS-Einstellungen.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-huawei-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #dc2626; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="huawei.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0; background: var(--bg-surface);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <div class="card-icon" style="background: rgba(13, 148, 136, 0.15); color: #0d9488;">
+                  <svg width="22" height="22"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+                </div>
+                <div>
+                  <h3 class="card-title" style="margin: 0; font-size: 1.05rem;">Enerlution Hybrid &amp; Speicher Handbuch</h3>
+                  <span style="font-size: 0.75rem; color: #64748b;">HY / HYTH Wechselrichter &bull; LFPWall / Roller LV &bull; GroundHV HV</span>
+                </div>
+              </div>
+              <p class="card-text" style="font-size: 0.85rem;">Komplette Verdrahtungs- und Inbetriebnahmeanleitung: 51,2-V-LV-Parallel- &amp; HV-Stapeltürme, CAN-Pinbelegung, DIP-Adressierung, DTSU666-Zähler und 1-Watt-Abregelung.</p>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                <a href="gems-enerlution-manual-de.pdf" target="_blank" class="tab-btn active" style="background: #0d9488; color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-download"></use></svg>
+                  <span>PDF herunterladen</span>
+                </a>
+                <a href="enerlution.html" class="tab-btn" style="text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: var(--radius-sm);">Online öffnen</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Cards -->
+        <h2 id="documentation-sections">Dokumentationsbereiche</h2>
+        <p>Entdecken Sie die vollständige Handbuchreihe für Elektrofachkräfte, Systemintegratoren und Anlagenbetreiber:</p>
+
+        <div class="card-grid">
+          <a href="installation.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-download"></use></svg>
+            </div>
+            <h3 class="card-title">Installationshandbuch</h3>
+            <p class="card-text">Plug-and-Play-Montage am Zählerschrank, kabelgebundenes Ethernet, RS-485-Modbus-Busse sowie optische SML-IR-Leseköpfe &amp; P1-Zähler.</p>
+            <span class="card-link">Installationsanleitung lesen &rarr;</span>
+          </a>
+
+          <a href="configuration.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-settings"></use></svg>
+            </div>
+            <h3 class="card-title">Konfigurationsreferenz</h3>
+            <p class="card-text">Detaillierte Referenz für §14a EnWG BK6-22-300 EMS-Steuerung, Solarspitzengesetz (§9/§51 EEG), VDE-AR-N 4105 Schieflast, Dynamic-DE Modul 3 und EPEX-Arbitrage.</p>
+            <span class="card-link">Parameter erkunden &rarr;</span>
+          </a>
+
+          <a href="user-manual.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-gauge"></use></svg>
+            </div>
+            <h3 class="card-title">Benutzerhandbuch</h3>
+            <p class="card-text">Interaktives PowerFlow-Diagramm, Zeitreihen-Analysen per Klick, Netzwerkscanner und Wallbox-Einbindung (Modbus TCP &amp; lokaler OCPP-Server).</p>
+            <span class="card-link">Benutzerhandbuch öffnen &rarr;</span>
+          </a>
+
+          <a href="devices.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-sun"></use></svg>
+            </div>
+            <h3 class="card-title">Gerätevorlagen (190+)</h3>
+            <p class="card-text">Schritt-für-Schritt-Anleitungen für Solis, RAEDIAN, E3/DC, RCT Power, SENEC, KOSTAL, Fronius, SMA, Huawei, Viessmann, Vaillant, Stiebel Eltron, Shelly, Eastron u. v. m.</p>
+            <span class="card-link">Gerätebibliothek durchsuchen &rarr;</span>
+          </a>
+
+          <a href="troubleshooting.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-wrench"></use></svg>
+            </div>
+            <h3 class="card-title">Fehlerbehebung &amp; FAQ</h3>
+            <p class="card-text">Diagnoseabläufe für Modbus-Timeouts, optische SML-IR-Leseköpfe &amp; P1-Zähler, OCPP-Wallboxen, FNN Steuerbox, Cloud-Kopplung und Live-Logger.</p>
+            <span class="card-link">Diagnose öffnen &rarr;</span>
+          </a>
+
+          <a href="cloud-server.html" class="card">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="../assets/icons.svg#icon-cloud"></use></svg>
+            </div>
+            <h3 class="card-title">Cloud-Portal-Kopplung</h3>
+            <p class="card-text">Verbinden Sie Ihren GEMS Controller über ausgehendes TLS 1.3 (ohne Router-Portfreigabe) mit dem New Energy Grid Cloud-Portal für Fernmonitoring und Flottenservice.</p>
+            <span class="card-link">Cloud-Zugriff einrichten &rarr;</span>
+          </a>
+        </div>
+
+        <!-- Architecture & Core Philosophy -->
+        <h2 id="architecture">Plattform-Highlights &amp; Architekturprinzipien</h2>
+        <p>
+          GEMS wurde als dedizierter, lokal arbeitender Edge-Energiemanager entwickelt, der rund um die Uhr zuverlässig ohne Abonnementzwang und ohne manuelle Konfigurationsdateien arbeitet.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Fähigkeit</th>
+                <th>Praxisnutzen für Betreiber &amp; Elektrofachkraft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lokaler 1-Sekunden-Regelkreis</strong></td>
+                <td>Überwacht den Hausanschluss jede Sekunde, schützt Hauptsicherungen, erfüllt §14a-EnWG-SteuVE-Dimmung sowie §9/§51-EEG-Einspeisegrenzen und bleibt selbst bei Internetausfall zu 100 % aktiv.</td>
+              </tr>
+              <tr>
+                <td><strong>100 % Browsergesteuerte Oberfläche</strong></td>
+                <td>Geführter Inbetriebnahme-Assistent, animiertes PowerFlow-Dashboard, <code>Dynamic-DE</code>-Tarifassistent (§14a Modul 3) und 1-Klick-Strategie-Berater auf Laptop, Tablet oder Smartphone.</td>
+              </tr>
+              <tr>
+                <td><strong>Über 190 Native Hardwarevorlagen</strong></td>
+                <td>Vorvalidierte Treiber für PV-/Hybridwechselrichter (z. B. <strong>Solis</strong>, E3/DC, RCT, KOSTAL, Fronius, SMA, Huawei), Wallboxen (z. B. <strong>RAEDIAN</strong>), optische SML-IR-Leseköpfe, FNN Steuerbox und SG-Ready-Wärmepumpen.</td>
+              </tr>
+              <tr>
+                <td><strong>Optionales Verschlüsseltes Cloud-Portal</strong></td>
+                <td>Rein ausgehende HTTPS-Kopplung (TLS 1.3) an <code>ems.newenergygrid.com</code> für Fernzugriff durch Anlagenbetreiber und standortübergreifendes Installateur-Flottenmanagement.</td>
+              </tr>
+              <tr>
+                <td><strong>Signierte Automatische Updates</strong></td>
+                <td>Kryptografisch signierte Firmware-Updates (Ed25519 + SHA-256) mit automatischem Rollback-Schutz für maximale Betriebssicherheit und EU-CRA-Konformität.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Controller Lineup -->
+        <h2 id="requirements">GEMS Controller-Modellreihe</h2>
+        <p>Jeder GEMS Controller wird vorkonfiguriert geliefert und direkt nahe dem Zählerschrank installiert:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Produktmodell</th>
+                <th>Einsatzbereich</th>
+                <th>Kernfunktionen</th>
+                <th>Modelltyp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GEMS Edge Controller</strong></td>
+                <td>Einfamilienhäuser &amp; Kleingewerbe (KMU)</td>
+                <td>Sekündliche lokale Energieoptimierung für PV + Heimspeicher + Wallbox + SG-Ready-Wärmepumpe, §14a EnWG BK6-22-300, Solarspitzengesetz, VDE-AR-N 4105 &amp; DACH-/Benelux-Tarifprofile.</td>
+                <td><span class="badge-pill badge-green">Standardmodell</span></td>
+              </tr>
+              <tr>
+                <td><strong>GEMS Pro Fleet Controller</strong></td>
+                <td>Gewerbe, Tiefgaragen (WEG) &amp; Ladeparks</td>
+                <td>Dynamisches Lastmanagement (DLB) für Cluster mit bis zu 256 OCPP-1.6-J- (oder 64 Modbus-TCP-)Ladepunkten, §14a-Multi-SteuVE-GZF, transparenter CPO-Abrechnungs-Proxy und Gebäudeschutz.</td>
+                <td><span class="badge-pill badge-blue">Gewerbe &amp; Flotte</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5-Minute Quickstart -->
+        <h2 id="quickstart">5-Minuten-Schnellstartanleitung</h2>
+        <p>Nehmen Sie Ihren GEMS Controller in drei klaren Schritten in Betrieb:</p>
+
+        <div class="tab-container">
+          <div class="tab-nav">
+            <button class="tab-btn active" data-tab="tab-connect">Schritt 1: Kabel &amp; Strom</button>
+            <button class="tab-btn" data-tab="tab-boot">Schritt 2: Weboberfläche öffnen</button>
+            <button class="tab-btn" data-tab="tab-devices">Schritt 3: Geräte erkennen</button>
+          </div>
+
+          <div class="tab-pane active" id="tab-connect">
+            <h4>Ethernet, Smart Meter &amp; 27-W-Netzteil verbinden</h4>
+            <ol>
+              <li>Positionieren Sie den vorkonfigurierten <strong>GEMS Controller</strong> trocken und gut belüftet nahe dem Zählerschrank.</li>
+              <li>Stecken Sie den optischen USB-IR-Lesekopf (für mME/iMSys, <code>sml_usb_ir</code>), das aktive P1-Kabel oder den USB-RS485-Adapter in die USB-Ports des Controllers.</li>
+              <li>Verbinden Sie ein Cat5e/Cat6-Ethernetkabel mit dem Router oder Switch und schließen Sie zuletzt das mitgelieferte offizielle 27-W-USB-C-Netzteil an.</li>
+            </ol>
+          </div>
+
+          <div class="tab-pane" id="tab-boot">
+            <h4>Lokale Weboberfläche im Browser aufrufen</h4>
+            <p>Öffnen Sie auf einem Laptop, Tablet oder Smartphone im selben lokalen Netzwerk Ihren Browser und rufen Sie auf:</p>
+            <div class="code-block-wrapper">
+              <div class="code-header">
+                <span class="code-lang">Browser-URL</span>
+                <button class="copy-code-btn" aria-label="URL kopieren">
+                  <svg width="14" height="14"><use href="../assets/icons.svg#icon-copy"></use></svg>
+                  <span>Kopieren</span>
+                </button>
+              </div>
+              <pre><code>http://ems.local
+# Oder über die vom Router zugewiesene lokale IPv4-Adresse:
+http://&lt;lokale-controller-ip&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="tab-devices">
+            <h4>Energiegeräte erkennen &amp; Strategie aktivieren</h4>
+            <ol>
+              <li>Durchlaufen Sie den geführten 4-Schritte-Inbetriebnahme-Assistenten (Sprache <code>DE</code>, Hausanschluss-Sicherungen, Länderstrategie Deutschland und Stromvertrag z. B. <code>Dynamic-DE</code>).</li>
+              <li>Öffnen Sie den <strong>Scanner</strong>, um serielle SML-/P1-/RS-485-Zähler sowie Wechselrichter, Wallboxen oder die FNN Steuerbox im LAN automatisch zu erkennen.</li>
+              <li>Wählen Sie die passende Vorlage (z. B. <em>Solis Hybridwechselrichter</em>, <em>RAEDIAN Wallbox</em> oder <em>Optischer mME/iMSys IR-Lesekopf</em>), prüfen Sie den grünen Status <strong>Online</strong> und wechseln Sie zum Live-<strong>Dashboard</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="alert alert-tip">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-check"></use></svg>
+            <span>Keine Konfigurationsdateien erforderlich</span>
+          </div>
+          <p>
+            GEMS benötigt niemals manuelle Textdateien oder Konsolenbefehle. Jedes Gerät, jede Hausanschlussgrenze, jeder Stromtarif und jede §14a-/Automatisierungsregel wird visuell über die Weboberfläche eingerichtet.
+          </p>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="page-nav-footer">
+          <div></div>
+          <a href="installation.html" class="page-nav-card" style="text-align:right;">
+            <span class="page-nav-label">Nächster Leitfaden</span>
+            <span class="page-nav-title">Installation &amp; Verkabelung &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- On-This-Page Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">Auf dieser Seite</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#documentation-sections" class="toc-link">Dokumentationsbereiche</a></li>
+        <li class="toc-item"><a href="#architecture" class="toc-link">Plattform-Highlights</a></li>
+        <li class="toc-item"><a href="#requirements" class="toc-link">Controller-Modelle</a></li>
+        <li class="toc-item"><a href="#quickstart" class="toc-link">5-Minuten-Schnellstart</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal (Ctrl+K) -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Öffnen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>GEMS (New Energy Grid) Dokumentation &bull; Offizielle Kommerzielle Produkthandbücher</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

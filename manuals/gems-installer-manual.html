@@ -399,6 +399,7 @@
       <a href="gems-installer-manual.html" class="active">EN</a>
       <a href="nl/gems-installer-manual-nl.html">NL</a>
       <a href="fr/gems-installer-manual-fr.html">FR</a>
+      <a href="de/gems-installer-manual-de.html">DE</a>
     </div>
   </div>
 
@@ -410,12 +411,12 @@
         <div class="cover-badge" style="margin-bottom: 0;">⚡ FIELD INSTALLATION &amp; COMMISSIONING MANUAL</div>
       </div>
       <h1 class="cover-title">GEMS Installer Manual</h1>
-      <div class="cover-subtitle">Complete Field Commissioning Guide: Plug-and-Play Controller Setup, Local Network &amp; Serial Discovery, 184 Supported Hardware Templates, Multi-Phase Grid Limits, Dynamic Contract Wizards, and Optimization Strategy</div>
+      <div class="cover-subtitle">Complete Field Commissioning Guide: Plug-and-Play Controller Setup, Local Network &amp; Serial Discovery, 194 Supported Hardware Templates, Multi-Phase Grid Limits, Dynamic Contract Wizards, and Optimization Strategy</div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.68.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.69.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -427,7 +428,7 @@
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Documentation Revision</span>
-          <span class="cover-meta-val">November 2026 • 184 Templates Edition</span>
+          <span class="cover-meta-val">November 2026 • 194 Templates Edition</span>
         </div>
       </div>
 
@@ -449,12 +450,12 @@
       <li><strong>1.</strong> <a href="#sec-overview">Controller Overview &amp; On-Site Setup</a></li>
       <li><strong>2.</strong> <a href="#sec-access">Local Web Interface &amp; Cloud Portal Access</a></li>
       <li><strong>3.</strong> <a href="#sec-scanner">Subnet &amp; Serial Hardware Discovery (The Scanner)</a></li>
-      <li><strong>4.</strong> <a href="#sec-devices">Device Onboarding &amp; The 184 Templates</a></li>
+      <li><strong>4.</strong> <a href="#sec-devices">Device Onboarding &amp; The 194 Templates</a></li>
       <li><strong>5.</strong> <a href="#sec-grid">Grid Connection, Phase Limits &amp; Earthing</a></li>
-      <li><strong>6.</strong> <a href="#sec-contracts">Energy Contracts &amp; The 5 Tariff Wizards</a></li>
+      <li><strong>6.</strong> <a href="#sec-contracts">Energy Contracts &amp; The 6 Tariff Wizards (incl. Dynamic-DE)</a></li>
       <li><strong>7.</strong> <a href="#sec-strategy">Optimization Strategy &amp; Flanders Peak Shaving</a></li>
       <li><strong>8.</strong> <a href="#sec-gsc">Flemish GSC Subsidy Value Protection</a></li>
-      <li><strong>9.</strong> <a href="#sec-iec104">Fluvius Telecontrol (IEC 60870-5-104)</a></li>
+      <li><strong>9.</strong> <a href="#sec-iec104">Belgian IEC-104 Telecontrol &amp; German &sect;14a EnWG / EEG Compliance</a></li>
       <li><strong>10.</strong> <a href="#sec-battery-rules">Battery Arbitrage &amp; Custom Priority Rules</a></li>
       <li><strong>11.</strong> <a href="#sec-ev">EV Charging: Modbus TCP vs Native OCPP</a></li>
       <li><strong>12.</strong> <a href="#sec-relays">Smart Relays &amp; Heat Pump SG-Ready Automation</a></li>
@@ -632,9 +633,9 @@
 
   <!-- ==================== 6. ADDING & CONFIGURING DEVICES ==================== -->
   <div class="page-break"></div>
-  <h1 class="section-title" id="sec-devices">4. Device Onboarding & The 184 Hardware Templates</h1>
+  <h1 class="section-title" id="sec-devices">4. Device Onboarding & The 194 Hardware Templates</h1>
   <p>
-    GEMS contains a built-in library of <strong>184 native hardware templates</strong> spanning all major European solar, battery, smart meter, EV charger, linear solar diverter, SG-Ready heat pump, and smart relay brands. Configuration is 100% UI-driven without touching configuration text files.
+    GEMS contains a built-in library of <strong>194 native hardware templates</strong> spanning all major European solar, battery, smart meter, EV charger, linear solar diverter, SG-Ready heat pump, and smart relay brands. Configuration is 100% UI-driven without touching configuration text files.
   </p>
 
   <div class="manual-screenshot-grid">
@@ -1314,6 +1315,17 @@
     <li><strong>Release All Setpoints:</strong> Restores unconstrained active and reactive plant operation.</li>
   </ul>
 
+  <h2 class="subsection-title">German Market Readiness: &sect;14a EnWG BNetzA BK6-22-300, Solarspitzengesetz &amp; VDE-AR-N 4105</h2>
+  <p>
+    When <strong>Country = Germany (<code>DE</code>)</strong> is selected, GEMS automatically isolates German regulatory rules from Benelux settings and enables full DACH installer compliance:
+  </p>
+  <ul style="margin: 6px 0 12px 18px; padding: 0;">
+    <li><strong>&sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em> &amp; FNN Steuerbox (<code>fnn_steuerbox</code>):</strong> Reads 4-relay potential-free contacts from a German <strong>FNN Steuerbox / Rundsteuerempf&auml;nger</strong> (via DIN-rail Modbus 4-DI module or Shelly Pro/Plus HTTP RPC: <code>K1/K2</code> = &sect;9 EEG <code>100% / 60% / 30% / 0%</code>; <code>K3/K4</code> = &sect;14a <em>SteuVE</em> dimming). In <em>EMS-Steuerung</em> mode, GEMS guarantees <code>P<sub>min</sub> = 4.2 kW + (n - 1) &times; GZF &times; 4.2 kW</code> (scaling by <code>0.4 &times; P<sub>HP</sub></code> for heat pumps &gt; 11 kW), <strong>offsets 100% of local rooftop PV surplus on top</strong> so <strong>Raedian</strong> wallboxes and <strong>Solis</strong> / DACH storage keep absorbing solar during dimming, and coordinates heat pumps via <strong>SG-Ready State 1</strong>. Keep the <strong>Manual / Test Override</strong> switch in <em>Auto (Standby)</em> after commissioning &mdash; use <em>Active Now (24/7)</em> only during installation tests. Note that <code>e3dc_hauskraftwerk</code> operates strictly as <strong>read-only Simple-Mode Modbus TCP telemetry</strong> (registers <code>40068&ndash;40083</code>). Also note that applying the <strong>Strategy Advisor</strong> for the very first time automatically saves a named, dated baseline backup under <strong>Settings &rarr; Saved Profiles</strong>.</li>
+    <li><strong><em>Solarspitzengesetz</em> (&sect;9 EEG 60% Cap &amp; &sect;51 EEG Negative-Spot Curtailment):</strong> Caps net grid export at <strong>60% of installed kWp</strong> (after local EV/battery/heat-pump absorption) for post-Feb 2025 PV systems prior to iMSys Steuerbox testing, and zeroes EEG feed-in remuneration (<code>0.00 &euro;/kWh</code>) during negative EPEX DE-LU hours to prevent unremunerated export.</li>
+    <li><strong>VDE-AR-N 4105 <em>Schieflastbegrenzung</em> (&le; 4.6 kVA / 20.0 A) &amp; <code>Dynamic-DE</code> Wizard:</strong> Limits single-phase EV/storage asymmetry on 3-phase connections to <code>20.0 A</code>, and pairs with the <strong><code>Dynamic-DE</code></strong> contract wizard (<code>19% MwSt</code>, 2026 levies <code>0.06656 &euro;/kWh</code> excl. MwSt, Tibber/Ostrom/Octopus/Rabot/aWATTar/E.ON presets, and <strong>&sect;14a Modul 3</strong> time-variable <em>Netzentgelte</em> <code>NT / ST / HT</code> for Westnetz, Bayernwerk &amp; Netze BW).</li>
+    <li><strong>Optical SML/D0 USB IR Read-Head (<code>sml_usb_ir</code>) &amp; DACH Hardware:</strong> Reads German <em>mME / iMSys</em> meters via magnetic USB IR heads (<code>9600 8N1</code> binary SML v1 &amp; IEC 62056-21 Mode D0; 4-digit MSB PIN unlocks 1-s <code>1-0:16.7.0</code> wattage) alongside native templates for <strong>E3/DC S10 Hauskraftwerk</strong>, <strong>RCT Power</strong>, <strong>SENEC.Home</strong>, <strong>KOSTAL Plenticore &amp; KSEM</strong>, <strong>Fronius Gen24</strong>, <strong>SMA</strong>, <strong>sonnenBatterie</strong>, <strong>Viessmann Vitocal One Base</strong>, <strong>Vaillant aroTHERM plus / Bosch Compress</strong>, and <strong>Stiebel Eltron / Tecalor ISG</strong>.</li>
+  </ul>
+
   <h2 class="subsection-title">External Aggregator / VPP Flexibility Dispatch Envelope (BRP/BSP)</h2>
   <p>
     For sites enrolled with licensed external BRP/BSP flexibility aggregators, installers can enable the opt-in <strong>External Aggregator / VPP Flexibility Envelope</strong> under <strong>Settings &rarr; Strategy</strong>. External <code>&plusmn;kW</code> charge, discharge, and hold setpoints (authenticated via Bearer token over local <code>POST /api/vpp/dispatch</code> or <strong>GRID-EMS-SERVER</strong> cloud relay with mandatory <code>15–900s</code> deadman leases) remain strictly clamped inside GEMS local safety rails: main-breaker per-phase limits, DSO IEC 60870-5-104 / &sect;14a EnWG precedence, protected <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code> bounds, EV departure catch-up priority, grid-meter-offline <code>0 W</code> failsafe, and (on Flemish sites unless explicitly overridden) the 15-minute <em>Capaciteitstarief</em> peak shield.
@@ -1505,7 +1517,7 @@
     Commercial GEMS appliances include built-in field-commissioning and security safeguards under <strong>Installer Mode</strong> (unlocked via the discreet padlock icon in the Settings header):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
-    <li><strong>Guided First-Boot Commissioning Wizard &amp; Clean Homeowner vs. Certified Installer Mode:</strong> Automatically launches on unconfigured units to guide language/location setup (<code>NL</code>, <code>FR</code>, <code>EN</code>), local <strong>Installer PIN/password</strong> creation, main breaker &amp; wiring topology, grid meter discovery, reference hardware onboarding (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>), and energy contract selection. In everyday <strong>Normal Mode</strong> (locked), homeowners see a clean, clutter-free interface—live Dashboard telemetry, daily EV charging mode switching, <strong>Connected Devices</strong> (with live <strong>Debug</strong> diagnostics &amp; one-click report dispatch to <strong>GRID-EMS-SERVER</strong>), <strong>System Info</strong> (with <strong>Software Update</strong> &amp; confirmed <strong>Reboot System</strong>), and the live <strong>Logger</strong>—while the Network Scanner, Strategy/Contract/Relays/Network/Notifications/Cloud tabs, device add/edit/delete controls, <strong>Local CA &amp; SSL Certificate</strong> management, backups, and factory reset remain hidden until <strong>Certified Installer Mode</strong> is unlocked via the discreet padlock icon (with 5-attempt lockout protection and PIN rotation under <strong>Settings &rarr; System Info</strong>).</li>
+    <li><strong>Guided First-Boot Commissioning Wizard &amp; Clean Homeowner vs. Certified Installer Mode:</strong> Automatically launches on unconfigured units to guide language/location setup (<code>NL</code>, <code>FR</code>, <code>EN</code>, <code>DE</code>), local <strong>Installer PIN/password</strong> creation, main breaker &amp; wiring topology, grid meter discovery, reference hardware onboarding (<strong>Solis</strong> &amp; <strong>RAEDIAN</strong>), and energy contract selection. In everyday <strong>Normal Mode</strong> (locked), homeowners see a clean, clutter-free interface—live Dashboard telemetry, daily EV charging mode switching, <strong>Connected Devices</strong> (with live <strong>Debug</strong> diagnostics &amp; one-click report dispatch to <strong>GRID-EMS-SERVER</strong>), <strong>System Info</strong> (with <strong>Software Update</strong> &amp; confirmed <strong>Reboot System</strong>), and the live <strong>Logger</strong>—while the Network Scanner, Strategy/Contract/Relays/Network/Notifications/Cloud tabs, device add/edit/delete controls, <strong>Local CA &amp; SSL Certificate</strong> management, backups, and factory reset remain hidden until <strong>Certified Installer Mode</strong> is unlocked via the discreet padlock icon (with 5-attempt lockout protection and PIN rotation under <strong>Settings &rarr; System Info</strong>).</li>
     <li><strong>Persistent USB Serial Binding (<code>/dev/serial/by-id/*</code>) &amp; Devices Page Layout:</strong> Selecting persistent hardware symlinks ensures USB-P1 and USB-RS485 adapters never swap device numbers across power cycles. On <strong>Settings &rarr; Devices</strong>, the optional <strong>EV Fleet Cluster &amp; Dynamic Load Balancing (DLB)</strong> card is positioned cleanly at the bottom below individual device cards.</li>
     <li><strong>Appliance Ethernet Network UI with 60-Second Rollback &amp; Automatic DHCP IP Self-Healing:</strong> Assign DHCP or static IPv4 addresses exclusively on wired Ethernet (<code>eth0</code>) interfaces under <strong>Settings &rarr; Network</strong> (wireless interfaces are omitted for deterministic industrial reliability). If the new IP is not confirmed within 60 seconds, GEMS automatically restores the prior working working network configuration. In addition, GEMS learns the MAC address and hardware serial number of connected LAN devices (inverters, smart meters, relays, and EV wallboxes) and automatically updates their configured IPv4 endpoint if a router reboot assigns a new DHCP lease, while refreshing GEMS's own local IP in <strong>GRID-EMS-SERVER</strong> immediately upon any LAN IP change.</li>
     <li><strong>Interactive Commissioning &amp; Hardware Control Test Suite (Local &amp; Cloud):</strong> Under <strong>Settings &rarr; Commissioning Test</strong> (and remotely in <strong>GRID-EMS-SERVER</strong> Device Diagnostics), installers can execute an automated 5-step verification across <strong>Inverter</strong> (e.g., <strong>Solis</strong> live telemetry + 80% active power curtailment write/readback), <strong>Battery Storage</strong> (BMS State-of-Charge + sustained <strong>2-minute active charge</strong> and <strong>2-minute active discharge</strong> dispatch with live BMS wattage readback), and <strong>EV Charger</strong> (e.g., <strong>RAEDIAN</strong> live telemetry + 6.0 A dynamic current modulation), temporarily pausing autonomous strategy dispatch and automatically restoring safe autonomous operation upon completion. Detected configuration or transport issues offer inline <strong>Apply Fix &amp; Re-Test</strong> actions alongside a downloadable A4 <strong>PDF Commissioning Certificate</strong>.</li>

@@ -323,6 +323,7 @@
       <a href="gems-p1-meter-manual.html" class="active" aria-current="page">EN</a>
       <a href="nl/gems-p1-meter-manual-nl.html">NL</a>
       <a href="fr/gems-p1-meter-manual-fr.html">FR</a>
+      <a href="de/gems-p1-meter-manual-de.html">DE</a>
     </nav>
   </div>
 
@@ -339,7 +340,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware</span>
-          <span class="cover-meta-val">v9.68.0-release (Official Tag)</span>
+          <span class="cover-meta-val">v9.69.0-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Supported Standards</span>
@@ -483,8 +484,21 @@
         <td>e-MUCS / DSMR 5.0</td>
         <td><strong>115,200 baud</strong> (8N1)</td>
       </tr>
+      <tr>
+        <td><strong>German DSOs / MSB (Germany)</strong></td>
+        <td><em>mME / iMSys</em>: Iskra MT681/MT175, Holley DTZ541, EMH eHZ/mMe4.0, Easymeter Q3A, Landis+Gyr E320</td>
+        <td>Binary SML v1.04 / IEC 62056-21 Mode D0 (Optical IR)</td>
+        <td><strong>9,600 baud</strong> (8N1, template <code>sml_usb_ir</code>)</td>
+      </tr>
     </tbody>
   </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">🇩🇪 German <em>mME / iMSys</em> Optical SML/D0 USB IR Read-Head (<code>sml_usb_ir</code>) &amp; FNN Steuerbox (<code>fnn_steuerbox</code>)</div>
+    <p>
+      In Germany, utility meters (<em>moderne Messeinrichtung / intelligentes Messsystem</em>) provide a magnetic optical infrared <strong>INFO</strong> interface instead of an RJ12 P1 socket. Connect a wired USB optical IR read-head (Weidmann Elektronik, Hichi USB IR, Volksz&auml;hler USB) to any GEMS USB port and select <strong><code>sml_usb_ir</code></strong> (<code>9600 8N1</code>, auto-decoding binary SML v1 and IEC 62056-21 Mode D0 ASCII OBIS; LAN Tasmota SML / EcoTracker readers are also supported). Unlock extended telemetry using the free 4-digit MSB meter PIN (flashlight entry) so GEMS receives 1-second signed active power (<code>OBIS 1-0:16.7.0</code>) and phase currents. When a DSO <strong>FNN Steuerbox / Rundsteuerempf&auml;nger</strong> is installed in the cabinet, add template <strong><code>fnn_steuerbox</code></strong> (4-relay digital input via Modbus TCP/RTU 4-DI module or Shelly Pro/Plus HTTP RPC) to enforce &sect;9 EEG (<code>100% / 60% / 30% / 0%</code>) and &sect;14a EnWG BNetzA BK6-22-300 <em>EMS-Steuerung</em> (<code>4.2 kW + GZF</code> + local PV surplus offset).
+    </p>
+  </div>
 
   <!-- ==================== 3. RJ12 VS RJ11 PINOUT & ELECTRICAL SPECS ==================== -->
   <div class="page-break"></div>

@@ -1,6 +1,6 @@
 # GEMS User Manual
 
-> 🌐 **Language / Taal / Langue:** **English** | [Nederlands](nl/user_manual.md) | [Français](fr/user_manual.md)
+> 🌐 **Language / Taal / Langue / Sprache:** **English** | [Nederlands](nl/user_manual.md) | [Français](fr/user_manual.md) | [Deutsch](de/user_manual.md)
 
 Welcome to the comprehensive user manual for GEMS (Grid Energy Management System by New Energy Grid). GEMS is a lightweight, highly responsive, and fully UI-driven Energy Management System designed for residential, commercial, and EV fleet installations. This manual details how to set up, configure, and optimize your smart home energy usage using the available features and parameters.
 
@@ -20,7 +20,7 @@ GEMS serves as the central brain of your home energy ecosystem, integrating Grid
 
 ### Core Philosophy
 * **Fully UI-Driven:** Zero YAML or text configuration file editing is required. Every hardware device and optimization rule is configured straight from the frontend interface.
-* **180 Hardware Templates:** Out-of-the-box support for 174 physical hardware profiles (plus 6 built-in simulation profiles) across Solar Inverters, Home Batteries (BESS), EV Chargers (Modbus TCP/RTU, OCPP 1.6-J, REST), Digital P1 & Modbus Meters, Linear Solar Diverters, SG-Ready Heat Pumps, and Smart Relays.
+* **194 Hardware Templates:** Out-of-the-box support for 188 physical hardware profiles (plus 6 built-in simulation profiles) across Solar Inverters, Home Batteries (BESS), EV Chargers (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), Digital P1, German SML/D0 Optical IR, EEBUS & Modbus Meters, FNN Steuerbox DSO Relays, Linear Solar Diverters, SG-Ready & EEBUS Heat Pumps, and Smart Relays.
 * **Instant Real-Time Interface:** Responsive browser interface delivering sub-second live power updates across desktop and mobile.
 * **High-Reliability Local Storage:** Engineered for 24/7 commercial durability with local historical energy telemetry.
 * **Privacy First:** All data is processed and stored locally inside your home.
@@ -30,10 +30,10 @@ GEMS serves as the central brain of your home energy ecosystem, integrating Grid
 ## 2. Controller Setup & First Access
 
 1. **Mount the GEMS Controller**: Position the pre-configured GEMS Controller in a dry, ventilated location near the electrical panel.
-2. **Connect Field Cables (Power Off)**: Connect your active P1 smart meter cable (USB-to-RJ12) and/or isolated USB-RS485 adapter to the controller USB ports.
+2. **Connect Field Cables (Power Off)**: Connect your active P1 smart meter cable (USB-to-RJ12), German USB optical SML/D0 IR read-head (`9600 8N1`), and/or isolated USB-RS485 adapter to the controller USB ports.
 3. **Connect Wired Ethernet & Supplied Power**: Plug a Cat5e/Cat6 Ethernet cable into your router or switch, then connect the supplied official GEMS power adapter.
 4. **Open `http://ems.local`**: From any browser on the same local network, open `http://ems.local` (or the controller's local IP address).
-5. **Run the Guided Commissioning Wizard**: On first access, the 4-step wizard guides you through language & location (`NL`, `FR`, `EN`), electrical grid limits (main breaker rating, wiring topology, regional ceiling), grid meter discovery, solar/battery/EV hardware onboarding, and energy contract setup.
+5. **Run the Guided Commissioning Wizard**: On first access, the 4-step wizard guides you through language & location (`NL`, `FR`, `EN`, `DE`), electrical grid limits (main breaker rating, wiring topology, regional ceiling), grid meter discovery, solar/battery/EV hardware onboarding, and energy contract setup.
 
 ---
 
@@ -102,15 +102,20 @@ Access the **Settings** view from the navigation sidebar (which can be collapsed
 | :---: | :---: |
 | ![Energy Contract Tab](../screenshots/settings_contract.png) | ![Tariff Visualizer](../screenshots/settings_contract_tariffs.png) |
 
-* **`contract_type`**: Native presets for Dutch dynamic contracts (**Vattenfall Nederland — FlexPrijs, Eneco Dynamic, Frank Energie Dynamic**), Belgian dynamic contracts (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), Belgian Dual-Tariff (Piek/Dal + 6% BTW), Enovos Dynamic (Luxembourg), and generic fixed/dynamic rates (including Dutch post-2027 *saldering* feed-in cost `fixed_feed_in_cost_kwh` and `>= 50%` bare-supply export floor advisory, plus `15m` vs `60m` dynamic spot settlement granularity).
-* **DNO Distribution & Statutory Tax Presets**: Built-in regional presets for statutory excl.-VAT Dutch *Energiebelasting* (**2026: `€0.09161/kWh`** / **2027: `€0.08802/kWh`** + 21% BTW), Fluvius (Flanders), ORES & RESA (Wallonia flat or CWaPE 7-days/week **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Brussels), and 2027 Belgian federal special excise (`€0.0392/kWh` excl. 6% BTW).
-* **Live 24-Hour Tariff Visualizer**: Real-time `15m` / `60m` stacked cost breakdown curve displaying wholesale EPEX spot price, supplier markup, DNO network / energy tax fees (color-coded by `ECO`/`MEDIUM`/`PIC` band in Wallonia), VAT (`6%` BE / `21%` NL), dynamic solar injection price, and negative price curtailment warnings.
+* **`contract_type`**: Native presets for German dynamic contracts (**`Dynamic-DE` §41a EnWG EPEX Spot DE-LU** covering Tibber Deutschland, Ostrom SimplyDynamic, Octopus Energy Germany, Rabot Charge, aWATTar DE, and E.ON / Vattenfall / EnBW Dynamic DE), Dutch dynamic contracts (**Vattenfall Nederland — FlexPrijs, Eneco Dynamic, Frank Energie Dynamic**), Belgian dynamic contracts (**TotalEnergies Pixel Dynamic, Mega Smart/Cosy Dynamic, Bolt Dynamisch, Engie Dynamic / Flextime, Luminus Dynamic, Ecopower, Dats 24, Octa+, Trevion, Aspiravi**), Belgian Dual-Tariff (Piek/Dal + 6% BTW), Enovos Dynamic (Luxembourg), and generic fixed/dynamic rates (including Dutch post-2027 *saldering* feed-in cost `fixed_feed_in_cost_kwh`, `>= 50%` bare-supply export floor advisory, and `15m` vs `60m` dynamic spot settlement granularity).
+* **DNO Distribution & Statutory Tax Presets**: Built-in regional presets for German 2026 statutory levies + **§14a EnWG Modul 3 time-variable *Netzentgelte*** (`NT`/`ST`/`HT` + `19% MwSt`), statutory excl.-VAT Dutch *Energiebelasting* (**2026: `€0.09161/kWh`** / **2027: `€0.08802/kWh`** + 21% BTW), Fluvius (Flanders), ORES & RESA (Wallonia flat or CWaPE 7-days/week **`Tarif Impact`** `ECO`/`MEDIUM`/`PIC`), SIBELGA (Brussels), and 2027 Belgian federal special excise (`€0.0392/kWh` excl. 6% BTW).
+* **Live 24-Hour Tariff Visualizer**: Real-time `15m` / `60m` stacked cost breakdown curve displaying wholesale EPEX spot price, supplier markup, DNO network / energy tax fees (color-coded by `NT`/`ST`/`HT` in Germany and `ECO`/`MEDIUM`/`PIC` in Wallonia), VAT (`6%` BE / `21%` NL / `19%` DE), dynamic solar injection price, and negative price curtailment warnings.
+
+### 4.4 Guided Strategy Advisor & Automatic First-Time Backup Profile
+
+* **Automatic Initial Backup Snapshot**: The very **first time** you apply a plan through the **Strategy Advisor** on a controller that has no saved profiles yet, GEMS automatically creates a **named, dated backup snapshot** under **Settings → Saved Profiles** (never creating duplicates on subsequent edits). You can restore that exact starting configuration in one click at any time.
+* **German §14a EnWG — Automatic Grid Signals vs. Manual / Test Override**: On German (`DE`) installations, live §14a dimming runs automatically whenever your grid operator triggers **EEBUS (LPC)** or your **FNN Steuerbox (`fnn_steuerbox`)**. Leave the **Manual / Test Override** toggle in **Auto (Standby)** during normal operation — enable **Active Now (24/7)** only for commissioning checks or forced testing.
 
 ---
 
 ## 5. Device Management & Step-by-Step Onboarding
 
-GEMS includes **174 native hardware templates** (plus 6 built-in simulation profiles — **180 total**). Adding hardware is 100% UI-driven.
+GEMS includes **188 native hardware templates** (plus 6 built-in simulation profiles — **194 total**). Adding hardware is 100% UI-driven.
 
 | Configured Devices Management | Add Device Category Wizard |
 | :---: | :---: |
@@ -140,12 +145,15 @@ GEMS includes **174 native hardware templates** (plus 6 built-in simulation prof
 
 ---
 
-### 5.1 Solar & Hybrid Inverters (40 Templates)
+### 5.1 Solar & Hybrid Inverters (44 Templates — Plus 22 Dedicated BESS Templates)
 
 | Template | Brand & Series | Protocol | Default Port | Slave ID | Curtailment & BESS Control |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `solis_hybrid` / `solis_inverter` | **Solis Hybrid (S5 / S6 Single & 3-Phase)** *(Primary Reference)* | Modbus TCP | `502` / `8899` | `1` | Yes (Verified) |
 | `solis_retrofit` | **Solis Retrofit Inverter (RAI / S6-EA1P AC Storage)** *(Primary Reference)* | Modbus TCP | `502` / `8899` | `1` | Yes (Verified) |
+| `e3dc_hauskraftwerk` | E3/DC S10 Hauskraftwerk (E / X / SE / PRO / MINI) | Modbus TCP (Simple-Mode) | `502` | `1` | Telemetry Only (Read-Only; RSCP port `5033` required for control) |
+| `rct_power` | RCT Power Storage DC / Storage AC | Native Binary TCP | `8899` | — | Yes (Battery + PV Limit) |
+| `senec_home` *(BESS)* | SENEC.Home V2.1 / V3 hybrid / P4 | Local HTTPS JSON (`/lala.cgi`) | `443` / `80` | — | Yes (Verified BESS) |
 | `huawei_inverter` | Huawei SUN2000 (L1/M1/M2/M3/MB0 + LUNA2000) | Modbus TCP | `502` | `1` (or `2`) | Yes (Verified) |
 | `sma_inverter` | SMA Sunny Boy / Tripower / Storage | Modbus TCP | `502` | `126` (or `3`) | Yes (Verified) |
 | `fronius_inverter` | Fronius Gen24 Plus / Symo / Primo | Modbus TCP SunSpec | `502` | `1` | Yes (M123 + M124 StorCtl) |
@@ -226,9 +234,11 @@ For chargers without Modbus TCP or standalone residential setups without third-p
 
 ---
 
-### 5.3 Grid & Smart Meters (40 Templates)
+### 5.3 Grid & Smart Meters (43 Templates)
 
 * **P1 Smart Meter (USB / Serial):** Template `p1_serial`. Serial port `/dev/ttyUSB0`, Baud `115200` (DSMR 4/5) or `9600` (DSMR 2/3). Plug RJ12 cable into meter and USB into GEMS Controller.
+* **German mME / iMSys Optical IR Head (USB SML & IEC 62056-21 D0):** Template `sml_usb_ir`. Magnetic DIN 43863-5 USB optical IR head on `/dev/serial/by-id/...`, Baud `9600` (`8N1`). Automatically decodes binary SML v1 and ASCII D0 OBIS telegrams (`16.7.0` / `1.7.0` / `2.7.0` W, `1.8.0` / `2.8.0` kWh, and L1–L3 V/A).
+* **EEBUS Smart Meter / SMGW (`MA-MGCP` / `MA-MPC`):** Template `eebus_meter`. Paired via 40-char SKI.
 * **P1 Smart Meter (Network / TCP Bridge):** Template `p1_network`. Host IP and Port (e.g. `23`, `8088`, `8234`).
 * **HomeWizard Wi-Fi P1 Meter:** Template `homewizard_meter`. Host IP, Port `80`. (Enable *Local API* in HomeWizard Energy app).
 * **KOSTAL Smart Energy Meter (KSEM G1 / G2):** Template `kostal_ksem`. Modbus TCP Port `502`, Slave ID `71` (SunSpec + native float telemetry).
@@ -244,11 +254,15 @@ For chargers without Modbus TCP or standalone residential setups without third-p
 
 ---
 
-### 5.4 Smart Relays, Solar Diverters & SG-Ready Heat Pumps (11 Templates)
+### 5.4 Smart Relays, DSO Steuerbox, Solar Diverters & SG-Ready Heat Pumps (16 Templates)
 
 | Smart Relays Management | Relay Automation Rules |
 | :---: | :---: |
 | ![Relays Tab](../screenshots/settings_relays.png) | ![Relay Rules](../screenshots/settings_relays_rules.png) |
+
+* **FNN Steuerbox / Rundsteuerempfänger (4-Relay Digital Input):** Template `fnn_steuerbox`. Reads 4 potential-free DSO contacts via Modbus TCP/RTU Discrete Inputs (`FC02`/`FC03`) or Shelly HTTP RPC (`K1`/`K2` -> `100% / 60% / 30% / 0%` §9 EEG PV feed-in steps; `K3`/`K4` -> §14a EnWG *SteuVE* dimming).
+* **Viessmann Vitocal 200-S / 250-A One Base & Vaillant aroTHERM plus / Bosch Compress:** Templates `viessmann_heatpump` and `vaillant_heatpump`. Modbus TCP Port `502`. Full 4-state SG-Ready control (including §14a EnWG State 1 *EVU-Sperre*) and DHW cylinder comfort/boost setpoint control.
+* **EEBUS Heat Pump / Controllable Load (`EG-LPC`):** Template `eebus_heatpump`. Paired via 40-char SKI.
 
 * **my-PV AC•THOR / AC•THOR 9s / AC ELWA 2 Linear Solar Diverter:** Template `mypv_acthor`. Modbus TCP Port `502`. Stepless 1-Watt resolution excess PV routing (`0–9000 W`) and domestic hot water target temperature control.
 * **Stiebel Eltron / Tecalor ISG web / ISG plus Heat Pump:** Template `stiebel_eltron_isg`. Modbus TCP Port `502`. Direct SG-Ready operating state control and DHW comfort setpoint boost.
@@ -288,9 +302,13 @@ If you or your installer wish to manage your installation remotely:
 * **Simple Pairing:** Go to **Settings &rarr; Cloud Server**, enter the 16-character pairing token provided by your cloud account or installer, and click **Pair & Connect Now**.
 * **Fleet Management & Diagnostics:** Remotely inspect live power flows, receive push alerts, and adjust strategy modes from any web browser or mobile device.
 
-### 7.2 Regional Intelligence: Netherlands vs. Belgium
+### 7.2 Regional Intelligence: Germany, Netherlands & Belgium
 
 GEMS automatically tailors its optimization engine and user interface according to your site location and energy contract:
+* **🇩🇪 Germany Mode (`country: 'DE'`):**
+  * Enforces **§14a EnWG BNetzA BK6-22-300 *EMS-Steuerung*** (`4.2 kW` base scaled by simultaneity factor *GZF*, real-time local PV surplus offset, and coordinated SG-Ready State 1 heat-pump dimming via EEBUS `CS-LPC` or **FNN Steuerbox**).
+  * Implements the **February 2025 *Solarspitzengesetz*** (**§9 EEG 60% export cap** after local battery/EV sinking and **§51 EEG negative-spot zero-remuneration** PV curtailment) plus **VDE-AR-N 4105 *Schieflastbegrenzung*** (`≤ 4.6 kVA` / `20 A`).
+  * Supports **`Dynamic-DE` (§41a EnWG EPEX Spot DE-LU)** contracts with `19% MwSt` and **§14a EnWG Modul 3** time-variable *Netzentgelte* (`NT` / `ST` / `HT`).
 * **🇳🇱 Netherlands Mode (`country: 'NL'` / `strategy_mode: 'netherlands'`):**
   * Optimizes for Dutch Day-Ahead dynamic electricity contracts using the EPEX Spot NL bidding zone.
   * Injects Dutch statutory energy taxes (*Energiebelasting*) and supplier markups into tariff calculations.

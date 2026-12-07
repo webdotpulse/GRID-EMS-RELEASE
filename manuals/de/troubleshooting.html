@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fehlerbehebung, Diagnose &amp; FAQ - GEMS</title>
+  <meta name="description" content="Praxisleitfaden zur Fehlerbehebung und FAQ für den GEMS-Controller: Modbus-Fehler, SML-/P1-Smart-Meter-Prüfungen, OCPP-Diagnose, Benachrichtigungen und Cloud-Verbindung.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Navigationsmenü ein- oder ausblenden">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link">
+        <span class="logo-badge">⚡</span>
+        <span>GEMS Docs</span>
+      </a>
+      <span class="version-tag">Fehlerbehebung</span>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" aria-label="Dokumentation durchsuchen (Strg+K)">
+        <span class="search-icon-text">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-search"></use></svg>
+          <span>Fehler, Diagnose, FAQ durchsuchen...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="installation.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg>
+        <span>Installation</span>
+      </a>
+      <a href="configuration.html" class="nav-link-btn">
+        <svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg>
+        <span>Konfiguration</span>
+      </a>
+      <nav class="lang-switcher no-print" aria-label="Dokumentationssprache wählen">
+        <a href="../troubleshooting.html" hreflang="en" title="English">EN</a>
+        <a href="../nl/troubleshooting.html" hreflang="nl" title="Nederlands">NL</a>
+        <a href="../fr/troubleshooting.html" hreflang="fr" title="Français">FR</a>
+        <a href="troubleshooting.html" class="active" hreflang="de" title="Deutsch">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Farbschema wechseln">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Fehlerbehebung</div>
+        <ul class="sidebar-links">
+          <li><a href="troubleshooting.html#modbus-troubleshooting" class="sidebar-link active"><svg width="16" height="16"><use href="../assets/icons.svg#icon-wrench"></use></svg><span>Modbus-TCP- &amp; RTU-Fehler</span></a></li>
+          <li><a href="troubleshooting.html#p1-troubleshooting" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg><span>P1-/SML-Smart-Meter-Probleme</span></a></li>
+          <li><a href="troubleshooting.html#ocpp-troubleshooting" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-charger"></use></svg><span>OCPP-Wallbox-Diagnose</span></a></li>
+          <li><a href="troubleshooting.html#alerts-troubleshooting" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-wifi"></use></svg><span>Alarme &amp; Webhooks</span></a></li>
+          <li><a href="troubleshooting.html#cloud-troubleshooting" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg><span>Cloud-Portal-Verbindung</span></a></li>
+          <li><a href="troubleshooting.html#faq" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg><span>Häufig gestellte Fragen (FAQ)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Weitere Handbücher</div>
+        <ul class="sidebar-links">
+          <li><a href="index.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-book"></use></svg><span>Dokumentationsportal</span></a></li>
+          <li><a href="installation.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg><span>Installationshandbuch</span></a></li>
+          <li><a href="configuration.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-settings"></use></svg><span>Konfigurationsreferenz</span></a></li>
+          <li><a href="user-manual.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg><span>Benutzerhandbuch</span></a></li>
+          <li><a href="cloud-server.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-cloud"></use></svg><span>Cloud-Server-Kopplung</span></a></li>
+          <li><a href="devices.html" class="sidebar-link"><svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg><span>Gerätevorlagen</span><span class="badge">190+</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">Offizielle PDF-Handbücher (DE)</div>
+        <ul class="sidebar-links">
+          <li><a href="gems-installer-manual-de.pdf" class="sidebar-link" target="_blank"><svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg><span>Installateurhandbuch (PDF)</span></a></li>
+          <li><a href="gems-user-manual-de.pdf" class="sidebar-link" target="_blank"><svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg><span>Benutzerhandbuch (PDF)</span></a></li>
+          <li><a href="gems-server-connection-manual-de.pdf" class="sidebar-link" target="_blank"><svg width="16" height="16"><use href="../assets/icons.svg#icon-download"></use></svg><span>Serverhandbuch (PDF)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-content">
+      <div class="content-wrapper">
+
+        <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+          <a href="index.html">Dokumentation</a>
+          <span class="breadcrumb-separator">/</span>
+          <span style="color:var(--text-primary); font-weight:600;">Fehlerbehebung &amp; FAQ</span>
+        </nav>
+
+        <h1>Fehlerbehebung, Diagnose &amp; FAQ</h1>
+        <p class="hero-lead">Praxisnahe Diagnoseabläufe, häufige Verbindungsmeldungen, integrierte UI-Tests und Antworten auf häufig gestellte Fragen rund um den GEMS-Controller.</p>
+
+        <h2 id="modbus-troubleshooting">1. Modbus-TCP- &amp; RTU-Fehlerbehebung</h2>
+        <p>Wenn ein angeschlossenes Gerät nicht antwortet, öffnen Sie den Live-Tab <strong>Logger</strong> oder klicken Sie unter <strong>Einstellungen &rarr; Geräte</strong> auf <strong>Debug</strong> in der jeweiligen Gerätekarte. Ordnen Sie die angezeigte Meldung anhand der folgenden Tabelle zu:</p>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/logger.png" alt="Diagnose-Logger" loading="lazy">
+          <div class="doc-screenshot-caption">Live-Diagnose-Logger: Echtzeit-Rückmeldungen zur Geräteabfrage, Verbindungsstatus und Ein-Klick-Diagnoseexport.</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Fehlermeldung</th><th>Wahrscheinliche Ursache</th><th>Empfohlene Lösung</th></tr></thead>
+            <tbody>
+              <tr><td><code>connection refused</code></td><td>Die Geräte-IP ist erreichbar, aber Modbus TCP ist deaktiviert oder läuft auf einem anderen Port.</td><td>Aktivieren Sie lokales Modbus TCP in der Installateur-App des Wechselrichters oder der Wallbox (z. B. Solis, Huawei FusionSolar, SMA). Prüfen Sie den Port (üblicherweise <code>502</code> oder <code>1502</code>).</td></tr>
+              <tr><td><code>i/o timeout</code></td><td>Das Gerät ist offline, nachts abgeschaltet oder hat eine andere IP-Adresse erhalten.</td><td>Prüfen Sie die Netzwerkkabel und verwenden Sie <strong>Scanner &rarr; Subnetz scannen</strong>, um die aktuelle IP-Adresse des Geräts zu ermitteln.</td></tr>
+              <tr><td><code>slave id mismatch</code></td><td>Der angeschlossene Wechselrichter oder Zähler nutzt eine andere Modbus-Unit-ID.</td><td>Überprüfen Sie die konfigurierte Unit-ID (Solis standardmäßig <code>1</code>; Huawei <code>1</code>/<code>2</code>; SMA <code>126</code>/<code>3</code>; GoodWe <code>247</code>).</td></tr>
+              <tr><td><code>Illegal Data Address</code></td><td>Die gewählte Vorlage fragt ein Register ab, das von der aktuellen Gerätefirmware nicht unterstützt wird.</td><td>Überprüfen Sie die genaue Modellvorlage oder aktualisieren Sie die Wechselrichter-/Wallbox-Firmware über die Hersteller-App.</td></tr>
+              <tr><td><code>CRC check failed / framing error</code></td><td>RS-485-Polarität vertauscht, falsche Baudrate oder fehlender Bus-Abschlusswiderstand.</td><td>Tauschen Sie bei Bedarf <code>A+</code> / <code>B-</code>, prüfen Sie die Baudrate (9600/19200/115200) und installieren Sie bei Leitungslängen über 10 m Abschlusswiderstände mit 120&nbsp;&Omega;.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="p1-troubleshooting">2. P1- &amp; SML-Smart-Meter-Diagnose</h2>
+        <div class="alert alert-warning">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-alert-triangle"></use></svg>
+            <span>Port-Freischaltung &amp; Kabelanforderungen</span>
+          </div>
+          <p>Belgische Digitalzähler (Fluvius, Sibelga, ORES, RESA) erfordern eine Freischaltung des P1-Benutzerports im Portal des Netzbetreibers, bevor Telegramme gesendet werden. Standard-DSMR-5.0-Zähler kommunizieren mit <strong>115200 Baud (8N1)</strong> und benötigen ein aktives P1-Kabel mit Signalinvertierung. Für deutsche moderne Messeinrichtungen (mME / SML über optischen IR-Lesekopf, <strong>9600 Baud 8N1</strong>) aktivieren Sie die erweiterte Datenschnittstelle per Zähler-PIN (<code>INF = ON</code>) beim Messstellenbetreiber.</p>
+        </div>
+
+        <h3>Smart Meter in der GEMS-Weboberfläche testen</h3>
+        <ol>
+          <li>Öffnen Sie <code>http://ems.local</code>, entsperren Sie den <strong>Installateurmodus</strong> und wechseln Sie zum Tab <strong>Scanner</strong>.</li>
+          <li>Klicken Sie auf <strong>Serielle Ports scannen</strong>. GEMS erkennt aktive P1-Kabel und optische SML-Leseköpfe automatisch, prüft Live-Telegramme sowie CRC-Prüfsummen und zeigt den gefundenen Zähler an.</li>
+          <li>Klicken Sie neben dem erkannten Zähler auf <strong>+ Konfigurieren</strong> (oder öffnen Sie bei einem vorhandenen Zähler <strong>Einstellungen &rarr; Geräte &rarr; Debug</strong>), um die Live-Leistungs- und Stromwerte auf L1/L2/L3 zu prüfen.</li>
+          <li>Wenn keine Telegramme erscheinen, prüfen Sie die Port-Freischaltung beim Netz-/Messstellenbetreiber und testen Sie einen anderen USB-Port am GEMS-Controller.</li>
+        </ol>
+
+        <h2 id="ocpp-troubleshooting">3. OCPP-Wallbox-Diagnose</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Symptom</th><th>Wahrscheinliche Ursache</th><th>Empfohlene Maßnahme</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Wallbox bleibt Offline</strong></td><td>Die Wallbox kann <code>ems.local</code> nicht auflösen oder die Controller-IP nicht erreichen.</td><td>Hinterlegen Sie in der OCPP-URL der Wallbox die statische lokale IPv4-Adresse des Controllers (z. B. <code>ws://192.168.1.50:8080/api/ocpp/&lt;ChargerID&gt;</code>).</td></tr>
+              <tr><td><strong>WebSocket-Fehler 404 / 400</strong></td><td>Die ChargePoint-ID in der Wallbox-URL stimmt nicht mit der in GEMS konfigurierten ID überein.</td><td>Stellen Sie sicher, dass die ChargePoint-ID der Wallbox exakt mit der ID unter <strong>Einstellungen &rarr; Geräte</strong> übereinstimmt (oder aktivieren Sie die automatische Flottenaufnahme / Fleet Auto-Onboard).</td></tr>
+              <tr><td><strong>Ladestrom wird nicht geregelt</strong></td><td>Die Wallbox ist auf manuellen Strommodus gesperrt oder die externe Steuerung ist deaktiviert.</td><td>Aktivieren Sie die smarte/externe OCPP-Steuerung in den Installateureinstellungen der Wallbox (z. B. RAEDIAN-App) und prüfen Sie, ob das Fahrzeug aktiv Ladeleistung abnimmt.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-screenshot-card">
+          <img src="../assets/screenshots/scanner.png" alt="Netzwerk- und Seriell-Scanner" loading="lazy">
+          <div class="doc-screenshot-caption">Integrierter Netzwerk- &amp; Seriell-Scanner: Erkennt lokale Wechselrichter, Smart Meter, Relais und EV-Wallboxen automatisch.</div>
+        </div>
+
+        <h2 id="alerts-troubleshooting">4. Alarme &amp; Webhook-Diagnose</h2>
+        <p>Um zu prüfen, ob Webhook-Benachrichtigungen (Discord, Slack, Microsoft Teams oder Ntfy) oder wöchentliche E-Mail-Berichte zuverlässig zugestellt werden:</p>
+        <ol>
+          <li>Entsperren Sie den <strong>Installateurmodus</strong> und navigieren Sie zu <strong>Einstellungen &rarr; Benachrichtigungen</strong>.</li>
+          <li>Prüfen Sie die Webhook-URL oder die SMTP-Serverdaten und klicken Sie auf <strong>Testbenachrichtigung senden</strong>.</li>
+          <li>Kontrollieren Sie bei fehlgeschlagener Zustellung den Tab <strong>Logger</strong> &ndash; typische Ursachen sind ein Tippfehler in der Webhook-URL oder eine ausgehende Firewall-Regel.</li>
+        </ol>
+
+        <h2 id="cloud-troubleshooting">5. GEMS-Cloud-Portal (GRID-EMS-SERVER) Diagnose</h2>
+        <p>Vollständige Kopplungsanweisungen finden Sie im <a href="cloud-server.html">Leitfaden zur Cloud-Server-Kopplung</a> oder im <a href="gems-server-connection-manual-de.pdf" target="_blank">Cloud-Verbindungshandbuch (PDF)</a>.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Symptom / Meldung</th><th>Wahrscheinliche Ursache</th><th>Empfohlene Lösung</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cloud-Portal nicht erreichbar</strong></td><td>Lokaler Router-DNS oder Internetverbindung nicht verfügbar.</td><td>Prüfen Sie das Ethernet-Kabel und kontrollieren Sie Gateway- sowie DNS-Einstellungen unter <strong>Einstellungen &rarr; Netzwerk</strong>.</td></tr>
+              <tr><td><strong>Unauthorized / Token abgelaufen</strong></td><td>Kopplungs-Token ist abgelaufen oder das Gerät wurde im Cloud-Portal getrennt.</td><td>Erzeugen Sie ein neues Kopplungs-Token oder QR-Etikett unter <code>https://ems.newenergygrid.com</code> und koppeln Sie das Gerät unter <strong>Einstellungen &rarr; Cloud-Server</strong> erneut.</td></tr>
+              <tr><td><strong>Zeitüberschreitung bei Telemetrie-Sync</strong></td><td>Die lokale Firewall blockiert ausgehendes HTTPS (TCP-Port 443).</td><td>Stellen Sie sicher, dass der Standort-Router ausgehenden TCP-Verkehr auf Port 443 erlaubt. Eingehende Ports sind zu keinem Zeitpunkt erforderlich.</td></tr>
+              <tr><td><strong>Fernbefehl verzögert</strong></td><td>Der Befehl wartet auf den nächsten Synchronisationszyklus.</td><td>Prüfen Sie den Status unter <strong>Einstellungen &rarr; Cloud-Server</strong> sowie im Live-<strong>Logger</strong>; Befehle werden im Regelfall innerhalb weniger Sekunden ausgeführt.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">6. Häufig gestellte Fragen (FAQ)</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3 class="card-title">Warum gibt es keine Fahrzeug-API oder Auto-Akku-%-Integration?</h3>
+            <p class="card-text">GEMS verlässt sich ausschließlich auf zuverlässige lokale Hardware-Messwerte von Zähler, Wechselrichter, Heimspeicher und EV-Wallbox. Hersteller-Cloud-APIs von Fahrzeugen fallen häufig aus, begrenzen Abfragen oder wecken parkende Fahrzeuge unnötig auf. Die direkte Wallbox-Steuerung ermöglicht sofortiges, wartungsfreies Lastmanagement.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Warum werden interne Hardware-Metriken (z. B. CPU-Last) nicht unter Systeminfo angezeigt?</h3>
+            <p class="card-text">Die Systeminfo konzentriert sich bewusst auf Controller-Identität, Netzwerkeinstellungen, Firmware-Version und Diagnosefunktionen, damit die Oberfläche für Hausbesitzer wie Installateure übersichtlich und klar bleibt.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Wie schnell reagieren Nulleinspeisung und Hausanschlussschutz?</h3>
+            <p class="card-text">Der Smart Meter wird im Sekundentakt ausgelesen. Sobald sich der Netzbezug der Hauptsicherung nähert oder die Einspeisung begrenzt werden muss, passt GEMS Wechselrichterleistung, Batteriespeicher und EV-Ladestrom umgehend an.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Wie entsperre oder ändere ich die Installateur-PIN?</h3>
+            <p class="card-text">Klicken Sie auf das Schloss-Symbol oben rechts in den <strong>Einstellungen</strong>, um den zertifizierten Installateurmodus freizuschalten. Nach der Entsperrung können Sie die Installateur-PIN unter <strong>Einstellungen &rarr; Systeminfo</strong> ändern.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Was passiert bei einem Stromausfall während eines Firmware-Updates?</h3>
+            <p class="card-text">Jedes GEMS-Firmware-Update ist kryptografisch signiert und wird vor der Installation verifiziert. Ein integrierter automatischer Rollback-Schutz stellt sicher, dass der Controller bei einer Unterbrechung sicher auf die vorherige funktionsfähige Version zurückkehrt.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Funktioniert GEMS auch bei einem Internetausfall weiter?</h3>
+            <p class="card-text">Ja. 100&nbsp;% des lokalen Energiemanagements &ndash; Hausanschlussschutz, Spitzenlastkappung, &sect;14a-EnWG-EMS-Steuerung, Nulleinspeisung, Batterie-Eigenverbrauch und EV-Lastmanagement &ndash; laufen vollständig autonom im GEMS-Controller ohne Internetabhängigkeit.</p>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <a href="devices.html" class="page-nav-card">
+            <span class="page-nav-label">Zurück</span>
+            <span class="page-nav-title">&larr; Unterstützte Gerätevorlagen</span>
+          </a>
+          <a href="index.html" class="page-nav-card" style="text-align:right;">
+            <span class="page-nav-label">Zum Anfang</span>
+            <span class="page-nav-title">Dokumentationsportal &rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- On-This-Page Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">Auf dieser Seite</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#modbus-troubleshooting" class="toc-link">Modbus-TCP- &amp; RTU-Fehler</a></li>
+        <li class="toc-item"><a href="#p1-troubleshooting" class="toc-link">P1-/SML-Smart-Meter-Probleme</a></li>
+        <li class="toc-item"><a href="#ocpp-troubleshooting" class="toc-link">OCPP-Wallbox-Diagnose</a></li>
+        <li class="toc-item"><a href="#alerts-troubleshooting" class="toc-link">Alarme &amp; Webhooks</a></li>
+        <li class="toc-item"><a href="#cloud-troubleshooting" class="toc-link">Cloud-Portal-Verbindung</a></li>
+        <li class="toc-item"><a href="#faq" class="toc-link">Häufig gestellte Fragen</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" style="color:var(--text-muted);"><use href="../assets/icons.svg#icon-search"></use></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Dokumentation, Parameter, Handbücher durchsuchen..." autocomplete="off">
+        <button class="icon-btn" id="search-close-btn" aria-label="Suche schließen">
+          <svg width="16" height="16"><use href="../assets/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <div class="search-footer">
+        <span>Mit <kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> navigieren</span>
+        <span><kbd class="kbd-shortcut">Enter</kbd> zum Auswählen</span>
+        <span><kbd class="kbd-shortcut">Esc</kbd> zum Schließen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>GEMS (New Energy Grid) Dokumentation &bull; Offizielle Kommerzielle Produkthandbücher</p>
+  </footer>
+
+  <script src="../js/search-index-de.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

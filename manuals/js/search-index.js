@@ -86,6 +86,20 @@ window.DOCS_SEARCH_INDEX = [
     keywords: ["epex", "day-ahead", "spot prices", "arbitrage", "battery degradation", "wear cost", "force_charge_below_euro"]
   },
   {
+    title: "German Market Compliance: §14a EnWG, Solarspitzengesetz & VDE-AR-N 4105",
+    category: "Configuration",
+    url: "configuration.html#germany-enwg-eeg",
+    snippet: "BNetzA BK6-22-300 EMS-Steuerung (4.2 kW + GZF + local PV surplus + SG-Ready State 1), §9 EEG 60% export cap, §51 EEG negative-spot zero-remuneration curtailment, VDE-AR-N 4105 Schieflast (<= 4.6 kVA / 20 A), and Dynamic-DE (19% MwSt + §14a Modul 3 NT/ST/HT).",
+    keywords: ["germany", "14a enwg", "bk6-22-300", "ems-steuerung", "steuve", "gzf", "solarspitzengesetz", "60% cap", "51 eeg", "schieflast", "vde-ar-n 4105", "dynamic-de", "modul 3", "netzentgelte", "fnn_steuerbox"]
+  },
+  {
+    title: "German mME / iMSys Optical SML/D0 USB IR Read-Head & FNN Steuerbox",
+    category: "P1 & Smart Meter",
+    url: "p1-meter.html#german-sml-ir",
+    snippet: "Commissioning optical USB IR read-heads (sml_usb_ir, 9600 8N1 SML v1 / IEC 62056-21 Mode D0, MSB PIN unlock) and 4-relay FNN Steuerbox / Rundsteuerempfänger (fnn_steuerbox) in Germany.",
+    keywords: ["sml_usb_ir", "sml", "d0", "optical ir", "lesekopf", "mme", "imsys", "fnn_steuerbox", "steuerbox", "rundsteuerempfänger", "1-0:16.7.0", "german smart meter"]
+  },
+  {
     title: "Energy Contracts & Provider Formulas",
     category: "Configuration",
     url: "configuration.html#energy-contracts",
