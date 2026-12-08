@@ -8,7 +8,7 @@ window.DOCS_SEARCH_INDEX = [
     title: "Documentation Overview & Platform Highlights",
     category: "Overview",
     url: "index.html",
-    snippet: "Overview of GEMS (New Energy Grid): local-first 1-second energy control, 184 hardware templates, browser-driven UI, and optional cloud portal.",
+    snippet: "Overview of GEMS (New Energy Grid): local-first 1-second energy control, 194 hardware templates, browser-driven UI, and optional cloud portal.",
     keywords: ["overview", "platform", "local-first", "gems", "new energy grid", "introduction"]
   },
   {

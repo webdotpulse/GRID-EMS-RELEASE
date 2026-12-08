@@ -14,6 +14,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.70.0] - 2026-12-08
+
+### Security
+- **Platform & Communication Hardening:** Tightened local session and reverse-proxy handling, remote support destination checks, certificate file updates, report download headers, remote command deduplication, notification delivery limits, and redaction of sensitive fields inside command logs.
+
+### Added
+- **Visual Quadrilingual End-Client & Installer Product Brochures (`EN` / `NL` / `FR` / `DE`):**
+  - Published two dedicated, print-ready 4-page A4 glossy brochures across English, Dutch, French, and German—the **GEMS Homeowner & End-Client Brochure** (`docs/{,nl/,fr/,de/}GRID-EMS-Client-Brochure*.pdf`) explaining solar self-consumption, dynamic tariffs, EV charging, and local privacy in clear everyday language, and the **GEMS Installer & Commercial Partner Brochure** (`docs/{,nl/,fr/,de/}GRID-EMS-Installer-Brochure*.pdf`) covering 15–30 minute commissioning, 194 verified hardware templates (**Solis**, **Raedian**, smart meters, heat pumps), automated verification reports, Fleet DLB up to 256 bays, and optional white-label **GRID-EMS-SERVER** management—linked from all READMEs, interactive documentation hub pages, and release packages.
+- **Ready-to-Post Quadrilingual Social Media Marketing Kit (`social-media-kit/`, `EN` / `NL` / `FR` / `DE`):**
+  - Added a standalone, offline-ready HTML marketing kit (`social-media-kit/`) with dedicated pages for **LinkedIn**, **Instagram**, and **Facebook** featuring 24 bespoke visual graphics and 96 localized, editable posts across English, Dutch, French, and German—complete with one-click copy buttons for captions, hashtags, full posts, accessibility alt text, and image copy/download.
+
+### Fixed
+- **Tariff, Savings, What-If Replay & Forecasting Accuracy (`GRID-EMS` & `GRID-EMS-SERVER` Lockstep):**
+  - Preserved saved supplier tariff formulas reliably across Belgium, the Netherlands, Luxembourg, and Germany (eliminating accidental resets on empty custom contract objects and adding full country/region reset consistency when switching countries).
+  - Improved negative-spot feed-in calculations, overnight time-of-use weekday transitions, daylight-saving boundary handling, 15-minute spot-price completeness checks, and Belgian grid renewable-mix caching.
+  - Refined historical savings attribution (capping negative-price EV savings to actual direct solar charging, preserving recently completed hourly periods, and aligning Flemish peak-shaving baselines), realistic What-If contract/battery replay without simultaneous charge/discharge, and deterministic multi-battery forecasting with accurate cost projections.
+- **Energy Control, Fleet DLB, Grid Compliance & Protocol Reliability:**
+  - Enforced strict precedence for local electrical limits, Flemish capacity peak shaving, and grid-operator curtailment (**IEC 60870-5-104**, **EEBUS `CS-LPC`/`CS-LPP`**, German **§14a EnWG**, and **§9 / §51 EEG**) across all operating modes and optional VPP flexibility envelopes.
+  - Added clean automatic fallback from offline standalone grid meters to online hybrid CT meters, refined VDE-AR-N 4105 single-phase asymmetry tracking and per-phase export protection, eliminated low-power switching chatter in EV Fleet Cluster DLB while skipping read-only wallboxes, and improved multi-battery cheap-hour charging allocation.
+  - Strengthened OCPP 1.6-J/2.0.1 smart charging arbitration, EEBUS EV charger safety-limit sequencing, non-blocking IEC 60870-5-104 messaging, MQTT local-bus lifecycle stability, and device polling reliability with reduced SQLite write churn.
+- **Web UI, Tariff Visualizer & Brochure Synchronization:**
+  - Fixed the 24-hour Tariff Visualizer so purchase, injection, and net curves no longer stack artificially and negative spot price bars render faithfully.
+  - Added explicit Luxembourg (`LU`) contract selection, aligned Fleet Bulk Add wallbox template options (**Raedian**), improved modal/menu accessibility and keyboard navigation, fixed single-line sidebar release-badge alignment, and ensured clean installer lock-mode transitions.
+  - Updated methodology VAT notes, chart axis scaling, and hardware profile counts (`194` templates) across the quadrilingual **ROI**, **Quick Start**, and **Strategy Guide** brochures, updated hardware manuals and CI German-locale verification, and refreshed all captured edge and fleet screenshots.
+
+---
+
 ## [v9.69.0] - 2026-12-07
 
 ### Added
