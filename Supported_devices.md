@@ -2,7 +2,7 @@
 
 > 🌐 **Language**: **🇬🇧 English** | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Complete Hardware Compatibility, Register Telemetry, Writable Setpoints, and Practical Automation Capabilities for All 179 Hardware Profiles (194 Registered Templates).
+> **GEMS (Grid Energy Management System)** — Complete Hardware Compatibility, Register Telemetry, Writable Setpoints, and Practical Automation Capabilities for All 183 Hardware Profiles (198 Registered Templates).
 
 ---
 
@@ -39,7 +39,7 @@ Every native hardware driver in GEMS is classified into an explicit commercial s
 ### Standardized Hardware Capability Profiles
 Every hardware integration in GEMS exposes a standardized set of telemetry and active control capabilities:
 
-- **Universal Telemetry Ingestion**: Supported across all 179 hardware profiles (194 registered templates), standardizing connection health supervision, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).
+- **Universal Telemetry Ingestion**: Supported across all 183 hardware profiles (198 registered templates), standardizing connection health supervision, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).
 - **Dynamic EV Current & Phase Control**: Implemented by smart EV chargers for real-time current modulation (6A–32A) and automated 1-phase / 3-phase contactor switching.
 - **Bidirectional Storage Control & Dynamic BMS Limits**: Implemented by hybrid inverters and dedicated BESS platforms for forced charge/discharge dispatch while honoring live BMS cell temperature and top-of-charge power limits.
 - **Active Solar Curtailment**: Implemented by solar inverters for proportional active power derating during negative spot price hours, Flemish DSO telecontrol events, and Dutch zero-export compliance.
@@ -295,6 +295,10 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **Tasmota SML / OBIS Optical IR Reader & EcoTracker** | `tasmota_sml` | Tasmota | `REST` | Default Port: 80, `/cm?cmnd=Status%208` or `/v1/json` | Real-Time Net Grid Power (W), Total Import & Export Energy Counters (kWh), Phase Currents (A) & Voltages (V). | Autonomous / Read-Only | Cloud-free optical IR smart meter reading for modern European digital utility meters lacking RJ12 P1 ports. |
 | **Custom Modbus Smart Meter (UI Register Profile)** | `custom_modbus_meter` | Custom Modbus | `MODBUS` | Configurable Port / RS485 Bus | UI-mapped Net Grid / PV Power (W), Import & Export Energy (kWh), Per-Phase Currents & Voltages. | Autonomous / Read-Only | Certified installer UI register profile builder for industrial and regional Modbus grid and PV submeters. |
 | **German Smart Meter (mME / iMSys Optical SML / D0 IR Head)** | `sml_usb_ir` | Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter | `SERIAL` | `/dev/ttyUSB0`, 9600 8N1 | Net Grid Power (`16.7.0` W), Import & Export Energy (`1.8.0`, `2.8.0` kWh), Per-Phase Powers/Currents (`36.7.0`/`56.7.0`/`76.7.0`), Phase Voltages (`32.7.0`/`52.7.0`/`72.7.0` V). | Autonomous / Read-Only | Direct USB optical IR SML (`1b1b1b1b`) & IEC 62056-21 D0 readout for German mME/iMSys meters supporting §14a EnWG PV-offsetting and VDE-AR-N 4105 phase symmetry. |
+| **Enedis Linky TIC Smart Meter (USB Serial)** | `linky_tic_serial` | Enedis Linky (Mode Historique 1200 7E1 & Mode Standard 9600 7E1) | `SERIAL` | `/dev/ttyUSB0`, 9600 7E1 | Net Grid Power (`SINSTS`/`SINSTI`/`PAPP` W/VA), Import/Export Energy (`EAST`/`EAIT`/`BBRH*` kWh), Per-Phase Currents/Voltages, Live EDF Tempo Day Colors (`PTEC`/`DEMAIN`/`STGE`). | Autonomous / Read-Only | Direct USB TIC optocoupler readout with Enedis checksum verification and live EDF Tempo `Bleu`/`Blanc`/`Rouge` day-color decoding. |
+| **Enedis Linky TIC Gateway (LAN TCP / Local HTTP JSON)** | `linky_tic_network` | Tasmota / Denky / ESPHome / Zigbee-LAN TIC Bridges | `NETWORK` | TCP `23` or Local HTTP URL | Same Linky TIC telemetry & live EDF Tempo `PTEC`/`DEMAIN`/`STGE` flags over LAN TCP stream or local HTTP JSON (`StatusSNS.TIC`). | Autonomous / Read-Only | Zero-cloud local network Linky integration for EDF Tempo Red-day automation and custom Enedis HC/HP schedules. |
+| **Austrian / Swiss Smart Meter DLMS AES-128 (USB P1 / M-Bus)** | `austria_smartmeter_serial` | Wiener Netze / Netz NÖ / EVN / Energie AG / Salzburg / EKZ / BKW / ewz / Landis+Gyr / Kaifa / Iskra / Sagemcom | `SERIAL` | `/dev/ttyUSB0`, 115200 8N1 (P1) or 2400 8E1 (M-Bus) | Active Power (`1.7.0`/`2.7.0` W), Import/Export Energy (`1.8.0`/`2.8.0` kWh), Per-Phase Voltages (`32.7.0`/`52.7.0`/`72.7.0` V) & Currents (`31.7.0`/`51.7.0`/`71.7.0` A). | Autonomous / Read-Only | Supports HDLC (`0x7E`, CRC-16/X-25) & wired M-Bus frames with local DLMS `general-glo-ciphering` AES-128-GCM / AES-128-CTR decryption (32-char hex GUEK key). |
+| **Austrian / Swiss Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)** | `austria_smartmeter_network` | SHRDZM / ESPHome / Serial-to-Ethernet DLMS Bridges | `NETWORK` | TCP or Local HTTP JSON | Active Power (`1.7.0`/`2.7.0` W), Import/Export Energy (`1.8.0`/`2.8.0` kWh), 3-phase voltages and currents. | Autonomous / Read-Only | Reads raw encrypted DLMS over LAN TCP (with optional AES-128 key) or decrypted local SHRDZM HTTP JSON gateways. |
 
 ### Summary Table: Smart Relays & Load Actuators (15 Devices)
 
@@ -320,7 +324,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 
 ## Detailed Per-Device Breakdown
 
-Below is the exhaustive, detailed specification for all 179 hardware integration profiles natively supported in GEMS.
+Below is the exhaustive, detailed specification for all 183 hardware integration profiles natively supported in GEMS.
 
 ## 1. Solar & Hybrid Inverters (39 Devices)
 
@@ -3288,6 +3292,77 @@ Direct zero-cloud USB optical readout for German mME and iMSys meters (via PIN-u
 
 ---
 
+### 4.43 Enedis Linky TIC Smart Meter (USB Serial)
+
+- **Template Identifier**: `linky_tic_serial`
+- **Manufacturer / Vendor**: Enedis
+- **Supported Hardware Models**: French Enedis Linky Smart Meters (Single-Phase & Three-Phase) via USB TIC Optocoupler (Mode Historique `1200 7E1` & Mode Standard `9600 7E1`)
+- **Communication Interface**: USB Serial TIC Interface — Default Port: `/dev/ttyUSB0`, `9600` baud `7E1` (or `1200` baud `7E1` for Mode Historique), Enedis Checksum Verification
+
+#### Telemetry Data Read by GEMS
+Instantaneous Net Grid Power (`SINSTS` / `SINSTI` / `PAPP`), Cumulative Import & Export Energy (`EAST` / `EAIT` / `BBRH*` / `HCHC` / `HCHP` kWh), Per-Phase Currents & Voltages (`IRMS1–3`, `URMS1–3`), Live EDF Tempo Day Colors (`PTEC` / `DEMAIN` / `STGE`).
+
+#### Controllable Setpoints & Data Written by GEMS
+Autonomous / Read-Only
+
+#### What GEMS Actually Does With This Device
+Zero-cloud USB readout of French Enedis Linky TIC frames with priority decoding of live EDF Tempo `Bleu`/`Blanc`/`Rouge` day colors for overnight off-peak battery pre-charging, Red Peak EV/heat-pump load shedding, and CACSI zero-export protection.
+
+---
+
+### 4.44 Enedis Linky TIC Gateway (LAN TCP / Local HTTP JSON)
+
+- **Template Identifier**: `linky_tic_network`
+- **Manufacturer / Vendor**: Enedis
+- **Supported Hardware Models**: Local LAN / Wi-Fi Linky TIC Bridges (Tasmota `StatusSNS.TIC`, Denky D4, ESPHome, Serial-to-TCP Port `23` Gateways)
+- **Communication Interface**: Local LAN TCP (default port `23`) or Local HTTP JSON Endpoint
+
+#### Telemetry Data Read by GEMS
+Instantaneous Active/Apparent Power (`SINSTS`/`SINSTI`/`PAPP`), Cumulative Import & Export Energy (`EAST`/`EAIT`/`BBRH*` kWh), Per-Phase Currents & Voltages, Live EDF Tempo `PTEC`/`DEMAIN`/`STGE` flags.
+
+#### Controllable Setpoints & Data Written by GEMS
+Autonomous / Read-Only
+
+#### What GEMS Actually Does With This Device
+Streams real-time Linky TIC telemetry and live EDF Tempo colors over the local network without requiring a direct USB cable to the meter cabinet.
+
+---
+
+### 4.45 Austrian / Swiss Smart Meter DLMS AES-128 (USB P1 / M-Bus)
+
+- **Template Identifier**: `austria_smartmeter_serial`
+- **Manufacturer / Vendor**: DLMS / DACH
+- **Supported Hardware Models**: Austrian & Swiss Utility Smart Meters with Customer Interface (Kundenschnittstelle P1 / M-Bus: Landis+Gyr E450/E350, Kaifa MA309, Iskra AM550, Sagemcom T210 — Wiener Netze, Netz NÖ, EVN, Energie AG, Salzburg Netz, EKZ, BKW, ewz)
+- **Communication Interface**: USB Serial — Default `115200` baud `8N1` (P1) or `2400` baud `8E1` (wired M-Bus), HDLC (`0x7E`, CRC-16/X-25) & M-Bus (`0x68`), local DLMS `general-glo-ciphering` (`0xDB`) AES-128-GCM / AES-128-CTR decryption
+
+#### Telemetry Data Read by GEMS
+Instantaneous Active Import & Export Power (OBIS `1.7.0` / `2.7.0` W), Cumulative Energy (`1.8.0` / `2.8.0` kWh), Per-Phase Voltages (`32.7.0`/`52.7.0`/`72.7.0` V) and Currents (`31.7.0`/`51.7.0`/`71.7.0` A).
+
+#### Controllable Setpoints & Data Written by GEMS
+Autonomous / Read-Only (optional 32-character hexadecimal AES-128 GUEK decryption key stored securely on the controller)
+
+#### What GEMS Actually Does With This Device
+Decrypts encrypted Austrian and Swiss utility customer-interface push telegrams 100% locally on the edge controller for 1 Hz dynamic load balancing, solar self-consumption, and physical ZEV/LEG/EEG energy community telemetry.
+
+---
+
+### 4.46 Austrian / Swiss Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)
+
+- **Template Identifier**: `austria_smartmeter_network`
+- **Manufacturer / Vendor**: DLMS / DACH
+- **Supported Hardware Models**: SHRDZM SmartMeter Modules, ESPHome DLMS Bridges, and Serial-to-Ethernet TCP Gateways
+- **Communication Interface**: Local LAN TCP stream (with optional 32-char hex AES-128 key) or Local SHRDZM HTTP JSON Endpoint
+
+#### Telemetry Data Read by GEMS
+Instantaneous Active Power (`1.7.0` / `2.7.0` W), Cumulative Import & Export Energy (`1.8.0` / `2.8.0` kWh), Per-Phase Voltages & Currents.
+
+#### Controllable Setpoints & Data Written by GEMS
+Autonomous / Read-Only
+
+#### What GEMS Actually Does With This Device
+Ingests encrypted or gateway-decrypted Austrian and Swiss smart meter telemetry over LAN for main-breaker protection, EPEX `AT`/`CH` dynamic optimization, and Swiss VSE/AES HT/NT dual-tariff control.
+---
+
 ## 5. Smart Relays & Load Actuators (15 Devices)
 
 Smart relays and contactors control heavy thermal appliances—such as Heat Pumps (via potential-free SG-Ready terminals), domestic hot water (DHW) immersion boilers, swimming pool circulation pumps, and electric heating elements. GEMS engages contactors dynamically when solar surplus exceeds configurable wattage thresholds or when electricity prices turn negative, with strict anti-cycling hysteresis to protect mechanical compressors.
@@ -3626,4 +3701,4 @@ For staging environments, installer pre-commissioning, and automated testing wit
 
 ---
 
-*Document maintained automatically by GEMS (Grid Energy Management System). Canonical record of 179 hardware integration profiles (194 total registered device templates including multi-model aliases, EEBUS profiles, and 6 simulation templates).*
+*Document maintained automatically by GEMS (Grid Energy Management System). Canonical record of 183 hardware integration profiles (198 total registered device templates including multi-model aliases, EEBUS profiles, and 6 simulation templates).*

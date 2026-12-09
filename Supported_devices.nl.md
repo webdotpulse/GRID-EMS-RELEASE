@@ -2,7 +2,7 @@
 
 > 🌐 **Taal**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | **🇳🇱 Nederlands** | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 179 hardwareprofielen (194 geregistreerde templates).
+> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 183 hardwareprofielen (198 geregistreerde templates).
 
 ---
 
@@ -39,7 +39,7 @@ Elke ingebouwde hardwaredriver in GEMS is ingedeeld in een duidelijk commercieel
 ### Gestandaardiseerde Hardware-functieprofielen
 Elke hardware-integratie in GEMS ontsluit een gestandaardiseerde set telemetrie- en sturingsmogelijkheden:
 
-- **Universele Telemetrie-inname**: Ondersteund op alle 179 hardwareprofielen (194 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
+- **Universele Telemetrie-inname**: Ondersteund op alle 183 hardwareprofielen (198 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
 - **Dynamische EV-stroom- & Fasesturing**: Geïmplementeerd door slimme EV-laadpalen voor realtime stroommodulatie (6A–32A) en geautomatiseerde 1-fase / 3-fasen contactoromschakeling.
 - **Bidirectionele Batterijsturing & Live BMS-limieten**: Geïmplementeerd door hybride omvormers en BESS-platformen voor geforceerd laden/ontladen met strikte inachtneming van live BMS-temperatuur- en stroomlimieten.
 - **Actieve Zonne-curtailment**: Geïmplementeerd door zonne-omvormers voor proportionele terugregeling tijdens uren met negatieve spotprijzen, netbeheerder-telecontrole en Nederlandse zero-export toepassingen.
@@ -295,6 +295,10 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Tasmota SML / OBIS Optische IR-lezer & EcoTracker** | `tasmota_sml` | Tasmota | `REST` | `/cm?cmnd=Status%208` StatusSNS & EcoTracker `/v1/json` | Realtime netto netvermogen (W), Totale afname- & injectietellers (kWh), Fasestromen (A) & Spanningen (V). | Autonoom / Enkel uitlezing | Cloudvrije optische IR-uitlezing voor moderne Europese digitale nutsmeters zonder fysieke RJ12 P1-poort. |
 | **Aangepaste Modbus Slimme Meter (UI Registerprofiel)** | `custom_modbus_meter` | Custom Modbus | `MODBUS` | Configureerbare poort / RS485-bus | Via UI gekoppeld net-/PV-vermogen (W), Afname- & injectie-energie (kWh), Fasestromen & -spanningen. | Autonoom / Enkel uitlezing | Gecertificeerde UI Registerprofielbouwer voor industriële en regionale Modbus-hoofdnetmeters en PV-tussenmeters. |
 | **Duitse Slimme Meter (mME / iMSys Optische SML / D0 IR-leeskop)** | `sml_usb_ir` | Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter | `SERIAL` | `/dev/ttyUSB0`, 9600 8N1 | Netto netvermogen (`16.7.0` W), Afname- & injectie-energie (`1.8.0`, `2.8.0` kWh), Fasevermogens/-stromen (`36.7.0`/`56.7.0`/`76.7.0`), Fasespanningen (`32.7.0`/`52.7.0`/`72.7.0` V). | Autonoom / Enkel uitlezing | Directe USB optische IR SML (`1b1b1b1b`) & IEC 62056-21 D0 uitlezing voor Duitse mME/iMSys-meters ten behoeve van §14a EnWG PV-verrekening en VDE-AR-N 4105 asymmetriebewaking. |
+| **Enedis Linky TIC Slimme Meter (USB Serieel)** | `linky_tic_serial` | Enedis Linky (Mode Historique 1200 7E1 & Mode Standard 9600 7E1) | `SERIAL` | `/dev/ttyUSB0`, 9600 7E1 | Netvermogen (`SINSTS`/`SINSTI`/`PAPP`), Afname/Injectie (`EAST`/`EAIT`/`BBRH*` kWh), Fasestromen/spanningen, Live EDF Tempo-kleuren (`PTEC`/`DEMAIN`/`STGE`). | Autonoom / Alleen-lezen | Directe USB TIC-uitlezing met Enedis-checksumvalidatie en live EDF Tempo `Bleu`/`Blanc`/`Rouge`-decodering. |
+| **Enedis Linky TIC Gateway (LAN TCP / Lokale HTTP JSON)** | `linky_tic_network` | Tasmota / Denky / ESPHome / LAN TIC-bridges | `NETWORK` | TCP `23` of lokale HTTP-URL | Volledige Linky TIC-telemetrie & live EDF Tempo-vlaggen via LAN TCP of lokale HTTP JSON (`StatusSNS.TIC`). | Autonoom / Alleen-lezen | Lokale netwerkintegratie zonder cloud voor EDF Tempo-automatisering en Enedis HC/HP-vensters. |
+| **Oostenrijkse / Zwitserse Slimme Meter DLMS AES-128 (USB P1 / M-Bus)** | `austria_smartmeter_serial` | Wiener Netze / Netz NÖ / EVN / Energie AG / EKZ / BKW / ewz / Landis+Gyr / Kaifa / Iskra / Sagemcom | `SERIAL` | `/dev/ttyUSB0`, 115200 8N1 of 2400 8E1 (M-Bus) | Werkelijk vermogen (`1.7.0`/`2.7.0` W), Energie (`1.8.0`/`2.8.0` kWh), Fasespanningen & -stromen. | Autonoom / Alleen-lezen | Ondersteunt HDLC (`0x7E`, CRC-16/X-25) & M-Bus met lokale DLMS AES-128-GCM / AES-128-CTR-decryptie (32-tekens hex GUEK-sleutel). |
+| **Oostenrijkse / Zwitserse Slimme Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)** | `austria_smartmeter_network` | SHRDZM / ESPHome / LAN DLMS-bridges | `NETWORK` | TCP of lokale HTTP JSON | Werkelijk vermogen (`1.7.0`/`2.7.0` W), Energie (`1.8.0`/`2.8.0` kWh), 3-fase spanningen en stromen. | Autonoom / Alleen-lezen | Leest versleutelde DLMS via LAN TCP of ontsleutelde lokale SHRDZM HTTP JSON-gateways. |
 
 ### Overzichtstabel: Slimme Relais & Thermische Actuatoren (15 Toestellen)
 
@@ -320,7 +324,7 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 
 ## Gedetailleerde Specificaties per Toestel
 
-Hieronder volgt de volledige technische specificatie voor alle 179 hardwareprofielen die standaard in GEMS worden ondersteund.
+Hieronder volgt de volledige technische specificatie voor alle 183 hardwareprofielen die standaard in GEMS worden ondersteund.
 
 ## 1. Zonne- & Hybride Omvormers (39 Toestellen)
 
@@ -3290,6 +3294,77 @@ Directe cloudvrije optische USB-uitlezing voor Duitse mME- en iMSys-meters (via 
 
 ---
 
+### 4.43 Enedis Linky TIC Slimme Meter (USB Serieel)
+
+- **Template-ID**: `linky_tic_serial`
+- **Fabrikant / Leverancier**: Enedis
+- **Ondersteunde modellen**: Franse Enedis Linky slimme meters (1-fase & 3-fase) via USB TIC-optocoupler (Mode Historique `1200 7E1` & Mode Standard `9600 7E1`)
+- **Communicatie-interface**: USB Serieel TIC — Standaard `/dev/ttyUSB0`, `9600` baud `7E1` (of `1200` baud `7E1`), Enedis-checksumvalidatie
+
+#### Telemetrie gelezen door GEMS
+Actueel netvermogen (`SINSTS`/`SINSTI`/`PAPP`), Cumulatieve afname/injectie (`EAST`/`EAIT`/`BBRH*` kWh), Fasestromen & -spanningen, Live EDF Tempo-dagkleuren (`PTEC`/`DEMAIN`/`STGE`).
+
+#### Regelbare setpoints & aangestuurde waarden
+Autonoom / Alleen-lezen
+
+#### Wat GEMS concreet doet met dit toestel
+Lokale USB-uitlezing van Franse Linky TIC-frames zonder cloud, met live EDF Tempo `Bleu`/`Blanc`/`Rouge`-decodering voor nachtelijk voorladen, Rode-piek lastafschakeling en CACSI nul-export.
+
+---
+
+### 4.44 Enedis Linky TIC Gateway (LAN TCP / Lokale HTTP JSON)
+
+- **Template-ID**: `linky_tic_network`
+- **Fabrikant / Leverancier**: Enedis
+- **Ondersteunde modellen**: Lokale LAN / Wi-Fi Linky TIC-gateways (Tasmota `StatusSNS.TIC`, Denky D4, ESPHome, TCP poort `23`)
+- **Communicatie-interface**: Lokale LAN TCP (poort `23`) of lokale HTTP JSON-URL
+
+#### Telemetrie gelezen door GEMS
+Actueel vermogen (`SINSTS`/`SINSTI`/`PAPP`), Cumulatieve energie (`EAST`/`EAIT`/`BBRH*` kWh), Fasestromen & -spanningen, Live EDF Tempo-vlaggen.
+
+#### Regelbare setpoints & aangestuurde waarden
+Autonoom / Alleen-lezen
+
+#### Wat GEMS concreet doet met dit toestel
+Ontvangt live Linky TIC-metingen en EDF Tempo-kleuren over het lokale netwerk zonder directe USB-kabel naar de meterkast.
+
+---
+
+### 4.45 Oostenrijkse / Zwitserse Slimme Meter DLMS AES-128 (USB P1 / M-Bus)
+
+- **Template-ID**: `austria_smartmeter_serial`
+- **Fabrikant / Leverancier**: DLMS / DACH
+- **Ondersteunde modellen**: Oostenrijkse & Zwitserse slimme meters met klantinterface (Landis+Gyr E450/E350, Kaifa MA309, Iskra AM550, Sagemcom T210 — Wiener Netze, Netz NÖ, EVN, EKZ, BKW, ewz)
+- **Communicatie-interface**: USB Serieel — `115200` baud `8N1` (P1) of `2400` baud `8E1` (M-Bus), HDLC (`0x7E`, CRC-16/X-25) & M-Bus, lokale DLMS AES-128-GCM / AES-128-CTR-decryptie
+
+#### Telemetrie gelezen door GEMS
+Actueel vermogen (`1.7.0`/`2.7.0` W), Cumulatieve energie (`1.8.0`/`2.8.0` kWh), Fasespanningen (`32.7.0`/`52.7.0`/`72.7.0` V) en -stromen (`31.7.0`/`51.7.0`/`71.7.0` A).
+
+#### Regelbare setpoints & aangestuurde waarden
+Autonoom / Alleen-lezen (optionele 32-tekens hex AES-128 GUEK-sleutel lokaal opgeslagen)
+
+#### Wat GEMS concreet doet met dit toestel
+Ontsleutelt Oostenrijkse en Zwitserse DLMS-telegrammen 100% lokaal op de controller voor 1 Hz load balancing, zelfverbruik en fysieke ZEV/LEG/EEG-energiegemeenschappen.
+
+---
+
+### 4.46 Oostenrijkse / Zwitserse Slimme Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)
+
+- **Template-ID**: `austria_smartmeter_network`
+- **Fabrikant / Leverancier**: DLMS / DACH
+- **Ondersteunde modellen**: SHRDZM SmartMeter-modules, ESPHome DLMS-bridges en seriële Ethernet-gateways
+- **Communicatie-interface**: Lokale LAN TCP-stream (met optionele AES-128-sleutel) of lokale SHRDZM HTTP JSON-URL
+
+#### Telemetrie gelezen door GEMS
+Actueel vermogen (`1.7.0`/`2.7.0` W), Cumulatieve energie (`1.8.0`/`2.8.0` kWh), 3-fase spanningen en stromen.
+
+#### Regelbare setpoints & aangestuurde waarden
+Autonoom / Alleen-lezen
+
+#### Wat GEMS concreet doet met dit toestel
+Leest versleutelde of door een gateway ontsleutelde Oostenrijkse en Zwitserse meterdata via LAN voor hoofdzekeringbewaking en EPEX `AT`/`CH` & HT/NT-sturing.
+---
+
 ## 5. Slimme Relais & Thermische Actuatoren (15 Toestellen)
 
 Slimme relais, PV-diverters en contactoren sturen grote thermische verbruikers aan — zoals warmtepompen (via potentiaalvrije SG-Ready contacten of directe Modbus TCP), elektrische SWW-boilers, zwembadpompen en verwarmingsweerstanden. GEMS schakelt deze verbruikers dynamisch in bij PV-overschot of negatieve EPEX-prijzen, met strikte in- en uitschakelhysterese om pendelen van compressoren te voorkomen.
@@ -3628,4 +3703,4 @@ Voor testomgevingen, pre-commissioning door installateurs en demonstraties zonde
 
 ---
 
-*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 179 hardware-integratieprofielen (194 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*
+*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 183 hardware-integratieprofielen (198 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*

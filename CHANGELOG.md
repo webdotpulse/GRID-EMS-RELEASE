@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.71.0] - 2026-12-08
+
+### Added
+- **European Market Expansion — France (`FR`), Austria (`AT`) & Switzerland (`CH`) Readiness (`EN` / `NL` / `FR` / `DE`, `GRID-EMS-SERVER` Lockstep):**
+  - **France (`FR`) — Enedis Linky TIC Smart Meters & EDF Tempo Automation:** Added native verified drivers for **Enedis Linky TIC** USB serial meters (`linky_tic_serial`, supporting *Mode Historique* `1200 7E1` & *Mode Standard* `9600 7E1` with Enedis checksum validation) and LAN TCP / local HTTP JSON gateways (`linky_tic_network`). Added full **EDF Tarif Bleu Option Tempo** (`Bleu / Blanc / Rouge`) automation with live Linky TIC `PTEC` / `DEMAIN` / `STGE` priority, zero-key public RTE calendar caching (in memory — zero extra SD-card writes), accurate `06:00–06:00` Tempo day boundaries, automatic overnight off-peak (`22:00–06:00`) battery pre-charging before Red days, automatic Red Peak (`06:00–22:00`) non-solar EV eco and SG-Ready heat-pump load shedding (with 10-minute compressor hysteresis), and a live Tempo status pill on the Dashboard.
+  - **France (`FR`) — Custom Enedis *Heures Creuses / Pleines* (`france_hchp`), `Dynamic-FR` & CACSI Zero-Export:** Added configurable multi-window Enedis *Heures Creuses* schedules (1–4 slots supporting both classic overnight windows and CRE midday solar off-peak slots such as `01:30–07:00, 12:30–15:00` and `02:00–07:00, 14:00–17:00`), **Dynamic-FR** (EPEX Spot FR with `20%` TVA), and strict preservation of French **CACSI** `0 W` zero-export limits.
+  - **Austria (`AT`) & Switzerland (`CH`) — Encrypted Smart Meter DLMS/COSEM & Regional Tariff Wizards:** Added native verified drivers for encrypted Austrian and Swiss utility customer-interface smart meters over USB serial P1/M-Bus (`austria_smartmeter_serial`) and LAN TCP / local HTTP JSON gateways (`austria_smartmeter_network`) supporting local AES-128 decryption (`198` total verified templates). Promoted **Austria (`AT`, `20%` USt, `Europe/Vienna`, EPEX AT)** with one-click presets (**aWATTar AT**, **smartENERGY**, **Spotty**, **oekostrom**) and **Switzerland (`CH`, `8.1%` MwSt, `Europe/Zurich`, auto `CHF` currency, EPEX CH)** with **VSE/AES HT/NT** dual-tariff scheduling and Swiss utility presets (**EKZ**, **BKW**, **ewz**, **Groupe E / Romande**, **CKW / Primeo**), strictly isolated per country across Settings and **Strategy Advisor**.
+- **Single-Source-of-Truth Cloud/Edge Configuration Contract:** Added a unified site-settings schema and automated cross-system verification ensuring every configuration option, validation bound, and telemetry status indicator remains 100% synchronized between local **GEMS** controllers and **GRID-EMS-SERVER** portals across upgrades.
+
+### Changed
+- **Improved Control Engine Maintainability & Reliability:** Reorganized the local energy strategy engine into cleaner domain-focused modules (safety rails, solar curtailment, EV charging, smart relays, regional rules, and decision explanations) with zero change to on-site control behavior, improving long-term stability and test coverage.
+
+---
+
 ## [v9.70.0] - 2026-12-08
 
 ### Security

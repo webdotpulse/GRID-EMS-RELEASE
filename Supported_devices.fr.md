@@ -2,7 +2,7 @@
 
 > 🌐 **Langue** : [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | **🇫🇷 Français** | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 179 profils matériels (194 modèles enregistrés).
+> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 183 profils matériels (198 modèles enregistrés).
 
 ---
 
@@ -39,7 +39,7 @@ Chaque pilote matériel natif dans GEMS est classé selon un niveau de validatio
 ### Profils Fonctionnels Matériels Standardisés
 Chaque intégration matérielle dans GEMS expose un socle normalisé de télémétrie et de contrôle actif :
 
-- **Acquisition Télémétrique Universelle** : Prise en charge sur les 179 profils matériels (194 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
+- **Acquisition Télémétrique Universelle** : Prise en charge sur les 183 profils matériels (198 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
 - **Modulation Dynamique du Courant VE & Commutation de Phases** : Implémentée par les bornes VE intelligentes pour moduler l'intensité en temps réel (6 A–32 A) et basculer automatiquement le contacteur entre monophasé et triphasé.
 - **Pilotage Bidirectionnel de Stockage & Limites BMS Dynamiques** : Implémenté par les onduleurs hybrides et systèmes BESS pour forcer la charge ou la décharge tout en respectant en direct les limites thermiques et d'intensité du BMS.
 - **Bridage Solaire Actif (Écrêtement)** : Implémenté par les onduleurs photovoltaïques pour réduire proportionnellement la production lors des prix spot négatifs, des ordres de téléconduite gestionnaire de réseau ou des contraintes zéro-injection.
@@ -295,6 +295,10 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Tasmota SML / OBIS Lecteur Optique Infrarouge & EcoTracker** | `tasmota_sml` | Tasmota | `REST` | `/cm?cmnd=Status%208` StatusSNS & EcoTracker `/v1/json` | Puissance nette réseau en temps réel (W), Compteurs d'énergie totale prélevée & injectée (kWh), Courants de phase (A) & Tensions (V). | Autonome / Lecture seule | Lecture optique infrarouge sans cloud pour compteurs numériques européens dépourvus de port RJ12 P1. |
 | **Compteur Intelligent Modbus Personnalisé (Profil Registres UI)** | `custom_modbus_meter` | Custom Modbus | `MODBUS` | Port configurable / Bus RS485 | Puissance nette réseau / PV (W), Énergie prélevée & injectée (kWh), Courants & tensions par phase mappés via l'UI. | Autonome / Lecture seule | Éditeur UI certifié de profils registres pour compteurs réseau principaux et sous-compteurs PV Modbus. |
 | **Compteur Intelligent Allemand (Tête Optique IR SML / D0 mME / iMSys)** | `sml_usb_ir` | Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter | `SERIAL` | `/dev/ttyUSB0`, 9600 8N1 | Puissance nette réseau (`16.7.0` W), Index prélèvement & injection (`1.8.0`, `2.8.0` kWh), Puissances/courants par phase (`36.7.0`/`56.7.0`/`76.7.0`), Tensions (`32.7.0`/`52.7.0`/`72.7.0` V). | Autonome / Lecture seule | Lecture optique USB directe SML (`1b1b1b1b`) & CEI 62056-21 D0 pour compteurs allemands mME/iMSys assurant la compensation PV §14a EnWG et l'équilibrage VDE-AR-N 4105. |
+| **Compteur Enedis Linky TIC (USB Série)** | `linky_tic_serial` | Enedis Linky (Mode Historique 1200 7E1 & Mode Standard 9600 7E1) | `SERIAL` | `/dev/ttyUSB0`, 9600 7E1 | Puissance réseau (`SINSTS`/`SINSTI`/`PAPP`), Énergie soutirée/injectée (`EAST`/`EAIT`/`BBRH*` kWh), Courants/tensions par phase, Couleurs EDF Tempo en direct (`PTEC`/`DEMAIN`/`STGE`). | Autonome / Lecture seule | Lecture USB TIC directe avec validation checksum Enedis et décodage temps réel des jours Tempo Bleu/Blanc/Rouge. |
+| **Passerelle Enedis Linky TIC (LAN TCP / HTTP JSON local)** | `linky_tic_network` | Tasmota / Denky / ESPHome / Passerelles TIC LAN | `NETWORK` | TCP `23` ou URL HTTP locale | Télémétrie Linky TIC complète et couleurs EDF Tempo en direct via flux TCP ou JSON HTTP local (`StatusSNS.TIC`). | Autonome / Lecture seule | Intégration locale sans cloud pour l’automatisation EDF Tempo et les plages Heures Creuses Enedis. |
+| **Compteur Autriche / Suisse DLMS AES-128 (USB P1 / M-Bus)** | `austria_smartmeter_serial` | Wiener Netze / Netz NÖ / EVN / Energie AG / EKZ / BKW / ewz / Landis+Gyr / Kaifa / Iskra / Sagemcom | `SERIAL` | `/dev/ttyUSB0`, 115200 8N1 ou 2400 8E1 (M-Bus) | Puissance active (`1.7.0`/`2.7.0` W), Énergie (`1.8.0`/`2.8.0` kWh), Tensions et courants triphasés. | Autonome / Lecture seule | Prise en charge HDLC (`0x7E`, CRC-16/X-25) & M-Bus avec déchiffrement local DLMS AES-128-GCM / AES-128-CTR (clé hex 32 caractères). |
+| **Passerelle Autriche / Suisse DLMS (LAN TCP / HTTP SHRDZM)** | `austria_smartmeter_network` | SHRDZM / ESPHome / Passerelles DLMS LAN | `NETWORK` | TCP ou HTTP JSON local | Puissance active (`1.7.0`/`2.7.0` W), Énergie (`1.8.0`/`2.8.0` kWh), Tensions et courants triphasés. | Autonome / Lecture seule | Lit les trames DLMS chiffrées en TCP LAN ou les passerelles locales SHRDZM HTTP JSON. |
 
 ### Tableau Récapitulatif : Relais Intelligents & Actionneurs Thermiques (15 Appareils)
 
@@ -320,7 +324,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 
 ## Spécifications Détaillées par Appareil
 
-Vous trouverez ci-dessous la spécification technique exhaustive des 179 profils matériels pris en charge nativement par GEMS.
+Vous trouverez ci-dessous la spécification technique exhaustive des 183 profils matériels pris en charge nativement par GEMS.
 
 ## 1. Onduleurs Solaires & Hybrides (39 Appareils)
 
@@ -3290,6 +3294,77 @@ Lecture optique USB directe sans cloud des compteurs allemands mME et iMSys (int
 
 ---
 
+### 4.43 Compteur Enedis Linky TIC (USB Série)
+
+- **Identifiant du modèle**: `linky_tic_serial`
+- **Fabricant / Fournisseur**: Enedis
+- **Modèles matériels pris en charge**: Compteurs communicants Enedis Linky (monophasé & triphasé) via optocoupleur USB TIC (Mode Historique `1200 7E1` & Mode Standard `9600 7E1`)
+- **Interface de communication**: USB Série TIC — `/dev/ttyUSB0`, `9600` bauds `7E1` (ou `1200` bauds `7E1`), validation checksum Enedis
+
+#### Données de télémétrie lues par GEMS
+Puissance réseau instantanée (`SINSTS`/`SINSTI`/`PAPP`), Énergie soutirée/injectée (`EAST`/`EAIT`/`BBRH*` kWh), Courants et tensions par phase, Couleurs EDF Tempo en direct (`PTEC`/`DEMAIN`/`STGE`).
+
+#### Consignes pilotables et écrites par GEMS
+Autonome / Lecture seule
+
+#### Ce que GEMS fait concrètement avec cet équipement
+Lecture USB TIC locale sans cloud avec décodage prioritaire des jours EDF Tempo Bleu/Blanc/Rouge pour la précharge nocturne batterie, le délestage VE/PAC en Heures Pleines Rouges et le zéro-injection CACSI.
+
+---
+
+### 4.44 Passerelle Enedis Linky TIC (LAN TCP / HTTP JSON local)
+
+- **Identifiant du modèle**: `linky_tic_network`
+- **Fabricant / Fournisseur**: Enedis
+- **Modèles matériels pris en charge**: Passerelles Linky TIC LAN / Wi-Fi (Tasmota `StatusSNS.TIC`, Denky D4, ESPHome, TCP port `23`)
+- **Interface de communication**: TCP LAN local (port `23`) ou endpoint HTTP JSON local
+
+#### Données de télémétrie lues par GEMS
+Puissance instantanée (`SINSTS`/`SINSTI`/`PAPP`), Énergie cumulée (`EAST`/`EAIT`/`BBRH*` kWh), Courants/tensions par phase, Couleurs EDF Tempo en direct.
+
+#### Consignes pilotables et écrites par GEMS
+Autonome / Lecture seule
+
+#### Ce que GEMS fait concrètement avec cet équipement
+Collecte la télémétrie Linky TIC et les couleurs EDF Tempo sur le réseau local sans câble USB direct vers le compteur.
+
+---
+
+### 4.45 Compteur Autriche / Suisse DLMS AES-128 (USB P1 / M-Bus)
+
+- **Identifiant du modèle**: `austria_smartmeter_serial`
+- **Fabricant / Fournisseur**: DLMS / DACH
+- **Modèles matériels pris en charge**: Compteurs autrichiens et suisses avec interface client P1 / M-Bus (Landis+Gyr E450/E350, Kaifa MA309, Iskra AM550, Sagemcom T210 — Wiener Netze, EVN, EKZ, BKW, ewz)
+- **Interface de communication**: USB Série — `115200` bauds `8N1` (P1) ou `2400` bauds `8E1` (M-Bus), HDLC (`0x7E`, CRC-16/X-25) & M-Bus, déchiffrement local DLMS AES-128-GCM / AES-128-CTR
+
+#### Données de télémétrie lues par GEMS
+Puissance active (`1.7.0`/`2.7.0` W), Énergie cumulée (`1.8.0`/`2.8.0` kWh), Tensions et courants triphasés (`32.7.0`/`52.7.0`/`72.7.0` V, `31.7.0`/`51.7.0`/`71.7.0` A).
+
+#### Consignes pilotables et écrites par GEMS
+Autonome / Lecture seule (clé hexadécimale AES-128 32 caractères optionnelle stockée localement)
+
+#### Ce que GEMS fait concrètement avec cet équipement
+Déchiffre localement les trames DLMS autrichiennes et suisses pour l’équilibrage de charge 1 Hz, l’autoconsommation et les communautés énergétiques physiques ZEV/LEG/EEG.
+
+---
+
+### 4.46 Passerelle Autriche / Suisse DLMS (LAN TCP / HTTP SHRDZM)
+
+- **Identifiant du modèle**: `austria_smartmeter_network`
+- **Fabricant / Fournisseur**: DLMS / DACH
+- **Modèles matériels pris en charge**: Modules SHRDZM SmartMeter, passerelles ESPHome DLMS et convertisseurs Série-Ethernet TCP
+- **Interface de communication**: Flux TCP LAN (clé AES-128 optionnelle) ou endpoint HTTP JSON SHRDZM local
+
+#### Données de télémétrie lues par GEMS
+Puissance active (`1.7.0`/`2.7.0` W), Énergie cumulée (`1.8.0`/`2.8.0` kWh), Tensions et courants triphasés.
+
+#### Consignes pilotables et écrites par GEMS
+Autonome / Lecture seule
+
+#### Ce que GEMS fait concrètement avec cet équipement
+Intègre les compteurs autrichiens et suisses via le réseau local pour la protection du disjoncteur général et l’optimisation tarifaire EPEX `AT`/`CH` et HP/HC suisse.
+---
+
 ## 5. Relais Intelligents & Actionneurs Thermiques (15 Appareils)
 
 Les relais intelligents, routeurs solaires et contacteurs pilotent les charges thermiques importantes — pompes à chaleur (via contacts secs SG-Ready ou Modbus TCP direct), ballons d'eau chaude sanitaire (ECS), pompes de filtration de piscine et thermoplongeurs électriques. GEMS enclenche ces équipements dès que le surplus solaire dépasse les seuils configurés ou lorsque les prix spot deviennent négatifs, avec une hystérésis stricte anti-court-cycle pour protéger les compresseurs.
@@ -3628,4 +3703,4 @@ Pour les environnements de pré-configuration, les démonstrations commerciales 
 
 ---
 
-*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 179 profils d'intégration matérielle (194 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*
+*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 183 profils d'intégration matérielle (198 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*

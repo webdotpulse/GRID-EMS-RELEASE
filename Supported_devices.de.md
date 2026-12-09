@@ -2,7 +2,7 @@
 
 > 🌐 **Sprache**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | **🇩🇪 Deutsch**
 
-> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 179 Hardwareprofile (194 registrierte Templates).
+> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 183 Hardwareprofile (198 registrierte Templates).
 
 ---
 
@@ -39,7 +39,7 @@ Jeder native Hardwaretreiber in GEMS ist einer transparenten kommerziellen Suppo
 ### Standardisierte Hardware-Fähigkeitsprofile
 Jede Hardware-Integration in GEMS stellt standardisierte Telemetrie- und Regelungsfunktionen bereit:
 
-- **Universelle Telemetrieerfassung**: Unterstützt über alle 179 Hardwareprofile (194 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
+- **Universelle Telemetrieerfassung**: Unterstützt über alle 183 Hardwareprofile (198 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
 - **Dynamische EV-Ladestrom- & Phasensteuerung**: Echtzeit-Strommodulation (6 A–32 A) und automatisierte 1-Phasen- / 3-Phasen-Schützumschaltung inklusive Schütz-Schweißschutz.
 - **Bidirektionale Speichersteuerung & Dynamische BMS-Limits**: Gezielte Lade-/Entladesteuerung für Hybrid-Wechselrichter und BESS-Systeme unter strikter Beachtung der aktuellen BMS-Zelltemperatur- und Leistungsgrenzen.
 - **Aktive PV-Wirkleistungsabregelung**: Proportionale Leistungsreduzierung bei negativen Börsenstrompreisen, §9 / §51 EEG Solarspitzengesetz, VNB-Steuerbox-Signalen und Nulleinspeisebetrieb.
@@ -292,6 +292,10 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Tasmota SML / OBIS Optischer IR-Lesekopf & EcoTracker** | `tasmota_sml` | Tasmota | `HTTP` | Lokale HTTP JSON-API (`/cm?cmnd=Status%208` StatusSNS & EcoTracker `/v1/json`) | Netto-Netzleistung in Echtzeit (W), Gesamte Bezugs- & Einspeisezählerstände (kWh), Phasenströme (A) & Spannungen (V). | Autonom / Nur-Lesen | Cloudfreie optische WLAN-Infrarotauslesung für moderne europäische und deutsche Digitalzähler ohne RJ12-P1-Schnittstelle. |
 | **Benutzerdefinierter Modbus-Energiezähler (UI-Registerprofil)** | `custom_modbus_meter` | Custom Modbus | `MODBUS` | Modbus TCP / RTU (Konfigurierbarer Port oder `/dev/serial/by-id/*` Bus | UI-zugeordnete Netto-Netz- oder PV-Leistung (W), Bezugs- & Einspeisezähler (kWh), Phasenströme (`L1, L2, L3` in A) & Spannungen (`L1, L2, L3` in V) über alle Byte-Reihenfolgen (`ABCD`, `CDAB`, `BADC`, `DCBA`). | Autonom / Nur-Lesen | Bietet verifizierte benutzerdefinierte Registerzuordnung mit Ein-Klick-Livetest für industrielle und regionale Modbus-Energiezähler (als Hauptnetzzähler oder PV-Unterzähler). |
 | **Deutscher Smart Meter (mME / iMSys Optischer SML / D0 IR-Lesekopf)** | `sml_usb_ir` | Volkszähler / Weidmann / Hichi / Iskra / EMH / Landis+Gyr / Holley / EasyMeter | `SERIAL` | Serielle USB-Optik-IR-Schnittstelle — Standardport: `/dev/ttyUSB0` oder `/dev/serial/by-id/*` | Augenblickliche Netto-Netzwirkleistung (OBIS `16.7.0`, `15.7.0` oder `1.7.0`–`2.7.0` W), Kumulierte Bezugs- & Einspeiseenergie (OBIS `1.8.0` & `2.8.0` kWh), Phasenwirkleistungen & Phasenströme (OBIS `36.7.0`/`56.7.0`/`76.7.0` & `31.7.0`/`51.7.0`/`71.7.0`), Phasenspannungen (OBIS `32.7.0`/`52.7.0`/`72.7.0` V). | Autonom / Nur-Lesen | Direkte cloudfreie optische USB-Auslesung deutscher mME- und iMSys-Haushaltszähler (über PIN-freigeschaltete optische INFO-Schnittstelle): liefert 1-Hz-Nettoleistung und Phasenströme für §14a-EnWG-EMS-Steuerung mit PV-Verrechnung, VDE-AR-N 4105 4,6-kVA-Schieflastbegrenzung und 60-%-EEG-Einspeisebegrenzung. |
+| **Enedis Linky TIC Smart Meter (USB Seriell)** | `linky_tic_serial` | Enedis Linky (Mode Historique 1200 7E1 & Mode Standard 9600 7E1) | `SERIAL` | `/dev/ttyUSB0`, 9600 7E1 | Netzleistung (`SINSTS`/`SINSTI`/`PAPP`), Bezug/Einspeisung (`EAST`/`EAIT`/`BBRH*` kWh), Phasenströme/-spannungen, Live EDF-Tempo-Farben (`PTEC`/`DEMAIN`/`STGE`). | Autonom / Nur Lesen | Direkte USB-TIC-Auslesung mit Enedis-Prüfsummenprüfung und Live-EDF-Tempo-Dekodierung (Blau/Weiß/Rot). |
+| **Enedis Linky TIC Gateway (LAN TCP / Lokales HTTP JSON)** | `linky_tic_network` | Tasmota / Denky / ESPHome / LAN-TIC-Bridges | `NETWORK` | TCP `23` oder lokale HTTP-URL | Vollständige Linky-TIC-Telemetrie & Live-EDF-Tempo-Status über LAN-TCP oder lokales HTTP-JSON (`StatusSNS.TIC`). | Autonom / Nur Lesen | Cloud-freie lokale Netzwerkanbindung für EDF-Tempo-Automatisierung und Enedis-HC/HP-Fenster. |
+| **Österreich / Schweiz Smart Meter DLMS AES-128 (USB P1 / M-Bus)** | `austria_smartmeter_serial` | Wiener Netze / Netz NÖ / EVN / Energie AG / Salzburg / EKZ / BKW / ewz / Landis+Gyr / Kaifa / Iskra / Sagemcom | `SERIAL` | `/dev/ttyUSB0`, 115200 8N1 (P1) oder 2400 8E1 (M-Bus) | Wirkleistung (`1.7.0`/`2.7.0` W), Energie (`1.8.0`/`2.8.0` kWh), Phasenspannungen (`32.7.0`/`52.7.0`/`72.7.0` V) & -ströme (`31.7.0`/`51.7.0`/`71.7.0` A). | Autonom / Nur Lesen | Unterstützt HDLC (`0x7E`, CRC-16/X-25) & M-Bus mit lokaler DLMS-Entschlüsselung AES-128-GCM / AES-128-CTR (32-stelliges Hex-GUEK). |
+| **Österreich / Schweiz Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)** | `austria_smartmeter_network` | SHRDZM / ESPHome / LAN-DLMS-Bridges | `NETWORK` | TCP oder lokales HTTP JSON | Wirkleistung (`1.7.0`/`2.7.0` W), Energie (`1.8.0`/`2.8.0` kWh), 3-Phasen-Spannungen und -Ströme. | Autonom / Nur Lesen | Liest verschlüsselte DLMS-Frames über LAN-TCP oder entschlüsselte lokale SHRDZM-HTTP-JSON-Gateways. |
 
 ### Übersichtstabelle: Intelligente Relais, Heizstäbe & Wärmepumpen (15 Geräte)
 
@@ -317,7 +321,7 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 
 ## Detaillierte Gerätespezifikationen nach Kategorie
 
-Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 179 nativ in GEMS integrierten Hardwareprofile.
+Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 183 nativ in GEMS integrierten Hardwareprofile.
 
 ## 1. Solar- & Hybrid-Wechselrichter (39 Geräte)
 
@@ -3287,6 +3291,77 @@ Direkte cloudfreie optische USB-Auslesung deutscher mME- und iMSys-Haushaltszäh
 
 ---
 
+### 4.43 Enedis Linky TIC Smart Meter (USB Seriell)
+
+- **Template-Kennung**: `linky_tic_serial`
+- **Hersteller / Anbieter**: Enedis
+- **Unterstützte Gerätemodelle**: Französische Enedis-Linky-Zähler (1- & 3-phasig) via USB-TIC-Optokoppler (Mode Historique `1200 7E1` & Mode Standard `9600 7E1`)
+- **Kommunikationsschnittstelle**: USB Seriell TIC — `/dev/ttyUSB0`, `9600` Baud `7E1` (oder `1200` Baud `7E1`), Enedis-Prüfsummenprüfung
+
+#### Von GEMS gelesene Telemetriedaten
+Momentane Netzleistung (`SINSTS`/`SINSTI`/`PAPP`), Bezug/Einspeisung (`EAST`/`EAIT`/`BBRH*` kWh), Phasenströme & -spannungen, Live EDF-Tempo-Farben (`PTEC`/`DEMAIN`/`STGE`).
+
+#### Steuerbare Sollwerte & geschriebene Daten
+Autonom / Nur Lesen
+
+#### Was GEMS konkret mit diesem Gerät macht
+Cloud-freie USB-TIC-Auslesung mit Live-Dekodierung der EDF-Tempo-Farben (Blau/Weiß/Rot) für Nacht-Speichervorladung, Rot-Spitzen-Lastabwurf und CACSI-Nulleinspeisung.
+
+---
+
+### 4.44 Enedis Linky TIC Gateway (LAN TCP / Lokales HTTP JSON)
+
+- **Template-Kennung**: `linky_tic_network`
+- **Hersteller / Anbieter**: Enedis
+- **Unterstützte Gerätemodelle**: Lokale LAN-/WLAN-Linky-TIC-Bridges (Tasmota `StatusSNS.TIC`, Denky D4, ESPHome, TCP-Port `23`)
+- **Kommunikationsschnittstelle**: Lokales LAN TCP (Port `23`) oder lokaler HTTP-JSON-Endpunkt
+
+#### Von GEMS gelesene Telemetriedaten
+Momentanleistung (`SINSTS`/`SINSTI`/`PAPP`), Zählerstände (`EAST`/`EAIT`/`BBRH*` kWh), Phasenströme/-spannungen, Live EDF-Tempo-Status.
+
+#### Steuerbare Sollwerte & geschriebene Daten
+Autonom / Nur Lesen
+
+#### Was GEMS konkret mit diesem Gerät macht
+Liest Linky-TIC-Telemetrie und EDF-Tempo-Farben lokal über das Netzwerk ohne direkte USB-Leitung zum Zählerschrank.
+
+---
+
+### 4.45 Österreich / Schweiz Smart Meter DLMS AES-128 (USB P1 / M-Bus)
+
+- **Template-Kennung**: `austria_smartmeter_serial`
+- **Hersteller / Anbieter**: DLMS / DACH
+- **Unterstützte Gerätemodelle**: Österreichische & Schweizer Smart Meter mit Kundenschnittstelle P1 / M-Bus (Landis+Gyr E450/E350, Kaifa MA309, Iskra AM550, Sagemcom T210 — Wiener Netze, Netz NÖ, EVN, Energie AG, Salzburg Netz, EKZ, BKW, ewz)
+- **Kommunikationsschnittstelle**: USB Seriell — `115200` Baud `8N1` (P1) oder `2400` Baud `8E1` (M-Bus), HDLC (`0x7E`, CRC-16/X-25) & M-Bus, lokale DLMS-Entschlüsselung (`0xDB`) AES-128-GCM / AES-128-CTR
+
+#### Von GEMS gelesene Telemetriedaten
+Wirkleistung Bezug/Einspeisung (`1.7.0`/`2.7.0` W), Zählerstände (`1.8.0`/`2.8.0` kWh), Phasenspannungen (`32.7.0`/`52.7.0`/`72.7.0` V) und -ströme (`31.7.0`/`51.7.0`/`71.7.0` A).
+
+#### Steuerbare Sollwerte & geschriebene Daten
+Autonom / Nur Lesen (optionaler 32-stelliger Hex-AES-128-GUEK-Schlüssel lokal gespeichert)
+
+#### Was GEMS konkret mit diesem Gerät macht
+Entschlüsselt Kundenschnittstellen-Telegramme 100 % lokal auf dem Edge-Controller für 1-Hz-Lastmanagement, Eigenverbrauch und physische ZEV/LEG/EEG-Energiegemeinschaften.
+
+---
+
+### 4.46 Österreich / Schweiz Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)
+
+- **Template-Kennung**: `austria_smartmeter_network`
+- **Hersteller / Anbieter**: DLMS / DACH
+- **Unterstützte Gerätemodelle**: SHRDZM-SmartMeter-Module, ESPHome-DLMS-Bridges und Seriell-zu-Ethernet-TCP-Gateways
+- **Kommunikationsschnittstelle**: Lokaler LAN-TCP-Stream (optional mit AES-128-Schlüssel) oder lokaler SHRDZM-HTTP-JSON-Endpunkt
+
+#### Von GEMS gelesene Telemetriedaten
+Wirkleistung (`1.7.0`/`2.7.0` W), Energie (`1.8.0`/`2.8.0` kWh), 3-Phasen-Spannungen und -Ströme.
+
+#### Steuerbare Sollwerte & geschriebene Daten
+Autonom / Nur Lesen
+
+#### Was GEMS konkret mit diesem Gerät macht
+Bindet österreichische und Schweizer Smart Meter über das lokale Netzwerk für Hausanschlussschutz, EPEX-`AT`/`CH`-Optimierung und Schweizer HT/NT-Tarife ein.
+---
+
 ## 5. Intelligente Relais, Heizstäbe & Wärmepumpen (15 Geräte)
 
 Intelligente Relais, stufenlose PV-Heizleistungsregler, FNN-Steuerbox-Schnittstellen und Wärmepumpen-Gateways steuern thermische Großverbraucher — wie SG-Ready- und Modbus-TCP-Wärmepumpen, Warmwasser-Einschraubheizkörper und Umwälzpumpen. GEMS aktiviert diese Lasten dynamisch bei PV-Überschuss oder günstigen/negativen Börsenstrompreisen und setzt §14a-EnWG- sowie §9-EEG-Signale mit striktem Verdichter-Taktschutz um.
@@ -3626,4 +3701,4 @@ Für Vorab-Inbetriebnahmen, Schulungen und automatisierte Systemtests ohne anges
 
 ---
 
-*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 179 Hardware-Integrationsprofile (194 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
+*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 183 Hardware-Integrationsprofile (198 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
