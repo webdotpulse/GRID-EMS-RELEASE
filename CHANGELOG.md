@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.77.1] - 2026-12-11
+
+### Fixed
+- **Belgian DSO Telecontrol (IEC 60870-5-104 & Modbus TCP) Reliability & Compliance:**
+  - Prevented routine Modbus TCP `FC16` batch writes or IEC 104 non-tripped release confirmations (`Trip = 0`) from clearing active curtailment, import ceilings, or firm fallback limits, and resolved edge cases around link-loss fallback activation, configuration reloads, reactive-power telemetry masking, sentinel register boundaries, and concurrent RTU socket handling.
+  - Preserved SG-Ready heat pump load shedding when a DSO emergency trip and import limit are active concurrently, excluded offline EV chargers from Belgian DSO base-load estimation, enforced Belgian DSO import ceilings inside multi-site Energy Sharing Cluster commands, and ensured Belgian DSO presets and Firm Fallback Power remain accessible for Modbus-only installations.
+  - Improved the DSO Strategy UI with protocol-specific Modbus status badges, localized simulation button and confirmation labels, dedicated feedback placement per protocol, horizontal scroll support on the live validation trace, accurate chronological trace sorting, and safe saving when numeric fields are cleared.
+  - Hardened installer access controls on the DSO validation report export, redacted live RTU trace details when Installer Mode is locked, and added brute-force rate limiting on local VPP dispatch endpoints.
+- **VPP Attribution, Cycle Tracking & Industrial eMUCS-A1 Metering:**
+  - Separated local peak-shaving battery discharge from external VPP delivery and daily cycle counters, preserved daily VPP cycle history across NTP clock adjustments, cleared VPP daily ledger data on factory reset, and prevented stale release commands from canceling a newer active VPP dispatch.
+  - Improved industrial **Fluvius eMUCS-A1** smart meter parsing to avoid double-counting reactive energy registers, fall back cleanly when individual tariff counters read zero, apply exact unit scaling (`W` / `kW` / `MW`), and preserve original meter manufacturer identification on non-Fluvius AMR headers.
+
+---
+
 ## [v9.77.0] - 2026-12-11
 
 ### Added
