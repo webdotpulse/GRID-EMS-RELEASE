@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.76.0] - 2026-12-11
+
+### Added
+- **Remote Local Installer PIN Reset (`GRID-EMS-SERVER` Lockstep):** Cloud-paired controllers now support remotely resetting a forgotten local Certified Installer PIN/password via authorized installer or administrator staff in **GRID-EMS-SERVER** without wiping site configuration or telemetry history. Only a strong one-way digest is accepted (plaintext values and blank/weak values are rejected), and applying a reset immediately revokes all active local installer browser sessions and clears failed-attempt lockout timers.
+
+---
+
 ## [v9.75.0] - 2026-12-11
 
 ### Added
