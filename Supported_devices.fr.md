@@ -189,7 +189,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Tesvolt TS / TPS / E-Series Commercial BESS** | `tesvolt_bess` | Tesvolt | `MODBUS` | Modbus TCP Port 502 (Default Unit ID: 3) | SunSpec Model `101–103` / `701` + `124` SOC (%), with fallback to SMA Modbus storage registers (`31393`/`31395` W, `30775` W, `30845` %, `30529` Wh). | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus TCP locale expérimentale en lecture seule (SunSpec 101–103 / 701 + 124 avec secours registres SMA ; Unit ID `3` par défaut). Les écritures restent désactivées jusqu'à validation APU. |
 | **Kehua Tech iStoragE / BCS Commercial BESS** | `kehua_bess` | Kehua | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
 | **ATESS HPS / PCS Commercial BESS** | `atess_bess` | ATESS | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
-| **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 502 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
+| **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 5021 (cycle recommandé 3 s) | Puissance active AC (W), SOC batterie (%), limites dynamiques de charge/décharge (W), état BMS via SunSpec Modèle 65301 ; puissance réseau (W) optionnelle via Modèle 65303 | Consigne de puissance active (Charge / Décharge / Maintien), consigne réactive (VAr), retour au mode par défaut, rafraîchissement watchdog 10 s | Implémenté selon la spécification officielle Octave SunSpec Modèle 65301 (Octave Circular, One, One Plus) sur le port TCP 5021 avec rafraîchissement automatique du watchdog 10 s, bridage selon les limites BMS dynamiques et retour sécurisé au mode par défaut à l'arrêt. Conservé en statut `experimental` jusqu'à validation sur matériel réel. |
 | **iWell Cube / Mega Commercial BESS** | `iwell_bess` | iWell | `MODBUS` | Modbus TCP Port 502 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
 | **Hoymiles HoyUltra Commercial ESS** | `hoymiles_hoyultra` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
 
@@ -1583,17 +1583,17 @@ Supervision Modbus locale expérimentale en lecture seule (aucune écriture de c
 
 - **Identifiant du Modèle**: `octave_bess`
 - **Fabricant / Marque**: Octave Energy
-- **Modèles Matériels Compatibles**: Octave Energy C&I Storage Systems (Experimental)
-- **Interface de Communication**: Modbus TCP Port 502
+- **Modèles Matériels Compatibles**: Octave Energy Circular, One, One Plus C&I Storage Systems (Experimental)
+- **Interface de Communication**: Modbus TCP Port 5021 (cycle recommandé 3 s)
 
 #### Données de Télémétrie Lues par GEMS
-Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé
+Puissance active AC (W), SOC batterie (%), limites dynamiques de charge/décharge (W), état BMS via SunSpec Modèle 65301 ; puissance réseau (W) optionnelle via Modèle 65303
 
 #### Consignes Pilotables & Données Écrites par GEMS
-Supervision seule (Télémétrie en lecture seule)
+Consigne de puissance active (Charge / Décharge / Maintien), consigne réactive (VAr), retour au mode par défaut, rafraîchissement watchdog 10 s
 
 #### Rôle Pratique & Automatisation GEMS
-Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle.
+Implémenté selon la spécification officielle Octave SunSpec Modèle 65301 (Octave Circular, One, One Plus) sur le port TCP 5021 avec rafraîchissement automatique du watchdog 10 s, bridage selon les limites BMS dynamiques et retour sécurisé au mode par défaut à l'arrêt. Conservé en statut `experimental` jusqu'à validation sur matériel réel.
 
 ---
 

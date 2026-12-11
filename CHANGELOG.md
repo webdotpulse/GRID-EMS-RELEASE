@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.74.0] - 2026-12-11
+
+### Changed
+- **Octave Energy Commercial BESS Driver (SunSpec Model `65301` on Port `5021`):** Updated the `octave_bess` integration (`Octave Circular`, `One`, `One Plus`) to match Octave's official local SunSpec Modbus table on TCP port `5021` (auto-filled when selecting the template), adding dynamic BMS charge/discharge power limits, active-power charge/discharge/hold control, reactive-power dispatch, optional Model `65303` site-meter power readout, a 3-second recommended polling interval with automatic watchdog keep-alive (within Octave's 10-second timeout), and safe reversion to default control on shutdown. Kept in `experimental` status pending final commissioning verification on live hardware.
+
+---
+
 ## [v9.73.0] - 2026-12-11
 
 ### Added

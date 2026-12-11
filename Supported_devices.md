@@ -189,7 +189,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **Tesvolt TS / TPS / E-Series Commercial BESS** | `tesvolt_bess` | Tesvolt | `MODBUS` | Modbus TCP Port 502 (Default Unit ID: 3) | SunSpec Model `101–103` / `701` + `124` SOC (%), with fallback to SMA Modbus storage registers (`31393`/`31395` W, `30775` W, `30845` %, `30529` Wh). | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus TCP monitoring (SunSpec Model 101–103 / 701 + 124 with SMA storage register fallback; default Unit ID `3`). Control writes remain disabled pending APU firmware validation. |
 | **Kehua Tech iStoragE / BCS Commercial BESS** | `kehua_bess` | Kehua | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete. |
 | **ATESS HPS / PCS Commercial BESS** | `atess_bess` | ATESS | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete. |
-| **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 502 | AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete. |
+| **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 5021 (3 s recommended poll) | AC Active Power (W), Battery SOC (%), Dynamic Charge/Discharge Limits (W), BMS State via SunSpec Model 65301; optional site grid power (W) via Model 65303 | Active Power Setpoint (Charge / Discharge / Hold), Reactive Power Setpoint (VAr), Default Mode Restore, 10 s Watchdog Refresh | Implemented from Octave's official SunSpec Model 65301 specification (Octave Circular, One, One Plus) on TCP port 5021 with automatic 10 s watchdog petting, dynamic BMS limit clamping, and fail-safe revert to default control on shutdown. Retained as `experimental` pending live physical unit sign-off. |
 | **iWell Cube / Mega Commercial BESS** | `iwell_bess` | iWell | `MODBUS` | Modbus TCP Port 502 | AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete. |
 | **Hoymiles HoyUltra Commercial ESS** | `hoymiles_hoyultra` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled | Monitor-Only (Read-Only Telemetry) | Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete. |
 
@@ -1581,17 +1581,17 @@ Experimental read-only local Modbus monitoring (zero control writes). Enables te
 
 - **Template Identifier**: `octave_bess`
 - **Manufacturer / Vendor**: Octave Energy
-- **Supported Hardware Models**: Octave Energy C&I Storage Systems (Experimental)
-- **Communication Interface**: Modbus TCP Port 502
+- **Supported Hardware Models**: Octave Energy Circular, One, One Plus C&I Storage Systems (Experimental)
+- **Communication Interface**: Modbus TCP Port 5021 (3 s recommended poll)
 
 #### Telemetry Data Read by GEMS
-AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled
+AC Active Power (W), Battery SOC (%), Dynamic Charge/Discharge Limits (W), BMS State via SunSpec Model 65301; optional site grid power (W) via Model 65303
 
 #### Controllable Setpoints & Data Written by GEMS
-Monitor-Only (Read-Only Telemetry)
+Active Power Setpoint (Charge / Discharge / Hold), Reactive Power Setpoint (VAr), Default Mode Restore, 10 s Watchdog Refresh
 
 #### What GEMS Actually Does With This Device
-Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete.
+Implemented from Octave's official SunSpec Model 65301 specification (Octave Circular, One, One Plus) on TCP port 5021 with automatic 10 s watchdog petting, dynamic BMS limit clamping, and fail-safe revert to default control on shutdown. Retained as `experimental` pending live physical unit sign-off.
 
 ---
 

@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Software Version</span>
-          <span class="cover-meta-val" data-version-release>v9.73.0-release (Official Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.74.0-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Templates</span>
@@ -1935,11 +1935,11 @@
             <td><code>octave_bess</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 5021 (3 s recommended poll)</span>
             </td>
-            <td>AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled</td>
-            <td>Monitor-Only (Read-Only Telemetry)</td>
-            <td>Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete.</td>
+            <td>AC Active Power (W), Battery SOC (%), Dynamic Charge/Discharge Limits (W), BMS State via SunSpec Model 65301; optional site grid power (W) via Model 65303</td>
+            <td>Active Power Setpoint (Charge / Discharge / Hold), Reactive Power Setpoint (VAr), Default Mode Restore, 10 s Watchdog Refresh</td>
+            <td>Implemented from Octave&#039;s official SunSpec Model 65301 specification (Octave Circular, One, One Plus) on TCP port 5021 with automatic 10 s watchdog petting, dynamic BMS limit clamping, and fail-safe revert to default control on shutdown. Retained as <code>experimental</code> pending live physical unit sign-off.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
             <td>
@@ -6446,29 +6446,29 @@
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Monitor Only</span>
+          
           <span class="badge badge-modbus">MODBUS</span>
         </div>
       </div>
 
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> Octave Energy</div>
-        <div><strong>Communication Interface:</strong> Modbus TCP Port 502</div>
-        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> Octave Energy C&amp;I Storage Systems (Experimental)</div>
+        <div><strong>Communication Interface:</strong> Modbus TCP Port 5021 (3 s recommended poll)</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> Octave Energy Circular, One, One Plus C&amp;I Storage Systems (Experimental)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Telemetry Read Out</div>
-          <p>AC Active Power (W), Cumulative Energy (kWh), Battery SOC (%) when SunSpec Model 101–103 / 701 + 124 is enabled</p>
+          <p>AC Active Power (W), Battery SOC (%), Dynamic Charge/Discharge Limits (W), BMS State via SunSpec Model 65301; optional site grid power (W) via Model 65303</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Controlled Setpoints</div>
-          <p>Monitor-Only (Read-Only Telemetry)</p>
+          <p>Active Power Setpoint (Charge / Discharge / Hold), Reactive Power Setpoint (VAr), Default Mode Restore, 10 s Watchdog Refresh</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
-          <p>Experimental read-only local Modbus monitoring (zero control writes). Enables telemetry whenever SunSpec Modbus is active; use a Custom Modbus profile for site-specific register maps until hardware validation is complete.</p>
+          <p>Implemented from Octave&#039;s official SunSpec Model 65301 specification (Octave Circular, One, One Plus) on TCP port 5021 with automatic 10 s watchdog petting, dynamic BMS limit clamping, and fail-safe revert to default control on shutdown. Retained as <code>experimental</code> pending live physical unit sign-off.</p>
         </div>
       </div>
     </div>

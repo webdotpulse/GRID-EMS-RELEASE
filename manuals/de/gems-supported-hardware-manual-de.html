@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversion</span>
-          <span class="cover-meta-val" data-version-release>v9.73.0-release (Offizielles Release)</span>
+          <span class="cover-meta-val" data-version-release>v9.74.0-release (Offizielles Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Vorlagen</span>
@@ -1935,11 +1935,11 @@
             <td><code>octave_bess</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 5021 (3 s empfohlen)</span>
             </td>
-            <td>AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124</td>
-            <td>Nur Überwachung (Nur-Lesen-Telemetrie)</td>
-            <td>Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen.</td>
+            <td>AC-Wirkleistung (W), Batterie-SoC (%), dynamische Lade-/Entladegrenzen (W), BMS-Status über SunSpec Modell 65301; optionale Netzleistung (W) über Modell 65303</td>
+            <td>Wirkleistungssollwert (Laden / Entladen / Hold), Blindleistungssollwert (VAr), Rückkehr in Standardbetrieb, 10-s-Watchdog-Refresh</td>
+            <td>Umgesetzt gemäß offizieller Octave SunSpec-Spezifikation Modell 65301 (Octave Circular, One, One Plus) auf TCP-Port 5021 mit automatischer 10-s-Watchdog-Aktualisierung, dynamischer BMS-Leistungsbegrenzung und sicherem Rückfall in den Standardmodus beim Herunterfahren. Bleibt bis zur Live-Hardwareprüfung im Status <code>experimental</code>.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
             <td>
@@ -6453,22 +6453,22 @@
 
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> Octave Energy</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Octave Energy C&amp;I Storage Systems (Experimental)</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 5021 (3 s empfohlen)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Octave Energy Circular, One, One Plus C&amp;I Storage Systems (Experimental)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124</p>
+          <p>AC-Wirkleistung (W), Batterie-SoC (%), dynamische Lade-/Entladegrenzen (W), BMS-Status über SunSpec Modell 65301; optionale Netzleistung (W) über Modell 65303</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur Überwachung (Nur-Lesen-Telemetrie)</p>
+          <p>Wirkleistungssollwert (Laden / Entladen / Hold), Blindleistungssollwert (VAr), Rückkehr in Standardbetrieb, 10-s-Watchdog-Refresh</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen.</p>
+          <p>Umgesetzt gemäß offizieller Octave SunSpec-Spezifikation Modell 65301 (Octave Circular, One, One Plus) auf TCP-Port 5021 mit automatischer 10-s-Watchdog-Aktualisierung, dynamischer BMS-Leistungsbegrenzung und sicherem Rückfall in den Standardmodus beim Herunterfahren. Bleibt bis zur Live-Hardwareprüfung im Status <code>experimental</code>.</p>
         </div>
       </div>
     </div>

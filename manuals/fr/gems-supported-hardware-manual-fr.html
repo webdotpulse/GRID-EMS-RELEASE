@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version Logicielle</span>
-          <span class="cover-meta-val" data-version-release>v9.73.0-release (Tag Officiel)</span>
+          <span class="cover-meta-val" data-version-release>v9.74.0-release (Tag Officiel)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèles Natifs</span>
@@ -1935,11 +1935,11 @@
             <td><code>octave_bess</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 5021 (cycle recommandé 3 s)</span>
             </td>
-            <td>Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé</td>
-            <td>Supervision seule (Télémétrie en lecture seule)</td>
-            <td>Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle.</td>
+            <td>Puissance active AC (W), SOC batterie (%), limites dynamiques de charge/décharge (W), état BMS via SunSpec Modèle 65301 ; puissance réseau (W) optionnelle via Modèle 65303</td>
+            <td>Consigne de puissance active (Charge / Décharge / Maintien), consigne réactive (VAr), retour au mode par défaut, rafraîchissement watchdog 10 s</td>
+            <td>Implémenté selon la spécification officielle Octave SunSpec Modèle 65301 (Octave Circular, One, One Plus) sur le port TCP 5021 avec rafraîchissement automatique du watchdog 10 s, bridage selon les limites BMS dynamiques et retour sécurisé au mode par défaut à l&#039;arrêt. Conservé en statut <code>experimental</code> jusqu&#039;à validation sur matériel réel.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
             <td>
@@ -6446,29 +6446,29 @@
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Lecture seule</span>
+          
           <span class="badge badge-modbus">MODBUS</span>
         </div>
       </div>
 
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> Octave Energy</div>
-        <div><strong>Interface de Communication :</strong> Modbus TCP Port 502</div>
-        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> Octave Energy C&amp;I Storage Systems (Experimental)</div>
+        <div><strong>Interface de Communication :</strong> Modbus TCP Port 5021 (cycle recommandé 3 s)</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> Octave Energy Circular, One, One Plus C&amp;I Storage Systems (Experimental)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
-          <p>Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé</p>
+          <p>Puissance active AC (W), SOC batterie (%), limites dynamiques de charge/décharge (W), état BMS via SunSpec Modèle 65301 ; puissance réseau (W) optionnelle via Modèle 65303</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Consignes Pilotables</div>
-          <p>Supervision seule (Télémétrie en lecture seule)</p>
+          <p>Consigne de puissance active (Charge / Décharge / Maintien), consigne réactive (VAr), retour au mode par défaut, rafraîchissement watchdog 10 s</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
-          <p>Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle.</p>
+          <p>Implémenté selon la spécification officielle Octave SunSpec Modèle 65301 (Octave Circular, One, One Plus) sur le port TCP 5021 avec rafraîchissement automatique du watchdog 10 s, bridage selon les limites BMS dynamiques et retour sécurisé au mode par défaut à l&#039;arrêt. Conservé en statut <code>experimental</code> jusqu&#039;à validation sur matériel réel.</p>
         </div>
       </div>
     </div>
