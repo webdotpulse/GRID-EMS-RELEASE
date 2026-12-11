@@ -14,6 +14,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.72.0] - 2026-12-11
+
+### Added
+- **21 New Local-Only Hardware Templates (`219` Registered Templates — `213` Physical + `6` Simulation, `GRID-EMS-SERVER` Lockstep):**
+  - **Commercial PV Plant Controllers:** Added **Huawei SmartLogger 3000A / 1000A** (`huawei_smartlogger`, local Modbus TCP with logical unit ID `0` default and safe dynamic active-power curtailment), **SMA Data Manager M** (`sma_data_manager`, EDMM-10 Modbus TCP with SunSpec and SMA Modbus readout plus volatile SunSpec Model 123/704 curtailment), and **Solar-Log Base / 300 / 1200 / 2000** (`solarlog_gateway`, read-only Modbus TCP plant telemetry).
+  - **Commercial & Hybrid Energy Storage (BESS):** Added verified **Pixii PowerShaper BESS** (`pixii_powershaper`, SunSpec TCP discovery with Model 103/701 telemetry, dynamic power limits, and Model 124 storage control). Added read-only `experimental` monitoring profiles (`monitor_only`, zero unverified control writes) for **Tesvolt TS / TPS / E-Series** (`tesvolt_bess`), **Kehua Tech iStoragE / BCS** (`kehua_bess`), **ATESS HPS / PCS** (`atess_bess`), **Octave Energy** (`octave_bess`), **iWell Cube / Mega** (`iwell_bess`), **Hoymiles HiOne** (`hoymiles_hione`), and **Hoymiles HoyUltra** (`hoymiles_hoyultra`).
+  - **EV Charging Stations (100% Local OCPP 1.6-J — Zero Cloud Polling):** Added **Ratio io6 / iO6 Pro MID / Solar** (`ratio_io6_charger`), **EVChargeKing / ETAPpro** (`evchargeking_charger`), **Wallbox Supernova DC** (`wallbox_supernova`), and **Zerova DS / DQ / DZ DC** (`zerova_dc_charger`), plus an `experimental` local OCPP 1.6-J pass-through profile for **Smappee EV Line** (`smappee_charger`, for units with local CSMS endpoint allowlisting enabled).
+  - **Residential & Retrofit Expansion:** Added **Fronius Ohmpilot** (`fronius_ohmpilot`, read-only local Solar API v1 power, consumed energy, and tank temperature), **Shelly Pro 2 / Pro 3** (`shelly_pro_2`, potential-free multi-channel dry-contact relay), **Shelly PM1 / Plus PM Mini / Pro PM** (`shelly_pm_meter`, dedicated read-only sub-meter that cannot switch off the monitored load), **Schneider Electric PowerTag Energy** (`schneider_powertag`, Panel Server / Smartlink wireless sensors with direct watt scaling and virtual unit ID `100` default), and **Chargee Sparky / Flint P1** (`chargee_sparky_p1`, local Wi-Fi P1 HTTP JSON meter with raw DSMR telegram fallback and serial number discovery).
+- **Existing Hardware Driver Reliability Enhancements:**
+  - Enabled multi-channel selection on **Shelly Plus 2PM / Pro 2PM** (`shelly_plus_2pm`, keeping existing single/default installations mapped to channel 1) and clarified its switched-output label to distinguish it from dry-contact relays.
+  - Enabled connector bay selection (`1–8`, defaulting to connector `1`) on **Alpitronic Hypercharger** installations.
+  - Added invalid measurement (`NaN`/`Inf`) and energy-counter sentinel protection for **Schneider Electric** meters so radio dropouts or uninitialized counters cannot cause false zero-load readings or inflated energy totals.
+  - Added setpoint write deduplication and non-blocking lock handling on **KSTAR BluE** hybrid inverters (retaining `experimental` status pending physical hardware validation) and improved local HTTP connection reuse for **HomeWizard** P1 meters.
+
+---
+
 ## [v9.71.2] - 2026-12-10
 
 ### Security
