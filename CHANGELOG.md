@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.77.0] - 2026-12-11
+
+### Added
+- **Belgian DSO Telecontrol & Certification Readiness Pack (`EN` / `NL` / `FR` / `DE`, `BE`-Isolated, `GRID-EMS-SERVER` Lockstep):**
+  - **One-Click Belgian DSO Profiles, Flexible Offtake Limiting & Firm Link-Loss Fallback:** Added instant preset buttons for **Fluvius Netflex**, **Fluvius Fall-Back Flex**, **ORES ST09**, **RESA**, and **Sibelga** under **Settings -> Strategy**, alongside IEC 60870-5-104 flexible offtake/import power limiting (`IOA 5004`, merged strictest-cap-wins across EV chargers and battery grid charging) and a configurable firm link-loss fallback ceiling (`kW`) that safely holds production and import limits if the grid operator RTU connection drops (while preserving automatic release when set to `0 kW`).
+  - **Opt-In DSO Telecontrol Modbus TCP Controlled Station:** Added a dedicated Modbus TCP slave interface (default port `2502`, fail-closed IP/CIDR allowlist) for Belgian grid operator RTUs communicating over Modbus TCP instead of IEC 104—supporting production limits, import ceilings, reactive power `Q`, emergency trip, watchdog fallback, and live plant telemetry echo, merged seamlessly with IEC 104 under strictest-cap-wins arbitration.
+  - **Live DSO Validation Trace & Downloadable Certification Report:** Installers can now simulate import limits alongside trip, production curtailment, and reactive `Q` tests, monitor a real-time 100-entry command/acknowledgment trace in the UI, and export a machine-readable JSON validation report to support formal DSO commissioning sign-off.
+  - **Fluvius Industrial AMR (`eMUCS-A1`) Smart Meter Support:** Expanded native P1/USB serial telegram parsing and auto-discovery to recognize industrial Belgian **Fluvius eMUCS-A1** AMR meters (including total active energy counters `1-0:1.8.0`/`2.8.0` and per-phase reactive power registers without double-counting residential meters).
+- **VPP Partner & Grid-Balancing Readiness Pack (`EN` / `NL` / `FR` / `DE`, `GRID-EMS-SERVER` Lockstep):**
+  - **Automatic Fast Cloud Sync & Daily Battery Cycle Protection:** Enabling the opt-in **External Aggregator / VPP Flexibility Envelope** now automatically accelerates cloud command synchronization to `≤ 2 s` for responsive external BRP/BSP dispatch, enforces an optional daily battery wear ceiling (`Max Daily Cycles`) that safely halts external VPP charge/discharge once reached while preserving autonomous local optimization, and displays live daily delivered `kWh` and cycle usage directly in **Settings -> Strategy**.
+
+---
+
 ## [v9.76.0] - 2026-12-11
 
 ### Added

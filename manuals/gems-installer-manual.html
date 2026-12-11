@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.76.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.77.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -1297,20 +1297,31 @@
       </tr>
       <tr>
         <td><code>iec104_ioa_*</code></td>
-        <td><code>5001–5003</code> / <code>1001–1003</code></td>
-        <td>Custom 24-bit IOA signal mapping for Active Setpoint (<code>5001</code>), Emergency Trip (<code>5002</code>), Reactive Setpoint <code>Q</code> (<code>5003</code>), and live <code>P/Q/U</code> telemetry (<code>1001/1002/1003</code>).</td>
+        <td><code>5001–5004</code> / <code>1001–1003</code></td>
+        <td>Custom 24-bit IOA signal mapping for Active Production Limit (<code>5001</code>), Emergency Trip (<code>5002</code>), Reactive Setpoint <code>Q</code> (<code>5003</code>), Flexible Offtake/Import Ceiling (<code>iec104_ioa_import_power_sp</code>, default <code>5004</code>), and live <code>P/Q/U</code> telemetry (<code>1001/1002/1003</code>). One-click Belgian DSO profiles (<strong>Fluvius Netflex</strong>, <strong>Fluvius Fall-Back Flex</strong>, <strong>ORES ST09</strong>, <strong>RESA</strong>, <strong>Sibelga</strong>) pre-populate standard mappings.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_fallback_power_kw</code></td>
+        <td><code>0</code></td>
+        <td>Firm link-loss fallback cap (<code>kW</code>) when the DSO RTU connection times out. Leave at <code>0</code> to auto-release active limits on disconnect, or enter a firm power ceiling (&gt; 0 kW) to lock production and flexible offtake safely until the RTU link recovers.</td>
+      </tr>
+      <tr>
+        <td><code>dso_modbus_*</code></td>
+        <td>Disabled / Port <code>2502</code></td>
+        <td>Opt-in <strong>DSO Telecontrol Modbus TCP Controlled Station</strong> (<code>dso_modbus_enabled</code>, <code>dso_modbus_port</code>, fail-closed IP/CIDR allowlist <code>dso_modbus_allowed_ip</code>) for Belgian DSO RTUs using Modbus TCP instead of IEC 104 (Holding registers <code>0–4</code> for Production Limit, Import Limit, Reactive Q, Emergency Trip, and Watchdog; Input registers <code>0–9</code> for live telemetry and status echo). Industrial Belgian <strong>Fluvius eMUCS-A1</strong> AMR meters (<code>1-0:1.8.0</code>/<code>2.8.0</code> &amp; per-phase reactive OBIS codes) are also natively parsed over P1/USB.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">Installer Telecontrol Compliance Simulation Controls</h2>
+  <h2 class="subsection-title">Installer Telecontrol Compliance Simulation &amp; Validation Trace</h2>
   <p>
-    Installers can verify plant emergency, active curtailment, and reactive power response directly in the GEMS UI without waiting for grid operator test signals:
+    Installers can verify plant emergency, active production curtailment, flexible offtake limiting, and reactive power response directly in the GEMS UI without waiting for grid operator test signals, and inspect every command/ACK inside the <strong>Live DSO Validation Trace</strong> (exportable as a machine-readable JSON <strong>Validation Report</strong> via <code>/api/dso/validation-report</code> for formal DSO commissioning sign-off):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
     <li><strong>🚨 Trip Plant (ASDU 45):</strong> Simulates an emergency disconnect command. GEMS sends an instantaneous 0 W setpoint to all PV inverters and halts battery charge/discharge.</li>
     <li><strong>✓ Reset Trip:</strong> Restores normal operating state after a trip test.</li>
-    <li><strong>📉 Set 4.0 kW Limit (ASDU 50):</strong> Injects a 4.0 kW active power ceiling distributed proportionally by rated kW across all connected PV inverters while clamping forced battery export.</li>
+    <li><strong>📉 Set 4.0 kW Limit (ASDU 50):</strong> Injects a 4.0 kW active production ceiling distributed proportionally by rated kW across all connected PV inverters while clamping forced battery export.</li>
+    <li><strong>⬇️ Set 4.0 kW Import Limit (IOA 5004):</strong> Simulates a flexible offtake/import ceiling merged with local dimming controls (strictest-cap-wins) across EV chargers and battery grid charging.</li>
     <li><strong>⚡ Set +2.0 kVAr Q (ASDU 50):</strong> Dispatches a +2.0 kVAr reactive power setpoint proportionally across reactive-capable inverters (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO, and Custom Modbus).</li>
     <li><strong>Release All Setpoints:</strong> Restores unconstrained active and reactive plant operation.</li>
   </ul>
@@ -1328,7 +1339,7 @@
 
   <h2 class="subsection-title">External Aggregator / VPP Flexibility Dispatch Envelope (BRP/BSP)</h2>
   <p>
-    For sites enrolled with licensed external BRP/BSP flexibility aggregators, installers can enable the opt-in <strong>External Aggregator / VPP Flexibility Envelope</strong> under <strong>Settings &rarr; Strategy</strong>. External <code>&plusmn;kW</code> charge, discharge, and hold setpoints (authenticated via Bearer token over local <code>POST /api/vpp/dispatch</code> or <strong>GRID-EMS-SERVER</strong> cloud relay with mandatory <code>15–900s</code> deadman leases) remain strictly clamped inside GEMS local safety rails: main-breaker per-phase limits, DSO IEC 60870-5-104 / &sect;14a EnWG precedence, protected <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code> bounds, EV departure catch-up priority, grid-meter-offline <code>0 W</code> failsafe, and (on Flemish sites unless explicitly overridden) the 15-minute <em>Capaciteitstarief</em> peak shield.
+    For sites enrolled with licensed external BRP/BSP flexibility aggregators, installers can enable the opt-in <strong>External Aggregator / VPP Flexibility Envelope</strong> under <strong>Settings &rarr; Strategy</strong>. External <code>&plusmn;kW</code> charge, discharge, and hold setpoints (authenticated via Bearer token over local <code>POST /api/vpp/dispatch</code>, <strong>GRID-EMS-SERVER</strong> cloud portfolio relay, or <strong>OpenADR 3.0</strong> events with mandatory <code>15–900s</code> deadman leases and automatic <code>&le; 2 s</code> fast cloud command sync) remain strictly clamped inside GEMS local safety rails: main-breaker per-phase limits, DSO IEC 60870-5-104 / Modbus TCP / &sect;14a EnWG precedence, protected <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code> bounds, optional daily battery wear protection (<code>vpp_max_daily_cycles</code>), EV departure catch-up priority, grid-meter-offline <code>0 W</code> failsafe, and (on Flemish sites unless explicitly overridden) the 15-minute <em>Capaciteitstarief</em> peak shield. Both edge and cloud track physical delivered <code>kWh</code> and daily cycle usage, with 15-minute physical flexibility attribution CSV and OpenADR 3.0 report exports in <strong>GRID-EMS-SERVER</strong> (zero financial or invoicing logic).
   </p>
 
   <!-- ==================== 12. BATTERY ARBITRAGE & RULES ==================== -->

@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Micrologiciel / Version</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.76.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.77.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Plateforme Produit</span>
@@ -1296,20 +1296,31 @@
       </tr>
       <tr>
         <td><code>iec104_ioa_*</code></td>
-        <td><code>5001–5003</code> / <code>1001–1003</code></td>
-        <td>Adressage IOA 24 bits personnalisé pour Consigne Active (<code>5001</code>), Découplage d'Urgence (<code>5002</code>), Consigne Réactive <code>Q</code> (<code>5003</code>) et télémétrie <code>P/Q/U</code> en direct (<code>1001/1002/1003</code>).</td>
+        <td><code>5001–5004</code> / <code>1001–1003</code></td>
+        <td>Adressage IOA 24 bits personnalisé pour Consigne Active d'Injection (<code>5001</code>), Découplage d'Urgence (<code>5002</code>), Consigne Réactive <code>Q</code> (<code>5003</code>), Plafond Flexible de Prélèvement (<code>iec104_ioa_import_power_sp</code>, <code>5004</code> par défaut) et télémétrie <code>P/Q/U</code> en direct (<code>1001/1002/1003</code>). Des profils GRD belges en un clic (<strong>Fluvius Netflex</strong>, <strong>Fluvius Fall-Back Flex</strong>, <strong>ORES ST09</strong>, <strong>RESA</strong>, <strong>Sibelga</strong>) pré-remplissent les adresses standard.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_fallback_power_kw</code></td>
+        <td><code>0</code></td>
+        <td>Puissance ferme de repli (<code>kW</code>) en cas de perte de liaison RTU GRD. Laissez <code>0</code> pour libérer automatiquement les consignes à la déconnexion, ou saisissez un plafond ferme (&gt; 0 kW) pour brider l'injection et le prélèvement jusqu'au rétablissement.</td>
+      </tr>
+      <tr>
+        <td><code>dso_modbus_*</code></td>
+        <td>Désactivé / Port <code>2502</code></td>
+        <td><strong>Serveur Esclave Modbus TCP GRD</strong> optionnel (<code>dso_modbus_enabled</code>, <code>dso_modbus_port</code>, liste blanche IP/CIDR fail-closed <code>dso_modbus_allowed_ip</code>) pour les RTU GRD belges utilisant Modbus TCP au lieu d'IEC 104 (registres Holding <code>0–4</code> : Limite Injection, Limite Prélèvement, Réactif Q, Découplage, Watchdog ; registres Input <code>0–9</code> : télémétrie et écho d'état). Les compteurs industriels <strong>Fluvius eMUCS-A1</strong> AMR (<code>1-0:1.8.0</code>/<code>2.8.0</code> et codes OBIS réactifs par phase) sont pris en charge nativement via P1/USB.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">Commandes de Simulation pour Essais de Réception Installateur</h2>
+  <h2 class="subsection-title">Commandes de Simulation &amp; Trace de Validation GRD en Direct</h2>
   <p>
-    L'installateur peut valider la réponse d'urgence, l'écrêtage actif et le pilotage réactif de la centrale directement depuis l'interface GEMS sans attendre les signaux d'essai du GRD :
+    L'installateur peut valider la réponse d'urgence, l'écrêtage actif d'injection, la limitation flexible de prélèvement et le pilotage réactif directement depuis l'interface GEMS sans attendre les signaux d'essai du GRD, puis vérifier chaque ordre/acquittement dans la <strong>Trace de Validation GRD en Direct</strong> (exportable en <strong>Rapport de Validation JSON</strong> via <code>/api/dso/validation-report</code> pour la réception GRD) :
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
     <li><strong>🚨 Découplage (ASDU 45) :</strong> Simule un ordre d'arrêt d'urgence. GEMS transmet instantanément une consigne 0 W à tous les onduleurs PV et interrompt la charge/décharge batterie.</li>
     <li><strong>✓ Réarmer Découplage :</strong> Rétablit le fonctionnement normal après un essai de découplage.</li>
-    <li><strong>📉 Limite 4.0 kW (ASDU 50) :</strong> Injecte un plafond de puissance active de 4,0 kW réparti proportionnellement à la puissance nominale entre tous les onduleurs PV tout en bridant l'export batterie forcé.</li>
+    <li><strong>📉 Limite 4.0 kW (ASDU 50) :</strong> Injecte un plafond de production active de 4,0 kW réparti proportionnellement à la puissance nominale entre tous les onduleurs PV tout en bridant l'export batterie forcé.</li>
+    <li><strong>⬇️ Limite Import 4.0 kW (IOA 5004) :</strong> Simule un plafond flexible de prélèvement combiné à la modulation locale (limite la plus stricte prioritaire) sur les bornes VE et la charge réseau de la batterie.</li>
     <li><strong>⚡ Consigne +2.0 kVAr Q (ASDU 50) :</strong> Distribue une consigne réactive de +2,0 kVAr aux onduleurs compatibles Q (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO et Custom Modbus).</li>
     <li><strong>Libérer Toutes Consignes :</strong> Restaure la production active et réactive nominale sans restriction.</li>
   </ul>
@@ -1327,7 +1338,7 @@
 
   <h2 class="subsection-title">Enveloppe de Flexibilité VPP / Agrégateur Externe (BRP/BSP)</h2>
   <p>
-    Pour les sites rattachés à un agrégateur externe de flexibilité BRP/BSP agréé, l'installateur peut activer en option l'<strong>Enveloppe de Flexibilité VPP (BRP/BSP)</strong> sous <strong>Paramètres &rarr; Stratégie</strong>. Les consignes temporisées <code>&plusmn;kW</code> de charge, décharge et maintien (authentifiées par jeton Bearer via <code>POST /api/vpp/dispatch</code> local ou relais cloud <strong>GRID-EMS-SERVER</strong> avec bail deadman obligatoire de <code>15–900s</code>) demeurent strictement bridées par les sécurités locales GEMS : disjoncteur principal par phase, priorité GRD IEC 60870-5-104 / &sect;14a EnWG, bornes <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code>, priorité d'échéance de départ VE, repli <code>0 W</code> hors-ligne compteur et (en Flandre par défaut) protection de pointe quart-horaire <em>Capaciteitstarief</em>.
+    Pour les sites rattachés à un agrégateur externe de flexibilité BRP/BSP agréé, l'installateur peut activer en option l'<strong>Enveloppe de Flexibilité VPP (BRP/BSP)</strong> sous <strong>Paramètres &rarr; Stratégie</strong>. Les consignes temporisées <code>&plusmn;kW</code> de charge, décharge et maintien (authentifiées par jeton Bearer via <code>POST /api/vpp/dispatch</code> local, le relais portefeuille cloud <strong>GRID-EMS-SERVER</strong> ou des événements <strong>OpenADR 3.0</strong> avec bail deadman obligatoire de <code>15–900s</code> et synchronisation cloud accélérée <code>&le; 2 s</code>) demeurent strictement bridées par les sécurités locales GEMS : disjoncteur principal par phase, priorité GRD IEC 60870-5-104 / Modbus TCP / &sect;14a EnWG, bornes <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code>, plafond optionnel de cycles quotidiens (<code>vpp_max_daily_cycles</code>), priorité d'échéance de départ VE, repli <code>0 W</code> hors-ligne compteur et (en Flandre par défaut) protection de pointe quart-horaire <em>Capaciteitstarief</em>. L'edge et le cloud suivent les <code>kWh</code> physiques délivrés et cycles quotidiens, avec exports CSV quart-horaires et rapports OpenADR 3.0 dans <strong>GRID-EMS-SERVER</strong> (sans logique de paiement ni facturation).
   </p>
 
   <!-- ==================== 12. BATTERY ARBITRAGE & RULES ==================== -->

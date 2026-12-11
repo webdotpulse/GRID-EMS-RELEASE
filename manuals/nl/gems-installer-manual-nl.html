@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.76.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.77.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Productplatform</span>
@@ -1296,20 +1296,31 @@
       </tr>
       <tr>
         <td><code>iec104_ioa_*</code></td>
-        <td><code>5001–5003</code> / <code>1001–1003</code></td>
-        <td>Aangepaste 24-bits IOA-signaaltoewijzing voor Actief Setpoint (<code>5001</code>), Noodstop (<code>5002</code>), Reactief Setpoint <code>Q</code> (<code>5003</code>) en live <code>P/Q/U</code>-telemetrie (<code>1001/1002/1003</code>).</td>
+        <td><code>5001–5004</code> / <code>1001–1003</code></td>
+        <td>Aangepaste 24-bits IOA-signaaltoewijzing voor Actief Productiesetpoint (<code>5001</code>), Noodstop (<code>5002</code>), Reactief Setpoint <code>Q</code> (<code>5003</code>), Flexibele Afname-/Importlimiet (<code>iec104_ioa_import_power_sp</code>, standaard <code>5004</code>) en live <code>P/Q/U</code>-telemetrie (<code>1001/1002/1003</code>). Eén-klik Belgische DNB-profielen (<strong>Fluvius Netflex</strong>, <strong>Fluvius Fall-Back Flex</strong>, <strong>ORES ST09</strong>, <strong>RESA</strong>, <strong>Sibelga</strong>) vullen standaardadressen direct in.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_fallback_power_kw</code></td>
+        <td><code>0</code></td>
+        <td>Vaste terugvallimiet (<code>kW</code>) bij uitval van de DNB RTU-verbinding. Laat op <code>0</code> staan voor automatische vrijgave bij verbreking, of stel een vast vermogen (&gt; 0 kW) in om productie en flexibele afname veilig te begrenzen tot de verbinding herstelt.</td>
+      </tr>
+      <tr>
+        <td><code>dso_modbus_*</code></td>
+        <td>Uitgeschakeld / Poort <code>2502</code></td>
+        <td>Opt-in <strong>DNB Telecontrole Modbus TCP Slave</strong> (<code>dso_modbus_enabled</code>, <code>dso_modbus_port</code>, fail-closed IP/CIDR-allowlist <code>dso_modbus_allowed_ip</code>) voor Belgische DNB-RTU's die Modbus TCP gebruiken in plaats van IEC 104 (Holding-registers <code>0–4</code> voor Productielimiet, Importlimiet, Reactief Q, Noodstop en Watchdog; Input-registers <code>0–9</code> voor live telemetrie en statusecho). Industriële <strong>Fluvius eMUCS-A1</strong> AMR-meters (<code>1-0:1.8.0</code>/<code>2.8.0</code> &amp; reactieve OBIS-codes per fase) worden native uitgelezen via P1/USB.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">Simulatieknoppen voor Opleveringskeuring op Locatie</h2>
+  <h2 class="subsection-title">Simulatieknoppen &amp; Live DNB Validatietrace voor Opleveringskeuring</h2>
   <p>
-    Installateurs kunnen de noodafschakeling, actieve terugregeling en reactieve vermogenssturing rechtstreeks in de GEMS-webinterface verifiëren zonder te hoeven wachten op externe testsignalen van de netbeheerder:
+    Installateurs kunnen noodafschakeling, actieve terugregeling, flexibele afnamebegrenzing en reactieve vermogenssturing rechtstreeks in de GEMS-webinterface verifiëren zonder op externe testsignalen te wachten, en elke opdracht en bevestiging opvolgen in de <strong>Live DNB Validatietrace</strong> (exporteerbaar als machineleesbaar JSON-<strong>Validatierapport</strong> via <code>/api/dso/validation-report</code> voor officiële DNB-keuringen):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
     <li><strong>🚨 Noodstop (ASDU 45):</strong> Simuleert een direct ontkoppelingscommando. GEMS stuurt onmiddellijk een 0 W-setpoint naar alle PV-omvormers en stopt batterijladen/-ontladen.</li>
     <li><strong>✓ Reset Noodstop:</strong> Herstelt de normale bedrijfstoestand na afloop van de afschakeltest.</li>
-    <li><strong>📉 Limiet 4.0 kW (ASDU 50):</strong> Injecteert een actief vermogensplafond van 4,0 kW dat proportioneel naar nominaal vermogen over meerdere PV-omvormers wordt verdeeld én geforceerde batterij-export begrenst.</li>
+    <li><strong>📉 Limiet 4.0 kW (ASDU 50):</strong> Injecteert een actief productieplafond van 4,0 kW dat proportioneel naar nominaal vermogen over meerdere PV-omvormers wordt verdeeld én geforceerde batterij-export begrenst.</li>
+    <li><strong>⬇️ Importlimiet 4.0 kW (IOA 5004):</strong> Simuleert een flexibele afnamelimiet gecombineerd met lokale dimming (strengste limiet wint) over EV-laadpalen en batterij-netlading.</li>
     <li><strong>⚡ Zet +2.0 kVAr Q (ASDU 50):</strong> Stuurt een reactief vermogenssetpoint van +2,0 kVAr proportioneel naar Q-geschikte omvormers (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO en Custom Modbus).</li>
     <li><strong>Vrijgave Alle Setpoints:</strong> Geeft het volledige actieve en reactieve vermogen opnieuw vrij.</li>
   </ul>
@@ -1327,7 +1338,7 @@
 
   <h2 class="subsection-title">Externe Aggregator / VPP Flexibiliteits-enveloppe (BRP/BSP)</h2>
   <p>
-    Voor installaties aangesloten bij een erkende externe BRP/BSP-flexibiliteitsaggregator kan onder <strong>Instellingen &rarr; Strategie</strong> de opt-in <strong>Externe Aggregator / VPP Flexibiliteits-enveloppe</strong> worden ingeschakeld. Externe <code>&plusmn;kW</code> laad-, ontlaad- en hold-setpoints (beveiligd met een Bearer-token via lokaal <code>POST /api/vpp/dispatch</code> of de <strong>GRID-EMS-SERVER</strong> cloud-relay met verplichte <code>15–900s</code> deadman-leases) worden altijd strikt begrensd binnen de lokale GEMS-veiligheidsrails: hoofdzekering per fase, DNB IEC 60870-5-104 / &sect;14a EnWG voorrang, beschermde <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code> grenzen, EV-vertrekdoel prioriteit, <code>0 W</code> meter-uitvalbeveiliging en (in Vlaanderen standaard actief) het 15-minuten <em>Capaciteitstarief</em>-piekschild.
+    Voor installaties aangesloten bij een erkende externe BRP/BSP-flexibiliteitsaggregator kan onder <strong>Instellingen &rarr; Strategie</strong> de opt-in <strong>Externe Aggregator / VPP Flexibiliteits-enveloppe</strong> worden ingeschakeld. Externe <code>&plusmn;kW</code> laad-, ontlaad- en hold-setpoints (beveiligd met een Bearer-token via lokaal <code>POST /api/vpp/dispatch</code>, de <strong>GRID-EMS-SERVER</strong> cloud-portfolio-relay of <strong>OpenADR 3.0</strong>-events met verplichte <code>15–900s</code> deadman-leases en automatische <code>&le; 2 s</code> snelle cloudsynchronisatie) worden altijd strikt begrensd binnen de lokale GEMS-veiligheidsrails: hoofdzekering per fase, DNB IEC 60870-5-104 / Modbus TCP / &sect;14a EnWG voorrang, beschermde <code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code> grenzen, optionele dagelijkse cyclibegrenzing (<code>vpp_max_daily_cycles</code>), EV-vertrekdoel prioriteit, <code>0 W</code> meter-uitvalbeveiliging en (in Vlaanderen standaard actief) het 15-minuten <em>Capaciteitstarief</em>-piekschild. Zowel edge als cloud registreren fysiek geleverde <code>kWh</code> en dagelijkse cycli, met 15-minuten CSV- en OpenADR 3.0-rapportexport in <strong>GRID-EMS-SERVER</strong> (zonder betalings- of facturatielogica).
   </p>
 
   <!-- ==================== 12. BATTERY ARBITRAGE & RULES ==================== -->

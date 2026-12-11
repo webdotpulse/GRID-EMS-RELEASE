@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System-Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.76.0-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.77.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Produktplattform</span>
@@ -1315,20 +1315,31 @@
       </tr>
       <tr>
         <td><code>iec104_ioa_*</code></td>
-        <td><code>5001&ndash;5003</code> / <code>1001&ndash;1003</code></td>
-        <td>Benutzerdefinierte 24-Bit-IOA-Adresszuordnung für Wirkleistungssollwert (<code>5001</code>), Not-Aus / Trip (<code>5002</code>), Blindleistungssollwert <code>Q</code> (<code>5003</code>) sowie Live-<code>P/Q/U</code>-Telemetrie (<code>1001/1002/1003</code>).</td>
+        <td><code>5001&ndash;5004</code> / <code>1001&ndash;1003</code></td>
+        <td>Benutzerdefinierte 24-Bit-IOA-Adresszuordnung für Einspeise-Wirkleistungssollwert (<code>5001</code>), Not-Aus / Trip (<code>5002</code>), Blindleistungssollwert <code>Q</code> (<code>5003</code>), flexible Bezugsbegrenzung (<code>iec104_ioa_import_power_sp</code>, Standard <code>5004</code>) sowie Live-<code>P/Q/U</code>-Telemetrie (<code>1001/1002/1003</code>). 1-Klick-VNB-Profile für <strong>Fluvius Netflex</strong>, <strong>Fluvius Fall-Back Flex</strong>, <strong>ORES ST09</strong>, <strong>RESA</strong> und <strong>Sibelga</strong> belegen Standardadressen vor.</td>
+      </tr>
+      <tr>
+        <td><code>iec104_fallback_power_kw</code></td>
+        <td><code>0</code></td>
+        <td>Feste Rückfallgrenze (<code>kW</code>) bei Verlust der VNB-RTU-Verbindung. Belassen Sie <code>0</code> für automatische Freigabe bei Trennung, oder geben Sie eine feste Leistungsgrenze (&gt; 0 kW) an, um Einspeisung und flexiblen Bezug bis zur Wiederherstellung sicher zu begrenzen.</td>
+      </tr>
+      <tr>
+        <td><code>dso_modbus_*</code></td>
+        <td>Deaktiviert / Port <code>2502</code></td>
+        <td>Optionaler <strong>VNB-Fernwirk-Modbus-TCP-Slave</strong> (<code>dso_modbus_enabled</code>, <code>dso_modbus_port</code>, Fail-Closed-IP-/CIDR-Freigabeliste <code>dso_modbus_allowed_ip</code>) für belgische VNB-RTUs mit Modbus TCP statt IEC 104 (Holding-Register <code>0&ndash;4</code>: Einspeiselimit, Bezugslimit, Blindleistung Q, Not-Aus, Watchdog; Input-Register <code>0&ndash;9</code>: Live-Telemetrie &amp; Statusecho). Industrielle <strong>Fluvius eMUCS-A1</strong> AMR-Zähler (<code>1-0:1.8.0</code>/<code>2.8.0</code> &amp; phasenweise Blindleistungs-OBIS-Codes) werden nativ über P1/USB ausgewertet.</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="subsection-title">Installateur-Simulation zur Prüfung der Fernwirk-Konformität</h2>
+  <h2 class="subsection-title">Installateur-Simulation &amp; Live-VNB-Validierungstrace für Abnahmeprüfungen</h2>
   <p>
-    Elektrofachkräfte können Notabschaltung, Wirkleistungsbegrenzung und Blindleistungsreaktion direkt in der GEMS-Oberfläche testen, ohne auf Testsignale des Netzbetreibers warten zu müssen:
+    Elektrofachkräfte können Notabschaltung, Einspeisebegrenzung, flexible Bezugsbegrenzung und Blindleistungsreaktion direkt in der GEMS-Oberfläche testen, ohne auf Testsignale des Netzbetreibers warten zu müssen, und jeden Befehl samt Quittierung im <strong>Live-VNB-Validierungstrace</strong> prüfen (exportierbar als maschinenlesbarer JSON-<strong>Validierungsbericht</strong> über <code>/api/dso/validation-report</code> für die formale VNB-Abnahme):
   </p>
   <ul style="margin: 6px 0 12px 18px; padding: 0;">
     <li><strong>🚨 Anlage abschalten / Trip (ASDU 45):</strong> Simuliert einen Not-Aus-Befehl. GEMS sendet sofort 0&nbsp;W Sollwert an alle PV-Wechselrichter und stoppt Laden/Entladen des Heimspeichers.</li>
     <li><strong>✓ Trip zurücksetzen:</strong> Stellt nach dem Test den normalen Betriebsmodus wieder her.</li>
     <li><strong>📉 4,0-kW-Limit setzen (ASDU 50):</strong> Gibt eine Wirkleistungsobergrenze von 4,0&nbsp;kW proportional nach Nennleistung an alle verbundenen PV-Wechselrichter weiter und sperrt erzwungene Batterie-Einspeisung.</li>
+    <li><strong>⬇️ 4,0-kW-Bezugslimit setzen (IOA 5004):</strong> Simuliert eine flexible Bezugsbegrenzung kombiniert mit lokaler Dimmung (strengstes Limit hat Vorrang) über Wallboxen und Batterie-Netzladung.</li>
     <li><strong>⚡ +2,0&nbsp;kVAr Q setzen (ASDU 50):</strong> Verteilt einen Blindleistungssollwert von +2,0&nbsp;kVAr proportional auf blindleistungsfähige Wechselrichter (Solis, Huawei, Sungrow, SMA, Fronius, SolarEdge, KOSTAL, ABB/FIMER, Delta, KACO sowie Custom Modbus).</li>
     <li><strong>Alle Sollwerte freigeben:</strong> Stellt den uneingeschränkten Wirk- und Blindleistungsbetrieb wieder her.</li>
   </ul>
@@ -1346,7 +1357,7 @@
 
   <h2 class="subsection-title">Externer Aggregator / VPP-Flexibilitäts-Dispatch-Korridor (BRP/BSP)</h2>
   <p>
-    Für Anlagen, die bei einem lizenzierten externen BRP-/BSP-Flexibilitätsaggregator angemeldet sind, können Elektrofachkräfte unter <strong>Einstellungen &rarr; Strategie</strong> den optionalen <strong>Externen Aggregator / VPP-Flexibilitätskorridor</strong> freischalten. Externe <code>&plusmn;kW</code>-Lade-, Entlade- und Haltesollwerte (authentifiziert per Bearer-Token lokal über <code>POST /api/vpp/dispatch</code> oder per <strong>GRID-EMS-SERVER</strong> Cloud-Relay mit verbindlicher <code>15&ndash;900&nbsp;s</code>-Totmann-Lease) bleiben strikt innerhalb der lokalen GEMS-Sicherheitsgrenzen: phasenweise Hausanschlussgrenzen, Vorrang von VNB-Signalen nach IEC 60870-5-104 / &sect;14a EnWG, geschützte SoC-Grenzen (<code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code>), EV-Abfahrtspriorität, <code>0&nbsp;W</code>-Failsafe bei Zählerausfall sowie (in Flandern, sofern nicht explizit freigegeben) der 15-Minuten-<em>Capaciteitstarief</em>-Spitzenschutz.
+    Für Anlagen, die bei einem lizenzierten externen BRP-/BSP-Flexibilitätsaggregator angemeldet sind, können Elektrofachkräfte unter <strong>Einstellungen &rarr; Strategie</strong> den optionalen <strong>Externen Aggregator / VPP-Flexibilitätskorridor</strong> freischalten. Externe <code>&plusmn;kW</code>-Lade-, Entlade- und Haltesollwerte (authentifiziert per Bearer-Token lokal über <code>POST /api/vpp/dispatch</code>, das <strong>GRID-EMS-SERVER</strong> Cloud-Portfolio-Relay oder <strong>OpenADR 3.0</strong>-Events mit verbindlicher <code>15&ndash;900&nbsp;s</code>-Totmann-Lease und automatischer <code>&le; 2&nbsp;s</code> Cloud-Synchronisation) bleiben strikt innerhalb der lokalen GEMS-Sicherheitsgrenzen: phasenweise Hausanschlussgrenzen, Vorrang von VNB-Signalen nach IEC 60870-5-104 / Modbus TCP / &sect;14a EnWG, geschützte SoC-Grenzen (<code>vpp_reserve_soc_pct</code> &amp; <code>vpp_max_soc_pct</code>), optionales tägliches Batteriezyklen-Limit (<code>vpp_max_daily_cycles</code>), EV-Abfahrtspriorität, <code>0&nbsp;W</code>-Failsafe bei Zählerausfall sowie (in Flandern, sofern nicht explizit freigegeben) der 15-Minuten-<em>Capaciteitstarief</em>-Spitzenschutz. Edge und Cloud erfassen physikalisch gelieferte <code>kWh</code> und Tageszyklen mit 15-Minuten-CSV- und OpenADR-3.0-Berichtsexport in <strong>GRID-EMS-SERVER</strong> (ohne Abrechnung oder Zahlungsabwicklung).
   </p>
 
   <!-- ==================== 10. BATTERY ARBITRAGE & RULES ==================== -->
