@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.73.0] - 2026-12-11
+
+### Added
+- **Expanded Local LAN & mDNS Auto-Discovery:** The built-in network scanner now recognizes **Chargee Sparky / Flint P1** meters (via `_chargee_p1._tcp` mDNS and local HTTP identification separate from HomeWizard), classifies **Shelly Gen2/Gen3** read-only power meters (`SPPM-`, `S3PM-`, `SNPM-`) as meters and **Shelly Pro 2 / Pro 3** modules as dry-contact relays, and detects **Fronius Ohmpilot**, **Huawei SmartLogger** (Unit ID `0`), and **Solar-Log** gateways on the local network.
+- **Output Channel Selector & Solar API Device ID Controls:** Multi-channel local Shelly templates (`shelly_plus_2pm`, `shelly_pro_2`, `shelly_pm_meter`) now offer a dedicated output/meter channel selector (`Channel 1–3`) in device settings, **Fronius Ohmpilot** and **Fronius Smart Meter IP** expose a `0–247` Solar API Device ID field, and **Alpitronic** chargers display a connector bay `1–8` guidance note.
+- **Addressing Defaults, Overview Matrix & Responsiveness Improvements:** Preserved Modbus Unit ID `0` without resetting it to `1` for controllers that require it (such as **Huawei SmartLogger**), auto-filled template-specific default Unit IDs when switching hardware profiles, aligned the Strategy Advisor's non-curtailable indicator list with newly added monitor-only templates, updated all four quadrilingual (`EN` / `NL` / `FR` / `DE`) printable device overview matrices to include all `213` physical hardware profiles, and prevented reconnect waits from stalling live status reads on experimental battery profiles.
+
+---
+
 ## [v9.72.0] - 2026-12-11
 
 ### Added
