@@ -2,7 +2,7 @@
 
 > 🌐 **Sprache**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | **🇩🇪 Deutsch**
 
-> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 204 Hardwareprofile (219 registrierte Templates).
+> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 219 Hardwareprofile (234 registrierte Templates).
 
 ---
 
@@ -12,16 +12,16 @@
 2. [Was GEMS Konkret mit Ihren Geräten Macht](#was-gems-konkret-mit-ihren-geräten-macht)
 3. [Übersichtsmatrix nach Kategorie](#übersichtsmatrix-nach-kategorie)
    - [Solar- & Hybrid-Wechselrichter (43 Geräte)](#übersichtstabelle-solar---hybrid-wechselrichter-43-geräte)
-   - [Dedizierte Batterie-Energiespeichersysteme (28 Geräte)](#übersichtstabelle-dedizierte-batterie-energiespeichersysteme-bess-28-geräte)
-   - [Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (67 Geräte)](#übersichtstabelle-elektrofahrzeug-ev-ladestationen--wallboxen-67-geräte)
-   - [Intelligente Netzzähler & Energieanalysatoren (49 Geräte)](#übersichtstabelle-intelligente-netzzähler--energieanalysatoren-49-geräte)
-   - [Intelligente Relais, Heizstäbe & Wärmepumpen (17 Geräte)](#übersichtstabelle-intelligente-relais-heizstäbe--wärmepumpen-17-geräte)
+   - [Dedizierte Batterie-Energiespeichersysteme (29 Geräte)](#übersichtstabelle-dedizierte-batterie-energiespeichersysteme-bess-29-geräte)
+   - [Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (70 Geräte)](#übersichtstabelle-elektrofahrzeug-ev-ladestationen--wallboxen-70-geräte)
+   - [Intelligente Netzzähler & Energieanalysatoren (50 Geräte)](#übersichtstabelle-intelligente-netzzähler--energieanalysatoren-50-geräte)
+   - [Intelligente Relais, Heizstäbe & Wärmepumpen (27 Geräte)](#übersichtstabelle-intelligente-relais-heizstäbe--wärmepumpen-27-geräte)
 4. [Detaillierte Gerätespezifikationen nach Kategorie](#detaillierte-gerätespezifikationen-nach-kategorie)
    - [1. Solar- & Hybrid-Wechselrichter (43 Geräte)](#1-solar---hybrid-wechselrichter-43-geräte)
-   - [2. Dedizierte Batterie-Energiespeichersysteme (28 Geräte)](#2-dedizierte-batterie-energiespeichersysteme-bess-28-geräte)
-   - [3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (67 Geräte)](#3-elektrofahrzeug-ev-ladestationen--wallboxen-67-geräte)
-   - [4. Intelligente Netzzähler & Energieanalysatoren (49 Geräte)](#4-intelligente-netzzähler--energieanalysatoren-49-geräte)
-   - [5. Intelligente Relais, Heizstäbe & Wärmepumpen (17 Geräte)](#5-intelligente-relais-heizstäbe--wärmepumpen-17-geräte)
+   - [2. Dedizierte Batterie-Energiespeichersysteme (29 Geräte)](#2-dedizierte-batterie-energiespeichersysteme-bess-29-geräte)
+   - [3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (70 Geräte)](#3-elektrofahrzeug-ev-ladestationen--wallboxen-70-geräte)
+   - [4. Intelligente Netzzähler & Energieanalysatoren (50 Geräte)](#4-intelligente-netzzähler--energieanalysatoren-50-geräte)
+   - [5. Intelligente Relais, Heizstäbe & Wärmepumpen (27 Geräte)](#5-intelligente-relais-heizstäbe--wärmepumpen-27-geräte)
 5. [Kommunikationsprotokolle & Netzwerkkonfiguration](#kommunikationsprotokolle--netzwerkkonfiguration)
 
 ---
@@ -39,7 +39,7 @@ Jeder native Hardwaretreiber in GEMS ist einer transparenten kommerziellen Suppo
 ### Standardisierte Hardware-Fähigkeitsprofile
 Jede Hardware-Integration in GEMS stellt standardisierte Telemetrie- und Regelungsfunktionen bereit:
 
-- **Universelle Telemetrieerfassung**: Unterstützt über alle 204 Hardwareprofile (219 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
+- **Universelle Telemetrieerfassung**: Unterstützt über alle 219 Hardwareprofile (234 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
 - **Dynamische EV-Ladestrom- & Phasensteuerung**: Echtzeit-Strommodulation (6 A–32 A) und automatisierte 1-Phasen- / 3-Phasen-Schützumschaltung inklusive Schütz-Schweißschutz.
 - **Bidirektionale Speichersteuerung & Dynamische BMS-Limits**: Gezielte Lade-/Entladesteuerung für Hybrid-Wechselrichter und BESS-Systeme unter strikter Beachtung der aktuellen BMS-Zelltemperatur- und Leistungsgrenzen.
 - **Aktive PV-Wirkleistungsabregelung**: Proportionale Leistungsreduzierung bei negativen Börsenstrompreisen, §9 / §51 EEG Solarspitzengesetz, VNB-Steuerbox-Signalen und Nulleinspeisebetrieb.
@@ -157,7 +157,7 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Solar-Log Base / 300 / 1200 / 2000 Gateway** | `solarlog_gateway` | Solar-Log | `MODBUS` | Modbus TCP Port 502, FC04 Input Registers (Slave ID: 1, 32-bit LE word order) | Total Plant AC Power (`3502` W), Daily Yield (`3508` Wh), Total Yield (`3516` Wh). | Nur Überwachung (Nur-Lesen-Telemetrie) | Lokale Nur-Lesen-SCADA-Integration für bestehende Solar-Log PV-Anlagen mit Little-Endian-32-Bit-Wortreihenfolge auf FC04-Eingangsregistern. |
 | **Hoymiles HiOne Hybrid Inverter & Storage** | `hoymiles_hione` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 (DTS stick) | AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124 | Nur Überwachung (Nur-Lesen-Telemetrie) | Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen. |
 
-### Übersichtstabelle: Dedizierte Batterie-Energiespeichersysteme (BESS) (28 Geräte)
+### Übersichtstabelle: Dedizierte Batterie-Energiespeichersysteme (BESS) (29 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -189,8 +189,9 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 5021 (3 s empfohlen) | AC-Wirkleistung (W), Batterie-SoC (%), dynamische Lade-/Entladegrenzen (W), BMS-Status über SunSpec Modell 65301; optionale Netzleistung (W) über Modell 65303 | Wirkleistungssollwert (Laden / Entladen / Hold), Blindleistungssollwert (VAr), Rückkehr in Standardbetrieb, 10-s-Watchdog-Refresh | Umgesetzt gemäß offizieller Octave SunSpec-Spezifikation Modell 65301 (Octave Circular, One, One Plus) auf TCP-Port 5021 mit automatischer 10-s-Watchdog-Aktualisierung, dynamischer BMS-Leistungsbegrenzung und sicherem Rückfall in den Standardmodus beim Herunterfahren. Bleibt bis zur Live-Hardwareprüfung im Status `experimental`. |
 | **iWell Cube / Mega Commercial BESS** | `iwell_bess` | iWell | `MODBUS` | Modbus TCP Port 502 | AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124 | Nur Überwachung (Nur-Lesen-Telemetrie) | Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen. |
 | **Hoymiles HoyUltra Commercial ESS** | `hoymiles_hoyultra` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124 | Nur Überwachung (Nur-Lesen-Telemetrie) | Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen. |
+| **Atmoce M-Gateway / M-ELV AC-Speicher & Mikrowechselrichter** | `atmoce_bess` | Atmoce | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, Big-Endian Holding-Reg. `60027`–`60322`) | PV-Leistung (`60069` U32 W), Batterieleistung (`60071` I32 W), Optionale Netzleistung (`60073` I32 W), Batterie-SoC (`60095` %), Kumulierte Entladeenergie (`60172` U64 `0,01 kWh`, Fallback PV `60160`), Dynamische Lade-/Entladegrenzen (`60200`/`60202` U32 `10 W`). | Fernsteuermodus (`60301`: `0` lokal, `1` extern), Batterie Lade-/Entlade-/Hold-Sollwert (`60316` I32 W) und PV-Wirkleistungsbegrenzung (`60322` U32 W, `0xFFFFFFFF` unbegrenzt). Stellt lokalen Betrieb beim Beenden wieder her. | Lokale Modbus-TCP-Steuerung für AC-gekoppelte Atmoce-Speicher und Mikrowechselrichter (`experimentell`, Live-Hardwaretest ausstehend). |
 
-### Übersichtstabelle: Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (67 Geräte)
+### Übersichtstabelle: Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (70 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -261,8 +262,11 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Smappee EV Line (Local OCPP 1.6-J Pass-Through)** | `smappee_charger` | Smappee | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`, local CSMS allowlisting required) | Echtzeit-Ladeleistung (W), Sitzungs- & Gesamtenergie (kWh), Phasenströme (L1/L2/L3 A), Phasenspannungen (L1/L2/L3 V) | Dynamische Ladestrombegrenzung (6A–Max über OCPP 1.6-J SetChargingProfile) | Experimentelle rein lokale OCPP 1.6-J Pass-Through-Integration (kein Cloud-Polling). Erfordert auf gesperrten Smappee-Ladestationen die Freigabe (Allowlisting) des lokalen CSMS-Endpunkts. |
 | **Wallbox Supernova DC Fast Charger (OCPP 1.6-J)** | `wallbox_supernova` | Wallbox | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Echtzeit-Ladeleistung (W), Sitzungs- & Gesamtenergie (kWh), Phasenströme (L1/L2/L3 A), Phasenspannungen (L1/L2/L3 V) | Dynamische Ladestrombegrenzung (6A–Max über OCPP 1.6-J SetChargingProfile) | Rein lokale OCPP 1.6-J Integration ohne Cloud über den integrierten GEMS WebSocket-Hub für PV-Überschussladen, dynamisches Lastmanagement und Lastspitzenkappung. |
 | **Zerova (Phihong) DS / DQ / DZ DC Fast Charger (OCPP 1.6-J)** | `zerova_dc_charger` | Zerova | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Echtzeit-Ladeleistung (W), Sitzungs- & Gesamtenergie (kWh), Phasenströme (L1/L2/L3 A), Phasenspannungen (L1/L2/L3 V) | Dynamische Ladestrombegrenzung (6A–Max über OCPP 1.6-J SetChargingProfile) | Rein lokale OCPP 1.6-J Integration ohne Cloud über den integrierten GEMS WebSocket-Hub für PV-Überschussladen, dynamisches Lastmanagement und Lastspitzenkappung. |
+| **Smappee Genius Flex EV Line (Lokales Modbus TCP)** | `smappee_genius_flex` | Smappee | `MODBUS` | Modbus TCP Standardport 5020 (konfigurierbar; Unit-ID `1..N` pro Ladepunkt, Big-Endian `FLOAT32`) | Anschlusstyp (`30` AC/DC), Max. AC-Strom / DC-Leistung (`32`/`34`), Wirkleistung (`107` W), Phasenströme L1–L3 (`109`/`111`/`113` A), Gesamtenergie (`123` Wh), Aktive AC-Phasen (`261`) und DC-EV-SoC (`260` %). | AC-Stromsollwert (`257` `FLOAT32 BE` per FC16, `6..max A`) & Pause/Freigabe (`255`); DC-Leistungssollwert (`259` U16 kW) & Stopp/Freigabe (`256`). | Direktes lokales PV-Überschuss- und Lastmanagement für Smappee AC- und DC-EV-Line-Lader ohne Cloud-API-Limits oder OCPP-Whitelisting (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)** | `spelsberg_charger` | Spelsberg | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, Big-Endian `U32` Holding-Reg. `133`–`1000`) | Max. Hardwarestrom (`133` A), Firmwareversion (`153`–`155`), Phasenströme L1–L3 (`212`/`214`/`216` mA), Gesamtenergie (`218` Wh), Gesamtleistung (`220` W), Phasenspannungen L1–L3 (`222`/`224`/`226` V) und lokaler ISO-15118-EV-SoC (`730` % bei `740 = 1`). | HEMS-Ladestromgrenze (`1000` U16, ganze Ampere: `0` stoppt Laden, `6..max A` begrenzt Laden; abgerundet für Sicherungsschutz). | Lokale Modbus-TCP-Ladesteuerung mit `0xFFFFFFFF`-Sentinel-Schutz, Firmware-Abfrage und lokalem ISO-15118-Kabel-SoC (`experimentell`, Live-Hardwaretest ausstehend). |
+| **PCE EV11.3 Wallbox (Modbus TCP)** | `pce_ev11_charger` | PCE | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, 0-basierte PDU Holding-Reg. `100`–`106` & `200`–`203`) | IEC-61851-Ladestatus (`100`), Relais-Phasenstatus (`101`), Autoswitch-DIP-Status (`103`), Aktiver Pilotstrom (`104` mA + Bit-15-3P-Flag), Impulsenergie (`106`, `1000 Imp = 1 kWh`) und geschätzte Wirkleistung im Zustand C2. | Ladestrom- & Phasensollwert (`200`: `0` Pause, `6000`–`16000` mA 1P, `0x8000 | mA` = `38768`–`48768` 3P) sowie automatischer Heartbeat (`203`, alle 20 s innerhalb des 60-s-Watchdogs). | Lokale 1-/3-phasige PV-Überschussladung (bei aktivem DIP-Autoswitch) mit kontinuierlichem Watchdog-Heartbeat (`experimentell`, Live-Hardwaretest ausstehend). |
 
-### Übersichtstabelle: Intelligente Netzzähler & Energieanalysatoren (49 Geräte)
+### Übersichtstabelle: Intelligente Netzzähler & Energieanalysatoren (50 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -315,8 +319,9 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Shelly PM1 / Plus PM Mini / Pro PM (Read-Only Sub-Meter)** | `shelly_pm_meter` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/PM1.GetStatus` / `/rpc/Switch.GetStatus`) | Active Power (`apower` W), Voltage (V), Signed Current (A), Import Energy (`aenergy.total` Wh → kWh), Returned Energy (`ret_aenergy.total` Wh → kWh). | Autonom / Nur Lesen | Reiner Nur-Lesen-Einkanal-Unterzähler über `/rpc/PM1.GetStatus` (mit gecachtem `/rpc/Switch.GetStatus`-Fallback). Bietet keine Schaltfunktion, sodass kritische Verbraucher niemals versehentlich abgeschaltet werden. |
 | **Schneider Electric PowerTag Energy (Panel Server / Smartlink)** | `schneider_powertag` | Schneider Electric | `MODBUS` | Modbus TCP Port 502 (Virtual Unit IDs `100+`) | Total Active Power (`0x0BF3` Float32 W), Per-Phase Power (`0x0BED` W), Phase Currents (`0x0BB7` A), L-N Voltages (`0x0BD3` V), Delivered Energy (`0x0C87` Int64 Wh), Received Energy (`0x0C8B` Int64 Wh). | Autonom / Nur Lesen | Nur-Lesen-Monitoring für drahtlose Schneider Electric PowerTag Energy Sensoren hinter EcoStruxure Panel Server oder PowerTag Link (virtuelle Unit-IDs `100+`, direkte Watt-Skalierung, `NaN`/Sentinel-Schutz). |
 | **Chargee Sparky / Flint P1 Smart Meter (Local HTTP)** | `chargee_sparky_p1` | Chargee | `REST` | Local Wi-Fi HTTP Port 80 (`/api/v1/data` JSON & `/api/v1/telegram` DSMR) | Net Grid Power (W), Import & Export Energy (kWh), Phase Voltages (V) & Currents (A), Gas/Water (m³), Quarter-Hour & Monthly Peak (W), Serial Number (`/api`). | Autonom / Nur Lesen | Cloud-freie lokale WLAN-P1-Integration über `/api/v1/data` JSON mit automatischem Fallback auf rohe DSMR-Telegramme unter `/api/v1/telegram` und Seriennummernabruf über `/api`. |
+| **Smappee Genius Flex Energiezähler (Lokales MQTTS)** | `smappee_genius_flex_mqtt` | Smappee | `NETWORK` | Lokales MQTTS Port 443 (TLS, selbstsigniertes LAN-Zertifikat, MQTT-v3.1.1-Zugangsdaten, abonniert `metering/#`) | Aggregierte Netz-/Erzeugungs-/Speicherleistung (`metering/totals/power`, 5-s-Takt), Phasenströme/-spannungen (`metering/grid/<id>/*`) und kumulierte Bezugs-/Einspeiseenergie (Wh -> kWh). | Nur-Lese-Telemetrieabonnement (keine Schreibbefehle; für lokale Wallbox-Steuerung mit `smappee_genius_flex` Modbus TCP kombinieren). | Lokale LAN-Energiemessung für Smappee-Genius-Flex-Anlagen (inkl. PV-Erzeugungszählerrolle) ohne Cloud-Polling (`experimentell`, Live-Hardwaretest ausstehend). |
 
-### Übersichtstabelle: Intelligente Relais, Heizstäbe & Wärmepumpen (17 Geräte)
+### Übersichtstabelle: Intelligente Relais, Heizstäbe & Wärmepumpen (27 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -337,12 +342,22 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Vaillant aroTHERM / flexoTHERM (VR 921 / eBUS-Gateway & SG-Ready)** | `vaillant_heatpump` | Vaillant | `MODBUS` | Modbus TCP — Standardport: 502 / Unit-ID: 1 | Elektrische Wirkleistung in Echtzeit (`300` W), Warmwasserspeicher- & Vorlauftemperatur (`301` `0,1 °C`), Aktiver 4-Stufen-SG-Ready-Betriebszustand (`310`). | 4-stufiger SG-Ready-Betriebszustand (`310`: Stufe `1` §14a-EnWG-EVU-Sperre, Stufe `2` Normalbetrieb, Stufe `3` PV- / Niedrigtarif-Boost, Stufe `4` Zwangsboost) und Warmwasser-Komfortsollwert (`302` `0,1 °C`). | Cloudfreie lokale Modbus-TCP-Steuerung für Vaillant aroTHERM und flexoTHERM Wärmepumpen: heizt Warmwasser- und Heizungspuffer bei PV-Überschuss oder negativen EPEX-Preisen vor und befolgt §14a-EnWG-SteuVE-Dimmsignale betriebssicher. |
 | **Fronius Ohmpilot PV Solar Diverter (Solar API v1)** | `fronius_ohmpilot` | Fronius | `REST` | Local HTTP Port 80 (`/solar_api/v1/GetOhmPilotRealtimeData.cgi`) | Diverted Active Power (`PowerReal_PAC_Sum` W), Consumed Energy (`EnergyReal_WAC_Sum_Consumed` Wh → kWh), Tank Temperature (`Temperature_Channel_1` °C). | Nur Überwachung (Nur-Lesen-Telemetrie) | Lokales Nur-Lesen-Monitoring der Fronius Ohmpilot Überschussleistung, kumulierten Wärmeenergie und Speichertemperatur über die lokale Fronius Solar API v1. |
 | **Shelly Pro 2 / Pro 3 (Dry Contact Multi-Relay)** | `shelly_pro_2` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/Switch.GetStatus` & `/rpc/Switch.Set`, channels `1–3`) | Relay Channel Power (W, when reported) and Cumulative Energy (kWh). | Potenzialfreier Trockenkontaktausgang (Ein / Aus über `/rpc/Switch.Set`, Kanalwahl `1–3` auf RPC `id=0..2`). | Sichere potenzialfreie Mehrkanal-Hutschienen-Relaissteuerung für SG-Ready-Wärmepumpen, Freigabeeingänge und externe Schütze über lokales Gen2+ HTTP-RPC. |
+| **iDM Wärmepumpe (Navigator 2.0 Modbus TCP)** | `idm_heatpump` | iDM | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, FC04 Word-Swapped `FLOAT32 CDAB` lesen / FC16 schreiben) | Elektrische Leistungsaufnahme (`4122` `FLOAT32 CDAB` kW, umgerechnet in W) und Warmwassertemperatur oben B48 (`1014` °C). | Deduplizierte EEPROM-schonende FC16-Schreibzugriffe für Systembetriebsart (`1005`), externe Warmwasseranforderung (`1712`, Coil-Fallback) und Warmwassersollwert (`1032`, `35–70 °C`). | Cloudfreie lokale Steuerung (Warmwasser-Boost, Standby-Sperre und Sollwertvorgabe) für iDM Navigator-2.0-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Alpha Innotec / Novelan Wärmepumpe (Luxtronik 2.0 Modbus TCP)** | `alpha_innotec_heatpump` | Alpha Innotec | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, FC04 Input-Lesen / FC06 Holding-Schreiben) | Systemstatus (`37` FC04) und Warmwassertemperatur TBW (`4` FC04, `0,1 °C`). (Für elektrische Echtzeitleistung in W optional Submeter koppeln.) | Warmwassersollwert (`5`, `0,1 °C`, `30–65 °C`), Heizbetriebsart (`7`) und Warmwasserbetriebsart (`8`: `0` Auto, `2` Party/Boost, `4` Aus). | Lokale 4-Stufen-Betriebsartsteuerung (Auto/Party/Aus) und Warmwasser-Sollwertanhebung für Alpha Innotec und Novelan (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Samsung EHS Wärmepumpe (MIM-B19N / MIM-B19NT Modbus RTU)** | `samsung_ehs_heatpump` | Samsung | `MODBUS` | Modbus RTU `9600 8E1` (oder TCP-RS485-Gateway Port 502, Standard-Unit-ID: 1) | Wärmepumpenstatus (`52` FC04, Fallback FC03) und aktuelle Warmwassertemperatur (`75` FC03, `0,1 °C`). | Wärmepumpe Ein/Aus (`52`), WW-Freigabe (`72`), WW-Modus (`73`: `0` Eco, `1` Standard, `2` Power, `3` Force) und WW-Sollwert (`74`, `0,1 °C`, `30–70 °C`). | Lokaler PV-Überschuss-Warmwasserboost (Power/Force), Eco-Sperre und Sollwertsteuerung über Samsung MIM-B19N(T) (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Hoval Wärmepumpe (TopTronic E Modbus TCP / RTU)** | `hoval_heatpump` | Hoval | `MODBUS` | Modbus TCP Port 502 oder RS-485 `9600 8N1` (Standard-Unit-ID: 1, Big-Endian Holding-Reg.) | Aktuelle elektrische Leistung (`25611` I16 `0,1 kW`, Fallback `18737`), Gesamte elektrische Energie (`25613` U32 BE kWh) und WW-Temp. oben SF1 (`1500` `0,1 °C`). | WW-Betriebsart (`1496`: `0` Standby, `1` Woche 1, `4` Konstant-Boost) und WW-Sollwert (`1497`, `0,1 °C`, `30–70 °C`). | Lokale Stromverbrauchsmessung und Warmwasserspeicher-Optimierung für Hoval TopTronic-E-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Kermi x-change Wärmepumpe (x-center pro Modbus TCP / RTU)** | `kermi_heatpump` | Kermi | `MODBUS` | Modbus TCP Port 502 oder RS-485 `38400 8N1` (**Standard-Unit-ID: `40`**) | Aktuelle elektrische Gesamtleistung (`108` I16, `0,1 kW` = `100 W/LSB`). | PV-Modulation Überschussleistung (`301` W, Reset auf `0` beim Beenden) und PV-WW-Sollwert (`303`, `1 °C`, `30–65 °C`). | Aktiviert die native Kermi-PV-Modulation mit elektrischer Leistungsmessung (Unit-ID `40` & `38400 8N1` voreingestellt; `experimentell`, Live-Hardwaretest ausstehend). |
+| **OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)** | `ochsner_ots_heatpump` | OCHSNER | `MODBUS` | Modbus TCP Port 502 oder RS-485 `9600 8N1` (Standard-Unit-ID: 1, getrennte Schreibreg. `1`–`4`, Echo auf `11`–`14`) | Systemstatus (`49`), WW-Temp. T-WW (`29`, `1 °C`) und summierte Strombedarfszähler (`97`/`99`/`101`/`103` U32 CDAB kWh: Heizen, Kühlen, WW, Abtauen). | Nur-Schreib-Register Anlagenbetriebsart (`1`: `0` Aus, `1` Heizen), WW-Modus (`3`: `0`/`1`) und WW-Sollwert (`4`, `0,1 °C`, `30–70 °C`). | Lokale Modbus-Energieerfassung, PV-WW-Boost und Sperrzeitsteuerung für OCHSNER OTS >= V3.0 Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend). |
+| **M-TEC Wärmepumpe (WPD / WPS / WPL / WPLK Modbus TCP)** | `mtec_heatpump` | M-TEC | `MODBUS` | Modbus TCP Port 502 (Standard-Unit-ID: 1, FC03 Lesen / FC16 Schreiben) | Aktuelle elektrische Wärmepumpenleistung (`707` U16 W), Gesamte elektrische Energie (`702` I32 CDAB kWh) und aktuelle WW-Temperatur (`401` `0,1 °C`). | FC16-Schreibzugriffe für WW-Sollwert (`402`, `0,1 °C`, `30–52 °C`), WW-Modus (`403`: `0` Aus, `1` Auto, `2` Normal, `3` Zwangsladung), Systemmodus (`1500`, stellt vorherigen Modus nach Sperre wieder her) und PV-Überschuss-Reset (`1000 = 0`). | Echtzeit-Leistungsmessung sowie WW-Zwangsladung und Sperrsteuerung für M-TEC-Wärmepumpen unter Beibehaltung der ursprünglichen Systembetriebsart (`experimentell`, Live-Hardwaretest ausstehend). |
+| **KNV Greenline Wärmepumpe (IO7 Modbus TCP / RTU)** | `knv_greenline_heatpump` | KNV | `MODBUS` | Modbus TCP Port 502 oder RS-485 `9600 8N1` (**Standard-Unit-ID: `241`**, FC04 Lesen / FC16 Schreiben) | Wärmepumpenstatus (`34` FC04) und Warmwassertemperatur (`12` FC04, `0,1 °C`). (Thermischer Wert `52` wird bewusst nicht als elektrische Leistung gemeldet.) | FC16-Schreibzugriffe für HK1-Heizfreigabe (`100`), WW-Freigabe (`124`) und WW-Sollwert (`125`, `0,1 °C`, `30–65 °C`). | Lokale Heiz-/WW-Freigabe und Sollwertsteuerung für KNV-IO7-Regler mit automatisch vorbelegter Unit-ID `241` (`experimentell`, Live-Hardwaretest ausstehend). |
+| **Gree Versati Wärmepumpe (Split / Monoblock / All-in-One Modbus RTU)** | `gree_versati_heatpump` | Gree | `MODBUS` | Modbus RTU `9600 8N1` (oder TCP-RS485-Gateway Port 502, Standard-Unit-ID: 1; Adressen `0` und `126` vermeiden) | Gerätestatus (`117` FC03) und Speicherregeltemperatur (`128` FC03, `1 °C`). | Warmwasserspeicher-Sollwert (`13` FC06, `1 °C`, `40–75 °C`) und Ein/Aus (`42` FC06: `0xAA` EIN / `0x55` AUS). | Lokale GLT-Ein/Aus-Steuerung und Warmwasserspeicher-Sollwertanhebung für Gree Versati Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend). |
+| **ThermannPro Wärmepumpe (THE-006F1 - THE-024F3 Modbus RTU / TCP)** | `thermannpro_heatpump` | ThermannPro | `MODBUS` | Modbus RTU `9600 8N1` (oder COM2-TCP-Konverter Port 502, Standard-Unit-ID: 1) | Verdichterfrequenz (`0x0040` Hz), WW-Speichertemp. T16 (`0x0054` °C) und optionaler 6-Minuten-Verbrauch (`0x00E1` Wh, skaliert in mittlere W). | WW-Sollwert (`0x0302`, `20–75 °C`, `1 °C`), Ein/Aus (`0x0305`) und Benutzermodus (`0x0307`: `0` Standard, `1` Powerful-Boost, `2` Silent). | Lokale Standard/Powerful-Umschaltung, Sperrbetrieb und WW-Sollwertanhebung für ThermannPro-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend). |
 
 ---
 
 ## Detaillierte Gerätespezifikationen nach Kategorie
 
-Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 204 nativ in GEMS integrierten Hardwareprofile.
+Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 219 nativ in GEMS integrierten Hardwareprofile.
 
 ## 1. Solar- & Hybrid-Wechselrichter (43 Geräte)
 
@@ -1122,7 +1137,7 @@ Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest
 
 ---
 
-## 2. Dedizierte Batterie-Energiespeichersysteme (BESS) (28 Geräte)
+## 2. Dedizierte Batterie-Energiespeichersysteme (BESS) (29 Geräte)
 
 Dedizierte stationäre Batteriespeicher (BESS) kommunizieren über Modbus TCP/RTU, binäre LAN-Protokolle oder lokale HTTP-REST-Schnittstellen, um Heim- und Gewerbespeicher unabhängig vom PV-Wechselrichter zu überwachen und zu steuern. Sie liefern Echtzeit-Ladezustand (SOC %), Lade-/Entladeleistung und dynamische BMS-Limits für Eigenverbrauchsoptimierung, Spitzenlastkappung und EPEX-Arbitrage.
 
@@ -1630,7 +1645,25 @@ Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest
 
 ---
 
-## 3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (67 Geräte)
+### 2.29 Atmoce M-Gateway / M-ELV AC-Speicher & Mikrowechselrichter
+
+- **Template-ID**: `atmoce_bess`
+- **Hersteller / Marke**: Atmoce
+- **Unterstützte Hardwaremodelle**: Atmoce MC100, MC100-T, MG100 Gateway, SCU, M-ELV AC Battery & Microinverter (Modbus TCP v1.6)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, Big-Endian Holding-Reg. `60027`–`60322`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV-Leistung (`60069` U32 W), Batterieleistung (`60071` I32 W), Optionale Netzleistung (`60073` I32 W), Batterie-SoC (`60095` %), Kumulierte Entladeenergie (`60172` U64 `0,01 kWh`, Fallback PV `60160`), Dynamische Lade-/Entladegrenzen (`60200`/`60202` U32 `10 W`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Fernsteuermodus (`60301`: `0` lokal, `1` extern), Batterie Lade-/Entlade-/Hold-Sollwert (`60316` I32 W) und PV-Wirkleistungsbegrenzung (`60322` U32 W, `0xFFFFFFFF` unbegrenzt). Stellt lokalen Betrieb beim Beenden wieder her.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Modbus-TCP-Steuerung für AC-gekoppelte Atmoce-Speicher und Mikrowechselrichter (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+## 3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (70 Geräte)
 
 EV-Ladestationen werden über **Modbus TCP/RTU-Feldbus (empfohlene Referenzanbindung)**, den **integrierten lokalen OCPP-1.6-J-WebSocket-Server** oder **lokale HTTP-REST-APIs** eingebunden. Sie unterstützen subsekundenschnelle Ladestrommodulation (6 A bis 32 A in 0,1-A- oder 1-A-Schritten), automatische 1-/3-Phasen-Umschaltung (1,4 kW bis 22 kW auf geeigneter Hardware), PV-Überschussladen, §14a-EnWG-Dimmung, VDE-AR-N-4105-Schieflastschutz und Hauptsicherungsschutz — bei voller Koexistenz mit externen CPO-Abrechnungsplattformen.
 
@@ -2840,7 +2873,61 @@ Rein lokale OCPP 1.6-J Integration ohne Cloud über den integrierten GEMS WebSoc
 
 ---
 
-## 4. Intelligente Netzzähler & Energieanalysatoren (49 Geräte)
+### 3.68 Smappee Genius Flex EV Line (Lokales Modbus TCP)
+
+- **Template-ID**: `smappee_genius_flex`
+- **Hersteller / Marke**: Smappee
+- **Unterstützte Hardwaremodelle**: Smappee EV Wall, EV Base, EV One & EV Ultra (AC & DC connectors via Smappee Genius Flex local Modbus TCP app)
+- **Kommunikationsschnittstelle**: Modbus TCP Standardport 5020 (konfigurierbar; Unit-ID `1..N` pro Ladepunkt, Big-Endian `FLOAT32`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Anschlusstyp (`30` AC/DC), Max. AC-Strom / DC-Leistung (`32`/`34`), Wirkleistung (`107` W), Phasenströme L1–L3 (`109`/`111`/`113` A), Gesamtenergie (`123` Wh), Aktive AC-Phasen (`261`) und DC-EV-SoC (`260` %).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+AC-Stromsollwert (`257` `FLOAT32 BE` per FC16, `6..max A`) & Pause/Freigabe (`255`); DC-Leistungssollwert (`259` U16 kW) & Stopp/Freigabe (`256`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Direktes lokales PV-Überschuss- und Lastmanagement für Smappee AC- und DC-EV-Line-Lader ohne Cloud-API-Limits oder OCPP-Whitelisting (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 3.69 Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)
+
+- **Template-ID**: `spelsberg_charger`
+- **Hersteller / Marke**: Spelsberg
+- **Unterstützte Hardwaremodelle**: Spelsberg Wallbox Smart Pro (11 kW & 22 kW, Modbus TCP register map v1.0.0)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, Big-Endian `U32` Holding-Reg. `133`–`1000`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Max. Hardwarestrom (`133` A), Firmwareversion (`153`–`155`), Phasenströme L1–L3 (`212`/`214`/`216` mA), Gesamtenergie (`218` Wh), Gesamtleistung (`220` W), Phasenspannungen L1–L3 (`222`/`224`/`226` V) und lokaler ISO-15118-EV-SoC (`730` % bei `740 = 1`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+HEMS-Ladestromgrenze (`1000` U16, ganze Ampere: `0` stoppt Laden, `6..max A` begrenzt Laden; abgerundet für Sicherungsschutz).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Modbus-TCP-Ladesteuerung mit `0xFFFFFFFF`-Sentinel-Schutz, Firmware-Abfrage und lokalem ISO-15118-Kabel-SoC (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 3.70 PCE EV11.3 Wallbox (Modbus TCP)
+
+- **Template-ID**: `pce_ev11_charger`
+- **Hersteller / Marke**: PCE
+- **Unterstützte Hardwaremodelle**: PCE EV11.3 11 kW Wallbox (Modbus TCP protocol V1.1, optional DIP-switch automatic 1P/3P switching)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, 0-basierte PDU Holding-Reg. `100`–`106` & `200`–`203`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+IEC-61851-Ladestatus (`100`), Relais-Phasenstatus (`101`), Autoswitch-DIP-Status (`103`), Aktiver Pilotstrom (`104` mA + Bit-15-3P-Flag), Impulsenergie (`106`, `1000 Imp = 1 kWh`) und geschätzte Wirkleistung im Zustand C2.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Ladestrom- & Phasensollwert (`200`: `0` Pause, `6000`–`16000` mA 1P, `0x8000 | mA` = `38768`–`48768` 3P) sowie automatischer Heartbeat (`203`, alle 20 s innerhalb des 60-s-Watchdogs).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale 1-/3-phasige PV-Überschussladung (bei aktivem DIP-Autoswitch) mit kontinuierlichem Watchdog-Heartbeat (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+## 4. Intelligente Netzzähler & Energieanalysatoren (50 Geräte)
 
 Netzzähler am Netzverknüpfungspunkt (PCC) bilden das Fundament des gesamten geschlossenen GEMS-Regelkreises. Sie erfassen kontinuierlich Netto-Netzbezug und -Einspeisung (W), Einzelphasenströme (L1, L2, L3 in A), Phasenspannungen (V), Energie-Zählwerke (kWh), gekoppelte Gaszählerstände (m³) sowie Viertelstunden-Spitzenwerte über optische deutsche mME/iMSys-SML/D0-Leseköpfe, DSMR/P1-Ports oder Hutschienen-Modbus-Zähler.
 
@@ -3725,7 +3812,25 @@ Cloud-freie lokale WLAN-P1-Integration über `/api/v1/data` JSON mit automatisch
 
 ---
 
-## 5. Intelligente Relais, Heizstäbe & Wärmepumpen (17 Geräte)
+### 4.50 Smappee Genius Flex Energiezähler (Lokales MQTTS)
+
+- **Template-ID**: `smappee_genius_flex_mqtt`
+- **Hersteller / Marke**: Smappee
+- **Unterstützte Hardwaremodelle**: Smappee Genius Flex Energy Controller (Local MQTT API App, Port 443)
+- **Kommunikationsschnittstelle**: Lokales MQTTS Port 443 (TLS, selbstsigniertes LAN-Zertifikat, MQTT-v3.1.1-Zugangsdaten, abonniert `metering/#`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aggregierte Netz-/Erzeugungs-/Speicherleistung (`metering/totals/power`, 5-s-Takt), Phasenströme/-spannungen (`metering/grid/<id>/*`) und kumulierte Bezugs-/Einspeiseenergie (Wh -> kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrieabonnement (keine Schreibbefehle; für lokale Wallbox-Steuerung mit `smappee_genius_flex` Modbus TCP kombinieren).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale LAN-Energiemessung für Smappee-Genius-Flex-Anlagen (inkl. PV-Erzeugungszählerrolle) ohne Cloud-Polling (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+## 5. Intelligente Relais, Heizstäbe & Wärmepumpen (27 Geräte)
 
 Intelligente Relais, stufenlose PV-Heizleistungsregler, FNN-Steuerbox-Schnittstellen und Wärmepumpen-Gateways steuern thermische Großverbraucher — wie SG-Ready- und Modbus-TCP-Wärmepumpen, Warmwasser-Einschraubheizkörper und Umwälzpumpen. GEMS aktiviert diese Lasten dynamisch bei PV-Überschuss oder günstigen/negativen Börsenstrompreisen und setzt §14a-EnWG- sowie §9-EEG-Signale mit striktem Verdichter-Taktschutz um.
 
@@ -3888,6 +3993,8 @@ SG-Ready / Smart Price Luxury Warmwasser-Boost (`697` / `47`) und Komfort-Temper
 
 #### Praktische Rolle & Automatisierung in GEMS
 Direkte WLAN-/Ethernet-Modbus-TCP-Integration für NIBE S-Serie Wärmepumpen zur thermischen Speicherung bei PV-Überschuss und günstigen EPEX-Stunden.
+
+Hinweis: Ab NIBE S-Serie (und KNV Topline S) Firmware 4.7.5+ / 4.13.12+ unterstützt GEMS zusätzlich natives 4-Stufen-SG-Ready über Holding `6008` (Status Input `1911`) sowie optionale externe Leistungsbegrenzung über `2741` / `6007` (`0,1 kW`-Schritte), mit Fallback auf `697` / `47`.
 
 ---
 
@@ -4100,4 +4207,185 @@ Sichere potenzialfreie Mehrkanal-Hutschienen-Relaissteuerung für SG-Ready-Wärm
 
 ---
 
-*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 204 Hardware-Integrationsprofile (219 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
+
+### 5.18 iDM Wärmepumpe (Navigator 2.0 Modbus TCP)
+
+- **Template-ID**: `idm_heatpump`
+- **Hersteller / Marke**: iDM
+- **Unterstützte Hardwaremodelle**: iDM AERO / TERRA Heat Pumps with Navigator 2.0 controller
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, FC04 Word-Swapped `FLOAT32 CDAB` lesen / FC16 schreiben)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Elektrische Leistungsaufnahme (`4122` `FLOAT32 CDAB` kW, umgerechnet in W) und Warmwassertemperatur oben B48 (`1014` °C).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Deduplizierte EEPROM-schonende FC16-Schreibzugriffe für Systembetriebsart (`1005`), externe Warmwasseranforderung (`1712`, Coil-Fallback) und Warmwassersollwert (`1032`, `35–70 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Cloudfreie lokale Steuerung (Warmwasser-Boost, Standby-Sperre und Sollwertvorgabe) für iDM Navigator-2.0-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.19 Alpha Innotec / Novelan Wärmepumpe (Luxtronik 2.0 Modbus TCP)
+
+- **Template-ID**: `alpha_innotec_heatpump`
+- **Hersteller / Marke**: Alpha Innotec
+- **Unterstützte Hardwaremodelle**: Alpha Innotec & Novelan Heat Pumps with Luxtronik 2.0 controller (Modbus/GLT interface enabled)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, FC04 Input-Lesen / FC06 Holding-Schreiben)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Systemstatus (`37` FC04) und Warmwassertemperatur TBW (`4` FC04, `0,1 °C`). (Für elektrische Echtzeitleistung in W optional Submeter koppeln.)
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Warmwassersollwert (`5`, `0,1 °C`, `30–65 °C`), Heizbetriebsart (`7`) und Warmwasserbetriebsart (`8`: `0` Auto, `2` Party/Boost, `4` Aus).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale 4-Stufen-Betriebsartsteuerung (Auto/Party/Aus) und Warmwasser-Sollwertanhebung für Alpha Innotec und Novelan (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.20 Samsung EHS Wärmepumpe (MIM-B19N / MIM-B19NT Modbus RTU)
+
+- **Template-ID**: `samsung_ehs_heatpump`
+- **Hersteller / Marke**: Samsung
+- **Unterstützte Hardwaremodelle**: Samsung EHS Mono / Split / TDM Plus via MIM-B19N or MIM-B19NT Modbus Interface
+- **Kommunikationsschnittstelle**: Modbus RTU `9600 8E1` (oder TCP-RS485-Gateway Port 502, Standard-Unit-ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Wärmepumpenstatus (`52` FC04, Fallback FC03) und aktuelle Warmwassertemperatur (`75` FC03, `0,1 °C`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Wärmepumpe Ein/Aus (`52`), WW-Freigabe (`72`), WW-Modus (`73`: `0` Eco, `1` Standard, `2` Power, `3` Force) und WW-Sollwert (`74`, `0,1 °C`, `30–70 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokaler PV-Überschuss-Warmwasserboost (Power/Force), Eco-Sperre und Sollwertsteuerung über Samsung MIM-B19N(T) (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.21 Hoval Wärmepumpe (TopTronic E Modbus TCP / RTU)
+
+- **Template-ID**: `hoval_heatpump`
+- **Hersteller / Marke**: Hoval
+- **Unterstützte Hardwaremodelle**: Hoval Belaria / Thermalia / UltraSource with TopTronic E & HovalConnect Modbus Gateway
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 oder RS-485 `9600 8N1` (Standard-Unit-ID: 1, Big-Endian Holding-Reg.)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aktuelle elektrische Leistung (`25611` I16 `0,1 kW`, Fallback `18737`), Gesamte elektrische Energie (`25613` U32 BE kWh) und WW-Temp. oben SF1 (`1500` `0,1 °C`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+WW-Betriebsart (`1496`: `0` Standby, `1` Woche 1, `4` Konstant-Boost) und WW-Sollwert (`1497`, `0,1 °C`, `30–70 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Stromverbrauchsmessung und Warmwasserspeicher-Optimierung für Hoval TopTronic-E-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.22 Kermi x-change Wärmepumpe (x-center pro Modbus TCP / RTU)
+
+- **Template-ID**: `kermi_heatpump`
+- **Hersteller / Marke**: Kermi
+- **Unterstützte Hardwaremodelle**: Kermi x-change dynamic pro / fresh with x-center pro controller (Heat Pump module)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 oder RS-485 `38400 8N1` (**Standard-Unit-ID: `40`**)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aktuelle elektrische Gesamtleistung (`108` I16, `0,1 kW` = `100 W/LSB`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+PV-Modulation Überschussleistung (`301` W, Reset auf `0` beim Beenden) und PV-WW-Sollwert (`303`, `1 °C`, `30–65 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Aktiviert die native Kermi-PV-Modulation mit elektrischer Leistungsmessung (Unit-ID `40` & `38400 8N1` voreingestellt; `experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.23 OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)
+
+- **Template-ID**: `ochsner_ots_heatpump`
+- **Hersteller / Marke**: OCHSNER
+- **Unterstützte Hardwaremodelle**: OCHSNER Air Falcon, Air Hawk, Terra DX/SW with OTS controller >= V3.0 (ZBH-Modbus)
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 oder RS-485 `9600 8N1` (Standard-Unit-ID: 1, getrennte Schreibreg. `1`–`4`, Echo auf `11`–`14`)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Systemstatus (`49`), WW-Temp. T-WW (`29`, `1 °C`) und summierte Strombedarfszähler (`97`/`99`/`101`/`103` U32 CDAB kWh: Heizen, Kühlen, WW, Abtauen).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Schreib-Register Anlagenbetriebsart (`1`: `0` Aus, `1` Heizen), WW-Modus (`3`: `0`/`1`) und WW-Sollwert (`4`, `0,1 °C`, `30–70 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Modbus-Energieerfassung, PV-WW-Boost und Sperrzeitsteuerung für OCHSNER OTS >= V3.0 Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.24 M-TEC Wärmepumpe (WPD / WPS / WPL / WPLK Modbus TCP)
+
+- **Template-ID**: `mtec_heatpump`
+- **Hersteller / Marke**: M-TEC
+- **Unterstützte Hardwaremodelle**: M-TEC WPD, WPS, WPL & WPLK Series Heat Pumps
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Standard-Unit-ID: 1, FC03 Lesen / FC16 Schreiben)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aktuelle elektrische Wärmepumpenleistung (`707` U16 W), Gesamte elektrische Energie (`702` I32 CDAB kWh) und aktuelle WW-Temperatur (`401` `0,1 °C`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+FC16-Schreibzugriffe für WW-Sollwert (`402`, `0,1 °C`, `30–52 °C`), WW-Modus (`403`: `0` Aus, `1` Auto, `2` Normal, `3` Zwangsladung), Systemmodus (`1500`, stellt vorherigen Modus nach Sperre wieder her) und PV-Überschuss-Reset (`1000 = 0`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Echtzeit-Leistungsmessung sowie WW-Zwangsladung und Sperrsteuerung für M-TEC-Wärmepumpen unter Beibehaltung der ursprünglichen Systembetriebsart (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.25 KNV Greenline Wärmepumpe (IO7 Modbus TCP / RTU)
+
+- **Template-ID**: `knv_greenline_heatpump`
+- **Hersteller / Marke**: KNV
+- **Unterstützte Hardwaremodelle**: KNV Greenline Heat Pumps with IO7 controller
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 oder RS-485 `9600 8N1` (**Standard-Unit-ID: `241`**, FC04 Lesen / FC16 Schreiben)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Wärmepumpenstatus (`34` FC04) und Warmwassertemperatur (`12` FC04, `0,1 °C`). (Thermischer Wert `52` wird bewusst nicht als elektrische Leistung gemeldet.)
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+FC16-Schreibzugriffe für HK1-Heizfreigabe (`100`), WW-Freigabe (`124`) und WW-Sollwert (`125`, `0,1 °C`, `30–65 °C`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Heiz-/WW-Freigabe und Sollwertsteuerung für KNV-IO7-Regler mit automatisch vorbelegter Unit-ID `241` (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.26 Gree Versati Wärmepumpe (Split / Monoblock / All-in-One Modbus RTU)
+
+- **Template-ID**: `gree_versati_heatpump`
+- **Hersteller / Marke**: Gree
+- **Unterstützte Hardwaremodelle**: Gree Versati III / IV Split, Monoblock & All-in-One Air-to-Water Heat Pumps (Modbus RTU V1.7)
+- **Kommunikationsschnittstelle**: Modbus RTU `9600 8N1` (oder TCP-RS485-Gateway Port 502, Standard-Unit-ID: 1; Adressen `0` und `126` vermeiden)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Gerätestatus (`117` FC03) und Speicherregeltemperatur (`128` FC03, `1 °C`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Warmwasserspeicher-Sollwert (`13` FC06, `1 °C`, `40–75 °C`) und Ein/Aus (`42` FC06: `0xAA` EIN / `0x55` AUS).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale GLT-Ein/Aus-Steuerung und Warmwasserspeicher-Sollwertanhebung für Gree Versati Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+### 5.27 ThermannPro Wärmepumpe (THE-006F1 - THE-024F3 Modbus RTU / TCP)
+
+- **Template-ID**: `thermannpro_heatpump`
+- **Hersteller / Marke**: ThermannPro
+- **Unterstützte Hardwaremodelle**: ThermannPro THE-006F1 through THE-024F3 Air-to-Water Heat Pumps (Protocol V1.0)
+- **Kommunikationsschnittstelle**: Modbus RTU `9600 8N1` (oder COM2-TCP-Konverter Port 502, Standard-Unit-ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Verdichterfrequenz (`0x0040` Hz), WW-Speichertemp. T16 (`0x0054` °C) und optionaler 6-Minuten-Verbrauch (`0x00E1` Wh, skaliert in mittlere W).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+WW-Sollwert (`0x0302`, `20–75 °C`, `1 °C`), Ein/Aus (`0x0305`) und Benutzermodus (`0x0307`: `0` Standard, `1` Powerful-Boost, `2` Silent).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale Standard/Powerful-Umschaltung, Sperrbetrieb und WW-Sollwertanhebung für ThermannPro-Wärmepumpen (`experimentell`, Live-Hardwaretest ausstehend).
+
+---
+
+*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 219 Hardware-Integrationsprofile (234 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*

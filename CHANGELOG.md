@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.75.0] - 2026-12-11
+
+### Added
+- **15 New Local Hardware Templates — 14 Modbus Drivers + Smappee Genius Flex Local MQTTS Meter (`234` Registered Templates — `228` Physical + `6` Simulation, `GRID-EMS-SERVER` Lockstep):**
+  - **Energy Meter (Local MQTTS — Port `443`):** Added **Smappee Genius Flex Energy Meter** (`smappee_genius_flex_mqtt`, zero-dependency TLS MQTT v3.1.1 subscriber on `metering/#` with 5-second push cadence, per-phase currents and voltages, cumulative import/export energy, PV production meter role support, automatic reconnect backoff, and stale-telemetry detection; flagged `experimental` pending live hardware sign-off).
+  - **EV Charging Stations (Modbus TCP — Local LAN Control):** Added **Smappee Genius Flex EV Line** (`smappee_genius_flex`, default TCP port `5020`, supporting both AC current limits and DC power limits plus cable-reported DC EV SoC without cloud rate limits), **Spelsberg Wallbox Smart Pro** (`spelsberg_charger`, TCP port `502`, full per-phase current/voltage telemetry, firmware readout, and local ISO 15118 EV battery SoC), and **PCE EV11.3 Wallbox** (`pce_ev11_charger`, TCP port `502`, milliamp current control with 1-phase/3-phase encoding when automatic phase switching is enabled and automatic heartbeat keep-alive).
+  - **AC Battery & Microinverter Storage (Modbus TCP):** Added **Atmoce M-Gateway / M-ELV AC Battery & Microinverter** (`atmoce_bess`, TCP port `502`, live PV/battery/optional site-meter power, SoC, dynamic charge/discharge power limits, charge/discharge/hold dispatch, and PV active-power curtailment).
+  - **Heat Pumps (Modbus TCP / RTU — Local Thermal & SG-Ready Style Control):** Added **iDM Navigator 2.0** (`idm_heatpump`, electrical power readout and deduplicated write protection), **Alpha Innotec / Novelan Luxtronik 2.0** (`alpha_innotec_heatpump`), **Samsung EHS MIM-B19N / MIM-B19NT** (`samsung_ehs_heatpump`, automatic `9600 8E1` serial default), **Hoval TopTronic E** (`hoval_heatpump`), **Kermi x-change / x-center pro** (`kermi_heatpump`, automatic Unit ID `40` and `38400 8N1` serial default), **OCHSNER Air Falcon / Hawk OTS >= V3.0** (`ochsner_ots_heatpump`), **M-TEC WPD / WPS / WPL / WPLK** (`mtec_heatpump`, preserving the active system operating mode across lockouts), **KNV Greenline IO7** (`knv_greenline_heatpump`, automatic Unit ID `241` default), **Gree Versati** (`gree_versati_heatpump`), and **ThermannPro** (`thermannpro_heatpump`). All 14 Modbus profiles are initially flagged `experimental` pending final commissioning validation on physical hardware.
+
+### Changed
+- **NIBE S-Series Heat Pump Firmware `4.7.5+` / `4.13.12+` Controls (also KNV Topline S):** Extended `nibe_heatpump` with native 4-state SG-Ready dispatch via Holding register `6008` (with live status readback on Input register `1911` and graceful fallback to legacy Holding registers `697` / `47` on older firmware), optional external electrical power limiting (`2741` enable + `6007` in `0.1 kW` steps), and safe shutdown restoration.
+
+---
+
 ## [v9.74.0] - 2026-12-11
 
 ### Changed

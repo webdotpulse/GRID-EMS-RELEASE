@@ -2,7 +2,7 @@
 
 > 🌐 **Langue** : [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | **🇫🇷 Français** | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 204 profils matériels (219 modèles enregistrés).
+> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 219 profils matériels (234 modèles enregistrés).
 
 ---
 
@@ -12,16 +12,16 @@
 2. [Rôle Concret de GEMS avec Vos Appareils](#rôle-concret-de-gems-avec-vos-appareils)
 3. [Matrice Récapitulative par Catégorie](#matrice-récapitulative-par-catégorie)
    - [Onduleurs Solaires & Hybrides (43 Appareils)](#tableau-récapitulatif-onduleurs-solaires-hybrides-43-appareils)
-   - [Systèmes Dédiés de Stockage par Batterie (28 Appareils)](#tableau-récapitulatif-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-28-appareils)
-   - [Bornes de Recharge VE & Wallbox (67 Appareils)](#tableau-récapitulatif-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-67-appareils)
-   - [Compteurs Intelligents & Analyseurs de Réseau (49 Appareils)](#tableau-récapitulatif-compteurs-intelligents-analyseurs-de-réseau-49-appareils)
-   - [Relais Intelligents & Actionneurs Thermiques (17 Appareils)](#tableau-récapitulatif-relais-intelligents-actionneurs-thermiques-17-appareils)
+   - [Systèmes Dédiés de Stockage par Batterie (29 Appareils)](#tableau-récapitulatif-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-29-appareils)
+   - [Bornes de Recharge VE & Wallbox (70 Appareils)](#tableau-récapitulatif-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-70-appareils)
+   - [Compteurs Intelligents & Analyseurs de Réseau (50 Appareils)](#tableau-récapitulatif-compteurs-intelligents-analyseurs-de-réseau-50-appareils)
+   - [Relais Intelligents & Actionneurs Thermiques (27 Appareils)](#tableau-récapitulatif-relais-intelligents-actionneurs-thermiques-27-appareils)
 4. [Spécifications Détaillées par Appareil](#spécifications-détaillées-par-appareil)
    - [1. Onduleurs Solaires & Hybrides (43 Appareils)](#1-onduleurs-solaires-hybrides-43-appareils)
-   - [2. Systèmes Dédiés de Stockage par Batterie (28 Appareils)](#2-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-28-appareils)
-   - [3. Bornes de Recharge VE & Wallbox (67 Appareils)](#3-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-67-appareils)
-   - [4. Compteurs Intelligents & Analyseurs de Réseau (49 Appareils)](#4-compteurs-intelligents-analyseurs-de-réseau-49-appareils)
-   - [5. Relais Intelligents & Actionneurs Thermiques (17 Appareils)](#5-relais-intelligents-actionneurs-thermiques-17-appareils)
+   - [2. Systèmes Dédiés de Stockage par Batterie (29 Appareils)](#2-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-29-appareils)
+   - [3. Bornes de Recharge VE & Wallbox (70 Appareils)](#3-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-70-appareils)
+   - [4. Compteurs Intelligents & Analyseurs de Réseau (50 Appareils)](#4-compteurs-intelligents-analyseurs-de-réseau-50-appareils)
+   - [5. Relais Intelligents & Actionneurs Thermiques (27 Appareils)](#5-relais-intelligents-actionneurs-thermiques-27-appareils)
 5. [Protocoles de Communication & Configuration Réseau](#protocoles-de-communication-configuration-réseau)
 
 ---
@@ -39,7 +39,7 @@ Chaque pilote matériel natif dans GEMS est classé selon un niveau de validatio
 ### Profils Fonctionnels Matériels Standardisés
 Chaque intégration matérielle dans GEMS expose un socle normalisé de télémétrie et de contrôle actif :
 
-- **Acquisition Télémétrique Universelle** : Prise en charge sur les 204 profils matériels (219 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
+- **Acquisition Télémétrique Universelle** : Prise en charge sur les 219 profils matériels (234 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
 - **Modulation Dynamique du Courant VE & Commutation de Phases** : Implémentée par les bornes VE intelligentes pour moduler l'intensité en temps réel (6 A–32 A) et basculer automatiquement le contacteur entre monophasé et triphasé.
 - **Pilotage Bidirectionnel de Stockage & Limites BMS Dynamiques** : Implémenté par les onduleurs hybrides et systèmes BESS pour forcer la charge ou la décharge tout en respectant en direct les limites thermiques et d'intensité du BMS.
 - **Bridage Solaire Actif (Écrêtement)** : Implémenté par les onduleurs photovoltaïques pour réduire proportionnellement la production lors des prix spot négatifs, des ordres de téléconduite gestionnaire de réseau ou des contraintes zéro-injection.
@@ -160,7 +160,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Solar-Log Base / 300 / 1200 / 2000 Gateway** | `solarlog_gateway` | Solar-Log | `MODBUS` | Modbus TCP Port 502, FC04 Input Registers (Slave ID: 1, 32-bit LE word order) | Total Plant AC Power (`3502` W), Daily Yield (`3508` Wh), Total Yield (`3516` Wh). | Supervision seule (Télémétrie en lecture seule) | Intégration SCADA locale en lecture seule pour centrales PV Solar-Log existantes avec décodage des mots 32 bits little-endian sur registres FC04. |
 | **Hoymiles HiOne Hybrid Inverter & Storage** | `hoymiles_hione` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 (DTS stick) | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
 
-### Tableau Récapitulatif : Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (28 Appareils)
+### Tableau Récapitulatif : Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (29 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -192,8 +192,9 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Port 5021 (cycle recommandé 3 s) | Puissance active AC (W), SOC batterie (%), limites dynamiques de charge/décharge (W), état BMS via SunSpec Modèle 65301 ; puissance réseau (W) optionnelle via Modèle 65303 | Consigne de puissance active (Charge / Décharge / Maintien), consigne réactive (VAr), retour au mode par défaut, rafraîchissement watchdog 10 s | Implémenté selon la spécification officielle Octave SunSpec Modèle 65301 (Octave Circular, One, One Plus) sur le port TCP 5021 avec rafraîchissement automatique du watchdog 10 s, bridage selon les limites BMS dynamiques et retour sécurisé au mode par défaut à l'arrêt. Conservé en statut `experimental` jusqu'à validation sur matériel réel. |
 | **iWell Cube / Mega Commercial BESS** | `iwell_bess` | iWell | `MODBUS` | Modbus TCP Port 502 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
 | **Hoymiles HoyUltra Commercial ESS** | `hoymiles_hoyultra` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | Puissance active AC (W), énergie cumulée (kWh), SOC batterie (%) lorsque SunSpec Modèle 101–103 / 701 + 124 est activé | Supervision seule (Télémétrie en lecture seule) | Supervision Modbus locale expérimentale en lecture seule (aucune écriture de consigne). Fonctionne dès que SunSpec Modbus est actif ; utilisez un profil Modbus personnalisé pour les tables de registres spécifiques au site en attendant la validation matérielle. |
+| **Atmoce M-Gateway / M-ELV Batterie AC & Micro-onduleur** | `atmoce_bess` | Atmoce | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding Big-Endian `60027`–`60322`) | Puissance PV (`60069` U32 W), Puissance batterie (`60071` I32 W), Puissance réseau optionnelle (`60073` I32 W), SoC batterie (`60095` %), Énergie cumulée déchargée (`60172` U64 `0,01 kWh`, secours PV `60160`), Limites dynamiques charge/décharge (`60200`/`60202` U32 `10 W`). | Mode commande distante (`60301` : `0` local, `1` distant), Consigne batterie charge/décharge/maintien (`60316` I32 W) et Écrêtage puissance active PV (`60322` U32 W, `0xFFFFFFFF` illimité). Restaure le mode local à l'arrêt. | Orchestration locale Modbus TCP pour stockage AC et micro-onduleurs Atmoce (`expérimental`, en attente de validation terrain). |
 
-### Tableau Récapitulatif : Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (67 Appareils)
+### Tableau Récapitulatif : Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (70 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -264,8 +265,11 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Smappee EV Line (Local OCPP 1.6-J Pass-Through)** | `smappee_charger` | Smappee | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`, local CSMS allowlisting required) | Puissance de charge instantanée (W), énergie de session et cumulée (kWh), courants par phase (L1/L2/L3 A), tensions par phase (L1/L2/L3 V) | Limite dynamique de courant de charge (6A–Max via OCPP 1.6-J SetChargingProfile) | Intégration expérimentale OCPP 1.6-J strictement locale en pass-through (zéro polling cloud). Nécessite l'autorisation (allowlisting) de l'URL CSMS locale sur les bornes Smappee verrouillées. |
 | **Wallbox Supernova DC Fast Charger (OCPP 1.6-J)** | `wallbox_supernova` | Wallbox | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Puissance de charge instantanée (W), énergie de session et cumulée (kWh), courants par phase (L1/L2/L3 A), tensions par phase (L1/L2/L3 V) | Limite dynamique de courant de charge (6A–Max via OCPP 1.6-J SetChargingProfile) | Intégration OCPP 1.6-J strictement locale (sans cloud) via le hub WebSocket intégré à GEMS pour la charge sur surplus solaire, le délestage dynamique et l'écrêtage de puissance. |
 | **Zerova (Phihong) DS / DQ / DZ DC Fast Charger (OCPP 1.6-J)** | `zerova_dc_charger` | Zerova | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Puissance de charge instantanée (W), énergie de session et cumulée (kWh), courants par phase (L1/L2/L3 A), tensions par phase (L1/L2/L3 V) | Limite dynamique de courant de charge (6A–Max via OCPP 1.6-J SetChargingProfile) | Intégration OCPP 1.6-J strictement locale (sans cloud) via le hub WebSocket intégré à GEMS pour la charge sur surplus solaire, le délestage dynamique et l'écrêtage de puissance. |
+| **Smappee Genius Flex EV Line (Modbus TCP Local)** | `smappee_genius_flex` | Smappee | `MODBUS` | Modbus TCP Port par défaut 5020 (configurable ; ID d'unité `1..N` par connecteur, `FLOAT32` Big-Endian) | Type de connecteur (`30` AC/DC), Courant AC / Puissance DC max. (`32`/`34`), Puissance active (`107` W), Courants L1–L3 (`109`/`111`/`113` A), Énergie totale (`123` Wh), Phases AC actives (`261`) et SoC EV DC (`260` %). | Consigne courant AC (`257` `FLOAT32 BE` via FC16, `6..max A`) et pause/reprise (`255`) ; consigne puissance DC (`259` U16 kW) et arrêt/marche (`256`). | Gestion locale du surplus solaire et de la charge dynamique sur bornes Smappee AC et DC EV Line sans limite API cloud ni liste blanche OCPP (`expérimental`, en attente de validation terrain). |
+| **Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)** | `spelsberg_charger` | Spelsberg | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding `U32` Big-Endian `133`–`1000`) | Courant matériel max. (`133` A), Version firmware (`153`–`155`), Courants L1–L3 (`212`/`214`/`216` mA), Énergie totale (`218` Wh), Puissance totale (`220` W), Tensions L1–L3 (`222`/`224`/`226` V) et SoC EV local ISO 15118 (`730` % si `740 = 1`). | Limite de courant HEMS (`1000` U16, ampères entiers : `0` arrête la charge, `6..max A` module le courant ; arrondi inférieur pour la protection disjoncteur). | Pilotage local Modbus TCP avec filtrage `0xFFFFFFFF`, lecture firmware et télémétrie SoC câble ISO 15118 (`expérimental`, en attente de validation terrain). |
+| **PCE EV11.3 Wallbox (Modbus TCP)** | `pce_ev11_charger` | PCE | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding PDU base 0 `100`–`106` & `200`–`203`) | État de charge IEC 61851 (`100`), État relais phases (`101`), Drapeau DIP commutation (`103`), Courant pilote appliqué (`104` mA + bit 15 3P), Énergie session (`106`, `1000 imp = 1 kWh`) et puissance estimée en état C2. | Consigne courant & phase (`200` : `0` pause, `6000`–`16000` mA 1P, `0x8000 | mA` = `38768`–`48768` 3P) plus heartbeat tournant automatique (`203`, renouvelé toutes les 20 s pour le watchdog 60 s). | Modulation locale du surplus solaire 1P/3P (si le DIP autoswitch est activé) avec maintien continu du watchdog heartbeat (`expérimental`, en attente de validation terrain). |
 
-### Tableau Récapitulatif : Compteurs Intelligents & Analyseurs de Réseau (49 Appareils)
+### Tableau Récapitulatif : Compteurs Intelligents & Analyseurs de Réseau (50 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -318,8 +322,9 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Shelly PM1 / Plus PM Mini / Pro PM (Read-Only Sub-Meter)** | `shelly_pm_meter` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/PM1.GetStatus` / `/rpc/Switch.GetStatus`) | Active Power (`apower` W), Voltage (V), Signed Current (A), Import Energy (`aenergy.total` Wh → kWh), Returned Energy (`ret_aenergy.total` Wh → kWh). | Autonome / Lecture seule | Sous-compteur monophasé strictement en lecture seule via `/rpc/PM1.GetStatus` (secours mis en cache sur `/rpc/Switch.GetStatus`). Aucune interface de coupure exposée pour protéger les charges critiques. |
 | **Schneider Electric PowerTag Energy (Panel Server / Smartlink)** | `schneider_powertag` | Schneider Electric | `MODBUS` | Modbus TCP Port 502 (Virtual Unit IDs `100+`) | Total Active Power (`0x0BF3` Float32 W), Per-Phase Power (`0x0BED` W), Phase Currents (`0x0BB7` A), L-N Voltages (`0x0BD3` V), Delivered Energy (`0x0C87` Int64 Wh), Received Energy (`0x0C8B` Int64 Wh). | Autonome / Lecture seule | Supervision en lecture seule des capteurs sans fil Schneider Electric PowerTag Energy derrière EcoStruxure Panel Server ou PowerTag Link (Unit ID virtuels `100+`, lecture directe en watts, garde-fous `NaN`/sentinelles). |
 | **Chargee Sparky / Flint P1 Smart Meter (Local HTTP)** | `chargee_sparky_p1` | Chargee | `REST` | Local Wi-Fi HTTP Port 80 (`/api/v1/data` JSON & `/api/v1/telegram` DSMR) | Net Grid Power (W), Import & Export Energy (kWh), Phase Voltages (V) & Currents (A), Gas/Water (m³), Quarter-Hour & Monthly Peak (W), Serial Number (`/api`). | Autonome / Lecture seule | Intégration compteur P1 Wi-Fi locale sans cloud lisant `/api/v1/data` JSON avec secours automatique vers les télégrammes DSMR bruts sur `/api/v1/telegram` et lecture du numéro de série sur `/api`. |
+| **Compteur Smappee Genius Flex (MQTTS Local)** | `smappee_genius_flex_mqtt` | Smappee | `NETWORK` | MQTTS Local Port 443 (TLS, certificat LAN auto-signé, identifiants MQTT v3.1.1, abonnement `metering/#`) | Puissances agrégées réseau/production/stockage (`metering/totals/power`, toutes les 5 s), courants/tensions par phase (`metering/grid/<id>/*`) et énergies cumulées import/export (Wh -> kWh). | Abonnement télémétrie en lecture seule (aucune écriture ; associer à `smappee_genius_flex` Modbus TCP pour le pilotage de borne VE). | Mesure énergétique locale LAN pour sites Smappee Genius Flex (rôle compteur PV pris en charge) sans interrogation cloud (`expérimental`, en attente de validation terrain). |
 
-### Tableau Récapitulatif : Relais Intelligents & Actionneurs Thermiques (17 Appareils)
+### Tableau Récapitulatif : Relais Intelligents & Actionneurs Thermiques (27 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -340,12 +345,22 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Vaillant aroTHERM / flexoTHERM (Passerelle VR 921 / eBUS & SG-Ready)** | `vaillant_heatpump` | Vaillant | `MODBUS` | Port par défaut : 502 / ID d'unité : 1 | Puissance électrique active (`300` W), Télémétrie thermique ballon ECS & départ (`301` `0,1 °C`), État SG-Ready (`310`). | SG-Ready 4 états (`1` EVU-Sperre §14a, `2` Normal, `3` Boost Solaire, `4` Boost Forcé) & Consigne ECS (`302`). | Gestion thermique Modbus TCP sans cloud pour pompes à chaleur Vaillant aroTHERM et flexoTHERM : boost solaire, absorption à prix négatifs et conformité §14a EnWG. |
 | **Fronius Ohmpilot PV Solar Diverter (Solar API v1)** | `fronius_ohmpilot` | Fronius | `REST` | Local HTTP Port 80 (`/solar_api/v1/GetOhmPilotRealtimeData.cgi`) | Diverted Active Power (`PowerReal_PAC_Sum` W), Consumed Energy (`EnergyReal_WAC_Sum_Consumed` Wh → kWh), Tank Temperature (`Temperature_Channel_1` °C). | Supervision seule (Télémétrie en lecture seule) | Supervision locale en lecture seule de la puissance dérivée Fronius Ohmpilot, de l'énergie thermique cumulée et de la température du ballon via Fronius Solar API v1. |
 | **Shelly Pro 2 / Pro 3 (Dry Contact Multi-Relay)** | `shelly_pro_2` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/Switch.GetStatus` & `/rpc/Switch.Set`, channels `1–3`) | Relay Channel Power (W, when reported) and Cumulative Energy (kWh). | État de sortie contact sec libre de potentiel (Marche / Arrêt via `/rpc/Switch.Set`, canal `1–3` mappé vers RPC `id=0..2`). | Commutation sécurisée par contacts secs rail DIN multi-canaux pour pompes à chaleur SG-Ready, entrées chauffe-eau et contacteurs externes via HTTP RPC Gen2+ local. |
+| **Pompe à chaleur iDM (Navigator 2.0 Modbus TCP)** | `idm_heatpump` | iDM | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, FC04 `FLOAT32 CDAB` lecture / FC16 écriture) | Puissance électrique absorbée (`4122` `FLOAT32 CDAB` kW, convertie en W) et Température ECS haut B48 (`1014` °C). | Écritures FC16 dédupliquées (protection EEPROM) pour mode système (`1005`), demande ECS externe (`1712`, secours coil) et consigne ECS (`1032`, `35–70 °C`). | Pilotage local sans cloud (boost ECS, veille/blocage et consigne température) pour pompes à chaleur iDM Navigator 2.0 (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur Alpha Innotec / Novelan (Luxtronik 2.0 Modbus TCP)** | `alpha_innotec_heatpump` | Alpha Innotec | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, lecture FC04 / écriture FC06) | État système (`37` FC04) et Température ballon ECS TBW (`4` FC04, `0,1 °C`). (Associer un sous-compteur pour la puissance électrique en W.) | Consigne ECS (`5`, `0,1 °C`, `30–65 °C`), Mode chauffage (`7`) et Mode ECS (`8` : `0` Auto, `2` Party/Boost, `4` Arrêt). | Pilotage local 4 états (Auto/Party/Arrêt) et rehausse de consigne ECS pour Alpha Innotec et Novelan (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur Samsung EHS (MIM-B19N / MIM-B19NT Modbus RTU)** | `samsung_ehs_heatpump` | Samsung | `MODBUS` | Modbus RTU `9600 8E1` (ou passerelle TCP/RS485 Port 502, ID d'unité par défaut : 1) | État pompe à chaleur (`52` FC04, secours FC03) et température ECS actuelle (`75` FC03, `0,1 °C`). | Marche/Arrêt PAC (`52`), Activation ECS (`72`), Mode ECS (`73` : `0` Eco, `1` Standard, `2` Power, `3` Force) et consigne ECS (`74`, `0,1 °C`, `30–70 °C`). | Pilotage local du boost ECS solaire (modes Power/Force), verrouillage Eco et consigne via Samsung MIM-B19N(T) (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur Hoval (TopTronic E Modbus TCP / RTU)** | `hoval_heatpump` | Hoval | `MODBUS` | Modbus TCP Port 502 ou RS-485 `9600 8N1` (ID d'unité par défaut : 1, Holding Big-Endian) | Puissance électrique active (`25611` I16 `0,1 kW`, secours `18737`), Énergie électrique totale (`25613` U32 BE kWh) et Temp. ECS haut SF1 (`1500` `0,1 °C`). | Mode ECS (`1496` : `0` Veille, `1` Semaine 1, `4` Constant boost) et Consigne ECS (`1497`, `0,1 °C`, `30–70 °C`). | Mesure électrique locale et optimisation du ballon ECS sur pompes à chaleur Hoval TopTronic E (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur Kermi x-change (x-center pro Modbus TCP / RTU)** | `kermi_heatpump` | Kermi | `MODBUS` | Modbus TCP Port 502 ou RS-485 `38400 8N1` (**ID d'unité par défaut : `40`**) | Puissance électrique totale active (`108` I16, `0,1 kW` = `100 W/LSB`). | Puissance surplus PV modulation (`301` W, remise à `0` à l'arrêt) et Consigne ECS PV (`303`, `1 °C`, `30–65 °C`). | Active la modulation PV native Kermi avec retour de puissance électrique (pré-remplit ID `40` et `38400 8N1` ; `expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)** | `ochsner_ots_heatpump` | OCHSNER | `MODBUS` | Modbus TCP Port 502 ou RS-485 `9600 8N1` (ID d'unité par défaut : 1, registres écriture `1`–`4` recopiés sur `11`–`14`) | État système (`49`), Temp. ECS T-WW (`29`, `1 °C`) et compteurs d'énergie électrique cumulés (`97`/`99`/`101`/`103` U32 CDAB kWh). | Registres écriture seule Mode installation (`1` : `0` Arrêt, `1` Chauffage), Mode ECS (`3` : `0`/`1`) et Consigne ECS (`4`, `0,1 °C`, `30–70 °C`). | Suivi énergétique Modbus local, boost ECS solaire et effacement pour pompes à chaleur OCHSNER OTS >= V3.0 (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur M-TEC (WPD / WPS / WPL / WPLK Modbus TCP)** | `mtec_heatpump` | M-TEC | `MODBUS` | Modbus TCP Port 502 (ID d'unité par défaut : 1, lecture FC03 / écriture FC16) | Puissance électrique active (`707` U16 W), Énergie électrique totale (`702` I32 CDAB kWh) et température ECS actuelle (`401` `0,1 °C`). | Écritures FC16 pour consigne ECS (`402`, `0,1 °C`, `30–52 °C`), mode ECS (`403` : `0`–`3`), mode système (`1500`, restaure le mode précédent après blocage) et remise à zéro surplus PV (`1000 = 0`). | Mesure de puissance en direct, charge ECS forcée et effacement pour pompes à chaleur M-TEC tout en préservant le mode système initial (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur KNV Greenline (IO7 Modbus TCP / RTU)** | `knv_greenline_heatpump` | KNV | `MODBUS` | Modbus TCP Port 502 ou RS-485 `9600 8N1` (**ID d'unité par défaut : `241`**, FC04 lecture / FC16 écriture) | État pompe à chaleur (`34` FC04) et Température ECS (`12` FC04, `0,1 °C`). (Le compteur thermique `52` n'est pas confondu avec la puissance électrique.) | Écritures FC16 pour activation chauffage HC1 (`100`), activation ECS (`124`) et consigne ECS (`125`, `0,1 °C`, `30–65 °C`). | Pilotage local chauffage/ECS et consigne de température sur régulateurs KNV IO7 avec ID `241` pré-rempli automatiquement (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur Gree Versati (Split / Monobloc / Tout-en-un Modbus RTU)** | `gree_versati_heatpump` | Gree | `MODBUS` | Modbus RTU `9600 8N1` (ou passerelle TCP/RS485 Port 502, ID d'unité par défaut : 1 ; éviter `0` et `126`) | État unité (`117` FC03) et température de régulation ballon (`128` FC03, `1 °C`). | Consigne ballon d'eau chaude (`13` FC06, `1 °C`, `40–75 °C`) et Marche/Arrêt (`42` FC06 : `0xAA` ON / `0x55` OFF). | Pilotage BMS local marche/arrêt et rehausse de température ballon ECS pour pompes à chaleur Gree Versati (`expérimental`, en attente de validation terrain). |
+| **Pompe à chaleur ThermannPro (THE-006F1 - THE-024F3 Modbus RTU / TCP)** | `thermannpro_heatpump` | ThermannPro | `MODBUS` | Modbus RTU `9600 8N1` (ou convertisseur TCP COM2 Port 502, ID d'unité par défaut : 1) | Fréquence compresseur (`0x0040` Hz), Temp. ballon ECS T16 (`0x0054` °C) et consommation 6 min optionnelle (`0x00E1` Wh convertie en W moyen). | Consigne ECS (`0x0302`, `20–75 °C`, `1 °C`), Marche/Arrêt (`0x0305`) et Mode utilisateur (`0x0307` : `0` Standard, `1` Powerful boost, `2` Silencieux). | Commutation locale Standard/Powerful, coupure de blocage et boost ECS pour pompes à chaleur ThermannPro (`expérimental`, en attente de validation terrain). |
 
 ---
 
 ## Spécifications Détaillées par Appareil
 
-Vous trouverez ci-dessous la spécification technique exhaustive des 204 profils matériels pris en charge nativement par GEMS.
+Vous trouverez ci-dessous la spécification technique exhaustive des 219 profils matériels pris en charge nativement par GEMS.
 
 ## 1. Onduleurs Solaires & Hybrides (43 Appareils)
 
@@ -1125,7 +1140,7 @@ Supervision Modbus locale expérimentale en lecture seule (aucune écriture de c
 
 ---
 
-## 2. Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (28 Appareils)
+## 2. Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (29 Appareils)
 
 Les systèmes dédiés de stockage stationnaire (BESS) s'interfacent en Modbus TCP/RTU ou via des API HTTP REST locales pour superviser et piloter les batteries résidentielles et tertiaires indépendamment des onduleurs solaires. Ils fournissent en temps réel l'état de charge (SOC %), la puissance active et les limites dynamiques du BMS afin d'alimenter les algorithmes d'arbitrage, d'autoconsommation et d'écrêtement de pointe.
 
@@ -1633,7 +1648,25 @@ Supervision Modbus locale expérimentale en lecture seule (aucune écriture de c
 
 ---
 
-## 3. Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (67 Appareils)
+### 2.29 Atmoce M-Gateway / M-ELV Batterie AC & Micro-onduleur
+
+- **Identifiant du Modèle**: `atmoce_bess`
+- **Fabricant / Marque**: Atmoce
+- **Modèles Matériels Compatibles**: Atmoce MC100, MC100-T, MG100 Gateway, SCU, M-ELV AC Battery & Microinverter (Modbus TCP v1.6)
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding Big-Endian `60027`–`60322`)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance PV (`60069` U32 W), Puissance batterie (`60071` I32 W), Puissance réseau optionnelle (`60073` I32 W), SoC batterie (`60095` %), Énergie cumulée déchargée (`60172` U64 `0,01 kWh`, secours PV `60160`), Limites dynamiques charge/décharge (`60200`/`60202` U32 `10 W`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Mode commande distante (`60301` : `0` local, `1` distant), Consigne batterie charge/décharge/maintien (`60316` I32 W) et Écrêtage puissance active PV (`60322` U32 W, `0xFFFFFFFF` illimité). Restaure le mode local à l'arrêt.
+
+#### Rôle Pratique & Automatisation GEMS
+Orchestration locale Modbus TCP pour stockage AC et micro-onduleurs Atmoce (`expérimental`, en attente de validation terrain).
+
+---
+
+## 3. Bornes de Recharge pour Véhicules Électriques (VE) & Wallbox (70 Appareils)
 
 Les bornes de recharge VE communiquent via **bus de terrain Modbus TCP/RTU (intégration recommandée et privilégiée)**, **serveur WebSocket natif OCPP 1.6-J** ou **API HTTP REST locales**. Elles prennent en charge la modulation dynamique infra-seconde du courant (6 A à 32 A par pas de 0,1 A ou 1 A), la commutation automatique monophasé / triphasé (1,4 kW à 22 kW sur matériel compatible), le suivi du surplus solaire (mode Eco), l'écrêtement du tarif capacitaire flamand et la protection du disjoncteur principal. Point essentiel : l'intégration Modbus TCP permet à GEMS de réguler localement la vitesse de charge sans interrompre la connexion OCPP vers les plateformes externes de facturation CPO ou de remboursement employeur.
 
@@ -2843,7 +2876,61 @@ Intégration OCPP 1.6-J strictement locale (sans cloud) via le hub WebSocket int
 
 ---
 
-## 4. Compteurs Intelligents & Analyseurs de Réseau (49 Appareils)
+### 3.68 Smappee Genius Flex EV Line (Modbus TCP Local)
+
+- **Identifiant du Modèle**: `smappee_genius_flex`
+- **Fabricant / Marque**: Smappee
+- **Modèles Matériels Compatibles**: Smappee EV Wall, EV Base, EV One & EV Ultra (AC & DC connectors via Smappee Genius Flex local Modbus TCP app)
+- **Interface de Communication**: Modbus TCP Port par défaut 5020 (configurable ; ID d'unité `1..N` par connecteur, `FLOAT32` Big-Endian)
+
+#### Données de Télémétrie Lues par GEMS
+Type de connecteur (`30` AC/DC), Courant AC / Puissance DC max. (`32`/`34`), Puissance active (`107` W), Courants L1–L3 (`109`/`111`/`113` A), Énergie totale (`123` Wh), Phases AC actives (`261`) et SoC EV DC (`260` %).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne courant AC (`257` `FLOAT32 BE` via FC16, `6..max A`) et pause/reprise (`255`) ; consigne puissance DC (`259` U16 kW) et arrêt/marche (`256`).
+
+#### Rôle Pratique & Automatisation GEMS
+Gestion locale du surplus solaire et de la charge dynamique sur bornes Smappee AC et DC EV Line sans limite API cloud ni liste blanche OCPP (`expérimental`, en attente de validation terrain).
+
+---
+
+### 3.69 Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)
+
+- **Identifiant du Modèle**: `spelsberg_charger`
+- **Fabricant / Marque**: Spelsberg
+- **Modèles Matériels Compatibles**: Spelsberg Wallbox Smart Pro (11 kW & 22 kW, Modbus TCP register map v1.0.0)
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding `U32` Big-Endian `133`–`1000`)
+
+#### Données de Télémétrie Lues par GEMS
+Courant matériel max. (`133` A), Version firmware (`153`–`155`), Courants L1–L3 (`212`/`214`/`216` mA), Énergie totale (`218` Wh), Puissance totale (`220` W), Tensions L1–L3 (`222`/`224`/`226` V) et SoC EV local ISO 15118 (`730` % si `740 = 1`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Limite de courant HEMS (`1000` U16, ampères entiers : `0` arrête la charge, `6..max A` module le courant ; arrondi inférieur pour la protection disjoncteur).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local Modbus TCP avec filtrage `0xFFFFFFFF`, lecture firmware et télémétrie SoC câble ISO 15118 (`expérimental`, en attente de validation terrain).
+
+---
+
+### 3.70 PCE EV11.3 Wallbox (Modbus TCP)
+
+- **Identifiant du Modèle**: `pce_ev11_charger`
+- **Fabricant / Marque**: PCE
+- **Modèles Matériels Compatibles**: PCE EV11.3 11 kW Wallbox (Modbus TCP protocol V1.1, optional DIP-switch automatic 1P/3P switching)
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, Registres Holding PDU base 0 `100`–`106` & `200`–`203`)
+
+#### Données de Télémétrie Lues par GEMS
+État de charge IEC 61851 (`100`), État relais phases (`101`), Drapeau DIP commutation (`103`), Courant pilote appliqué (`104` mA + bit 15 3P), Énergie session (`106`, `1000 imp = 1 kWh`) et puissance estimée en état C2.
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne courant & phase (`200` : `0` pause, `6000`–`16000` mA 1P, `0x8000 | mA` = `38768`–`48768` 3P) plus heartbeat tournant automatique (`203`, renouvelé toutes les 20 s pour le watchdog 60 s).
+
+#### Rôle Pratique & Automatisation GEMS
+Modulation locale du surplus solaire 1P/3P (si le DIP autoswitch est activé) avec maintien continu du watchdog heartbeat (`expérimental`, en attente de validation terrain).
+
+---
+
+## 4. Compteurs Intelligents & Analyseurs de Réseau (50 Appareils)
 
 Les compteurs de tête constituent la base télémétrique de toute la boucle de régulation GEMS. Ils mesurent en continu la puissance nette prélevée/injectée, les courants par phase (L1, L2, L3 en A), les tensions simples/composées (L1, L2, L3 en V), les index d'énergie (kWh), le volume de gaz couplé (m³) et le registre officiel flamand de pointe quart-horaire (W). Cette lecture infra-seconde garantit un délestage instantané, le respect du zéro-injection et la protection des fusibles principaux.
 
@@ -3728,7 +3815,25 @@ Intégration compteur P1 Wi-Fi locale sans cloud lisant `/api/v1/data` JSON avec
 
 ---
 
-## 5. Relais Intelligents & Actionneurs Thermiques (17 Appareils)
+### 4.50 Compteur Smappee Genius Flex (MQTTS Local)
+
+- **Identifiant du Modèle**: `smappee_genius_flex_mqtt`
+- **Fabricant / Marque**: Smappee
+- **Modèles Matériels Compatibles**: Smappee Genius Flex Energy Controller (Local MQTT API App, Port 443)
+- **Interface de Communication**: MQTTS Local Port 443 (TLS, certificat LAN auto-signé, identifiants MQTT v3.1.1, abonnement `metering/#`)
+
+#### Données de Télémétrie Lues par GEMS
+Puissances agrégées réseau/production/stockage (`metering/totals/power`, toutes les 5 s), courants/tensions par phase (`metering/grid/<id>/*`) et énergies cumulées import/export (Wh -> kWh).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Abonnement télémétrie en lecture seule (aucune écriture ; associer à `smappee_genius_flex` Modbus TCP pour le pilotage de borne VE).
+
+#### Rôle Pratique & Automatisation GEMS
+Mesure énergétique locale LAN pour sites Smappee Genius Flex (rôle compteur PV pris en charge) sans interrogation cloud (`expérimental`, en attente de validation terrain).
+
+---
+
+## 5. Relais Intelligents & Actionneurs Thermiques (27 Appareils)
 
 Les relais intelligents, routeurs solaires et contacteurs pilotent les charges thermiques importantes — pompes à chaleur (via contacts secs SG-Ready ou Modbus TCP direct), ballons d'eau chaude sanitaire (ECS), pompes de filtration de piscine et thermoplongeurs électriques. GEMS enclenche ces équipements dès que le surplus solaire dépasse les seuils configurés ou lorsque les prix spot deviennent négatifs, avec une hystérésis stricte anti-court-cycle pour protéger les compresseurs.
 
@@ -3891,6 +3996,8 @@ Boost ECS SG-Ready / Smart Price Luxury (`697` / `47`) et consigne de températu
 
 #### Rôle Pratique & Automatisation GEMS
 Intégration directe Modbus TCP Wi-Fi/Ethernet pour pompes à chaleur NIBE Série S : renforce le stockage thermique durant les surplus solaires et les heures creuses EPEX.
+
+Note : Sur NIBE Série S (et KNV Topline S) firmware 4.7.5+ / 4.13.12+, GEMS prend également en charge le SG-Ready 4 états natif sur Holding `6008` (retour Input `1911`) et la limitation externe de puissance sur `2741` / `6007` (pas de `0,1 kW`), avec secours `697` / `47`.
 
 ---
 
@@ -4102,4 +4209,185 @@ Commutation sécurisée par contacts secs rail DIN multi-canaux pour pompes à c
 
 ---
 
-*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 204 profils d'intégration matérielle (219 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*
+
+### 5.18 Pompe à chaleur iDM (Navigator 2.0 Modbus TCP)
+
+- **Identifiant du Modèle**: `idm_heatpump`
+- **Fabricant / Marque**: iDM
+- **Modèles Matériels Compatibles**: iDM AERO / TERRA Heat Pumps with Navigator 2.0 controller
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, FC04 `FLOAT32 CDAB` lecture / FC16 écriture)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique absorbée (`4122` `FLOAT32 CDAB` kW, convertie en W) et Température ECS haut B48 (`1014` °C).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Écritures FC16 dédupliquées (protection EEPROM) pour mode système (`1005`), demande ECS externe (`1712`, secours coil) et consigne ECS (`1032`, `35–70 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local sans cloud (boost ECS, veille/blocage et consigne température) pour pompes à chaleur iDM Navigator 2.0 (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.19 Pompe à chaleur Alpha Innotec / Novelan (Luxtronik 2.0 Modbus TCP)
+
+- **Identifiant du Modèle**: `alpha_innotec_heatpump`
+- **Fabricant / Marque**: Alpha Innotec
+- **Modèles Matériels Compatibles**: Alpha Innotec & Novelan Heat Pumps with Luxtronik 2.0 controller (Modbus/GLT interface enabled)
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, lecture FC04 / écriture FC06)
+
+#### Données de Télémétrie Lues par GEMS
+État système (`37` FC04) et Température ballon ECS TBW (`4` FC04, `0,1 °C`). (Associer un sous-compteur pour la puissance électrique en W.)
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne ECS (`5`, `0,1 °C`, `30–65 °C`), Mode chauffage (`7`) et Mode ECS (`8` : `0` Auto, `2` Party/Boost, `4` Arrêt).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local 4 états (Auto/Party/Arrêt) et rehausse de consigne ECS pour Alpha Innotec et Novelan (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.20 Pompe à chaleur Samsung EHS (MIM-B19N / MIM-B19NT Modbus RTU)
+
+- **Identifiant du Modèle**: `samsung_ehs_heatpump`
+- **Fabricant / Marque**: Samsung
+- **Modèles Matériels Compatibles**: Samsung EHS Mono / Split / TDM Plus via MIM-B19N or MIM-B19NT Modbus Interface
+- **Interface de Communication**: Modbus RTU `9600 8E1` (ou passerelle TCP/RS485 Port 502, ID d'unité par défaut : 1)
+
+#### Données de Télémétrie Lues par GEMS
+État pompe à chaleur (`52` FC04, secours FC03) et température ECS actuelle (`75` FC03, `0,1 °C`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Marche/Arrêt PAC (`52`), Activation ECS (`72`), Mode ECS (`73` : `0` Eco, `1` Standard, `2` Power, `3` Force) et consigne ECS (`74`, `0,1 °C`, `30–70 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local du boost ECS solaire (modes Power/Force), verrouillage Eco et consigne via Samsung MIM-B19N(T) (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.21 Pompe à chaleur Hoval (TopTronic E Modbus TCP / RTU)
+
+- **Identifiant du Modèle**: `hoval_heatpump`
+- **Fabricant / Marque**: Hoval
+- **Modèles Matériels Compatibles**: Hoval Belaria / Thermalia / UltraSource with TopTronic E & HovalConnect Modbus Gateway
+- **Interface de Communication**: Modbus TCP Port 502 ou RS-485 `9600 8N1` (ID d'unité par défaut : 1, Holding Big-Endian)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique active (`25611` I16 `0,1 kW`, secours `18737`), Énergie électrique totale (`25613` U32 BE kWh) et Temp. ECS haut SF1 (`1500` `0,1 °C`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Mode ECS (`1496` : `0` Veille, `1` Semaine 1, `4` Constant boost) et Consigne ECS (`1497`, `0,1 °C`, `30–70 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Mesure électrique locale et optimisation du ballon ECS sur pompes à chaleur Hoval TopTronic E (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.22 Pompe à chaleur Kermi x-change (x-center pro Modbus TCP / RTU)
+
+- **Identifiant du Modèle**: `kermi_heatpump`
+- **Fabricant / Marque**: Kermi
+- **Modèles Matériels Compatibles**: Kermi x-change dynamic pro / fresh with x-center pro controller (Heat Pump module)
+- **Interface de Communication**: Modbus TCP Port 502 ou RS-485 `38400 8N1` (**ID d'unité par défaut : `40`**)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique totale active (`108` I16, `0,1 kW` = `100 W/LSB`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Puissance surplus PV modulation (`301` W, remise à `0` à l'arrêt) et Consigne ECS PV (`303`, `1 °C`, `30–65 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Active la modulation PV native Kermi avec retour de puissance électrique (pré-remplit ID `40` et `38400 8N1` ; `expérimental`, en attente de validation terrain).
+
+---
+
+### 5.23 Pompe à chaleur OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)
+
+- **Identifiant du Modèle**: `ochsner_ots_heatpump`
+- **Fabricant / Marque**: OCHSNER
+- **Modèles Matériels Compatibles**: OCHSNER Air Falcon, Air Hawk, Terra DX/SW with OTS controller >= V3.0 (ZBH-Modbus)
+- **Interface de Communication**: Modbus TCP Port 502 ou RS-485 `9600 8N1` (ID d'unité par défaut : 1, registres écriture `1`–`4` recopiés sur `11`–`14`)
+
+#### Données de Télémétrie Lues par GEMS
+État système (`49`), Temp. ECS T-WW (`29`, `1 °C`) et compteurs d'énergie électrique cumulés (`97`/`99`/`101`/`103` U32 CDAB kWh).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Registres écriture seule Mode installation (`1` : `0` Arrêt, `1` Chauffage), Mode ECS (`3` : `0`/`1`) et Consigne ECS (`4`, `0,1 °C`, `30–70 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Suivi énergétique Modbus local, boost ECS solaire et effacement pour pompes à chaleur OCHSNER OTS >= V3.0 (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.24 Pompe à chaleur M-TEC (WPD / WPS / WPL / WPLK Modbus TCP)
+
+- **Identifiant du Modèle**: `mtec_heatpump`
+- **Fabricant / Marque**: M-TEC
+- **Modèles Matériels Compatibles**: M-TEC WPD, WPS, WPL & WPLK Series Heat Pumps
+- **Interface de Communication**: Modbus TCP Port 502 (ID d'unité par défaut : 1, lecture FC03 / écriture FC16)
+
+#### Données de Télémétrie Lues par GEMS
+Puissance électrique active (`707` U16 W), Énergie électrique totale (`702` I32 CDAB kWh) et température ECS actuelle (`401` `0,1 °C`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Écritures FC16 pour consigne ECS (`402`, `0,1 °C`, `30–52 °C`), mode ECS (`403` : `0`–`3`), mode système (`1500`, restaure le mode précédent après blocage) et remise à zéro surplus PV (`1000 = 0`).
+
+#### Rôle Pratique & Automatisation GEMS
+Mesure de puissance en direct, charge ECS forcée et effacement pour pompes à chaleur M-TEC tout en préservant le mode système initial (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.25 Pompe à chaleur KNV Greenline (IO7 Modbus TCP / RTU)
+
+- **Identifiant du Modèle**: `knv_greenline_heatpump`
+- **Fabricant / Marque**: KNV
+- **Modèles Matériels Compatibles**: KNV Greenline Heat Pumps with IO7 controller
+- **Interface de Communication**: Modbus TCP Port 502 ou RS-485 `9600 8N1` (**ID d'unité par défaut : `241`**, FC04 lecture / FC16 écriture)
+
+#### Données de Télémétrie Lues par GEMS
+État pompe à chaleur (`34` FC04) et Température ECS (`12` FC04, `0,1 °C`). (Le compteur thermique `52` n'est pas confondu avec la puissance électrique.)
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Écritures FC16 pour activation chauffage HC1 (`100`), activation ECS (`124`) et consigne ECS (`125`, `0,1 °C`, `30–65 °C`).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage local chauffage/ECS et consigne de température sur régulateurs KNV IO7 avec ID `241` pré-rempli automatiquement (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.26 Pompe à chaleur Gree Versati (Split / Monobloc / Tout-en-un Modbus RTU)
+
+- **Identifiant du Modèle**: `gree_versati_heatpump`
+- **Fabricant / Marque**: Gree
+- **Modèles Matériels Compatibles**: Gree Versati III / IV Split, Monoblock & All-in-One Air-to-Water Heat Pumps (Modbus RTU V1.7)
+- **Interface de Communication**: Modbus RTU `9600 8N1` (ou passerelle TCP/RS485 Port 502, ID d'unité par défaut : 1 ; éviter `0` et `126`)
+
+#### Données de Télémétrie Lues par GEMS
+État unité (`117` FC03) et température de régulation ballon (`128` FC03, `1 °C`).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne ballon d'eau chaude (`13` FC06, `1 °C`, `40–75 °C`) et Marche/Arrêt (`42` FC06 : `0xAA` ON / `0x55` OFF).
+
+#### Rôle Pratique & Automatisation GEMS
+Pilotage BMS local marche/arrêt et rehausse de température ballon ECS pour pompes à chaleur Gree Versati (`expérimental`, en attente de validation terrain).
+
+---
+
+### 5.27 Pompe à chaleur ThermannPro (THE-006F1 - THE-024F3 Modbus RTU / TCP)
+
+- **Identifiant du Modèle**: `thermannpro_heatpump`
+- **Fabricant / Marque**: ThermannPro
+- **Modèles Matériels Compatibles**: ThermannPro THE-006F1 through THE-024F3 Air-to-Water Heat Pumps (Protocol V1.0)
+- **Interface de Communication**: Modbus RTU `9600 8N1` (ou convertisseur TCP COM2 Port 502, ID d'unité par défaut : 1)
+
+#### Données de Télémétrie Lues par GEMS
+Fréquence compresseur (`0x0040` Hz), Temp. ballon ECS T16 (`0x0054` °C) et consommation 6 min optionnelle (`0x00E1` Wh convertie en W moyen).
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Consigne ECS (`0x0302`, `20–75 °C`, `1 °C`), Marche/Arrêt (`0x0305`) et Mode utilisateur (`0x0307` : `0` Standard, `1` Powerful boost, `2` Silencieux).
+
+#### Rôle Pratique & Automatisation GEMS
+Commutation locale Standard/Powerful, coupure de blocage et boost ECS pour pompes à chaleur ThermannPro (`expérimental`, en attente de validation terrain).
+
+---
+
+*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 219 profils d'intégration matérielle (234 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*

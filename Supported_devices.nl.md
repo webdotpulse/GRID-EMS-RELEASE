@@ -2,7 +2,7 @@
 
 > 🌐 **Taal**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | **🇳🇱 Nederlands** | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 204 hardwareprofielen (219 geregistreerde templates).
+> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 219 hardwareprofielen (234 geregistreerde templates).
 
 ---
 
@@ -12,16 +12,16 @@
 2. [Wat GEMS Concreet met Toestellen Doet](#wat-gems-concreet-met-toestellen-doet)
 3. [Overzichtsmatrix per Categorie](#overzichtsmatrix-per-categorie)
    - [Zonne- & Hybride Omvormers (43 Toestellen)](#overzichtstabel-zonne--hybride-omvormers-43-toestellen)
-   - [Toegewijde Batterijopslagsystemen (28 Toestellen)](#overzichtstabel-toegewijde-batterij-energieopslagsystemen-bess-28-toestellen)
-   - [EV-laadpalen & Wallboxen (67 Toestellen)](#overzichtstabel-elektrische-voertuig-ev-laadpalen-wallboxen-67-toestellen)
-   - [Slimme Netmeters & Energie-analyzers (49 Toestellen)](#overzichtstabel-slimme-netmeters-energie-analyzers-49-toestellen)
-   - [Slimme Relais & Thermische Actuatoren (17 Toestellen)](#overzichtstabel-slimme-relais-thermische-actuatoren-17-toestellen)
+   - [Toegewijde Batterijopslagsystemen (29 Toestellen)](#overzichtstabel-toegewijde-batterij-energieopslagsystemen-bess-29-toestellen)
+   - [EV-laadpalen & Wallboxen (70 Toestellen)](#overzichtstabel-elektrische-voertuig-ev-laadpalen-wallboxen-70-toestellen)
+   - [Slimme Netmeters & Energie-analyzers (50 Toestellen)](#overzichtstabel-slimme-netmeters-energie-analyzers-50-toestellen)
+   - [Slimme Relais & Thermische Actuatoren (27 Toestellen)](#overzichtstabel-slimme-relais-thermische-actuatoren-27-toestellen)
 4. [Gedetailleerde Specificaties per Toestel](#gedetailleerde-specificaties-per-toestel)
    - [1. Zonne- & Hybride Omvormers (43 Toestellen)](#1-zonne--hybride-omvormers-43-toestellen)
-   - [2. Toegewijde Batterijopslagsystemen (28 Toestellen)](#2-toegewijde-batterij-energieopslagsystemen-bess-28-toestellen)
-   - [3. EV-laadpalen & Wallboxen (67 Toestellen)](#3-elektrische-voertuig-ev-laadpalen-wallboxen-67-toestellen)
-   - [4. Slimme Netmeters & Energie-analyzers (49 Toestellen)](#4-slimme-netmeters-energie-analyzers-49-toestellen)
-   - [5. Slimme Relais & Thermische Actuatoren (17 Toestellen)](#5-slimme-relais-thermische-actuatoren-17-toestellen)
+   - [2. Toegewijde Batterijopslagsystemen (29 Toestellen)](#2-toegewijde-batterij-energieopslagsystemen-bess-29-toestellen)
+   - [3. EV-laadpalen & Wallboxen (70 Toestellen)](#3-elektrische-voertuig-ev-laadpalen-wallboxen-70-toestellen)
+   - [4. Slimme Netmeters & Energie-analyzers (50 Toestellen)](#4-slimme-netmeters-energie-analyzers-50-toestellen)
+   - [5. Slimme Relais & Thermische Actuatoren (27 Toestellen)](#5-slimme-relais-thermische-actuatoren-27-toestellen)
 5. [Communicatieprotocollen & Netwerkconfiguratie](#communicatieprotocollen-netwerkconfiguratie)
 
 ---
@@ -39,7 +39,7 @@ Elke ingebouwde hardwaredriver in GEMS is ingedeeld in een duidelijk commercieel
 ### Gestandaardiseerde Hardware-functieprofielen
 Elke hardware-integratie in GEMS ontsluit een gestandaardiseerde set telemetrie- en sturingsmogelijkheden:
 
-- **Universele Telemetrie-inname**: Ondersteund op alle 204 hardwareprofielen (219 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
+- **Universele Telemetrie-inname**: Ondersteund op alle 219 hardwareprofielen (234 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
 - **Dynamische EV-stroom- & Fasesturing**: Geïmplementeerd door slimme EV-laadpalen voor realtime stroommodulatie (6A–32A) en geautomatiseerde 1-fase / 3-fasen contactoromschakeling.
 - **Bidirectionele Batterijsturing & Live BMS-limieten**: Geïmplementeerd door hybride omvormers en BESS-platformen voor geforceerd laden/ontladen met strikte inachtneming van live BMS-temperatuur- en stroomlimieten.
 - **Actieve Zonne-curtailment**: Geïmplementeerd door zonne-omvormers voor proportionele terugregeling tijdens uren met negatieve spotprijzen, netbeheerder-telecontrole en Nederlandse zero-export toepassingen.
@@ -160,7 +160,7 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Solar-Log Base / 300 / 1200 / 2000 Gateway** | `solarlog_gateway` | Solar-Log | `MODBUS` | Modbus TCP Port 502, FC04 Input Registers (Slave ID: 1, 32-bit LE word order) | Total Plant AC Power (`3502` W), Daily Yield (`3508` Wh), Total Yield (`3516` Wh). | Alleen monitoring (Alleen-lezen telemetrie) | Alleen-lezen lokale SCADA-integratie voor bestaande Solar-Log PV-installaties met little-endian 32-bit woordvolgorde op FC04-inputregisters. |
 | **Hoymiles HiOne Hybrid Inverter & Storage** | `hoymiles_hione` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 (DTS stick) | AC-actief vermogen (W), cumulatieve energie (kWh), batterij-SOC (%) wanneer SunSpec Model 101–103 / 701 + 124 actief is | Alleen monitoring (Alleen-lezen telemetrie) | Experimentele alleen-lezen lokale Modbus-monitoring (geen schrijfopdrachten). Leest live data zodra SunSpec Modbus actief is; gebruik een aangepast Modbus-profiel voor projectspecifieke registermaps tot fysieke validatie is afgerond. |
 
-### Overzichtstabel: Toegewijde Batterij-energieopslagsystemen (BESS) (28 Toestellen)
+### Overzichtstabel: Toegewijde Batterij-energieopslagsystemen (BESS) (29 Toestellen)
 
 | Toestelnaam | Template-ID | Merk | Protocol | Standaardpoort / Bus | Uitgelezen Data | Aangestuurde Setpoints | Praktische GEMS-rol |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -192,8 +192,9 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Octave Energy Commercial BESS** | `octave_bess` | Octave Energy | `MODBUS` | Modbus TCP Poort 5021 (3 s aanbevolen poll) | AC-actief vermogen (W), batterij-SOC (%), dynamische laad-/ontlaadlimieten (W), BMS-status via SunSpec Model 65301; optioneel netvermogen (W) via Model 65303 | Actief vermogenssetpoint (Laden / Ontladen / Hold), blindvermogenssetpoint (VAr), herstel standaardmodus, 10 s watchdog-verversing | Geïmplementeerd volgens het officiële Octave SunSpec Model 65301 (Octave Circular, One, One Plus) op TCP-poort 5021 met automatische 10 s watchdog-heartbeat, dynamische BMS-begrenzing en veilige terugval naar standaardregeling bij uitschakeling. Blijft `experimental` in afwachting van fysieke hardwarevalidatie. |
 | **iWell Cube / Mega Commercial BESS** | `iwell_bess` | iWell | `MODBUS` | Modbus TCP Port 502 | AC-actief vermogen (W), cumulatieve energie (kWh), batterij-SOC (%) wanneer SunSpec Model 101–103 / 701 + 124 actief is | Alleen monitoring (Alleen-lezen telemetrie) | Experimentele alleen-lezen lokale Modbus-monitoring (geen schrijfopdrachten). Leest live data zodra SunSpec Modbus actief is; gebruik een aangepast Modbus-profiel voor projectspecifieke registermaps tot fysieke validatie is afgerond. |
 | **Hoymiles HoyUltra Commercial ESS** | `hoymiles_hoyultra` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 | AC-actief vermogen (W), cumulatieve energie (kWh), batterij-SOC (%) wanneer SunSpec Model 101–103 / 701 + 124 actief is | Alleen monitoring (Alleen-lezen telemetrie) | Experimentele alleen-lezen lokale Modbus-monitoring (geen schrijfopdrachten). Leest live data zodra SunSpec Modbus actief is; gebruik een aangepast Modbus-profiel voor projectspecifieke registermaps tot fysieke validatie is afgerond. |
+| **Atmoce M-Gateway / M-ELV AC-batterij & Micro-omvormer** | `atmoce_bess` | Atmoce | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, Big-Endian Holding-regs `60027`–`60322`) | PV-vermogen (`60069` U32 W), Batterijvermogen (`60071` I32 W), Optioneel netvermogen (`60073` I32 W), Batterij-SoC (`60095` %), Cumulatieve ontlaadenergie (`60172` U64 `0,01 kWh`, fallback PV `60160`), Dynamische max. laad-/ontlaadlimieten (`60200`/`60202` U32 `10 W`). | Afstandsbedieningsmodus (`60301`: `0` lokaal, `1` extern), Batterij laad-/ontlaad-/hold-setpoint (`60316` I32 W) en PV max. actief-vermogensbegrenzing (`60322` U32 W, `0xFFFFFFFF` onbeperkt). Herstelt lokale regeling bij afsluiten. | Lokale Modbus TCP-aansturing voor Atmoce AC-gekoppelde opslag en micro-omvormers (`experimenteel`, wacht op fysieke hardwarevalidatie). |
 
-### Overzichtstabel: Elektrische Voertuig (EV) Laadpalen & Wallboxen (67 Toestellen)
+### Overzichtstabel: Elektrische Voertuig (EV) Laadpalen & Wallboxen (70 Toestellen)
 
 | Toestelnaam | Template-ID | Merk | Protocol | Standaardpoort / Bus | Uitgelezen Data | Aangestuurde Setpoints | Praktische GEMS-rol |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -264,8 +265,11 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Smappee EV Line (Local OCPP 1.6-J Pass-Through)** | `smappee_charger` | Smappee | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`, local CSMS allowlisting required) | Realtime laadvermogen (W), sessie- & cumulatieve energie (kWh), fasestromen (L1/L2/L3 A), fasespanningen (L1/L2/L3 V) | Dynamische laadstroomlimiet (6A–Max via OCPP 1.6-J SetChargingProfile) | Experimentele strikt lokale OCPP 1.6-J pass-through integratie (geen cloud-polling). Vereist allowlisting van het lokale CSMS-adres op Smappee-laders waar directe lokale OCPP is vergrendeld. |
 | **Wallbox Supernova DC Fast Charger (OCPP 1.6-J)** | `wallbox_supernova` | Wallbox | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Realtime laadvermogen (W), sessie- & cumulatieve energie (kWh), fasestromen (L1/L2/L3 A), fasespanningen (L1/L2/L3 V) | Dynamische laadstroomlimiet (6A–Max via OCPP 1.6-J SetChargingProfile) | Volledig lokale OCPP 1.6-J integratie zonder cloud via de ingebouwde GEMS WebSocket-hub voor laden op zonnestroomoverschot, dynamische load balancing en piekafvlakking (capaciteitstarief). |
 | **Zerova (Phihong) DS / DQ / DZ DC Fast Charger (OCPP 1.6-J)** | `zerova_dc_charger` | Zerova | `OCPP` | Local OCPP 1.6-J WebSocket (`ws://<IP>:8887/<ID>`) | Realtime laadvermogen (W), sessie- & cumulatieve energie (kWh), fasestromen (L1/L2/L3 A), fasespanningen (L1/L2/L3 V) | Dynamische laadstroomlimiet (6A–Max via OCPP 1.6-J SetChargingProfile) | Volledig lokale OCPP 1.6-J integratie zonder cloud via de ingebouwde GEMS WebSocket-hub voor laden op zonnestroomoverschot, dynamische load balancing en piekafvlakking (capaciteitstarief). |
+| **Smappee Genius Flex EV Line (Lokale Modbus TCP)** | `smappee_genius_flex` | Smappee | `MODBUS` | Modbus TCP Standaardpoort 5020 (instelbaar via gateway-app; Unit-ID `1..N` per connector, Big-Endian `FLOAT32`) | Connectortype (`30` AC/DC), Max. AC-stroom / DC-vermogen (`32`/`34`), Actief vermogen (`107` W), Fasestromen L1–L3 (`109`/`111`/`113` A), Totale energie (`123` Wh), Actieve AC-fasen (`261`) en DC EV-batterij-SoC (`260` %). | AC-stroomsetpoint (`257` `FLOAT32 BE` via FC16, `6..max A`) & pauze/hervat (`255`); DC-vermogenssetpoint (`259` U16 kW) & stop/toestaan (`256`). | Directe lokale zonne-overschot- en dynamische laststuring voor Smappee AC- en DC EV Line-laders zonder cloud-API-limieten of OCPP-whitelisting (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)** | `spelsberg_charger` | Spelsberg | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, Big-Endian `U32` Holding-regs `133`–`1000`) | Max. hardwarestroom (`133` A), Firmwareversie (`153`–`155`), Fasestromen L1–L3 (`212`/`214`/`216` mA), Totale energie (`218` Wh), Totaal vermogen (`220` W), Fasespanningen L1–L3 (`222`/`224`/`226` V) en lokale ISO 15118 EV-batterij-SoC (`730` % wanneer `740 = 1`). | HEMS-laadstroomlimiet (`1000` U16, hele ampères: `0` stopt laden, `6..max A` begrenst laden; naar beneden afgerond voor hoofdzekeringbeveiliging). | Lokale Modbus TCP-laadsturing met `0xFFFFFFFF`-filter, firmware-uitlezing en gestandaardiseerde ISO 15118-kabel-SoC (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **PCE EV11.3 Wallbox (Modbus TCP)** | `pce_ev11_charger` | PCE | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, 0-gebaseerde PDU Holding-regs `100`–`106` & `200`–`203`) | IEC 61851-laadstatus (`100`), Relaisfasestatus (`101`), Autoswitch DIP-vlag (`103`), Toegepaste pilotstroom (`104` mA + Bit 15 3F-vlag), Sessiepulsenergie (`106`, `1000 imp = 1 kWh`) en geschat actief vermogen in status C2. | Laadstroom- & fasesetpoint (`200`: `0` pauze, `6000`–`16000` mA 1F, `0x8000 | mA` = `38768`–`48768` 3F) plus automatische rollende heartbeat (`203`, elke 20 s vernieuwd binnen de 60 s watchdog). | Lokale 1-fase/3-fase zonne-overschotmodulatie (indien DIP-autoswitch actief is) met continue watchdog-heartbeat (`experimenteel`, wacht op fysieke hardwarevalidatie). |
 
-### Overzichtstabel: Slimme Netmeters & Energie-analyzers (49 Toestellen)
+### Overzichtstabel: Slimme Netmeters & Energie-analyzers (50 Toestellen)
 
 | Toestelnaam | Template-ID | Merk | Protocol | Standaardpoort / Bus | Uitgelezen Data | Aangestuurde Setpoints | Praktische GEMS-rol |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -318,8 +322,9 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Shelly PM1 / Plus PM Mini / Pro PM (Read-Only Sub-Meter)** | `shelly_pm_meter` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/PM1.GetStatus` / `/rpc/Switch.GetStatus`) | Active Power (`apower` W), Voltage (V), Signed Current (A), Import Energy (`aenergy.total` Wh → kWh), Returned Energy (`ret_aenergy.total` Wh → kWh). | Autonoom / Alleen lezen | Toegewijde alleen-lezen eenkanaals submeter via `/rpc/PM1.GetStatus` (met gecachte `/rpc/Switch.GetStatus` fallback). Biedt geen schakelinterface zodat kritieke verbruikers nooit uitgeschakeld kunnen worden. |
 | **Schneider Electric PowerTag Energy (Panel Server / Smartlink)** | `schneider_powertag` | Schneider Electric | `MODBUS` | Modbus TCP Port 502 (Virtual Unit IDs `100+`) | Total Active Power (`0x0BF3` Float32 W), Per-Phase Power (`0x0BED` W), Phase Currents (`0x0BB7` A), L-N Voltages (`0x0BD3` V), Delivered Energy (`0x0C87` Int64 Wh), Received Energy (`0x0C8B` Int64 Wh). | Autonoom / Alleen lezen | Alleen-lezen monitoring voor draadloze Schneider Electric PowerTag Energy sensoren achter een EcoStruxure Panel Server of PowerTag Link (virtuele Unit ID's `100+`, directe watt-schaling en `NaN`/sentinelbeveiliging). |
 | **Chargee Sparky / Flint P1 Smart Meter (Local HTTP)** | `chargee_sparky_p1` | Chargee | `REST` | Local Wi-Fi HTTP Port 80 (`/api/v1/data` JSON & `/api/v1/telegram` DSMR) | Net Grid Power (W), Import & Export Energy (kWh), Phase Voltages (V) & Currents (A), Gas/Water (m³), Quarter-Hour & Monthly Peak (W), Serial Number (`/api`). | Autonoom / Alleen lezen | Volledig lokale Wi-Fi P1-koppeling zonder cloud via `/api/v1/data` JSON met automatische fallback naar ruwe DSMR-telegrammen op `/api/v1/telegram` en serienummeruitlezing via `/api`. |
+| **Smappee Genius Flex Energiemeter (Lokale MQTTS)** | `smappee_genius_flex_mqtt` | Smappee | `NETWORK` | Lokale MQTTS Poort 443 (TLS, zelfondertekend LAN-certificaat, MQTT v3.1.1 gebruikersnaam/wachtwoord, abonneert op `metering/#`) | Geaggregeerd net-/productie-/opslagvermogen (`metering/totals/power`, elke 5 s), fasestromen/-spanningen (`metering/grid/<id>/*`) en cumulatieve afname-/injectie-energie (Wh -> kWh). | Alleen-lezen telemetrie-abonnement (geen schrijfopdrachten; combineer met `smappee_genius_flex` Modbus TCP voor EV-laadsturing). | Lokale LAN-energiemeting voor Smappee Genius Flex-installaties (incl. PV-productiemeterrol) zonder cloud-polling (`experimenteel`, wacht op fysieke validatie). |
 
-### Overzichtstabel: Slimme Relais & Thermische Actuatoren (17 Toestellen)
+### Overzichtstabel: Slimme Relais & Thermische Actuatoren (27 Toestellen)
 
 | Toestelnaam | Template-ID | Merk | Protocol | Standaardpoort / Bus | Uitgelezen Data | Aangestuurde Setpoints | Praktische GEMS-rol |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -340,12 +345,22 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Vaillant aroTHERM / flexoTHERM (VR 921 / eBUS Gateway & SG-Ready)** | `vaillant_heatpump` | Vaillant | `MODBUS` | Standaardpoort: 502 / Unit-ID: 1 | Actueel elektrisch vermogen (`300` W), SWW-boiler- & aanvoertemperatuur (`301` `0,1 °C`), SG-Ready status (`310`). | 4-standen SG-Ready (`1` §14a EVU-Sperre, `2` Normaal, `3` Zonne-boost, `4` Geforceerde Boost) & SWW-setpoint (`302`). | Cloudvrije lokale Modbus TCP-warmtepompsturing voor Vaillant aroTHERM en flexoTHERM: thermische PV-boost, negatieve-prijsabsorptie en §14a EnWG-conformiteit. |
 | **Fronius Ohmpilot PV Solar Diverter (Solar API v1)** | `fronius_ohmpilot` | Fronius | `REST` | Local HTTP Port 80 (`/solar_api/v1/GetOhmPilotRealtimeData.cgi`) | Diverted Active Power (`PowerReal_PAC_Sum` W), Consumed Energy (`EnergyReal_WAC_Sum_Consumed` Wh → kWh), Tank Temperature (`Temperature_Channel_1` °C). | Alleen monitoring (Alleen-lezen telemetrie) | Alleen-lezen lokale monitoring van Fronius Ohmpilot overschotvermogen, cumulatieve warmte-energie en boilertemperatuur via de lokale Fronius Solar API v1. |
 | **Shelly Pro 2 / Pro 3 (Dry Contact Multi-Relay)** | `shelly_pro_2` | Shelly | `REST` | Local HTTP RPC Port 80 (`/rpc/Switch.GetStatus` & `/rpc/Switch.Set`, channels `1–3`) | Relay Channel Power (W, when reported) and Cumulative Energy (kWh). | Potentiaalvrije droogcontactuitgang (Aan / Uit via `/rpc/Switch.Set`, kanaalkeuze `1–3` gekoppeld aan RPC `id=0..2`). | Veilige potentiaalvrije meerkanaals DIN-rail relaissturing voor SG-Ready warmtepompen, boileringangen en externe contactoren via lokale Gen2+ HTTP RPC. |
+| **iDM Warmtepomp (Navigator 2.0 Modbus TCP)** | `idm_heatpump` | iDM | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC04 word-swapped `FLOAT32 CDAB` lezen / FC16 schrijven) | Elektrisch opgenomen vermogen (`4122` `FLOAT32 CDAB` kW, omgerekend naar W) en SWW-temperatuur boven B48 (`1014` °C). | Gededupliceerde EEPROM-veilige FC16-schrijfopdrachten voor systeemmodus (`1005`), externe SWW-aanvraag (`1712`, met coil-fallback) en SWW-doeltemperatuur (`1032`, `35–70 °C`). | Cloudvrije SG-Ready-stijl SWW-boost, stand-by-blokkering en doeltemperatuursturing voor iDM Navigator 2.0-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Alpha Innotec / Novelan Warmtepomp (Luxtronik 2.0 Modbus TCP)** | `alpha_innotec_heatpump` | Alpha Innotec | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC04 input-lezen / FC06 holding-schrijven) | Systeemstatus (`37` FC04) en SWW-boilertemperatuur TBW (`4` FC04, `0,1 °C`). (Koppel een submeter voor live elektrisch vermogen in W.) | SWW-doeltemperatuur (`5`, `0,1 °C`, `30–65 °C`), Verwarmingsmodus (`7`) en SWW-bedrijfsmodus (`8`: `0` Auto, `2` Party/Boost, `4` Uit). | Lokale 4-standen aansturing (Auto/Party/Uit) en SWW-setpointverhoging voor Alpha Innotec- en Novelan-installaties (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Samsung EHS Warmtepomp (MIM-B19N / MIM-B19NT Modbus RTU)** | `samsung_ehs_heatpump` | Samsung | `MODBUS` | Modbus RTU `9600 8E1` (of TCP-naar-RS485-gateway Poort 502, Standaard Unit-ID: 1) | Warmtepompstatus (`52` FC04, fallback FC03) en actuele SWW-temperatuur (`75` FC03, `0,1 °C`). | Warmtepomp aan/uit (`52`), SWW-vrijgave (`72`), SWW-modus (`73`: `0` Eco, `1` Standaard, `2` Power, `3` Force) en SWW-doeltemperatuur (`74`, `0,1 °C`, `30–70 °C`). | Lokale SWW-boost op zonne-overschot (Power/Force-modus), Eco-blokkering en setpointsturing via Samsung MIM-B19N(T) (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Hoval Warmtepomp (TopTronic E Modbus TCP / RTU)** | `hoval_heatpump` | Hoval | `MODBUS` | Modbus TCP Poort 502 of RS-485 `9600 8N1` (Standaard Unit-ID: 1, Big-Endian Holding-regs) | Actueel elektrisch vermogen (`25611` I16 `0,1 kW`, fallback via `18737`), Totale elektrische energie (`25613` U32 BE kWh) en SWW-temp. boven SF1 (`1500` `0,1 °C`). | SWW-bedrijfsmodus (`1496`: `0` Stand-by, `1` Week 1, `4` Constant boost) en SWW-doeltemperatuur (`1497`, `0,1 °C`, `30–70 °C`). | Lokale elektrische verbruiksmeting en thermische SWW-optimalisatie op Hoval TopTronic E-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Kermi x-change Warmtepomp (x-center pro Modbus TCP / RTU)** | `kermi_heatpump` | Kermi | `MODBUS` | Modbus TCP Poort 502 of RS-485 `38400 8N1` (**Standaard Unit-ID: `40`**) | Actueel totaal elektrisch vermogen (`108` I16, `0,1 kW` = `100 W/LSB`). | PV-modulatie overschotvermogen (`301` W, terug op `0` bij vrijgave/afsluiten) en PV SWW-doeltemperatuur (`303`, `1 °C`, `30–65 °C`). | Activeert Kermi's eigen PV-modulatie met live elektrische vermogensmeting (vult automatisch Unit-ID `40` en RS-485 `38400 8N1` in; `experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)** | `ochsner_ots_heatpump` | OCHSNER | `MODBUS` | Modbus TCP Poort 502 of RS-485 `9600 8N1` (Standaard Unit-ID: 1, gescheiden schrijfregs `1`–`4`, echo op `11`–`14`) | Systeemstatus (`49`), SWW-temp. T-WW (`29`, `1 °C`) en gesommeerde elektrische energietellers (`97`/`99`/`101`/`103` U32 CDAB kWh: verwarmen, koelen, SWW, ontdooien). | Alleen-schrijven installatiemodus (`1`: `0` Uit, `1` Verwarmen), SWW-modus (`3`: `0` Uit, `1` Aan) en SWW-doeltemperatuur (`4`, `0,1 °C`, `30–70 °C`). | Lokale Modbus-energieopvolging, SWW zonne-boost en blokkering voor OCHSNER OTS >= V3.0 warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **M-TEC Warmtepomp (WPD / WPS / WPL / WPLK Modbus TCP)** | `mtec_heatpump` | M-TEC | `MODBUS` | Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC03 lezen / FC16 schrijven) | Actueel elektrisch warmtepompvermogen (`707` U16 W), Totale elektrische energie (`702` I32 CDAB kWh) en actuele SWW-temperatuur (`401` `0,1 °C`). | FC16-schrijfopdrachten voor SWW-doeltemperatuur (`402`, `0,1 °C`, `30–52 °C`), SWW-bedrijfsmodus (`403`: `0` Uit, `1` Auto, `2` Normaal, `3` Geforceerd laden), systeemmodus (`1500`, behoudt voorafgaande modus na blokkering) en PV-overschotreset bij afsluiten (`1000 = 0`). | Realtime vermogensmeting plus geforceerd SWW-laden en blokkeerregeling voor M-TEC-warmtepompen met behoud van de oorspronkelijke verwarmingsmodus (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **KNV Greenline Warmtepomp (IO7 Modbus TCP / RTU)** | `knv_greenline_heatpump` | KNV | `MODBUS` | Modbus TCP Poort 502 of RS-485 `9600 8N1` (**Standaard Unit-ID: `241`**, FC04 lezen / FC16 schrijven) | Warmtepompstatus (`34` FC04) en SWW-temperatuur (`12` FC04, `0,1 °C`). (Thermische teller `52` wordt bewust niet als elektrisch vermogen gerapporteerd.) | FC16-schrijfopdrachten voor HC1-verwarmingsvrijgave (`100`), SWW-vrijgave (`124`) en SWW-doeltemperatuur (`125`, `0,1 °C`, `30–65 °C`). | Lokale verwarmings-/SWW-vrijgave en doeltemperatuursturing op KNV IO7-regelaars met standaard Unit-ID `241` automatisch ingevuld (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **Gree Versati Warmtepomp (Split / Monoblock / All-in-One Modbus RTU)** | `gree_versati_heatpump` | Gree | `MODBUS` | Modbus RTU `9600 8N1` (of TCP-naar-RS485-gateway Poort 502, Standaard Unit-ID: 1; vermijd adres `0` en `126`) | Toestelstatus (`117` FC03) en boilerregeltemperatuur (`128` FC03, `1 °C`). | SWW-tankdoeltemperatuur (`13` FC06, `1 °C`, `40–75 °C`) en Aan/Uit (`42` FC06: `0xAA` AAN / `0x55` UIT). | Lokale BMS aan/uit-blokkering en SWW-tanktemperatuurverhoging voor Gree Versati-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie). |
+| **ThermannPro Warmtepomp (THE-006F1 - THE-024F3 Modbus RTU / TCP)** | `thermannpro_heatpump` | ThermannPro | `MODBUS` | Modbus RTU `9600 8N1` (of COM2 TCP-converter Poort 502, Standaard Unit-ID: 1) | Compressorfrequentie (`0x0040` Hz), SWW-tanktemp. T16 (`0x0054` °C) en optioneel 6-minuten verbruik (`0x00E1` Wh, omgerekend naar gemiddeld W). | SWW-doeltemperatuur (`0x0302`, `20–75 °C`, `1 °C`), Aan/Uit (`0x0305`) en gebruikersmodus (`0x0307`: `0` Standaard, `1` Powerful boost, `2` Stil). | Lokale Standard/Powerful-omschakeling, blokkering en SWW-setpointboost voor ThermannPro-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie). |
 
 ---
 
 ## Gedetailleerde Specificaties per Toestel
 
-Hieronder volgt de volledige technische specificatie voor alle 204 hardwareprofielen die standaard in GEMS worden ondersteund.
+Hieronder volgt de volledige technische specificatie voor alle 219 hardwareprofielen die standaard in GEMS worden ondersteund.
 
 ## 1. Zonne- & Hybride Omvormers (43 Toestellen)
 
@@ -1125,7 +1140,7 @@ Experimentele alleen-lezen lokale Modbus-monitoring (geen schrijfopdrachten). Le
 
 ---
 
-## 2. Toegewijde Batterij-energieopslagsystemen (BESS) (28 Toestellen)
+## 2. Toegewijde Batterij-energieopslagsystemen (BESS) (29 Toestellen)
 
 Toegewijde BESS-opslagsystemen communiceren via Modbus TCP/RTU of lokale HTTP REST-API's om stationaire thuis- en bedrijfsbatterijen onafhankelijk van PV-omvormers aan te sturen of te monitoren. Ze leveren realtime laadtoestand (SOC %), laad-/ontlaadvermogen en live BMS-limieten voor GEMS-arbitrage, maximalisatie van zelfverbruik en piekafvlakking.
 
@@ -1633,7 +1648,25 @@ Experimentele alleen-lezen lokale Modbus-monitoring (geen schrijfopdrachten). Le
 
 ---
 
-## 3. Elektrische Voertuig (EV) Laadpalen & Wallboxen (67 Toestellen)
+### 2.29 Atmoce M-Gateway / M-ELV AC-batterij & Micro-omvormer
+
+- **Template-ID**: `atmoce_bess`
+- **Fabrikant / Merk**: Atmoce
+- **Ondersteunde Hardwaremodellen**: Atmoce MC100, MC100-T, MG100 Gateway, SCU, M-ELV AC Battery & Microinverter (Modbus TCP v1.6)
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, Big-Endian Holding-regs `60027`–`60322`)
+
+#### Uitgelezen Telemetrie door GEMS
+PV-vermogen (`60069` U32 W), Batterijvermogen (`60071` I32 W), Optioneel netvermogen (`60073` I32 W), Batterij-SoC (`60095` %), Cumulatieve ontlaadenergie (`60172` U64 `0,01 kWh`, fallback PV `60160`), Dynamische max. laad-/ontlaadlimieten (`60200`/`60202` U32 `10 W`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Afstandsbedieningsmodus (`60301`: `0` lokaal, `1` extern), Batterij laad-/ontlaad-/hold-setpoint (`60316` I32 W) en PV max. actief-vermogensbegrenzing (`60322` U32 W, `0xFFFFFFFF` onbeperkt). Herstelt lokale regeling bij afsluiten.
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale Modbus TCP-aansturing voor Atmoce AC-gekoppelde opslag en micro-omvormers (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+## 3. Elektrische Voertuig (EV) Laadpalen & Wallboxen (70 Toestellen)
 
 EV-laadpalen communiceren via **Modbus TCP/RTU-veldbus (aanbevolen voorkeursintegratie)**, de **ingebouwde OCPP 1.6-J WebSocket-server**, of **lokale HTTP REST-API's**. Laadpalen ondersteunen dynamische sub-seconde stroommodulatie (6A tot 32A in stappen van 0,1A of 1A), optionele 1-fase / 3-fasen omschakeling (1,4 kW tot 22 kW op ondersteunde hardware), zonnestroomvolging (Eco-modus), afvlakking van het Vlaams capaciteitstarief en hoofdzekeringbeveiliging. Cruciaal voordeel: via lokale Modbus TCP regelt GEMS de laadsnelheid zonder externe CPO-facturatie of werkgeversverrekening via OCPP te onderbreken.
 
@@ -2843,7 +2876,61 @@ Volledig lokale OCPP 1.6-J integratie zonder cloud via de ingebouwde GEMS WebSoc
 
 ---
 
-## 4. Slimme Netmeters & Energie-analyzers (49 Toestellen)
+### 3.68 Smappee Genius Flex EV Line (Lokale Modbus TCP)
+
+- **Template-ID**: `smappee_genius_flex`
+- **Fabrikant / Merk**: Smappee
+- **Ondersteunde Hardwaremodellen**: Smappee EV Wall, EV Base, EV One & EV Ultra (AC & DC connectors via Smappee Genius Flex local Modbus TCP app)
+- **Communicatie-interface**: Modbus TCP Standaardpoort 5020 (instelbaar via gateway-app; Unit-ID `1..N` per connector, Big-Endian `FLOAT32`)
+
+#### Uitgelezen Telemetrie door GEMS
+Connectortype (`30` AC/DC), Max. AC-stroom / DC-vermogen (`32`/`34`), Actief vermogen (`107` W), Fasestromen L1–L3 (`109`/`111`/`113` A), Totale energie (`123` Wh), Actieve AC-fasen (`261`) en DC EV-batterij-SoC (`260` %).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+AC-stroomsetpoint (`257` `FLOAT32 BE` via FC16, `6..max A`) & pauze/hervat (`255`); DC-vermogenssetpoint (`259` U16 kW) & stop/toestaan (`256`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Directe lokale zonne-overschot- en dynamische laststuring voor Smappee AC- en DC EV Line-laders zonder cloud-API-limieten of OCPP-whitelisting (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 3.69 Spelsberg Wallbox Smart Pro (Modbus TCP / ISO 15118)
+
+- **Template-ID**: `spelsberg_charger`
+- **Fabrikant / Merk**: Spelsberg
+- **Ondersteunde Hardwaremodellen**: Spelsberg Wallbox Smart Pro (11 kW & 22 kW, Modbus TCP register map v1.0.0)
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, Big-Endian `U32` Holding-regs `133`–`1000`)
+
+#### Uitgelezen Telemetrie door GEMS
+Max. hardwarestroom (`133` A), Firmwareversie (`153`–`155`), Fasestromen L1–L3 (`212`/`214`/`216` mA), Totale energie (`218` Wh), Totaal vermogen (`220` W), Fasespanningen L1–L3 (`222`/`224`/`226` V) en lokale ISO 15118 EV-batterij-SoC (`730` % wanneer `740 = 1`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+HEMS-laadstroomlimiet (`1000` U16, hele ampères: `0` stopt laden, `6..max A` begrenst laden; naar beneden afgerond voor hoofdzekeringbeveiliging).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale Modbus TCP-laadsturing met `0xFFFFFFFF`-filter, firmware-uitlezing en gestandaardiseerde ISO 15118-kabel-SoC (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 3.70 PCE EV11.3 Wallbox (Modbus TCP)
+
+- **Template-ID**: `pce_ev11_charger`
+- **Fabrikant / Merk**: PCE
+- **Ondersteunde Hardwaremodellen**: PCE EV11.3 11 kW Wallbox (Modbus TCP protocol V1.1, optional DIP-switch automatic 1P/3P switching)
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, 0-gebaseerde PDU Holding-regs `100`–`106` & `200`–`203`)
+
+#### Uitgelezen Telemetrie door GEMS
+IEC 61851-laadstatus (`100`), Relaisfasestatus (`101`), Autoswitch DIP-vlag (`103`), Toegepaste pilotstroom (`104` mA + Bit 15 3F-vlag), Sessiepulsenergie (`106`, `1000 imp = 1 kWh`) en geschat actief vermogen in status C2.
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Laadstroom- & fasesetpoint (`200`: `0` pauze, `6000`–`16000` mA 1F, `0x8000 | mA` = `38768`–`48768` 3F) plus automatische rollende heartbeat (`203`, elke 20 s vernieuwd binnen de 60 s watchdog).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale 1-fase/3-fase zonne-overschotmodulatie (indien DIP-autoswitch actief is) met continue watchdog-heartbeat (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+## 4. Slimme Netmeters & Energie-analyzers (50 Toestellen)
 
 Slimme netmeters vormen het fundament van de volledige GEMS-regelcyclus in gesloten lus. Ze meten het netto afname-/injectievermogen op het netaansluitpunt, de individuele fasestromen (L1, L2, L3 in Ampère), lijnspanningen (L1, L2, L3 in Volt), energietellers (kWh), gekoppeld gasverbruik (m³) en de officiële Vlaamse kwartierpiek (W). Sub-seconde meting maakt onmiddellijke afschakeling bij overbelasting, zero-export handhaving en hoofdzekeringbeveiliging mogelijk.
 
@@ -3728,7 +3815,25 @@ Volledig lokale Wi-Fi P1-koppeling zonder cloud via `/api/v1/data` JSON met auto
 
 ---
 
-## 5. Slimme Relais & Thermische Actuatoren (17 Toestellen)
+### 4.50 Smappee Genius Flex Energiemeter (Lokale MQTTS)
+
+- **Template-ID**: `smappee_genius_flex_mqtt`
+- **Fabrikant / Merk**: Smappee
+- **Ondersteunde Hardwaremodellen**: Smappee Genius Flex Energy Controller (Local MQTT API App, Port 443)
+- **Communicatie-interface**: Lokale MQTTS Poort 443 (TLS, zelfondertekend LAN-certificaat, MQTT v3.1.1 gebruikersnaam/wachtwoord, abonneert op `metering/#`)
+
+#### Uitgelezen Telemetrie door GEMS
+Geaggregeerd net-/productie-/opslagvermogen (`metering/totals/power`, elke 5 s), fasestromen/-spanningen (`metering/grid/<id>/*`) en cumulatieve afname-/injectie-energie (Wh -> kWh).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Alleen-lezen telemetrie-abonnement (geen schrijfopdrachten; combineer met `smappee_genius_flex` Modbus TCP voor EV-laadsturing).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale LAN-energiemeting voor Smappee Genius Flex-installaties (incl. PV-productiemeterrol) zonder cloud-polling (`experimenteel`, wacht op fysieke validatie).
+
+---
+
+## 5. Slimme Relais & Thermische Actuatoren (27 Toestellen)
 
 Slimme relais, PV-diverters en contactoren sturen grote thermische verbruikers aan — zoals warmtepompen (via potentiaalvrije SG-Ready contacten of directe Modbus TCP), elektrische SWW-boilers, zwembadpompen en verwarmingsweerstanden. GEMS schakelt deze verbruikers dynamisch in bij PV-overschot of negatieve EPEX-prijzen, met strikte in- en uitschakelhysterese om pendelen van compressoren te voorkomen.
 
@@ -3891,6 +3996,8 @@ SG-Ready / Smart Price Luxury SWW-boost (`697` / `47`) en comforttemperatuursetp
 
 #### Wat GEMS Concreet met dit Toestel Doet
 Directe Wi-Fi/Ethernet Modbus TCP-integratie voor NIBE S-serie warmtepompen: verhoogt de thermische buffer tijdens zonne-overschot en goedkope EPEX-uren.
+
+Opmerking: Op NIBE S-Serie (en KNV Topline S) firmware 4.7.5+ / 4.13.12+ ondersteunt GEMS ook native 4-standen SG-Ready via Holding `6008` (status Input `1911`) en optionele externe vermogensbegrenzing via Holding `2741` / `6007` (`0,1 kW`-stappen), met fallback naar `697` / `47`.
 
 ---
 
@@ -4102,4 +4209,185 @@ Veilige potentiaalvrije meerkanaals DIN-rail relaissturing voor SG-Ready warmtep
 
 ---
 
-*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 204 hardware-integratieprofielen (219 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*
+
+### 5.18 iDM Warmtepomp (Navigator 2.0 Modbus TCP)
+
+- **Template-ID**: `idm_heatpump`
+- **Fabrikant / Merk**: iDM
+- **Ondersteunde Hardwaremodellen**: iDM AERO / TERRA Heat Pumps with Navigator 2.0 controller
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC04 word-swapped `FLOAT32 CDAB` lezen / FC16 schrijven)
+
+#### Uitgelezen Telemetrie door GEMS
+Elektrisch opgenomen vermogen (`4122` `FLOAT32 CDAB` kW, omgerekend naar W) en SWW-temperatuur boven B48 (`1014` °C).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Gededupliceerde EEPROM-veilige FC16-schrijfopdrachten voor systeemmodus (`1005`), externe SWW-aanvraag (`1712`, met coil-fallback) en SWW-doeltemperatuur (`1032`, `35–70 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Cloudvrije SG-Ready-stijl SWW-boost, stand-by-blokkering en doeltemperatuursturing voor iDM Navigator 2.0-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.19 Alpha Innotec / Novelan Warmtepomp (Luxtronik 2.0 Modbus TCP)
+
+- **Template-ID**: `alpha_innotec_heatpump`
+- **Fabrikant / Merk**: Alpha Innotec
+- **Ondersteunde Hardwaremodellen**: Alpha Innotec & Novelan Heat Pumps with Luxtronik 2.0 controller (Modbus/GLT interface enabled)
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC04 input-lezen / FC06 holding-schrijven)
+
+#### Uitgelezen Telemetrie door GEMS
+Systeemstatus (`37` FC04) en SWW-boilertemperatuur TBW (`4` FC04, `0,1 °C`). (Koppel een submeter voor live elektrisch vermogen in W.)
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+SWW-doeltemperatuur (`5`, `0,1 °C`, `30–65 °C`), Verwarmingsmodus (`7`) en SWW-bedrijfsmodus (`8`: `0` Auto, `2` Party/Boost, `4` Uit).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale 4-standen aansturing (Auto/Party/Uit) en SWW-setpointverhoging voor Alpha Innotec- en Novelan-installaties (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.20 Samsung EHS Warmtepomp (MIM-B19N / MIM-B19NT Modbus RTU)
+
+- **Template-ID**: `samsung_ehs_heatpump`
+- **Fabrikant / Merk**: Samsung
+- **Ondersteunde Hardwaremodellen**: Samsung EHS Mono / Split / TDM Plus via MIM-B19N or MIM-B19NT Modbus Interface
+- **Communicatie-interface**: Modbus RTU `9600 8E1` (of TCP-naar-RS485-gateway Poort 502, Standaard Unit-ID: 1)
+
+#### Uitgelezen Telemetrie door GEMS
+Warmtepompstatus (`52` FC04, fallback FC03) en actuele SWW-temperatuur (`75` FC03, `0,1 °C`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Warmtepomp aan/uit (`52`), SWW-vrijgave (`72`), SWW-modus (`73`: `0` Eco, `1` Standaard, `2` Power, `3` Force) en SWW-doeltemperatuur (`74`, `0,1 °C`, `30–70 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale SWW-boost op zonne-overschot (Power/Force-modus), Eco-blokkering en setpointsturing via Samsung MIM-B19N(T) (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.21 Hoval Warmtepomp (TopTronic E Modbus TCP / RTU)
+
+- **Template-ID**: `hoval_heatpump`
+- **Fabrikant / Merk**: Hoval
+- **Ondersteunde Hardwaremodellen**: Hoval Belaria / Thermalia / UltraSource with TopTronic E & HovalConnect Modbus Gateway
+- **Communicatie-interface**: Modbus TCP Poort 502 of RS-485 `9600 8N1` (Standaard Unit-ID: 1, Big-Endian Holding-regs)
+
+#### Uitgelezen Telemetrie door GEMS
+Actueel elektrisch vermogen (`25611` I16 `0,1 kW`, fallback via `18737`), Totale elektrische energie (`25613` U32 BE kWh) en SWW-temp. boven SF1 (`1500` `0,1 °C`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+SWW-bedrijfsmodus (`1496`: `0` Stand-by, `1` Week 1, `4` Constant boost) en SWW-doeltemperatuur (`1497`, `0,1 °C`, `30–70 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale elektrische verbruiksmeting en thermische SWW-optimalisatie op Hoval TopTronic E-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.22 Kermi x-change Warmtepomp (x-center pro Modbus TCP / RTU)
+
+- **Template-ID**: `kermi_heatpump`
+- **Fabrikant / Merk**: Kermi
+- **Ondersteunde Hardwaremodellen**: Kermi x-change dynamic pro / fresh with x-center pro controller (Heat Pump module)
+- **Communicatie-interface**: Modbus TCP Poort 502 of RS-485 `38400 8N1` (**Standaard Unit-ID: `40`**)
+
+#### Uitgelezen Telemetrie door GEMS
+Actueel totaal elektrisch vermogen (`108` I16, `0,1 kW` = `100 W/LSB`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+PV-modulatie overschotvermogen (`301` W, terug op `0` bij vrijgave/afsluiten) en PV SWW-doeltemperatuur (`303`, `1 °C`, `30–65 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Activeert Kermi's eigen PV-modulatie met live elektrische vermogensmeting (vult automatisch Unit-ID `40` en RS-485 `38400 8N1` in; `experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.23 OCHSNER Air Falcon / Hawk (OTS >= V3.0 Modbus TCP / RTU)
+
+- **Template-ID**: `ochsner_ots_heatpump`
+- **Fabrikant / Merk**: OCHSNER
+- **Ondersteunde Hardwaremodellen**: OCHSNER Air Falcon, Air Hawk, Terra DX/SW with OTS controller >= V3.0 (ZBH-Modbus)
+- **Communicatie-interface**: Modbus TCP Poort 502 of RS-485 `9600 8N1` (Standaard Unit-ID: 1, gescheiden schrijfregs `1`–`4`, echo op `11`–`14`)
+
+#### Uitgelezen Telemetrie door GEMS
+Systeemstatus (`49`), SWW-temp. T-WW (`29`, `1 °C`) en gesommeerde elektrische energietellers (`97`/`99`/`101`/`103` U32 CDAB kWh: verwarmen, koelen, SWW, ontdooien).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Alleen-schrijven installatiemodus (`1`: `0` Uit, `1` Verwarmen), SWW-modus (`3`: `0` Uit, `1` Aan) en SWW-doeltemperatuur (`4`, `0,1 °C`, `30–70 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale Modbus-energieopvolging, SWW zonne-boost en blokkering voor OCHSNER OTS >= V3.0 warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.24 M-TEC Warmtepomp (WPD / WPS / WPL / WPLK Modbus TCP)
+
+- **Template-ID**: `mtec_heatpump`
+- **Fabrikant / Merk**: M-TEC
+- **Ondersteunde Hardwaremodellen**: M-TEC WPD, WPS, WPL & WPLK Series Heat Pumps
+- **Communicatie-interface**: Modbus TCP Poort 502 (Standaard Unit-ID: 1, FC03 lezen / FC16 schrijven)
+
+#### Uitgelezen Telemetrie door GEMS
+Actueel elektrisch warmtepompvermogen (`707` U16 W), Totale elektrische energie (`702` I32 CDAB kWh) en actuele SWW-temperatuur (`401` `0,1 °C`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+FC16-schrijfopdrachten voor SWW-doeltemperatuur (`402`, `0,1 °C`, `30–52 °C`), SWW-bedrijfsmodus (`403`: `0` Uit, `1` Auto, `2` Normaal, `3` Geforceerd laden), systeemmodus (`1500`, behoudt voorafgaande modus na blokkering) en PV-overschotreset bij afsluiten (`1000 = 0`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Realtime vermogensmeting plus geforceerd SWW-laden en blokkeerregeling voor M-TEC-warmtepompen met behoud van de oorspronkelijke verwarmingsmodus (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.25 KNV Greenline Warmtepomp (IO7 Modbus TCP / RTU)
+
+- **Template-ID**: `knv_greenline_heatpump`
+- **Fabrikant / Merk**: KNV
+- **Ondersteunde Hardwaremodellen**: KNV Greenline Heat Pumps with IO7 controller
+- **Communicatie-interface**: Modbus TCP Poort 502 of RS-485 `9600 8N1` (**Standaard Unit-ID: `241`**, FC04 lezen / FC16 schrijven)
+
+#### Uitgelezen Telemetrie door GEMS
+Warmtepompstatus (`34` FC04) en SWW-temperatuur (`12` FC04, `0,1 °C`). (Thermische teller `52` wordt bewust niet als elektrisch vermogen gerapporteerd.)
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+FC16-schrijfopdrachten voor HC1-verwarmingsvrijgave (`100`), SWW-vrijgave (`124`) en SWW-doeltemperatuur (`125`, `0,1 °C`, `30–65 °C`).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale verwarmings-/SWW-vrijgave en doeltemperatuursturing op KNV IO7-regelaars met standaard Unit-ID `241` automatisch ingevuld (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.26 Gree Versati Warmtepomp (Split / Monoblock / All-in-One Modbus RTU)
+
+- **Template-ID**: `gree_versati_heatpump`
+- **Fabrikant / Merk**: Gree
+- **Ondersteunde Hardwaremodellen**: Gree Versati III / IV Split, Monoblock & All-in-One Air-to-Water Heat Pumps (Modbus RTU V1.7)
+- **Communicatie-interface**: Modbus RTU `9600 8N1` (of TCP-naar-RS485-gateway Poort 502, Standaard Unit-ID: 1; vermijd adres `0` en `126`)
+
+#### Uitgelezen Telemetrie door GEMS
+Toestelstatus (`117` FC03) en boilerregeltemperatuur (`128` FC03, `1 °C`).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+SWW-tankdoeltemperatuur (`13` FC06, `1 °C`, `40–75 °C`) en Aan/Uit (`42` FC06: `0xAA` AAN / `0x55` UIT).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale BMS aan/uit-blokkering en SWW-tanktemperatuurverhoging voor Gree Versati-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+### 5.27 ThermannPro Warmtepomp (THE-006F1 - THE-024F3 Modbus RTU / TCP)
+
+- **Template-ID**: `thermannpro_heatpump`
+- **Fabrikant / Merk**: ThermannPro
+- **Ondersteunde Hardwaremodellen**: ThermannPro THE-006F1 through THE-024F3 Air-to-Water Heat Pumps (Protocol V1.0)
+- **Communicatie-interface**: Modbus RTU `9600 8N1` (of COM2 TCP-converter Poort 502, Standaard Unit-ID: 1)
+
+#### Uitgelezen Telemetrie door GEMS
+Compressorfrequentie (`0x0040` Hz), SWW-tanktemp. T16 (`0x0054` °C) en optioneel 6-minuten verbruik (`0x00E1` Wh, omgerekend naar gemiddeld W).
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+SWW-doeltemperatuur (`0x0302`, `20–75 °C`, `1 °C`), Aan/Uit (`0x0305`) en gebruikersmodus (`0x0307`: `0` Standaard, `1` Powerful boost, `2` Stil).
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Lokale Standard/Powerful-omschakeling, blokkering en SWW-setpointboost voor ThermannPro-warmtepompen (`experimenteel`, wacht op fysieke hardwarevalidatie).
+
+---
+
+*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 219 hardware-integratieprofielen (234 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*
