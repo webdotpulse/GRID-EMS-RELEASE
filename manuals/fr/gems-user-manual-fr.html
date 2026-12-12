@@ -786,7 +786,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version du Système</span>
-          <span class="cover-meta-val">GEMS v9.77.2</span>
+          <span class="cover-meta-val">GEMS v9.78.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">À Qui S'adresse Ce Guide</span>
@@ -1192,7 +1192,7 @@
   <div class="page-break"></div>
   <h1 class="section-title" id="sec-tab-devices">7. Onglet Paramètres 1 : Appareils &amp; Cluster Flotte VE DLB</h1>
   <p>
-    Rendez-vous dans <strong>Paramètres &rarr; Appareils</strong>. En Mode Normal, vous consultez l'état en direct des équipements et lancez des sondes de diagnostic <code>&lt;/&gt; Debug</code>. Le déverrouillage du <strong>Mode Installateur Certifié (🔓)</strong> donne accès à la découverte matérielle, à l'ajout/modification parmi 234 modèles enregistrés (emmenés par <strong>Solis</strong> et <strong>Raedian</strong>), ainsi qu'au module <strong>Cluster de Flotte VE &amp; DLB</strong>.
+    Rendez-vous dans <strong>Paramètres &rarr; Appareils</strong>. En Mode Normal, vous consultez l'état en direct des équipements et lancez des sondes de diagnostic <code>&lt;/&gt; Debug</code>. Le déverrouillage du <strong>Mode Installateur Certifié (🔓)</strong> donne accès à la découverte matérielle, à l'ajout/modification parmi 260 modèles enregistrés (emmenés par <strong>Solis</strong> et <strong>Raedian</strong>), ainsi qu'au module <strong>Cluster de Flotte VE &amp; DLB</strong>.
   </p>
 
   <div class="manual-screenshot">
@@ -1207,7 +1207,7 @@
 
   <div class="setting-card-grid">
     <div class="setting-card green">
-      <div class="setting-name"><span>Nom de l'Appareil &amp; Modèle Matériel</span> <span class="setting-default-pill">234 Modèles</span></div>
+      <div class="setting-name"><span>Nom de l'Appareil &amp; Modèle Matériel</span> <span class="setting-default-pill">260 Modèles</span></div>
       <div class="setting-meta-row"><span class="badge-what">Fonction</span> Attribue un nom convivial (ex. <code>Solis Toiture Hybride</code> ou <code>Allée Raedian NEO</code>) et charge la table exacte des registres et du protocole.</div>
       <div class="setting-meta-row"><span class="badge-tip">Badges</span> Les modèles affichent <code>✓ Vérifié</code> (validé en production), <code>1P↔3P</code> (commutation de phases) ou <code>Lecture seule</code>. N'activez <strong>Afficher les pilotes expérimentaux</strong> que pour tester des pilotes bêta.</div>
     </div>
@@ -1886,7 +1886,7 @@
       <tr>
         <td><strong>Fournir +20 kWh à mon VE avant 07:00 sans API véhicule</strong></td>
         <td>Tableau de bord &rarr; <strong>Borne VE</strong> (ou Paramètres &rarr; <strong>Appareils</strong>)</td>
-        <td>Définissez l'<strong>Énergie Cible (+kWh)</strong> et l'<strong>Heure de Départ (HH:MM)</strong> sur votre borne <strong>Raedian</strong>. GEMS suit les kWh via le compteur de la borne et planifie le solaire et les quarts d'heure les moins chers sans dépasser vos plafonds.</td>
+        <td>Définissez un <strong>SoC cible VE (%)</strong> (via le SoC transmis localement par câble ISO 15118 / OCPP 2.0.1 / EEBUS si disponible) ou une <strong>Énergie Cible (+kWh)</strong> de repli et l'<strong>Heure de Départ (HH:MM)</strong> sur votre borne <strong>Raedian</strong>. GEMS planifie automatiquement le solaire et les quarts d'heure les moins chers sans compte constructeur.</td>
       </tr>
       <tr>
         <td><strong>Garder de la réserve batterie pour les prix solaires négatifs de l'après-midi</strong></td>

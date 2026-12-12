@@ -14,10 +14,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.78.0] - 2026-12-12
+
+### Added
+- **26 New Local European Modbus Hardware Templates (`260` Registered Templates — `245` Physical Profiles + Simulation, `GRID-EMS-SERVER` Lockstep):**
+  - **Batteries & Rack BMSs (`experimental`):** Added **EcoFlow PowerOcean** (`ecoflow_powerocean`, bidirectional storage & curtailment control), **BLUETTI EnergyPro / Balco** (`bluetti_storage`), **Ferroamp EnergyHub & EnergyBank** (`ferroamp_energyhub`, bidirectional DC nanogrid storage & curtailment control), **JK BMS (Jikong V1.1)** (`jk_bms`), **Seplos BMS 3.0** (`seplos_bms`), **PACE BMS** (`pace_bms`), and **Felicity Solar LiFePO4** (`felicity_battery`).
+  - **Inverters & Commercial Multi-Circuit Metering (`experimental`):** Added **Ingeteam INGECON SUN** (`ingeteam_inverter`), **KOSTAL PIKO CI** (`kostal_piko_ci`, SunSpec commercial array monitoring), **Luxpower LXP-LB** (`luxpower_inverter`), **Megarevo R / REVO** (`megarevo_inverter`), and **Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter** (`accuenergy_multicircuit`).
+  - **Heat Pumps, HVAC Gateways & Industrial I/O Relays (`experimental`):** Added **Panasonic Aquarea** (`panasonic_aquarea`), **Weishaupt WEM / Aeroblock / Biblock** (`weishaupt_heatpump`, respecting the 5-register read limit with PV surplus signaling and DHW push), **Lambda EU08L–EU15L** (`lambda_heatpump`, E-Manager surplus signaling with automatic keepalive), **Thermia Genesis / Calibra / Atlas** (`thermia_heatpump`), **HMS Intesis AC / HVAC Modbus Gateways** (`intesis_hvac_gateway`), and **Industrial Modbus I/O Relays** (`industrial_modbus_io`, supporting Advantech ADAM, Moxa ioLogik, Brainboxes, and Waveshare coil modules).
+  - **Local Modbus EV Chargers (`experimental`):** Added **Victron EVCS / NS** (`victron_evcs`, with 1P/3P phase switching), **Schneider Electric EVlink Pro AC** (`schneider_evlink_modbus`, automatic watchdog lifebit), **Siemens VersiCharge Gen 3** (`siemens_versicharge_modbus`), **DEFA Power** (`defa_power_charger`, automatic keepalive), **VOOL** (`vool_charger`, 1P/3P bitmask switching), **Compleo SOLO / DUO** (`compleo_solo_charger`), **DaheimLaden Smart / Touch / PRO** (`daheimladen_charger`, 1P/3P switching), and **KATHREIN KWB-AC40 / AC60** (`kathrein_charger`, 1P/3P relay matrix switching).
+- **Modbus Connect JSON Auto-Importer & Installer Commissioning Hints (`EN` / `NL` / `FR` / `DE`, `GRID-EMS-SERVER` Lockstep):**
+  - **1-Click Modbus Connect JSON Import:** The Custom Modbus Profile Builder now automatically recognizes and converts **Modbus Connect (`spec_version: 1`)** JSON device definitions into ready-to-use GEMS telemetry, control, and watchdog mappings while pre-filling TCP port, Unit ID, and RS-485 serial defaults.
+  - **Per-Template Commissioning Hints:** Selecting a hardware template in **Settings -> Devices** now displays concise installer commissioning guidance (default port, Unit ID, required vendor menu settings, and hardware-specific notes) directly inside the Add and Edit Device modals.
+- **Standards-Based Local ISO 15118 EV SoC Telemetry & Target-SoC Departure Charging (`EN` / `NL` / `FR` / `DE`, `GRID-EMS-SERVER` Lockstep):**
+  - **Local Cable-Reported EV Battery SoC (Zero Cloud Car APIs):** GEMS now reads live EV battery State of Charge (`%`) directly over the charging cable whenever reported by the vehicle and charger, supporting **OCPP 1.6-J & OCPP 2.0.1** (`SoC` / `EVRESSSOC` across **RAEDIAN NEX**, **RAEDIAN Gemini Pro**, **Prodrive Peblar**, and **Alfen Eve**), **Phoenix Contact CHARX SEC-3050 / SEC-3150** (and **Veton** / **Blitzpower** CHARX-based stations over Modbus TCP), **EEBUS (`CEM-EVSOC`)**, **Spelsberg Wallbox Smart Pro**, and **Smappee Genius Flex**. Cable SoC clears automatically upon unplugging to prevent stale readings between vehicles, and vehicle connection detection has been enhanced for **Peblar**, **Alfen**, **CHARX**, and **OCPP** chargers.
+  - **Target-SoC Departure Scheduling with Graceful `+kWh` Fallback:** Set a **Target EV SoC (%)** and optional **EV Battery Capacity (kWh)** alongside your **Departure Time (HH:MM)** directly in the **PowerFlow EV Charger** modal or **Settings -> Devices**. When live cable-reported EV SoC is present, GEMS stops charging automatically once the target SoC is reached and schedules solar surplus and the cheapest peak-safe 15-minute tariff slots before departure; when a vehicle does not report SoC over the cable, GEMS falls back smoothly to your `+kWh` session target or standard Eco mode.
+  - **Live EV SoC Badges & Multi-Socket Support:** Live EV SoC percentages appear directly on single- and dual-socket EV charger cards, inside the EV modal header and progress bar, and in Fleet DLB bay summaries.
+
+### Changed
+- **Upgraded Existing EV Charger & Hybrid Storage Modbus Drivers (ISO 15118, Multi-Connector & Hardware Quirks):**
+  - **Bender CC612 / CC613 & MENNEKES AMTRON (`bender_charger`):** Added live CP state detection, local cable-reported **ISO 15118 EV SoC** telemetry (including MENNEKES protocol ≥ 1.6 support), EVCCID, and RFID tag readouts for Target-SoC departure charging.
+  - **Alpitronic Hypercharger (`alpitronic_charger`, HYC50–400 DC):** Added live connector status, **ISO 15118 EV SoC** (`0.01%` precision), EVCCID, RFID tags, and automatic vehicle minimum/maximum DC power floor protection during peak-shaving throttling.
+  - **Phoenix Contact CHARX SEC-3050 / SEC-3150 (`phoenix_contact_evcc`, `phoenix_charger`, `veton_charger`, `blitzpower_charger`):** Added automatic multi-connector discovery and per-socket control across `1000 * n` connector blocks, synchronized charging-enable actuation alongside current limits, and EVCCID / RFID session readouts.
+  - **Anker SOLIX, Marstek Venus E Gen 3 & SolarEdge Storage:** Added official **Anker SOLIX Solarbank Max AC** input-register telemetry with legacy fallback, high-precision `0.1%` SoC preference and safe power-cap restoration on **Marstek Venus E Gen 3**, and explicit power-control commit confirmation on **SolarEdge** inverters.
+
+---
+
 ## [v9.77.2] - 2026-12-12
 
 ### Changed
-- **Full Quadrilingual Documentation, Brochures, Social Kit & PDF Refresh (`EN` / `NL` / `FR` / `DE`):** Updated all user guides, installer/hardware manuals, visual client & partner brochures, quick-start/ROI/strategy guides, device overview PDFs, and social media assets to reflect all `234` registered templates (`228` physical profiles across 5 hardware categories), European market expansion (`BE`, `NL`, `LU`, `DE`, `FR`, `AT`, `CH`), Belgian DSO telecontrol (`IEC 60870-5-104` & `Modbus TCP`), and automated release-asset packaging for all 60 PDFs.
+- **Full Quadrilingual Documentation, Brochures, Social Kit & PDF Refresh (`EN` / `NL` / `FR` / `DE`):** Updated all user guides, installer/hardware manuals, visual client & partner brochures, quick-start/ROI/strategy guides, device overview PDFs, and social media assets to reflect all `260` registered templates (`245` physical profiles across 5 hardware categories), European market expansion (`BE`, `NL`, `LU`, `DE`, `FR`, `AT`, `CH`), Belgian DSO telecontrol (`IEC 60870-5-104` & `Modbus TCP`), and automated release-asset packaging for all 60 PDFs.
 
 ---
 

@@ -19,7 +19,7 @@ GEMS fungiert als zentrale Schaltstelle Ihres lokalen Energie-Ökosystems und ve
 
 ### Grundprinzipien
 * **Vollständig UI-gesteuert:** Kein Editieren von YAML- oder Textdateien erforderlich. Jedes Gerät und jede Optimierungsregel wird direkt in der Weboberfläche konfiguriert.
-* **234 Hardware-Templates:** Sofort einsatzbereite Unterstützung für 228 physische Hardware-Profile (plus 6 integrierte Simulationsprofile) aus den Bereichen PV-Wechselrichter, Heimspeicher (BESS), Wallboxen (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), digitale P1-Zähler, deutsche optische SML/D0-IR-Leseköpfe, EEBUS- & Modbus-Zähler, FNN Steuerbox VNB-Relais, stufenlose PV-Heizstäbe (Solar Diverter), SG-Ready- & EEBUS-Wärmepumpen sowie Smart-Relais.
+* **260 Hardware-Templates:** Sofort einsatzbereite Unterstützung für 254 physische Hardware-Profile (plus 6 integrierte Simulationsprofile) aus den Bereichen PV-Wechselrichter, Heimspeicher (BESS), Wallboxen (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), digitale P1-Zähler, deutsche optische SML/D0-IR-Leseköpfe, EEBUS- & Modbus-Zähler, FNN Steuerbox VNB-Relais, stufenlose PV-Heizstäbe (Solar Diverter), SG-Ready- & EEBUS-Wärmepumpen sowie Smart-Relais.
 * **Reaktionsschnelle Echtzeit-Oberfläche:** Moderne Browser-Oberfläche mit Live-Leistungsaktualisierungen unter einer Sekunde auf Desktop und Smartphone.
 * **Hochzuverlässige lokale Datenhaltung:** Ausgelegt auf 24/7-Dauerbetrieb mit lokaler historischer Energietelemetrie.
 * **Datenschutz an erster Stelle:** Alle Mess- und Steuerungsdaten werden lokal in Ihrem Gebäude verarbeitet und gespeichert.
@@ -114,7 +114,7 @@ GEMS fungiert als zentrale Schaltstelle Ihres lokalen Energie-Ökosystems und ve
 
 ## 5. Geräteverwaltung & Schritt-für-Schritt-Einbindung
 
-GEMS enthält **228 native Hardware-Templates** (plus 6 integrierte Simulationsprofile — **insgesamt 234**). Das Hinzufügen von Hardware erfolgt zu 100 % über die Weboberfläche.
+GEMS enthält **254 native Hardware-Templates** (plus 6 integrierte Simulationsprofile — **insgesamt 260**). Das Hinzufügen von Hardware erfolgt zu 100 % über die Weboberfläche.
 
 | Verwaltung konfigurierter Geräte | Assistent für Gerätekategorien |
 | :---: | :---: |

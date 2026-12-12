@@ -19,7 +19,7 @@ GEMS agit comme le cerveau central de votre installation énergétique en unifia
 
 ### Philosophie Fondamentale
 * **100 % Piloté par l'Interface Web :** Aucun fichier YAML ou texte à éditer. Chaque appareil matériel et chaque règle d'automatisation se configurent directement depuis le navigateur.
-* **234 Modèles Matériels :** Prise en charge native de 228 profils d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires, batteries domestiques (BESS), bornes VE (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), compteurs numériques P1, optiques IR allemands SML/D0, EEBUS & Modbus, relais GRD FNN Steuerbox, routeurs solaires linéaires, pompes à chaleur SG-Ready & EEBUS et relais intelligents.
+* **260 Modèles Matériels :** Prise en charge native de 254 profils d'équipements physiques (plus 6 profils de simulation intégrés) couvrant les onduleurs solaires, batteries domestiques (BESS), bornes VE (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), compteurs numériques P1, optiques IR allemands SML/D0, EEBUS & Modbus, relais GRD FNN Steuerbox, routeurs solaires linéaires, pompes à chaleur SG-Ready & EEBUS et relais intelligents.
 * **Interface Temps Réel :** Interface navigateur moderne offrant une actualisation fluide à la seconde sur ordinateur et mobile.
 * **Stockage Local Haute Fiabilité :** Conçu pour un fonctionnement commercial continu 24h/24 et 7j/7 avec historique énergétique local.
 * **Confidentialité Locale :** Toutes les données énergétiques sont traitées et conservées localement chez vous.
@@ -114,7 +114,7 @@ Ouvrez la vue **Paramètres** depuis le menu latéral (réductible via le bouton
 
 ## 5. Gestion des Appareils & Intégration Pas à Pas
 
-GEMS embarque **228 modèles matériels physiques natifs** (plus 6 profils de simulation — **234 au total**). L'ajout d'équipements s'effectue intégralement via l'interface web.
+GEMS embarque **254 modèles matériels physiques natifs** (plus 6 profils de simulation — **260 au total**). L'ajout d'équipements s'effectue intégralement via l'interface web.
 
 | Gestion des Appareils Configurés | Assistant de Catégorie d'Appareil |
 | :---: | :---: |

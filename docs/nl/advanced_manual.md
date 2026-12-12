@@ -40,7 +40,7 @@ graph TD
     end
 
     subgraph Controller ["GEMS Lokale Edge-controller"]
-        Poller["Toestelcoördinator (234 Geregistreerde Templates)"]
+        Poller["Toestelcoördinator (260 Geregistreerde Templates)"]
         Strategy["Regionale Optimalisatie-engine"]
         Pricing["EPEX Spot & Regionale Contracten"]
         Storage["Lokale Tijdreeksopslag"]

@@ -785,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Release</span>
-          <span class="cover-meta-val">GEMS v9.77.2</span>
+          <span class="cover-meta-val">GEMS v9.78.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Who This Guide Is For</span>
@@ -1206,7 +1206,7 @@
 
   <div class="setting-card-grid">
     <div class="setting-card green">
-      <div class="setting-name"><span>Device Name &amp; Template</span> <span class="setting-default-pill">234 Templates</span></div>
+      <div class="setting-name"><span>Device Name &amp; Template</span> <span class="setting-default-pill">260 Templates</span></div>
       <div class="setting-meta-row"><span class="badge-what">What It Does</span> Gives your hardware a friendly label (e.g. <code>Solis Roof Hybrid</code> or <code>Driveway Raedian NEO</code>) and selects the exact register map &amp; protocol driver.</div>
       <div class="setting-meta-row"><span class="badge-tip">Badges</span> Templates display <code>✓ Verified</code> (production tested), <code>1P..3P</code> (supports phase switching), or <code>Monitor Only</code>. Toggle <strong>Show Experimental</strong> in the top bar only when testing beta drivers.</div>
     </div>
@@ -1884,7 +1884,7 @@
       <tr>
         <td><strong>Deliver +20 kWh to my EV by 07:00 without car APIs</strong></td>
         <td>Dashboard &rarr; <strong>EV Charger</strong> (or Settings &rarr; <strong>Devices</strong>)</td>
-        <td>Set <strong>Target Session Energy (+kWh)</strong> and <strong>Departure Time (HH:MM)</strong> on your <strong>Raedian</strong> wallbox. GEMS tracks delivered energy on the charger meter and schedules solar + cheapest peak-safe 15-min slots automatically.</td>
+        <td>Set a <strong>Target EV SoC (%)</strong> (using live cable-reported ISO 15118 / OCPP 2.0.1 / EEBUS EV SoC when available) or a fallback <strong>Target Session Energy (+kWh)</strong> and <strong>Departure Time (HH:MM)</strong> on your <strong>Raedian</strong> wallbox. GEMS schedules solar surplus + cheapest peak-safe 15-min slots automatically—without cloud car accounts.</td>
       </tr>
       <tr>
         <td><strong>Keep battery headroom open for negative afternoon solar prices</strong></td>

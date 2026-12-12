@@ -40,7 +40,7 @@ graph TD
     end
 
     subgraph Controller ["Lokaler GEMS Edge Controller"]
-        Poller["Gerätekoordinator (234 registrierte Templates)"]
+        Poller["Gerätekoordinator (260 registrierte Templates)"]
         Strategy["Regionale Optimierungs-Engine"]
         Pricing["EPEX Spot & regionale Stromverträge"]
         Storage["Lokale Zeitreihen-Historie"]
