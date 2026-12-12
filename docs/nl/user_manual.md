@@ -19,7 +19,7 @@ GEMS vormt het centrale brein van uw energie-ecosysteem en verbindt het elektric
 
 ### Kernfilosofie
 * **Volledig UI-gestuurd:** U hoeft nooit YAML- of tekstbestanden te bewerken. Elk energietoestel en elke optimalisatieregel wordt rechtstreeks vanuit de webinterface geconfigureerd.
-* **194 Hardwaretemplates:** Directe ondersteuning voor 188 fysieke toestelprofielen (plus 6 ingebouwde simulatieprofielen) voor zonne-omvormers, thuisbatterijen (BESS), EV-laadpalen (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), digitale P1-, Duitse optische SML/D0 IR-, EEBUS- & Modbus-meters, FNN Steuerbox DNB-relais, lineaire zonneboilers, SG-Ready & EEBUS-warmtepompen en slimme relais.
+* **234 Hardwaretemplates:** Directe ondersteuning voor 228 fysieke toestelprofielen (plus 6 ingebouwde simulatieprofielen) voor zonne-omvormers, thuisbatterijen (BESS), EV-laadpalen (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), digitale P1-, Duitse optische SML/D0 IR-, EEBUS- & Modbus-meters, FNN Steuerbox DNB-relais, lineaire zonneboilers, SG-Ready & EEBUS-warmtepompen en slimme relais.
 * **Snelle Realtime Webinterface:** Responsieve browserinterface met live vermogensmetingen op desktop en smartphone.
 * **Duurzame Lokale Opslag:** Ontworpen voor betrouwbare 24/7 werking met langdurige lokale energiehistoriek.
 * **Privacy Eerst:** Alle meetgegevens worden lokaal in uw eigen woning of bedrijfspand verwerkt en opgeslagen.
@@ -114,7 +114,7 @@ Open **Instellingen** via de navigatiezijbalk (in- of uitklapbaar met de menukno
 
 ## 5. Toestelbeheer & Stapsgewijze Inbedrijfstelling
 
-GEMS bevat **188 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofielen — **194 in totaal**). Toestellen toevoegen verloopt 100% via de gebruikersinterface.
+GEMS bevat **228 ingebouwde fysieke hardwaretemplates** (plus 6 simulatieprofielen — **234 in totaal**). Toestellen toevoegen verloopt 100% via de gebruikersinterface.
 
 | Beheer Geconfigureerde Toestellen | Categoriekeuze Nieuw Toestel |
 | :---: | :---: |

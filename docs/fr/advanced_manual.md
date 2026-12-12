@@ -40,7 +40,7 @@ graph TD
     end
 
     subgraph Controller ["Contrôleur Edge Local GEMS"]
-        Poller["Coordinateur Matériel (194 Modèles Enregistrés)"]
+        Poller["Coordinateur Matériel (234 Modèles Enregistrés)"]
         Strategy["Moteur d'Optimisation Régionale"]
         Pricing["EPEX Spot & Contrats Régionaux"]
         Storage["Historique Chronologique Local"]

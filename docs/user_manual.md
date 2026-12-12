@@ -20,7 +20,7 @@ GEMS serves as the central brain of your home energy ecosystem, integrating Grid
 
 ### Core Philosophy
 * **Fully UI-Driven:** Zero YAML or text configuration file editing is required. Every hardware device and optimization rule is configured straight from the frontend interface.
-* **194 Hardware Templates:** Out-of-the-box support for 188 physical hardware profiles (plus 6 built-in simulation profiles) across Solar Inverters, Home Batteries (BESS), EV Chargers (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), Digital P1, German SML/D0 Optical IR, EEBUS & Modbus Meters, FNN Steuerbox DSO Relays, Linear Solar Diverters, SG-Ready & EEBUS Heat Pumps, and Smart Relays.
+* **234 Hardware Templates:** Out-of-the-box support for 228 physical hardware profiles (plus 6 built-in simulation profiles) across Solar Inverters, Home Batteries (BESS), EV Chargers (Modbus TCP/RTU, OCPP 1.6-J, EEBUS, REST), Digital P1, German SML/D0 Optical IR, EEBUS & Modbus Meters, FNN Steuerbox DSO Relays, Linear Solar Diverters, SG-Ready & EEBUS Heat Pumps, and Smart Relays.
 * **Instant Real-Time Interface:** Responsive browser interface delivering sub-second live power updates across desktop and mobile.
 * **High-Reliability Local Storage:** Engineered for 24/7 commercial durability with local historical energy telemetry.
 * **Privacy First:** All data is processed and stored locally inside your home.
@@ -115,7 +115,7 @@ Access the **Settings** view from the navigation sidebar (which can be collapsed
 
 ## 5. Device Management & Step-by-Step Onboarding
 
-GEMS includes **188 native hardware templates** (plus 6 built-in simulation profiles — **194 total**). Adding hardware is 100% UI-driven.
+GEMS includes **228 native hardware templates** (plus 6 built-in simulation profiles — **234 total**). Adding hardware is 100% UI-driven.
 
 | Configured Devices Management | Add Device Category Wizard |
 | :---: | :---: |

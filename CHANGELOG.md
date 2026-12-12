@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.77.2] - 2026-12-12
+
+### Changed
+- **Full Quadrilingual Documentation, Brochures, Social Kit & PDF Refresh (`EN` / `NL` / `FR` / `DE`):** Updated all user guides, installer/hardware manuals, visual client & partner brochures, quick-start/ROI/strategy guides, device overview PDFs, and social media assets to reflect all `234` registered templates (`228` physical profiles across 5 hardware categories), European market expansion (`BE`, `NL`, `LU`, `DE`, `FR`, `AT`, `CH`), Belgian DSO telecontrol (`IEC 60870-5-104` & `Modbus TCP`), and automated release-asset packaging for all 60 PDFs.
+
+---
+
 ## [v9.77.1] - 2026-12-11
 
 ### Fixed
