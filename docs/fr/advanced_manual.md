@@ -283,4 +283,4 @@ sequenceDiagram
 * Cliquez sur **Télécharger et installer** (ou **Téléverser et installer**) pour vérifier la signature cryptographique Ed25519 et l'empreinte SHA-256 avant une mise à niveau transparente préservant intégralement vos paramètres et données locales.
 
 ---
-*Version du Manuel 9.2.0 — Équipe Documentation GEMS*
+*Version du Manuel 9.78.0 — Équipe Documentation GEMS*

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEMS Handbuch Unterstützte Hardware &amp; Geräte</title>
-  <meta name="description" content="Vollständige technische Referenz für alle 245 nativen Hardwareprofile (260 registrierte Vorlagen): ausgelesene Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle und Automatisierungsfunktionen.">
+  <meta name="description" content="Vollständige technische Referenz für alle 254 nativen Hardwareprofile (260 registrierte Vorlagen): ausgelesene Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle und Automatisierungsfunktionen.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
   <style>
@@ -654,7 +654,7 @@
         type="text"
         id="hardwareSearchInput"
         class="toolbar-search"
-        placeholder="🔍 Suche in 245+ Hardwareprofilen (260 Vorlagen) nach Marke, Modell, template_id, Modbus/OCPP/P1/SML..."
+        placeholder="🔍 Suche in 254 Hardwareprofilen (260 Vorlagen) nach Marke, Modell, template_id, Modbus/OCPP/P1/SML..."
         oninput="applyHardwareFilters()"
       >
       <div class="toolbar-actions">
@@ -669,12 +669,12 @@
       </div>
     </div>
     <div class="toolbar-pills">
-      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Alle (245)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Wechselrichter (47)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="battery" onclick="setCategoryFilter('battery')">🔋 2. Speicher (36)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="evse" onclick="setCategoryFilter('evse')">⚡ 3. Wallboxen (78)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="meter" onclick="setCategoryFilter('meter')">📊 4. Zähler (51)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="relay" onclick="setCategoryFilter('relay')">🔌 5. Relais / WP (33)</button>
+      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Alle (254)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Wechselrichter (51)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="battery" onclick="setCategoryFilter('battery')">🔋 2. Speicher (38)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="evse" onclick="setCategoryFilter('evse')">⚡ 3. Wallboxen (79)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="meter" onclick="setCategoryFilter('meter')">📊 4. Zähler (52)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="relay" onclick="setCategoryFilter('relay')">🔌 5. Relais / WP (34)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="preferred" onclick="setCategoryFilter('preferred')">⭐ Referenz (RAEDIAN &amp; Solis)</button>
       <span class="toolbar-divider"></span>
       <a class="toolbar-pill" href="#sec-overview">1. Übersicht</a>
@@ -695,17 +695,17 @@
       <div class="cover-badge">⚡ OFFIZIELLES HARDWARE-KOMPATIBILITÄTS- &amp; INTEGRATIONS-HANDBUCH</div>
       <h1 class="cover-title">GEMS Referenz Unterstützte Hardware &amp; Geräte</h1>
       <div class="cover-subtitle">
-        Umfassende technische Spezifikation für alle 245 nativen Hardwareprofile (260 registrierte Vorlagen): Echtzeit-Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle, §14a EnWG / Solarspitzengesetz und lokale Regelung.
+        Umfassende technische Spezifikation für alle 254 nativen Hardwareprofile (260 registrierte Vorlagen): Echtzeit-Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle, §14a EnWG / Solarspitzengesetz und lokale Regelung.
       </div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversion</span>
-          <span class="cover-meta-val" data-version-release>v9.78.0-release (Offizielles Release)</span>
+          <span class="cover-meta-val" data-version-release>v9.78.1-release (Offizielles Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Vorlagen</span>
-          <span class="cover-meta-val">245 Hardwareprofile (260 gesamt)</span>
+          <span class="cover-meta-val">254 Hardwareprofile (260 gesamt)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Gerätekategorien</span>
@@ -731,27 +731,27 @@
           
           <div class="toc-item">
             <span><strong>1. Solar- &amp; Hybrid-Wechselrichter</strong></span>
-            <span class="count-badge">47 Geräte</span>
-          </div>
-          <div class="toc-item">
-            <span><strong>2. Batteriespeicher (BESS)</strong></span>
-            <span class="count-badge">36 Geräte</span>
-          </div>
-          <div class="toc-item">
-            <span><strong>3. EV-Ladestationen &amp; Wallboxen</strong></span>
-            <span class="count-badge">78 Geräte</span>
-          </div>
-          <div class="toc-item">
-            <span><strong>4. Smart Meter &amp; Netzanalysatoren</strong></span>
             <span class="count-badge">51 Geräte</span>
           </div>
           <div class="toc-item">
+            <span><strong>2. Batteriespeicher (BESS)</strong></span>
+            <span class="count-badge">38 Geräte</span>
+          </div>
+          <div class="toc-item">
+            <span><strong>3. EV-Ladestationen &amp; Wallboxen</strong></span>
+            <span class="count-badge">79 Geräte</span>
+          </div>
+          <div class="toc-item">
+            <span><strong>4. Smart Meter &amp; Netzanalysatoren</strong></span>
+            <span class="count-badge">52 Geräte</span>
+          </div>
+          <div class="toc-item">
             <span><strong>5. Smart-Relais, Steuerbox &amp; WP</strong></span>
-            <span class="count-badge">33 Geräte</span>
+            <span class="count-badge">34 Geräte</span>
           </div>
           <div class="toc-item">
             <span><strong>Gesamtzahl verifizierter Hardwareprofile</strong></span>
-            <span class="count-badge" style="background: #0284c7; color: #fff;">245 Profile</span>
+            <span class="count-badge" style="background: #0284c7; color: #fff;">254 Profile</span>
           </div>
         </div>
       </div>
@@ -781,7 +781,7 @@
     
     <div class="strategy-card">
       <h3>Universelle Telemetrie-Erfassung</h3>
-      <p>Unterstützt über alle 245 Hardwareprofile (260 registrierte Vorlagen). Vereinheitlicht Verbindungsüberwachung, Wirkleistung (W), Speicherleistung (W), Netzsaldo (W), kumulierte Energie (kWh) und Ladezustand (SoC %).</p>
+      <p>Unterstützt über alle 254 Hardwareprofile (260 registrierte Vorlagen). Vereinheitlicht Verbindungsüberwachung, Wirkleistung (W), Speicherleistung (W), Netzsaldo (W), kumulierte Energie (kWh) und Ladezustand (SoC %).</p>
     </div>
     <div class="strategy-card">
       <h3>Dynamische EV-Strom- &amp; Phasenregelung</h3>
@@ -865,11 +865,11 @@
   <!-- Section 3: Summary Matrix by Category -->
   <div class="page-break"></div>
   <h1 id="sec-matrix" class="section-title">3. Hardware-Übersichtsmatrix nach Kategorie</h1>
-  <p>Die folgenden Tabellen bieten eine schnelle Übersicht über alle 245 nativ unterstützten Hardwareprofile in GEMS:</p>
+  <p>Die folgenden Tabellen bieten eine schnelle Übersicht über alle 254 nativ unterstützten Hardwareprofile in GEMS:</p>
 
   
   <div class="matrix-category-block" data-category-block="inverter">
-    <h2 class="subsection-title">☀️ 1. Solar- &amp; Hybrid-Wechselrichter (47 Geräte)</h2>
+    <h2 class="subsection-title">☀️ 1. Solar- &amp; Hybrid-Wechselrichter (51 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Wechselrichter-Vorlagen kommunizieren über Modbus TCP (SunSpec oder herstellerspezifische Register, inkl. E3/DC S10 Hauskraftwerk) oder lokale HTTP-REST-APIs. Sie liefern PV-Erzeugung, Speicherleistung, Ladezustand (SoC %) und Netzfluss und unterstützen Wirkleistungsbegrenzung für §9/§51 EEG (60 %-Limit &amp; negative Spotpreise).</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -885,66 +885,6 @@
         </thead>
         <tbody>
           
-          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
-            <td>
-              <strong>Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Ingeteam</span>
-              
-            </td>
-            <td><code>ingeteam_inverter</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 19200 8N1 (Unit ID: 1)</span>
-            </td>
-            <td>PV generation (W), battery power (W) &amp; SoC (%), grid active power (W), 3-phase currents/voltages.</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
-            <td>
-              <strong>KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">KOSTAL</span>
-              
-            </td>
-            <td><code>kostal_piko_ci</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (SunSpec map 40000+</span>
-            </td>
-            <td>Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages &amp; currents via SunSpec.</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
-            <td>
-              <strong>Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Luxpower</span>
-              
-            </td>
-            <td><code>luxpower_inverter</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1</span>
-            </td>
-            <td>Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local FC04 input-register telemetry ingestion for Luxpower hybrid solar &amp; battery systems. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
-            <td>
-              <strong>Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Megarevo</span>
-              
-            </td>
-            <td><code>megarevo_inverter</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>PV generation (W), battery power (W) &amp; SoC (%), grid import/export power (W), and cumulative energy (kWh).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (<code>experimentell</code>).</td>
-          </tr>
           <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
             <td>
               <strong>Afore Hybrid-Wechselrichter</strong><br>
@@ -1590,12 +1530,132 @@
             <td>Nur Überwachung (Nur-Lesen-Telemetrie)</td>
             <td>Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen.</td>
           </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Ingeteam</span>
+              
+            </td>
+            <td><code>ingeteam_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</span>
+            </td>
+            <td>PV generation (W), battery power (W) &amp; SoC (%), grid active power (W), 3-phase currents/voltages.</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">KOSTAL</span>
+              
+            </td>
+            <td><code>kostal_piko_ci</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 1502 (SunSpec map 40000+</span>
+            </td>
+            <td>Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages &amp; currents via SunSpec.</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Luxpower</span>
+              
+            </td>
+            <td><code>luxpower_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1</span>
+            </td>
+            <td>Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local FC04 input-register telemetry ingestion for Luxpower hybrid solar &amp; battery systems. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Megarevo</span>
+              
+            </td>
+            <td><code>megarevo_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>PV generation (W), battery power (W) &amp; SoC (%), grid import/export power (W), and cumulative energy (kWh).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>SMA Sunny Boy Wechselrichter</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">SMA</span>
+              
+            </td>
+            <td><code>sma_sunnyboy</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Standardport: 502</span>
+            </td>
+            <td>PV-Wirkleistung (W), kumulierter Energieertrag (kWh), AC-Phasenströme (A) und Netzspannungen (V).</td>
+            <td>Wirkleistungsbegrenzung (W / %) über SMA Modbus-Steuerregister.</td>
+            <td>Lokale PV-Überwachung und Subsekunden-Abregelung für SMA Sunny Boy String-Wechselrichter bei negativen EPEX-Spotpreisen, Nulleinspeisung, §9 EEG und Netzbetreiber-Vorgaben.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>SMA Sunny Tripower / Smart Energy</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">SMA</span>
+              
+            </td>
+            <td><code>sma_tripower</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Standardport: 502</span>
+            </td>
+            <td>PV-Wirkleistung (W), Hybrid-Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), Gesamtertrag (kWh) sowie 3-Phasen-Ströme &amp; Spannungen.</td>
+            <td>Wirkleistungsbegrenzung (W / %) und bidirektionale Batterie-Lade-/Entladesollwerte bei Smart Energy Hybridmodellen.</td>
+            <td>Dreiphasige Wohn- und Gewerbeintegration für SMA Sunny Tripower mit Echtzeit-PV-Überschussregelung, Negativpreis-Abregelung, Lastspitzenkappung und dynamischer EPEX-Speicherarbitrage.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="1">
+            <td>
+              <strong>Solis String-Solarwechselrichter (Primäre Referenz)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Solis</span>
+              <br><span class="badge-preferred">⭐ Referenz</span>
+            </td>
+            <td><code>solis_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN / Ginlong Wi-Fi/LAN-Stick oder RS-485 (Standardport: 502 oder 8899</span>
+            </td>
+            <td>PV DC- &amp; AC-Wirkleistung (W), kumulierter Gesamtertrag (kWh), 3-Phasen-AC-Ströme (A) und Netzspannungen (V).</td>
+            <td>Wirkleistungsabregelungsmodus und -limit (W / % über Holding-Register <code>3051</code>–<code>3052</code>) mit automatischer sicherer Freigabe.</td>
+            <td>Ausgewiesenes primäres Referenzprofil für Solis String-Wechselrichter: führt subsekundenschnelle Wirkleistungsabregelung bei negativen Spotpreisen, Nulleinspeisung und §9-EEG-Vorgaben aus.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="1">
+            <td>
+              <strong>Solis Retrofit Wechselrichter (AC-Speicher) (Primäre Referenz)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Solis</span>
+              <br><span class="badge-preferred">⭐ Referenz</span>
+            </td>
+            <td><code>solis_retrofit</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899</span>
+            </td>
+            <td>AC-gekoppelte Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).</td>
+            <td>Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Betriebsmodussteuerung unter Einhaltung der Live-BMS-Grenzen.</td>
+            <td>Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
   <div class="matrix-category-block" data-category-block="battery">
-    <h2 class="subsection-title">🔋 2. Dedizierte Batteriespeichersysteme (BESS) (36 Geräte)</h2>
+    <h2 class="subsection-title">🔋 2. Dedizierte Batteriespeichersysteme (BESS) (38 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Dedizierte Speicherintegrationen (inkl. RCT Power Storage und SENEC.Home) verbinden sich über Modbus TCP oder lokale LAN-Protokolle direkt mit Speicher-Controllern und BMS-Gateways für tiefe Telemetrie, dynamische Leistungslimits, §14a-EnWG-Steuerung und EPEX-Spot-Arbitrage.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -1611,111 +1671,6 @@
         </thead>
         <tbody>
           
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>EcoFlow PowerOcean (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">EcoFlow</span>
-              
-            </td>
-            <td><code>ecoflow_powerocean</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.</td>
-            <td>EMS battery charge/discharge power setpoints and active PV export curtailment.</td>
-            <td>Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>BLUETTI EnergyPro 2000 / Balco 260 &amp; 500 (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">BLUETTI</span>
-              
-            </td>
-            <td><code>bluetti_storage</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</span>
-            </td>
-            <td>Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>Ferroamp EnergyHub &amp; EnergyBank (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Ferroamp</span>
-              
-            </td>
-            <td><code>ferroamp_energyhub</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power &amp; currents.</td>
-            <td>Bidirectional battery charge/discharge power dispatch and active power limit control.</td>
-            <td>Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>JK BMS (Jikong RS-485 Modbus V1.1)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">JK BMS</span>
-              
-            </td>
-            <td><code>jk_bms</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Seplos</span>
-              
-            </td>
-            <td><code>seplos_bms</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>PACE BMS Rack Battery (RS-485 Modbus)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">PACE</span>
-              
-            </td>
-            <td><code>pace_bms</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Pack voltage (V), pack current (A), battery power (W), and state of charge (%).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
-            <td>
-              <strong>Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Felicity Solar</span>
-              
-            </td>
-            <td><code>felicity_battery</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Battery pack voltage (V), current (A), active power (W), and state of charge (%).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (<code>experimentell</code>).</td>
-          </tr>
           <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
             <td>
               <strong>Siemens Junelight Smart Battery</strong><br>
@@ -2151,12 +2106,147 @@
             <td>Fernsteuermodus (<code>60301</code>: <code>0</code> lokal, <code>1</code> extern), Batterie Lade-/Entlade-/Hold-Sollwert (<code>60316</code> I32 W) und PV-Wirkleistungsbegrenzung (<code>60322</code> U32 W, <code>0xFFFFFFFF</code> unbegrenzt). Stellt lokalen Betrieb beim Beenden wieder her.</td>
             <td>Lokale Modbus-TCP-Steuerung für AC-gekoppelte Atmoce-Speicher und Mikrowechselrichter (<code>experimentell</code>, Live-Hardwaretest ausstehend).</td>
           </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>EcoFlow PowerOcean (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">EcoFlow</span>
+              
+            </td>
+            <td><code>ecoflow_powerocean</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.</td>
+            <td>EMS battery charge/discharge power setpoints and active PV export curtailment.</td>
+            <td>Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>BLUETTI EnergyPro 2000 / Balco 260 &amp; 500 (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">BLUETTI</span>
+              
+            </td>
+            <td><code>bluetti_storage</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</span>
+            </td>
+            <td>Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>Ferroamp EnergyHub &amp; EnergyBank (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Ferroamp</span>
+              
+            </td>
+            <td><code>ferroamp_energyhub</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power &amp; currents.</td>
+            <td>Bidirectional battery charge/discharge power dispatch and active power limit control.</td>
+            <td>Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>JK BMS (Jikong RS-485 Modbus V1.1)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">JK BMS</span>
+              
+            </td>
+            <td><code>jk_bms</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Seplos</span>
+              
+            </td>
+            <td><code>seplos_bms</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 19200 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>PACE BMS Rack Battery (RS-485 Modbus)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">PACE</span>
+              
+            </td>
+            <td><code>pace_bms</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Pack voltage (V), pack current (A), battery power (W), and state of charge (%).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Felicity Solar</span>
+              
+            </td>
+            <td><code>felicity_battery</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Battery pack voltage (V), current (A), active power (W), and state of charge (%).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="0">
+            <td>
+              <strong>SMA Sunny Boy Storage</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">SMA</span>
+              
+            </td>
+            <td><code>sma_storage</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP (Standardport: 502</span>
+            </td>
+            <td>Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), kumulierte Energie (kWh) sowie AC-Ströme &amp; Spannungen.</td>
+            <td>Bidirektionale Batterie-Lade-/Entladesollwerte (W) und Rückkehr in den Eigenverbrauchsmodus über SMA Modbus-Register.</td>
+            <td>Closed-Loop-AC-Speichersteuerung für SMA Sunny Boy Storage: kappt Lastspitzen, speichert PV-Überschuss ein und führt dynamische EPEX Day-Ahead-Arbitrage aus.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="battery" data-preferred="1">
+            <td>
+              <strong>Solis Retrofit Speichersystem (Primäre Referenz)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Solis</span>
+              <br><span class="badge-preferred">⭐ Referenz</span>
+            </td>
+            <td><code>solis_retrofit_battery</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899</span>
+            </td>
+            <td>Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).</td>
+            <td>Erzwungene Batterie-Lade-/Entladesollwerte (W) und Mindestreserve-Schutz innerhalb der Live-BMS-Grenzen.</td>
+            <td>Ausgewiesenes primäres Referenzprofil für dedizierte AC-gekoppelte Solis-Nachrüstspeicher mit Subsekunden-Spitzenlastkappung, Eigenverbrauchsoptimierung und dynamischer Spotpreis-Arbitrage.</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
   <div class="matrix-category-block" data-category-block="evse">
-    <h2 class="subsection-title">⚡ 3. EV-Ladestationen &amp; Wallboxen (78 Geräte)</h2>
+    <h2 class="subsection-title">⚡ 3. EV-Ladestationen &amp; Wallboxen (79 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Wallbox-Integrationen nutzen den integrierten lokalen OCPP-1.6-J-Server, Modbus TCP/RTU oder lokale REST-APIs. Sie erhalten sekundenschnelle Stromsollwerte (6 A–32 A), automatische 1P/3P-Phasenumschaltung, VDE-AR-N-4105-Schieflastbegrenzung (≤ 4,6 kVA / 20 A) sowie §14a-EnWG-Dimmung.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -2172,126 +2262,6 @@
         </thead>
         <tbody>
           
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>Victron EV Charging Station (EVCS / NS Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Victron</span>
-              
-            </td>
-            <td><code>victron_evcs</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Per-phase &amp; total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.</td>
-            <td>Manual charge start/stop (<code>5010</code>), dynamic current setpoint (<code>5016</code>, 6–32A), and 1P/3P phase switching (<code>5055</code>).</td>
-            <td>Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>Schneider Electric EVlink Pro AC (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Schneider Electric</span>
-              
-            </td>
-            <td><code>schneider_evlink_modbus</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
-            </td>
-            <td>EV connection state, 3-phase Float32 currents &amp; voltages, total active power (W), and session energy (kWh).</td>
-            <td>Dynamic current setpoint (<code>4004</code>, 6–32A), suspend/restart command (<code>4001</code>), and automatic watchdog lifebit (<code>4000</code>).</td>
-            <td>Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>Siemens VersiCharge Gen 3 (Modbus RTU / TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Siemens</span>
-              
-            </td>
-            <td><code>siemens_versicharge_modbus</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)</span>
-            </td>
-            <td>Charger phase configuration (<code>1642</code>), 3-phase currents &amp; voltages (<code>1647</code>–<code>1653</code>), and charging power sum (<code>1665</code> W).</td>
-            <td>Maximum charging current sum setpoint (<code>1633</code> A, automatically scaled across active phases).</td>
-            <td>Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>DEFA Power EV Charger (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">DEFA</span>
-              
-            </td>
-            <td><code>defa_power_charger</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
-            </td>
-            <td>3-phase currents (<code>mA</code>), CP status (<code>A</code>–<code>F</code>), and active charging power (<code>mW</code>).</td>
-            <td>High-resolution eMS current limit (<code>2000</code>, <code>UInt32 mA</code>) and automatic keepalive register (<code>2008</code>).</td>
-            <td>Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>VOOL EV Charger (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">VOOL</span>
-              
-            </td>
-            <td><code>vool_charger</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
-            </td>
-            <td>Charger state, active phase bitmask, 3-phase currents &amp; voltages, active power (W), and cumulative energy (kWh).</td>
-            <td>Start/stop command (<code>500</code>), high-resolution current limit (<code>501</code>, <code>0.01 A</code>), and 1P/3P bitmask phase switching (<code>502</code>).</td>
-            <td>Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>Compleo SOLO / DUO EV Charger (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Compleo</span>
-              
-            </td>
-            <td><code>compleo_solo_charger</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255</span>
-            </td>
-            <td>Per-connector status, active power (<code>100 W</code>), 3-phase currents &amp; voltages, charged energy (<code>0.1 kWh</code>), and RFID tag.</td>
-            <td>Per-connector maximum power setpoint (<code>base+0</code> in <code>100 W</code> steps).</td>
-            <td>Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">DaheimLaden</span>
-              
-            </td>
-            <td><code>daheimladen_charger</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
-            </td>
-            <td>Charging state, 3-phase currents &amp; voltages, total power (W), cumulative meter energy (<code>0.1 kWh</code>), and active phase status.</td>
-            <td>Current limit (<code>91</code>, <code>0.1 A</code>), start/stop command (<code>95</code>), and 1P/3P phase switching (<code>186</code> on PRO models).</td>
-            <td>Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (<code>experimentell</code>).</td>
-          </tr>
-          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
-            <td>
-              <strong>KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">KATHREIN</span>
-              
-            </td>
-            <td><code>kathrein_charger</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 0 or 1)</span>
-            </td>
-            <td>Float32 3-phase voltages &amp; currents, active power (W), cumulative energy (kWh), CP state (<code>99</code>), and relay matrix (<code>100</code>).</td>
-            <td>EMS enable (<code>160</code> = <code>0x8000</code>), 1P/3P relay matrix (<code>161</code>), and charging current setpoint (<code>162</code>, <code>mA</code>).</td>
-            <td>Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (<code>experimentell</code>).</td>
-          </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
               <strong>ABB Wallbox</strong><br>
@@ -3342,12 +3312,147 @@
             <td>Ladestrom- &amp; Phasensollwert (<code>200</code>: <code>0</code> Pause, <code>6000</code>–<code>16000</code> mA 1P, <code>0x8000 | mA</code> = <code>38768</code>–<code>48768</code> 3P) sowie automatischer Heartbeat (<code>203</code>, alle 20 s innerhalb des 60-s-Watchdogs).</td>
             <td>Lokale 1-/3-phasige PV-Überschussladung (bei aktivem DIP-Autoswitch) mit kontinuierlichem Watchdog-Heartbeat (<code>experimentell</code>, Live-Hardwaretest ausstehend).</td>
           </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>Victron EV Charging Station (EVCS / NS Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Victron</span>
+              
+            </td>
+            <td><code>victron_evcs</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Per-phase &amp; total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.</td>
+            <td>Manual charge start/stop (<code>5010</code>), dynamic current setpoint (<code>5016</code>, 6–32A), and 1P/3P phase switching (<code>5055</code>).</td>
+            <td>Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>Schneider Electric EVlink Pro AC (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Schneider Electric</span>
+              
+            </td>
+            <td><code>schneider_evlink_modbus</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
+            </td>
+            <td>EV connection state, 3-phase Float32 currents &amp; voltages, total active power (W), and session energy (kWh).</td>
+            <td>Dynamic current setpoint (<code>4004</code>, 6–32A), suspend/restart command (<code>4001</code>), and automatic watchdog lifebit (<code>4000</code>).</td>
+            <td>Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>Siemens VersiCharge Gen 3 (Modbus RTU / TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Siemens</span>
+              
+            </td>
+            <td><code>siemens_versicharge_modbus</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)</span>
+            </td>
+            <td>Charger phase configuration (<code>1642</code>), 3-phase currents &amp; voltages (<code>1647</code>–<code>1653</code>), and charging power sum (<code>1665</code> W).</td>
+            <td>Maximum charging current sum setpoint (<code>1633</code> A, automatically scaled across active phases).</td>
+            <td>Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>DEFA Power EV Charger (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">DEFA</span>
+              
+            </td>
+            <td><code>defa_power_charger</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
+            </td>
+            <td>3-phase currents (<code>mA</code>), CP status (<code>A</code>–<code>F</code>), and active charging power (<code>mW</code>).</td>
+            <td>High-resolution eMS current limit (<code>2000</code>, <code>UInt32 mA</code>) and automatic keepalive register (<code>2008</code>).</td>
+            <td>Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>VOOL EV Charger (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">VOOL</span>
+              
+            </td>
+            <td><code>vool_charger</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 1)</span>
+            </td>
+            <td>Charger state, active phase bitmask, 3-phase currents &amp; voltages, active power (W), and cumulative energy (kWh).</td>
+            <td>Start/stop command (<code>500</code>), high-resolution current limit (<code>501</code>, <code>0.01 A</code>), and 1P/3P bitmask phase switching (<code>502</code>).</td>
+            <td>Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>Compleo SOLO / DUO EV Charger (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Compleo</span>
+              
+            </td>
+            <td><code>compleo_solo_charger</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255</span>
+            </td>
+            <td>Per-connector status, active power (<code>100 W</code>), 3-phase currents &amp; voltages, charged energy (<code>0.1 kWh</code>), and RFID tag.</td>
+            <td>Per-connector maximum power setpoint (<code>base+0</code> in <code>100 W</code> steps).</td>
+            <td>Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">DaheimLaden</span>
+              
+            </td>
+            <td><code>daheimladen_charger</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 255)</span>
+            </td>
+            <td>Charging state, 3-phase currents &amp; voltages, total power (W), cumulative meter energy (<code>0.1 kWh</code>), and active phase status.</td>
+            <td>Current limit (<code>91</code>, <code>0.1 A</code>), start/stop command (<code>95</code>), and 1P/3P phase switching (<code>186</code> on PRO models).</td>
+            <td>Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">KATHREIN</span>
+              
+            </td>
+            <td><code>kathrein_charger</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 (Unit ID: 0 or 1)</span>
+            </td>
+            <td>Float32 3-phase voltages &amp; currents, active power (W), cumulative energy (kWh), CP state (<code>99</code>), and relay matrix (<code>100</code>).</td>
+            <td>EMS enable (<code>160</code> = <code>0x8000</code>), 1P/3P relay matrix (<code>161</code>), and charging current setpoint (<code>162</code>, <code>mA</code>).</td>
+            <td>Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
+            <td>
+              <strong>EEBUS EV-Ladestation (SHIP/SPINE — OPEV / OSCEV / EVCEM / EVSOC)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">EEBUS</span>
+              
+            </td>
+            <td><code>eebus_evse</code></td>
+            <td>
+              <span class="badge badge-network">EEBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung &amp; SKI-Kopplung)</span>
+            </td>
+            <td>Aktive Ladeleistung (W), Phasenströme (A), kumulierte Sitzungsenergie (kWh), Fahrzeugverbindungsstatus und standardisierter Fahrzeug-Ladezustand (<code>EVSOC</code> % sofern gemeldet).</td>
+            <td>Phasenbezogene <code>CEM OPEV</code> Überlastschutz-Limits (A/W) und <code>OSCEV</code> Sollwerte für PV-Überschussladen.</td>
+            <td>Standardisierte lokale EEBUS-Wallbox-Steuerung ohne Cloud-Abhängigkeit: regelt EV-Laden nach PV-Überschuss, schützt die Hausanschlusssicherung, erfüllt §14a EnWG-Dimmung und unterstützt Ziel-SoC-Abfahrtsladen.</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
   <div class="matrix-category-block" data-category-block="meter">
-    <h2 class="subsection-title">📊 4. Smart Meter, mME/iMSys &amp; Netzanalysatoren (51 Geräte)</h2>
+    <h2 class="subsection-title">📊 4. Smart Meter, mME/iMSys &amp; Netzanalysatoren (52 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Zähler-Vorlagen erfassen deutsche moderne Messeinrichtungen (mME / iMSys) per optischem USB-IR-Lesekopf (SML / IEC 62056-21 D0), DSMR-P1-Schnittstellen sowie RS485-/Modbus-TCP-Zähler. Sie liefern Wirkleistung (W), Zählerstände (kWh), Phasenströme (L1/L2/L3) und Phasenspannungen.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -3363,21 +3468,6 @@
         </thead>
         <tbody>
           
-          <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
-            <td>
-              <strong>Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Accuenergy</span>
-              
-            </td>
-            <td><code>accuenergy_multicircuit</code></td>
-            <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</span>
-            </td>
-            <td>Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages &amp; currents (<code>16384+</code>).</td>
-            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
-            <td>Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (<code>experimentell</code>).</td>
-          </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
               <strong>ABB A43 / A44 / B23 / B24 Energiezähler</strong><br>
@@ -4011,62 +4101,62 @@
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
               <strong>Enedis Linky TIC Smart Meter (USB Seriell)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Generisch</span>
+              <span style="font-size: 7.2pt; color: #64748b;">Enedis</span>
               
             </td>
-            <td><code></code></td>
+            <td><code>linky_tic_serial</code></td>
             <td>
               <span class="badge badge-serial">P1 / SML / SERIELL</span><br>
               <span style="font-size: 7pt; color: #64748b;">USB Seriell TIC — `/dev/ttyUSB0`</span>
             </td>
-            <td>N/A</td>
-            <td>Autonom / Nur Messung</td>
-            <td>Telemetrie-Erfassung</td>
+            <td>Momentane Netzleistung (<code>SINSTS</code>/<code>SINSTI</code>/<code>PAPP</code>), Bezug/Einspeisung (<code>EAST</code>/<code>EAIT</code>/<code>BBRH*</code> kWh), Phasenströme &amp; -spannungen, Live EDF-Tempo-Farben (<code>PTEC</code>/<code>DEMAIN</code>/<code>STGE</code>).</td>
+            <td>Autonom / Nur Lesen</td>
+            <td>Cloud-freie USB-TIC-Auslesung mit Live-Dekodierung der EDF-Tempo-Farben (Blau/Weiß/Rot) für Nacht-Speichervorladung, Rot-Spitzen-Lastabwurf und CACSI-Nulleinspeisung.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
               <strong>Enedis Linky TIC Gateway (LAN TCP / Lokales HTTP JSON)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Generisch</span>
+              <span style="font-size: 7.2pt; color: #64748b;">Enedis</span>
               
             </td>
-            <td><code></code></td>
+            <td><code>linky_tic_network</code></td>
             <td>
               <span class="badge badge-rest">REST / HTTP</span><br>
               <span style="font-size: 7pt; color: #64748b;">Lokales LAN TCP (Port `23`) oder lokaler HTTP-JSON-Endpunkt</span>
             </td>
-            <td>N/A</td>
-            <td>Autonom / Nur Messung</td>
-            <td>Telemetrie-Erfassung</td>
+            <td>Momentanleistung (<code>SINSTS</code>/<code>SINSTI</code>/<code>PAPP</code>), Zählerstände (<code>EAST</code>/<code>EAIT</code>/<code>BBRH*</code> kWh), Phasenströme/-spannungen, Live EDF-Tempo-Status.</td>
+            <td>Autonom / Nur Lesen</td>
+            <td>Liest Linky-TIC-Telemetrie und EDF-Tempo-Farben lokal über das Netzwerk ohne direkte USB-Leitung zum Zählerschrank.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
               <strong>Österreich / Schweiz Smart Meter DLMS AES-128 (USB P1 / M-Bus)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Generisch</span>
+              <span style="font-size: 7.2pt; color: #64748b;">DLMS / DACH</span>
               
             </td>
-            <td><code></code></td>
+            <td><code>austria_smartmeter_serial</code></td>
             <td>
               <span class="badge badge-serial">P1 / SML / SERIELL</span><br>
               <span style="font-size: 7pt; color: #64748b;">USB Seriell — `115200` Baud `8N1` (P1) oder `2400` Baud `8E1` (M-Bus)</span>
             </td>
-            <td>N/A</td>
-            <td>Autonom / Nur Messung</td>
-            <td>Telemetrie-Erfassung</td>
+            <td>Wirkleistung Bezug/Einspeisung (<code>1.7.0</code>/<code>2.7.0</code> W), Zählerstände (<code>1.8.0</code>/<code>2.8.0</code> kWh), Phasenspannungen (<code>32.7.0</code>/<code>52.7.0</code>/<code>72.7.0</code> V) und -ströme (<code>31.7.0</code>/<code>51.7.0</code>/<code>71.7.0</code> A).</td>
+            <td>Autonom / Nur Lesen (optionaler 32-stelliger Hex-AES-128-GUEK-Schlüssel lokal gespeichert)</td>
+            <td>Entschlüsselt Kundenschnittstellen-Telegramme 100 % lokal auf dem Edge-Controller für 1-Hz-Lastmanagement, Eigenverbrauch und physische ZEV/LEG/EEG-Energiegemeinschaften.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
               <strong>Österreich / Schweiz Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)</strong><br>
-              <span style="font-size: 7.2pt; color: #64748b;">Generisch</span>
+              <span style="font-size: 7.2pt; color: #64748b;">DLMS / DACH</span>
               
             </td>
-            <td><code></code></td>
+            <td><code>austria_smartmeter_network</code></td>
             <td>
               <span class="badge badge-rest">REST / HTTP</span><br>
               <span style="font-size: 7pt; color: #64748b;">Lokaler LAN-TCP-Stream (optional mit AES-128-Schlüssel) oder lokaler SHRDZM-HTTP-JSON-Endpunkt</span>
             </td>
-            <td>N/A</td>
-            <td>Autonom / Nur Messung</td>
-            <td>Telemetrie-Erfassung</td>
+            <td>Wirkleistung (<code>1.7.0</code>/<code>2.7.0</code> W), Energie (<code>1.8.0</code>/<code>2.8.0</code> kWh), 3-Phasen-Spannungen und -Ströme.</td>
+            <td>Autonom / Nur Lesen</td>
+            <td>Bindet österreichische und Schweizer Smart Meter über das lokale Netzwerk für Hausanschlussschutz, EPEX-<code>AT</code>/<code>CH</code>-Optimierung und Schweizer HT/NT-Tarife ein.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
             <td>
@@ -4121,19 +4211,49 @@
             </td>
             <td><code>smappee_genius_flex_mqtt</code></td>
             <td>
-              <span class="badge badge-modbus">MODBUS</span><br>
+              <span class="badge badge-network">MQTT / MQTTS</span><br>
               <span style="font-size: 7pt; color: #64748b;">Lokales MQTTS Port 443 (TLS</span>
             </td>
             <td>Aggregierte Netz-/Erzeugungs-/Speicherleistung (<code>metering/totals/power</code>, 5-s-Takt), Phasenströme/-spannungen (<code>metering/grid/&lt;id&gt;/*</code>) und kumulierte Bezugs-/Einspeiseenergie (Wh -&gt; kWh).</td>
             <td>Nur-Lese-Telemetrieabonnement (keine Schreibbefehle; für lokale Wallbox-Steuerung mit <code>smappee_genius_flex</code> Modbus TCP kombinieren).</td>
             <td>Lokale LAN-Energiemessung für Smappee-Genius-Flex-Anlagen (inkl. PV-Erzeugungszählerrolle) ohne Cloud-Polling (<code>experimentell</code>, Live-Hardwaretest ausstehend).</td>
           </tr>
+          <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
+            <td>
+              <strong>Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Accuenergy</span>
+              
+            </td>
+            <td><code>accuenergy_multicircuit</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</span>
+            </td>
+            <td>Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages &amp; currents (<code>16384+</code>).</td>
+            <td>Nur-Lese-Telemetrie (Monitor-Only)</td>
+            <td>Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="meter" data-preferred="0">
+            <td>
+              <strong>EEBUS Smart Meter / SMGW (SHIP/SPINE — MA-MGCP / MA-MPC)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">EEBUS</span>
+              
+            </td>
+            <td><code>eebus_meter</code></td>
+            <td>
+              <span class="badge badge-network">EEBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung &amp; SKI-Kopplung)</span>
+            </td>
+            <td>Netto-Netzbezug/-einspeiseleistung (W), kumulierte Bezugs- &amp; Einspeiseenergie (kWh), 3-Phasen-Ströme (A) und Phasenspannungen (V).</td>
+            <td>Nur Überwachung (Nur-Lese-Telemetrie)</td>
+            <td>Übernimmt standardisierte lokale EEBUS <code>MA-MGCP</code> / <code>MA-MPC</code> Netzanschluss-Telemetrie in den 1-Hz-Regelkreis von GEMS für PV-Überschussberechnung, Hausanschlussschutz und Lastspitzenkappung.</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
   <div class="matrix-category-block" data-category-block="relay">
-    <h2 class="subsection-title">🔌 5. Smart-Relais, FNN-Steuerboxen &amp; Wärmepumpen (33 Geräte)</h2>
+    <h2 class="subsection-title">🔌 5. Smart-Relais, FNN-Steuerboxen &amp; Wärmepumpen (34 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Steuervorlagen umfassen FNN-Steuerbox- &amp; Rundsteuerempfänger-Kontakte (§14a EnWG / §9 EEG), direkte Wärmepumpen-Treiber (Viessmann Vitocal, Vaillant aroTHERM/flexoTHERM, EEBUS), potenzialfreie SG-Ready-Relais (Stufe 1 EVU-Sperre bis Stufe 4 Boost) und lineare PV-Heizstäbe.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -4644,6 +4764,21 @@
             <td>Single-coil relay actuation (<code>FC05</code>) on configurable channel (<code>Bay 1</code> = Coil <code>0</code>; <code>Bay 17</code> = Coil <code>16</code> for ADAM-6050/6060 DO0).</td>
             <td>Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors, and commercial load shedding. (<code>experimentell</code>).</td>
           </tr>
+          <tr class="matrix-device-row" data-cat="relay" data-preferred="0">
+            <td>
+              <strong>EEBUS Wärmepumpe / Steuerbare Last (SHIP/SPINE — EG-LPC / MA-MPC)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">EEBUS</span>
+              
+            </td>
+            <td><code>eebus_heatpump</code></td>
+            <td>
+              <span class="badge badge-network">EEBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung &amp; SKI-Kopplung)</span>
+            </td>
+            <td>Aktuelle elektrische Leistungsaufnahme (W), Phasenströme (A) und Bestätigungsstatus der aktiven Leistungsbegrenzung.</td>
+            <td><code>EG-LPC</code> elektrische Leistungsaufnahme-Obergrenze (W) für Netzdimmung sowie SG-Ready / PV-Überschuss-Boost-Empfehlungen.</td>
+            <td>Ermöglicht cloudfreie lokale EEBUS-Koordination von Wärmepumpen: setzt §14a EnWG- bzw. Netzbetreiber-Dimmung zuverlässig um und lädt Warmwasser- und Pufferspeicher bei PV-Überschuss oder günstigen EPEX-Stunden vor.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -4651,158 +4786,18 @@
 
   <!-- Section 4: Detailed Hardware Specification -->
   <div class="page-break"></div>
-  <h1 id="sec-specs" class="section-title">4. Detaillierte Gerätespezifikationen nach Kategorie (Alle 245 Geräte)</h1>
+  <h1 id="sec-specs" class="section-title">4. Detaillierte Gerätespezifikationen nach Kategorie (Alle 254 Geräte)</h1>
   <p>Dieser Abschnitt enthält das vollständige technische Profil für jede native Hardwarevorlage in GEMS, einschließlich unterstützter Modelle, Schnittstellen, Telemetrie, Sollwerte und Automatisierungsrolle.</p>
 
   
   <div class="spec-category-block" data-category-block="inverter">
     
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 16px;">
-      ☀️ Kategorie 1: Solar- &amp; Hybrid-Wechselrichter (47 Native Vorlagen)
+      ☀️ Kategorie 1: Solar- &amp; Hybrid-Wechselrichter (51 Native Vorlagen)
     </h2>
     <p>Wechselrichter-Vorlagen kommunizieren über Modbus TCP (SunSpec oder herstellerspezifische Register, inkl. E3/DC S10 Hauskraftwerk) oder lokale HTTP-REST-APIs. Sie liefern PV-Erzeugung, Speicherleistung, Ladezustand (SoC %) und Netzfluss und unterstützen Wirkleistungsbegrenzung für §9/§51 EEG (60 %-Limit &amp; negative Spotpreise).</p>
 
     
-    <div class="device-card " data-cat="inverter" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">1.44</span>
-          <span class="device-name">Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)</span>
-          <span class="device-template-code">ingeteam_inverter</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Ingeteam</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 19200 8N1 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> INGECON SUN Storage 1Play / 3Play TL</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>PV generation (W), battery power (W) &amp; SoC (%), grid active power (W), 3-phase currents/voltages.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="inverter" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">1.45</span>
-          <span class="device-name">KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)</span>
-          <span class="device-template-code">kostal_piko_ci</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> KOSTAL</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (SunSpec map 40000+, Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> PIKO CI 30 / 50 / 60 / 100 Commercial PV Inverters</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages &amp; currents via SunSpec.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="inverter" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">1.46</span>
-          <span class="device-name">Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)</span>
-          <span class="device-template-code">luxpower_inverter</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Luxpower</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1, FC04)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> LuxpowerTek LXP-LB / SNA / ECO Hybrid Series</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local FC04 input-register telemetry ingestion for Luxpower hybrid solar &amp; battery systems. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="inverter" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">1.47</span>
-          <span class="device-name">Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)</span>
-          <span class="device-template-code">megarevo_inverter</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Megarevo</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Megarevo R8K / R10K / R15K / REVO Hybrid Inverters</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>PV generation (W), battery power (W) &amp; SoC (%), grid import/export power (W), and cumulative energy (kWh).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
     <div class="device-card " data-cat="inverter" data-preferred="0">
       <div class="device-header">
         <div class="device-title-wrap">
@@ -6308,260 +6303,295 @@
         </div>
       </div>
     </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.44</span>
+          <span class="device-name">Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)</span>
+          <span class="device-template-code">ingeteam_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Ingeteam</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> INGECON SUN Storage 1Play / 3Play TL</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV generation (W), battery power (W) &amp; SoC (%), grid active power (W), 3-phase currents/voltages.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.45</span>
+          <span class="device-name">KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)</span>
+          <span class="device-template-code">kostal_piko_ci</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> KOSTAL</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 1502 (SunSpec map 40000+, Unit ID: 71)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> PIKO CI 30 / 50 / 60 / 100 Commercial PV Inverters</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages &amp; currents via SunSpec.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.46</span>
+          <span class="device-name">Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)</span>
+          <span class="device-template-code">luxpower_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Luxpower</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1, FC04)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> LuxpowerTek LXP-LB / SNA / ECO Hybrid Series</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local FC04 input-register telemetry ingestion for Luxpower hybrid solar &amp; battery systems. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.47</span>
+          <span class="device-name">Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)</span>
+          <span class="device-template-code">megarevo_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Megarevo</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Megarevo R8K / R10K / R15K / REVO Hybrid Inverters</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV generation (W), battery power (W) &amp; SoC (%), grid import/export power (W), and cumulative energy (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.48</span>
+          <span class="device-name">SMA Sunny Boy Wechselrichter</span>
+          <span class="device-template-code">sma_sunnyboy</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> SMA</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP (Standardport: 502, Unit-ID: 3)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Boy 1.5 / 2.0 / 2.5 / 3.0 / 3.6 / 4.0 / 5.0 / 6.0 &amp; Smart Energy einphasige String-Wechselrichter</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV-Wirkleistung (W), kumulierter Energieertrag (kWh), AC-Phasenströme (A) und Netzspannungen (V).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Wirkleistungsbegrenzung (W / %) über SMA Modbus-Steuerregister.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Lokale PV-Überwachung und Subsekunden-Abregelung für SMA Sunny Boy String-Wechselrichter bei negativen EPEX-Spotpreisen, Nulleinspeisung, §9 EEG und Netzbetreiber-Vorgaben.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.49</span>
+          <span class="device-name">SMA Sunny Tripower / Smart Energy</span>
+          <span class="device-template-code">sma_tripower</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> SMA</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP (Standardport: 502, Unit-ID: 3)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Tripower 3.0–25000TL, STP X und Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV-Wirkleistung (W), Hybrid-Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), Gesamtertrag (kWh) sowie 3-Phasen-Ströme &amp; Spannungen.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Wirkleistungsbegrenzung (W / %) und bidirektionale Batterie-Lade-/Entladesollwerte bei Smart Energy Hybridmodellen.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Dreiphasige Wohn- und Gewerbeintegration für SMA Sunny Tripower mit Echtzeit-PV-Überschussregelung, Negativpreis-Abregelung, Lastspitzenkappung und dynamischer EPEX-Speicherarbitrage.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card preferred-card" data-cat="inverter" data-preferred="1">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.50</span>
+          <span class="device-name">Solis String-Solarwechselrichter (Primäre Referenz)</span>
+          <span class="device-template-code">solis_inverter</span>
+        </div>
+        <div class="device-tags">
+          <span class="badge-preferred">⭐ Referenz-Flaggschiff</span>
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Solis</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN / Ginlong Wi-Fi/LAN-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Solis S5 / S6 ein- und dreiphasige netzgekoppelte String-Wechselrichter (S5-GR1P, S5-GR3P, S6-GR1P, S6-GR3P)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV DC- &amp; AC-Wirkleistung (W), kumulierter Gesamtertrag (kWh), 3-Phasen-AC-Ströme (A) und Netzspannungen (V).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Wirkleistungsabregelungsmodus und -limit (W / % über Holding-Register <code>3051</code>–<code>3052</code>) mit automatischer sicherer Freigabe.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Ausgewiesenes primäres Referenzprofil für Solis String-Wechselrichter: führt subsekundenschnelle Wirkleistungsabregelung bei negativen Spotpreisen, Nulleinspeisung und §9-EEG-Vorgaben aus.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card preferred-card" data-cat="inverter" data-preferred="1">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.51</span>
+          <span class="device-name">Solis Retrofit Wechselrichter (AC-Speicher) (Primäre Referenz)</span>
+          <span class="device-template-code">solis_retrofit</span>
+        </div>
+        <div class="device-tags">
+          <span class="badge-preferred">⭐ Referenz-Flaggschiff</span>
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Solis</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Solis RAI-3K-48ES-5G, S6-EA1P3.6K-L, S6-EA1P5K-L AC-gekoppelte Retrofit-Speicherwechselrichter</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>AC-gekoppelte Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Betriebsmodussteuerung unter Einhaltung der Live-BMS-Grenzen.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="spec-category-block" data-category-block="battery">
     <div class="page-break"></div>
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 22px;">
-      🔋 Kategorie 2: Dedizierte Batteriespeichersysteme (BESS) (36 Native Vorlagen)
+      🔋 Kategorie 2: Dedizierte Batteriespeichersysteme (BESS) (38 Native Vorlagen)
     </h2>
     <p>Dedizierte Speicherintegrationen (inkl. RCT Power Storage und SENEC.Home) verbinden sich über Modbus TCP oder lokale LAN-Protokolle direkt mit Speicher-Controllern und BMS-Gateways für tiefe Telemetrie, dynamische Leistungslimits, §14a-EnWG-Steuerung und EPEX-Spot-Arbitrage.</p>
 
     
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.30</span>
-          <span class="device-name">EcoFlow PowerOcean (Modbus TCP)</span>
-          <span class="device-template-code">ecoflow_powerocean</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> EcoFlow</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> EcoFlow PowerOcean 3-Phase Hybrid &amp; DC Fit Storage</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>EMS battery charge/discharge power setpoints and active PV export curtailment.</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.31</span>
-          <span class="device-name">BLUETTI EnergyPro 2000 / Balco 260 &amp; 500 (Modbus TCP)</span>
-          <span class="device-template-code">bluetti_storage</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> BLUETTI</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> BLUETTI EnergyPro 2000 / EP600 / EP760 / Balco Storage</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.32</span>
-          <span class="device-name">Ferroamp EnergyHub &amp; EnergyBank (Modbus TCP)</span>
-          <span class="device-template-code">ferroamp_energyhub</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Ferroamp</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Ferroamp EnergyHub Wall / XL &amp; EnergyBank DC Nanogrid</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power &amp; currents.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Bidirectional battery charge/discharge power dispatch and active power limit control.</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.33</span>
-          <span class="device-name">JK BMS (Jikong RS-485 Modbus V1.1)</span>
-          <span class="device-template-code">jk_bms</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> JK BMS</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> JK-PB / Jikong Inverter BMS (RS-485 Modbus V1.1)</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.34</span>
-          <span class="device-name">Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)</span>
-          <span class="device-template-code">seplos_bms</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Seplos</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Seplos V3 48V LiFePO4 Rack BMS (100A / 200A)</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.35</span>
-          <span class="device-name">PACE BMS Rack Battery (RS-485 Modbus)</span>
-          <span class="device-template-code">pace_bms</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> PACE</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> PACE 48V LiFePO4 Rack BMS (Pylontech-class OEM packs)</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Pack voltage (V), pack current (A), battery power (W), and state of charge (%).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="battery" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">2.36</span>
-          <span class="device-name">Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)</span>
-          <span class="device-template-code">felicity_battery</span>
-        </div>
-        <div class="device-tags">
-          
-          <span class="badge badge-readonly">Nur Messung</span>
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Felicity Solar</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Felicity Solar LPBF48 / FLB48 / LUX-E LiFePO4 Batteries</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Battery pack voltage (V), current (A), active power (W), and state of charge (%).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
     <div class="device-card " data-cat="battery" data-preferred="0">
       <div class="device-header">
         <div class="device-title-wrap">
@@ -7577,295 +7607,330 @@
         </div>
       </div>
     </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.30</span>
+          <span class="device-name">EcoFlow PowerOcean (Modbus TCP)</span>
+          <span class="device-template-code">ecoflow_powerocean</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> EcoFlow</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> EcoFlow PowerOcean 3-Phase Hybrid &amp; DC Fit Storage</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>EMS battery charge/discharge power setpoints and active PV export curtailment.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.31</span>
+          <span class="device-name">BLUETTI EnergyPro 2000 / Balco 260 &amp; 500 (Modbus TCP)</span>
+          <span class="device-template-code">bluetti_storage</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> BLUETTI</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> BLUETTI EnergyPro 2000 / EP600 / EP760 / Balco Storage</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.32</span>
+          <span class="device-name">Ferroamp EnergyHub &amp; EnergyBank (Modbus TCP)</span>
+          <span class="device-template-code">ferroamp_energyhub</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Ferroamp</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Ferroamp EnergyHub Wall / XL &amp; EnergyBank DC Nanogrid</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power &amp; currents.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Bidirectional battery charge/discharge power dispatch and active power limit control.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.33</span>
+          <span class="device-name">JK BMS (Jikong RS-485 Modbus V1.1)</span>
+          <span class="device-template-code">jk_bms</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> JK BMS</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> JK-PB / Jikong Inverter BMS (RS-485 Modbus V1.1)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.34</span>
+          <span class="device-name">Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)</span>
+          <span class="device-template-code">seplos_bms</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Seplos</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 19200 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Seplos V3 48V LiFePO4 Rack BMS (100A / 200A)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.35</span>
+          <span class="device-name">PACE BMS Rack Battery (RS-485 Modbus)</span>
+          <span class="device-template-code">pace_bms</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> PACE</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> PACE 48V LiFePO4 Rack BMS (Pylontech-class OEM packs)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Pack voltage (V), pack current (A), battery power (W), and state of charge (%).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.36</span>
+          <span class="device-name">Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)</span>
+          <span class="device-template-code">felicity_battery</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Felicity Solar</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Felicity Solar LPBF48 / FLB48 / LUX-E LiFePO4 Batteries</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Battery pack voltage (V), current (A), active power (W), and state of charge (%).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="battery" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.37</span>
+          <span class="device-name">SMA Sunny Boy Storage</span>
+          <span class="device-template-code">sma_storage</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> SMA</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP (Standardport: 502, Unit-ID: 3)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Boy Storage 2.5 / 3.7 / 5.0 / 6.0 AC-gekoppelte Batteriewechselrichter</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), kumulierte Energie (kWh) sowie AC-Ströme &amp; Spannungen.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Bidirektionale Batterie-Lade-/Entladesollwerte (W) und Rückkehr in den Eigenverbrauchsmodus über SMA Modbus-Register.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Closed-Loop-AC-Speichersteuerung für SMA Sunny Boy Storage: kappt Lastspitzen, speichert PV-Überschuss ein und führt dynamische EPEX Day-Ahead-Arbitrage aus.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card preferred-card" data-cat="battery" data-preferred="1">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">2.38</span>
+          <span class="device-name">Solis Retrofit Speichersystem (Primäre Referenz)</span>
+          <span class="device-template-code">solis_retrofit_battery</span>
+        </div>
+        <div class="device-tags">
+          <span class="badge-preferred">⭐ Referenz-Flaggschiff</span>
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Solis</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Solis RAI-3K-48ES-5G &amp; S6-EA1P AC-gekoppelte Nachrüst-Batteriespeichersysteme</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Erzwungene Batterie-Lade-/Entladesollwerte (W) und Mindestreserve-Schutz innerhalb der Live-BMS-Grenzen.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Ausgewiesenes primäres Referenzprofil für dedizierte AC-gekoppelte Solis-Nachrüstspeicher mit Subsekunden-Spitzenlastkappung, Eigenverbrauchsoptimierung und dynamischer Spotpreis-Arbitrage.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="spec-category-block" data-category-block="evse">
     <div class="page-break"></div>
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 22px;">
-      ⚡ Kategorie 3: EV-Ladestationen &amp; Wallboxen (78 Native Vorlagen)
+      ⚡ Kategorie 3: EV-Ladestationen &amp; Wallboxen (79 Native Vorlagen)
     </h2>
     <p>Wallbox-Integrationen nutzen den integrierten lokalen OCPP-1.6-J-Server, Modbus TCP/RTU oder lokale REST-APIs. Sie erhalten sekundenschnelle Stromsollwerte (6 A–32 A), automatische 1P/3P-Phasenumschaltung, VDE-AR-N-4105-Schieflastbegrenzung (≤ 4,6 kVA / 20 A) sowie §14a-EnWG-Dimmung.</p>
 
     
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.71</span>
-          <span class="device-name">Victron EV Charging Station (EVCS / NS Modbus TCP)</span>
-          <span class="device-template-code">victron_evcs</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Victron</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Victron EV Charging Station &amp; EVCS NS</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Per-phase &amp; total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Manual charge start/stop (<code>5010</code>), dynamic current setpoint (<code>5016</code>, 6–32A), and 1P/3P phase switching (<code>5055</code>).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.72</span>
-          <span class="device-name">Schneider Electric EVlink Pro AC (Modbus TCP)</span>
-          <span class="device-template-code">schneider_evlink_modbus</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Schneider Electric</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Schneider Electric EVlink Pro AC / EVB3 Series</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>EV connection state, 3-phase Float32 currents &amp; voltages, total active power (W), and session energy (kWh).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Dynamic current setpoint (<code>4004</code>, 6–32A), suspend/restart command (<code>4001</code>), and automatic watchdog lifebit (<code>4000</code>).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.73</span>
-          <span class="device-name">Siemens VersiCharge Gen 3 (Modbus RTU / TCP)</span>
-          <span class="device-template-code">siemens_versicharge_modbus</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Siemens</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Siemens VersiCharge AC Gen 3 (11 kW / 22 kW)</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Charger phase configuration (<code>1642</code>), 3-phase currents &amp; voltages (<code>1647</code>–<code>1653</code>), and charging power sum (<code>1665</code> W).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Maximum charging current sum setpoint (<code>1633</code> A, automatically scaled across active phases).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.74</span>
-          <span class="device-name">DEFA Power EV Charger (Modbus TCP)</span>
-          <span class="device-template-code">defa_power_charger</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> DEFA</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> DEFA Power 22 kW Smart Wallbox</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>3-phase currents (<code>mA</code>), CP status (<code>A</code>–<code>F</code>), and active charging power (<code>mW</code>).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>High-resolution eMS current limit (<code>2000</code>, <code>UInt32 mA</code>) and automatic keepalive register (<code>2008</code>).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.75</span>
-          <span class="device-name">VOOL EV Charger (Modbus TCP)</span>
-          <span class="device-template-code">vool_charger</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> VOOL</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> VOOL 22 kW 3-Phase Smart EV Charger</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Charger state, active phase bitmask, 3-phase currents &amp; voltages, active power (W), and cumulative energy (kWh).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Start/stop command (<code>500</code>), high-resolution current limit (<code>501</code>, <code>0.01 A</code>), and 1P/3P bitmask phase switching (<code>502</code>).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.76</span>
-          <span class="device-name">Compleo SOLO / DUO EV Charger (Modbus TCP)</span>
-          <span class="device-template-code">compleo_solo_charger</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Compleo</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255, Bay 1–2)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Compleo SOLO / DUO Commercial AC Charging Stations</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Per-connector status, active power (<code>100 W</code>), 3-phase currents &amp; voltages, charged energy (<code>0.1 kWh</code>), and RFID tag.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Per-connector maximum power setpoint (<code>base+0</code> in <code>100 W</code> steps).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.77</span>
-          <span class="device-name">DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)</span>
-          <span class="device-template-code">daheimladen_charger</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> DaheimLaden</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> DaheimLaden Smart / Touch / PRO 11–22 kW Wallboxes</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Charging state, 3-phase currents &amp; voltages, total power (W), cumulative meter energy (<code>0.1 kWh</code>), and active phase status.</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Current limit (<code>91</code>, <code>0.1 A</code>), start/stop command (<code>95</code>), and 1P/3P phase switching (<code>186</code> on PRO models).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
-    <div class="device-card " data-cat="evse" data-preferred="0">
-      <div class="device-header">
-        <div class="device-title-wrap">
-          <span class="device-number">3.78</span>
-          <span class="device-name">KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)</span>
-          <span class="device-template-code">kathrein_charger</span>
-        </div>
-        <div class="device-tags">
-          
-          
-          <span class="badge badge-modbus">MODBUS</span>
-        </div>
-      </div>
-
-      <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> KATHREIN</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 0 or 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> KATHREIN KWB-AC40 / KWB-AC60 Wallboxes</div>
-      </div>
-
-      <div class="capability-grid">
-        <div class="cap-box read">
-          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Float32 3-phase voltages &amp; currents, active power (W), cumulative energy (kWh), CP state (<code>99</code>), and relay matrix (<code>100</code>).</p>
-        </div>
-        <div class="cap-box control">
-          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>EMS enable (<code>160</code> = <code>0x8000</code>), 1P/3P relay matrix (<code>161</code>), and charging current setpoint (<code>162</code>, <code>mA</code>).</p>
-        </div>
-        <div class="cap-box role">
-          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (<code>experimentell</code>).</p>
-        </div>
-      </div>
-    </div>
     <div class="device-card " data-cat="evse" data-preferred="0">
       <div class="device-header">
         <div class="device-title-wrap">
@@ -10316,50 +10381,330 @@
         </div>
       </div>
     </div>
-  </div>
-  <div class="spec-category-block" data-category-block="meter">
-    <div class="page-break"></div>
-    <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 22px;">
-      📊 Kategorie 4: Smart Meter, mME/iMSys &amp; Netzanalysatoren (51 Native Vorlagen)
-    </h2>
-    <p>Zähler-Vorlagen erfassen deutsche moderne Messeinrichtungen (mME / iMSys) per optischem USB-IR-Lesekopf (SML / IEC 62056-21 D0), DSMR-P1-Schnittstellen sowie RS485-/Modbus-TCP-Zähler. Sie liefern Wirkleistung (W), Zählerstände (kWh), Phasenströme (L1/L2/L3) und Phasenspannungen.</p>
-
-    
-    <div class="device-card " data-cat="meter" data-preferred="0">
+    <div class="device-card " data-cat="evse" data-preferred="0">
       <div class="device-header">
         <div class="device-title-wrap">
-          <span class="device-number">4.51</span>
-          <span class="device-name">Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)</span>
-          <span class="device-template-code">accuenergy_multicircuit</span>
+          <span class="device-number">3.71</span>
+          <span class="device-name">Victron EV Charging Station (EVCS / NS Modbus TCP)</span>
+          <span class="device-template-code">victron_evcs</span>
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Nur Messung</span>
+          
           <span class="badge badge-modbus">MODBUS</span>
         </div>
       </div>
 
       <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Accuenergy</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Accuenergy AcuRev 2100 / 2000 / 4100 Multi-Circuit Meters</div>
+        <div><strong>Hersteller / Marke:</strong> Victron</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Victron EV Charging Station &amp; EVCS NS</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages &amp; currents (<code>16384+</code>).</p>
+          <p>Per-phase &amp; total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+          <p>Manual charge start/stop (<code>5010</code>), dynamic current setpoint (<code>5016</code>, 6–32A), and 1P/3P phase switching (<code>5055</code>).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (<code>experimentell</code>).</p>
+          <p>Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (<code>experimentell</code>).</p>
         </div>
       </div>
     </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.72</span>
+          <span class="device-name">Schneider Electric EVlink Pro AC (Modbus TCP)</span>
+          <span class="device-template-code">schneider_evlink_modbus</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Schneider Electric</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Schneider Electric EVlink Pro AC / EVB3 Series</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>EV connection state, 3-phase Float32 currents &amp; voltages, total active power (W), and session energy (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Dynamic current setpoint (<code>4004</code>, 6–32A), suspend/restart command (<code>4001</code>), and automatic watchdog lifebit (<code>4000</code>).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.73</span>
+          <span class="device-name">Siemens VersiCharge Gen 3 (Modbus RTU / TCP)</span>
+          <span class="device-template-code">siemens_versicharge_modbus</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Siemens</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Siemens VersiCharge AC Gen 3 (11 kW / 22 kW)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Charger phase configuration (<code>1642</code>), 3-phase currents &amp; voltages (<code>1647</code>–<code>1653</code>), and charging power sum (<code>1665</code> W).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Maximum charging current sum setpoint (<code>1633</code> A, automatically scaled across active phases).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.74</span>
+          <span class="device-name">DEFA Power EV Charger (Modbus TCP)</span>
+          <span class="device-template-code">defa_power_charger</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> DEFA</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> DEFA Power 22 kW Smart Wallbox</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>3-phase currents (<code>mA</code>), CP status (<code>A</code>–<code>F</code>), and active charging power (<code>mW</code>).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>High-resolution eMS current limit (<code>2000</code>, <code>UInt32 mA</code>) and automatic keepalive register (<code>2008</code>).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.75</span>
+          <span class="device-name">VOOL EV Charger (Modbus TCP)</span>
+          <span class="device-template-code">vool_charger</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> VOOL</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> VOOL 22 kW 3-Phase Smart EV Charger</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Charger state, active phase bitmask, 3-phase currents &amp; voltages, active power (W), and cumulative energy (kWh).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Start/stop command (<code>500</code>), high-resolution current limit (<code>501</code>, <code>0.01 A</code>), and 1P/3P bitmask phase switching (<code>502</code>).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.76</span>
+          <span class="device-name">Compleo SOLO / DUO EV Charger (Modbus TCP)</span>
+          <span class="device-template-code">compleo_solo_charger</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Compleo</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255, Bay 1–2)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Compleo SOLO / DUO Commercial AC Charging Stations</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Per-connector status, active power (<code>100 W</code>), 3-phase currents &amp; voltages, charged energy (<code>0.1 kWh</code>), and RFID tag.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Per-connector maximum power setpoint (<code>base+0</code> in <code>100 W</code> steps).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.77</span>
+          <span class="device-name">DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)</span>
+          <span class="device-template-code">daheimladen_charger</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> DaheimLaden</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 255)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> DaheimLaden Smart / Touch / PRO 11–22 kW Wallboxes</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Charging state, 3-phase currents &amp; voltages, total power (W), cumulative meter energy (<code>0.1 kWh</code>), and active phase status.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Current limit (<code>91</code>, <code>0.1 A</code>), start/stop command (<code>95</code>), and 1P/3P phase switching (<code>186</code> on PRO models).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.78</span>
+          <span class="device-name">KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)</span>
+          <span class="device-template-code">kathrein_charger</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> KATHREIN</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 (Unit ID: 0 or 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> KATHREIN KWB-AC40 / KWB-AC60 Wallboxes</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Float32 3-phase voltages &amp; currents, active power (W), cumulative energy (kWh), CP state (<code>99</code>), and relay matrix (<code>100</code>).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>EMS enable (<code>160</code> = <code>0x8000</code>), 1P/3P relay matrix (<code>161</code>), and charging current setpoint (<code>162</code>, <code>mA</code>).</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="evse" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">3.79</span>
+          <span class="device-name">EEBUS EV-Ladestation (SHIP/SPINE — OPEV / OSCEV / EVCEM / EVSOC)</span>
+          <span class="device-template-code">eebus_evse</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-network">EEBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> EEBUS</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> EEBUS (<code>SHIP 1.0.1</code> / <code>SPINE 1.3.0</code> über TLS-Port <code>4712</code> mit mDNS-Erkennung &amp; SKI-Kopplung)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> EEBUS-zertifizierte AC/DC-Wallboxen mit <code>SHIP 1.0.1</code> / <code>SPINE 1.3.0</code> (<code>OPEV</code>, <code>OSCEV</code>, <code>EVCEM</code>, <code>EVCC</code>, <code>EVSOC</code>)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Aktive Ladeleistung (W), Phasenströme (A), kumulierte Sitzungsenergie (kWh), Fahrzeugverbindungsstatus und standardisierter Fahrzeug-Ladezustand (<code>EVSOC</code> % sofern gemeldet).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Phasenbezogene <code>CEM OPEV</code> Überlastschutz-Limits (A/W) und <code>OSCEV</code> Sollwerte für PV-Überschussladen.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Standardisierte lokale EEBUS-Wallbox-Steuerung ohne Cloud-Abhängigkeit: regelt EV-Laden nach PV-Überschuss, schützt die Hausanschlusssicherung, erfüllt §14a EnWG-Dimmung und unterstützt Ziel-SoC-Abfahrtsladen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spec-category-block" data-category-block="meter">
+    <div class="page-break"></div>
+    <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 22px;">
+      📊 Kategorie 4: Smart Meter, mME/iMSys &amp; Netzanalysatoren (52 Native Vorlagen)
+    </h2>
+    <p>Zähler-Vorlagen erfassen deutsche moderne Messeinrichtungen (mME / iMSys) per optischem USB-IR-Lesekopf (SML / IEC 62056-21 D0), DSMR-P1-Schnittstellen sowie RS485-/Modbus-TCP-Zähler. Sie liefern Wirkleistung (W), Zählerstände (kWh), Phasenströme (L1/L2/L3) und Phasenspannungen.</p>
+
+    
     <div class="device-card " data-cat="meter" data-preferred="0">
       <div class="device-header">
         <div class="device-title-wrap">
@@ -11835,33 +12180,33 @@
         <div class="device-title-wrap">
           <span class="device-number">4.43</span>
           <span class="device-name">Enedis Linky TIC Smart Meter (USB Seriell)</span>
-          <span class="device-template-code"></span>
+          <span class="device-template-code">linky_tic_serial</span>
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Nur Messung</span>
+          
           <span class="badge badge-serial">P1 / SML / SERIELL</span>
         </div>
       </div>
 
       <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Generisch</div>
+        <div><strong>Hersteller / Marke:</strong> Enedis</div>
         <div><strong>Kommunikationsschnittstelle:</strong> USB Seriell TIC — <code>/dev/ttyUSB0</code>, <code>9600</code> Baud <code>7E1</code> (oder <code>1200</code> Baud <code>7E1</code>), Enedis-Prüfsummenprüfung</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Diverse Modelle</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Französische Enedis-Linky-Zähler (1- &amp; 3-phasig) via USB-TIC-Optokoppler (Mode Historique <code>1200 7E1</code> &amp; Mode Standard <code>9600 7E1</code>)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>N/A</p>
+          <p>Momentane Netzleistung (<code>SINSTS</code>/<code>SINSTI</code>/<code>PAPP</code>), Bezug/Einspeisung (<code>EAST</code>/<code>EAIT</code>/<code>BBRH*</code> kWh), Phasenströme &amp; -spannungen, Live EDF-Tempo-Farben (<code>PTEC</code>/<code>DEMAIN</code>/<code>STGE</code>).</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Autonom / Nur Messung</p>
+          <p>Autonom / Nur Lesen</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Telemetrie-Erfassung</p>
+          <p>Cloud-freie USB-TIC-Auslesung mit Live-Dekodierung der EDF-Tempo-Farben (Blau/Weiß/Rot) für Nacht-Speichervorladung, Rot-Spitzen-Lastabwurf und CACSI-Nulleinspeisung.</p>
         </div>
       </div>
     </div>
@@ -11870,33 +12215,33 @@
         <div class="device-title-wrap">
           <span class="device-number">4.44</span>
           <span class="device-name">Enedis Linky TIC Gateway (LAN TCP / Lokales HTTP JSON)</span>
-          <span class="device-template-code"></span>
+          <span class="device-template-code">linky_tic_network</span>
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Nur Messung</span>
+          
           <span class="badge badge-rest">REST / HTTP</span>
         </div>
       </div>
 
       <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Generisch</div>
+        <div><strong>Hersteller / Marke:</strong> Enedis</div>
         <div><strong>Kommunikationsschnittstelle:</strong> Lokales LAN TCP (Port <code>23</code>) oder lokaler HTTP-JSON-Endpunkt</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Diverse Modelle</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Lokale LAN-/WLAN-Linky-TIC-Bridges (Tasmota <code>StatusSNS.TIC</code>, Denky D4, ESPHome, TCP-Port <code>23</code>)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>N/A</p>
+          <p>Momentanleistung (<code>SINSTS</code>/<code>SINSTI</code>/<code>PAPP</code>), Zählerstände (<code>EAST</code>/<code>EAIT</code>/<code>BBRH*</code> kWh), Phasenströme/-spannungen, Live EDF-Tempo-Status.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Autonom / Nur Messung</p>
+          <p>Autonom / Nur Lesen</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Telemetrie-Erfassung</p>
+          <p>Liest Linky-TIC-Telemetrie und EDF-Tempo-Farben lokal über das Netzwerk ohne direkte USB-Leitung zum Zählerschrank.</p>
         </div>
       </div>
     </div>
@@ -11905,33 +12250,33 @@
         <div class="device-title-wrap">
           <span class="device-number">4.45</span>
           <span class="device-name">Österreich / Schweiz Smart Meter DLMS AES-128 (USB P1 / M-Bus)</span>
-          <span class="device-template-code"></span>
+          <span class="device-template-code">austria_smartmeter_serial</span>
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Nur Messung</span>
+          
           <span class="badge badge-serial">P1 / SML / SERIELL</span>
         </div>
       </div>
 
       <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Generisch</div>
+        <div><strong>Hersteller / Marke:</strong> DLMS / DACH</div>
         <div><strong>Kommunikationsschnittstelle:</strong> USB Seriell — <code>115200</code> Baud <code>8N1</code> (P1) oder <code>2400</code> Baud <code>8E1</code> (M-Bus), HDLC (<code>0x7E</code>, CRC-16/X-25) &amp; M-Bus, lokale DLMS-Entschlüsselung (<code>0xDB</code>) AES-128-GCM / AES-128-CTR</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Diverse Modelle</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Österreichische &amp; Schweizer Smart Meter mit Kundenschnittstelle P1 / M-Bus (Landis+Gyr E450/E350, Kaifa MA309, Iskra AM550, Sagemcom T210 — Wiener Netze, Netz NÖ, EVN, Energie AG, Salzburg Netz, EKZ, BKW, ewz)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>N/A</p>
+          <p>Wirkleistung Bezug/Einspeisung (<code>1.7.0</code>/<code>2.7.0</code> W), Zählerstände (<code>1.8.0</code>/<code>2.8.0</code> kWh), Phasenspannungen (<code>32.7.0</code>/<code>52.7.0</code>/<code>72.7.0</code> V) und -ströme (<code>31.7.0</code>/<code>51.7.0</code>/<code>71.7.0</code> A).</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Autonom / Nur Messung</p>
+          <p>Autonom / Nur Lesen (optionaler 32-stelliger Hex-AES-128-GUEK-Schlüssel lokal gespeichert)</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Telemetrie-Erfassung</p>
+          <p>Entschlüsselt Kundenschnittstellen-Telegramme 100 % lokal auf dem Edge-Controller für 1-Hz-Lastmanagement, Eigenverbrauch und physische ZEV/LEG/EEG-Energiegemeinschaften.</p>
         </div>
       </div>
     </div>
@@ -11940,33 +12285,33 @@
         <div class="device-title-wrap">
           <span class="device-number">4.46</span>
           <span class="device-name">Österreich / Schweiz Smart Meter DLMS Gateway (LAN TCP / SHRDZM HTTP)</span>
-          <span class="device-template-code"></span>
+          <span class="device-template-code">austria_smartmeter_network</span>
         </div>
         <div class="device-tags">
           
-          <span class="badge badge-readonly">Nur Messung</span>
+          
           <span class="badge badge-rest">REST / HTTP</span>
         </div>
       </div>
 
       <div class="device-meta-row">
-        <div><strong>Hersteller / Marke:</strong> Generisch</div>
+        <div><strong>Hersteller / Marke:</strong> DLMS / DACH</div>
         <div><strong>Kommunikationsschnittstelle:</strong> Lokaler LAN-TCP-Stream (optional mit AES-128-Schlüssel) oder lokaler SHRDZM-HTTP-JSON-Endpunkt</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Diverse Modelle</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SHRDZM-SmartMeter-Module, ESPHome-DLMS-Bridges und Seriell-zu-Ethernet-TCP-Gateways</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>N/A</p>
+          <p>Wirkleistung (<code>1.7.0</code>/<code>2.7.0</code> W), Energie (<code>1.8.0</code>/<code>2.8.0</code> kWh), 3-Phasen-Spannungen und -Ströme.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Autonom / Nur Messung</p>
+          <p>Autonom / Nur Lesen</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Telemetrie-Erfassung</p>
+          <p>Bindet österreichische und Schweizer Smart Meter über das lokale Netzwerk für Hausanschlussschutz, EPEX-<code>AT</code>/<code>CH</code>-Optimierung und Schweizer HT/NT-Tarife ein.</p>
         </div>
       </div>
     </div>
@@ -12085,7 +12430,7 @@
         <div class="device-tags">
           
           
-          <span class="badge badge-modbus">MODBUS</span>
+          <span class="badge badge-network">MQTT / MQTTS</span>
         </div>
       </div>
 
@@ -12110,11 +12455,81 @@
         </div>
       </div>
     </div>
+    <div class="device-card " data-cat="meter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">4.51</span>
+          <span class="device-name">Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)</span>
+          <span class="device-template-code">accuenergy_multicircuit</span>
+        </div>
+        <div class="device-tags">
+          
+          <span class="badge badge-readonly">Nur Messung</span>
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Accuenergy</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Accuenergy AcuRev 2100 / 2000 / 4100 Multi-Circuit Meters</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages &amp; currents (<code>16384+</code>).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur-Lese-Telemetrie (Monitor-Only)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="meter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">4.52</span>
+          <span class="device-name">EEBUS Smart Meter / SMGW (SHIP/SPINE — MA-MGCP / MA-MPC)</span>
+          <span class="device-template-code">eebus_meter</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-network">EEBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> EEBUS</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> EEBUS (<code>SHIP 1.0.1</code> / <code>SPINE 1.3.0</code> über TLS-Port <code>4712</code> mit mDNS-Erkennung &amp; SKI-Kopplung)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> EEBUS-fähige Smart Meter Gateways (SMGW), CLS-Zähler und <code>MA-MGCP</code> / <code>MA-MPC</code> Netzanschlusspunktzähler</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Netto-Netzbezug/-einspeiseleistung (W), kumulierte Bezugs- &amp; Einspeiseenergie (kWh), 3-Phasen-Ströme (A) und Phasenspannungen (V).</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Nur Überwachung (Nur-Lese-Telemetrie)</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Übernimmt standardisierte lokale EEBUS <code>MA-MGCP</code> / <code>MA-MPC</code> Netzanschluss-Telemetrie in den 1-Hz-Regelkreis von GEMS für PV-Überschussberechnung, Hausanschlussschutz und Lastspitzenkappung.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="spec-category-block" data-category-block="relay">
     <div class="page-break"></div>
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 22px;">
-      🔌 Kategorie 5: Smart-Relais, FNN-Steuerboxen &amp; Wärmepumpen (33 Native Vorlagen)
+      🔌 Kategorie 5: Smart-Relais, FNN-Steuerboxen &amp; Wärmepumpen (34 Native Vorlagen)
     </h2>
     <p>Steuervorlagen umfassen FNN-Steuerbox- &amp; Rundsteuerempfänger-Kontakte (§14a EnWG / §9 EEG), direkte Wärmepumpen-Treiber (Viessmann Vitocal, Vaillant aroTHERM/flexoTHERM, EEBUS), potenzialfreie SG-Ready-Relais (Stufe 1 EVU-Sperre bis Stufe 4 Boost) und lineare PV-Heizstäbe.</p>
 
@@ -13274,6 +13689,41 @@
         </div>
       </div>
     </div>
+    <div class="device-card " data-cat="relay" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">5.34</span>
+          <span class="device-name">EEBUS Wärmepumpe / Steuerbare Last (SHIP/SPINE — EG-LPC / MA-MPC)</span>
+          <span class="device-template-code">eebus_heatpump</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-network">EEBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> EEBUS</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> EEBUS (<code>SHIP 1.0.1</code> / <code>SPINE 1.3.0</code> über TLS-Port <code>4712</code> mit mDNS-Erkennung &amp; SKI-Kopplung)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> EEBUS-zertifizierte Wärmepumpen und steuerbare thermische Verbraucher mit <code>SHIP 1.0.1</code> / <code>SPINE 1.3.0</code> (<code>EG-LPC</code>, <code>MA-MPC</code>, <code>OHPCF</code>)</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>Aktuelle elektrische Leistungsaufnahme (W), Phasenströme (A) und Bestätigungsstatus der aktiven Leistungsbegrenzung.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p><code>EG-LPC</code> elektrische Leistungsaufnahme-Obergrenze (W) für Netzdimmung sowie SG-Ready / PV-Überschuss-Boost-Empfehlungen.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Ermöglicht cloudfreie lokale EEBUS-Koordination von Wärmepumpen: setzt §14a EnWG- bzw. Netzbetreiber-Dimmung zuverlässig um und lädt Warmwasser- und Pufferspeicher bei PV-Überschuss oder günstigen EPEX-Stunden vor.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Section 5: Communication Protocols & Wiring Guide -->
@@ -13368,7 +13818,7 @@
   (function () {
     var activeCat = 'all';
     var statusTpl = "{shown} von {total} Hardwareprofilen angezeigt";
-    var totalDevices = 245;
+    var totalDevices = 254;
 
     window.setCategoryFilter = function (cat) {
       activeCat = cat;

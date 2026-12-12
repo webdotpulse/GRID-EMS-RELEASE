@@ -2,7 +2,7 @@
 
 > 🌐 **Sprache**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | **🇩🇪 Deutsch**
 
-> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 245 Hardwareprofile (260 registrierte Templates).
+> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 254 Hardwareprofile (260 registrierte Templates).
 
 ---
 
@@ -11,17 +11,17 @@
 1. [Systemübersicht & Architektur](#systemübersicht--architektur)
 2. [Was GEMS Konkret mit Ihren Geräten Macht](#was-gems-konkret-mit-ihren-geräten-macht)
 3. [Übersichtsmatrix nach Kategorie](#übersichtsmatrix-nach-kategorie)
-   - [Solar- & Hybrid-Wechselrichter (47 Geräte)](#übersichtstabelle-solar---hybrid-wechselrichter-47-geräte)
-   - [Dedizierte Batterie-Energiespeichersysteme (36 Geräte)](#übersichtstabelle-dedizierte-batterie-energiespeichersysteme-bess-36-geräte)
-   - [Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (78 Geräte)](#übersichtstabelle-elektrofahrzeug-ev-ladestationen--wallboxen-78-geräte)
-   - [Intelligente Netzzähler & Energieanalysatoren (51 Geräte)](#übersichtstabelle-intelligente-netzzähler--energieanalysatoren-51-geräte)
-   - [Intelligente Relais, Heizstäbe & Wärmepumpen (33 Geräte)](#übersichtstabelle-intelligente-relais-heizstäbe--wärmepumpen-33-geräte)
+   - [Solar- & Hybrid-Wechselrichter (51 Geräte)](#übersichtstabelle-solar---hybrid-wechselrichter-51-geräte)
+   - [Dedizierte Batterie-Energiespeichersysteme (38 Geräte)](#übersichtstabelle-dedizierte-batterie-energiespeichersysteme-bess-38-geräte)
+   - [Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)](#übersichtstabelle-elektrofahrzeug-ev-ladestationen--wallboxen-79-geräte)
+   - [Intelligente Netzzähler & Energieanalysatoren (52 Geräte)](#übersichtstabelle-intelligente-netzzähler--energieanalysatoren-52-geräte)
+   - [Intelligente Relais, Heizstäbe & Wärmepumpen (34 Geräte)](#übersichtstabelle-intelligente-relais-heizstäbe--wärmepumpen-34-geräte)
 4. [Detaillierte Gerätespezifikationen nach Kategorie](#detaillierte-gerätespezifikationen-nach-kategorie)
-   - [1. Solar- & Hybrid-Wechselrichter (47 Geräte)](#1-solar---hybrid-wechselrichter-47-geräte)
-   - [2. Dedizierte Batterie-Energiespeichersysteme (36 Geräte)](#2-dedizierte-batterie-energiespeichersysteme-bess-36-geräte)
-   - [3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (78 Geräte)](#3-elektrofahrzeug-ev-ladestationen--wallboxen-78-geräte)
-   - [4. Intelligente Netzzähler & Energieanalysatoren (51 Geräte)](#4-intelligente-netzzähler--energieanalysatoren-51-geräte)
-   - [5. Intelligente Relais, Heizstäbe & Wärmepumpen (33 Geräte)](#5-intelligente-relais-heizstäbe--wärmepumpen-33-geräte)
+   - [1. Solar- & Hybrid-Wechselrichter (51 Geräte)](#1-solar---hybrid-wechselrichter-51-geräte)
+   - [2. Dedizierte Batterie-Energiespeichersysteme (38 Geräte)](#2-dedizierte-batterie-energiespeichersysteme-bess-38-geräte)
+   - [3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)](#3-elektrofahrzeug-ev-ladestationen--wallboxen-79-geräte)
+   - [4. Intelligente Netzzähler & Energieanalysatoren (52 Geräte)](#4-intelligente-netzzähler--energieanalysatoren-52-geräte)
+   - [5. Intelligente Relais, Heizstäbe & Wärmepumpen (34 Geräte)](#5-intelligente-relais-heizstäbe--wärmepumpen-34-geräte)
 5. [Kommunikationsprotokolle & Netzwerkkonfiguration](#kommunikationsprotokolle--netzwerkkonfiguration)
 
 ---
@@ -39,7 +39,7 @@ Jeder native Hardwaretreiber in GEMS ist einer transparenten kommerziellen Suppo
 ### Standardisierte Hardware-Fähigkeitsprofile
 Jede Hardware-Integration in GEMS stellt standardisierte Telemetrie- und Regelungsfunktionen bereit:
 
-- **Universelle Telemetrieerfassung**: Unterstützt über alle 245 Hardwareprofile (260 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
+- **Universelle Telemetrieerfassung**: Unterstützt über alle 254 Hardwareprofile (260 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
 - **Dynamische EV-Ladestrom- & Phasensteuerung**: Echtzeit-Strommodulation (6 A–32 A) und automatisierte 1-Phasen- / 3-Phasen-Schützumschaltung inklusive Schütz-Schweißschutz.
 - **Bidirektionale Speichersteuerung & Dynamische BMS-Limits**: Gezielte Lade-/Entladesteuerung für Hybrid-Wechselrichter und BESS-Systeme unter strikter Beachtung der aktuellen BMS-Zelltemperatur- und Leistungsgrenzen.
 - **Aktive PV-Wirkleistungsabregelung**: Proportionale Leistungsreduzierung bei negativen Börsenstrompreisen, §9 / §51 EEG Solarspitzengesetz, VNB-Steuerbox-Signalen und Nulleinspeisebetrieb.
@@ -62,391 +62,27 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
   3. Danach aktiviert GEMS intelligente Relais, PV-Heizstäbe oder den **SG-Ready-Boostmodus (Stufe 3)** angeschlossener Wärmepumpen.
 - **Ergebnis**: Maximiert die direkte Nutzung kostenlosen Solarstroms vor Ort statt unrentabler Netzeinspeisung.
 
-#
 
-### 1.44 Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)
-
-- **Template-ID**: `ingeteam_inverter`
-- **Hersteller / Marke**: Ingeteam
-- **Unterstützte Hardwaremodelle**: INGECON SUN Storage 1Play / 3Play TL
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 19200 8N1 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-PV generation (W), battery power (W) & SoC (%), grid active power (W), 3-phase currents/voltages.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (`experimentell`).
-
----
-
-### 1.45 KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)
-
-- **Template-ID**: `kostal_piko_ci`
-- **Hersteller / Marke**: KOSTAL
-- **Unterstützte Hardwaremodelle**: PIKO CI 30 / 50 / 60 / 100 Commercial PV Inverters
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (SunSpec map 40000+, Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages & currents via SunSpec.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (`experimentell`).
-
----
-
-### 1.46 Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)
-
-- **Template-ID**: `luxpower_inverter`
-- **Hersteller / Marke**: Luxpower
-- **Unterstützte Hardwaremodelle**: LuxpowerTek LXP-LB / SNA / ECO Hybrid Series
-- **Kommunikationsschnittstelle**: Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1, FC04)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local FC04 input-register telemetry ingestion for Luxpower hybrid solar & battery systems. (`experimentell`).
-
----
-
-### 1.47 Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)
-
-- **Template-ID**: `megarevo_inverter`
-- **Hersteller / Marke**: Megarevo
-- **Unterstützte Hardwaremodelle**: Megarevo R8K / R10K / R15K / REVO Hybrid Inverters
-- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-PV generation (W), battery power (W) & SoC (%), grid import/export power (W), and cumulative energy (kWh).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (`experimentell`).
-
----
-
-## 2. 🇧🇪 Flandern-Kapazitätstarif-Spitzenlastkappung & Dynamische Obergrenze
+### 2. 🇧🇪 Flandern-Kapazitätstarif-Spitzenlastkappung & Dynamische Obergrenze
 - **Verhalten**: Überwacht den gleitenden 15-Minuten-Netzbezug zur Vermeidung hoher monatlicher Leistungspreise (*Capaciteitstarief*).
 - **Aktion**: Nähert sich der prognostizierte Viertelstundenwert dem Zielwert, drosselt GEMS Wallboxen auf 6 A oder 0 A, entlädt den Batteriespeicher zur Spitzenabdeckung und wirft unkritische Relaislasten ab.
 - **Dynamisch Adaptive Obergrenze**: Tritt im laufenden Kalendermonat eine unvermeidbare Haushaltsspitze auf (z. B. 4,8 kW durch Herd und Backofen), hebt GEMS das Arbeitslimit automatisch bis Monatsende auf diesen bereits erreichten Spitzenwert an, sodass Elektrofahrzeuge ohne Mehrkosten schneller laden.
 
-#
 
-### 2.30 EcoFlow PowerOcean (Modbus TCP)
-
-- **Template-ID**: `ecoflow_powerocean`
-- **Hersteller / Marke**: EcoFlow
-- **Unterstützte Hardwaremodelle**: EcoFlow PowerOcean 3-Phase Hybrid & DC Fit Storage
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-EMS battery charge/discharge power setpoints and active PV export curtailment.
-
-#### Praktische Rolle & Automatisierung in GEMS
-Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (`experimentell`).
-
----
-
-### 2.31 BLUETTI EnergyPro 2000 / Balco 260 & 500 (Modbus TCP)
-
-- **Template-ID**: `bluetti_storage`
-- **Hersteller / Marke**: BLUETTI
-- **Unterstützte Hardwaremodelle**: BLUETTI EnergyPro 2000 / EP600 / EP760 / Balco Storage
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (`experimentell`).
-
----
-
-### 2.32 Ferroamp EnergyHub & EnergyBank (Modbus TCP)
-
-- **Template-ID**: `ferroamp_energyhub`
-- **Hersteller / Marke**: Ferroamp
-- **Unterstützte Hardwaremodelle**: Ferroamp EnergyHub Wall / XL & EnergyBank DC Nanogrid
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power & currents.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Bidirectional battery charge/discharge power dispatch and active power limit control.
-
-#### Praktische Rolle & Automatisierung in GEMS
-Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (`experimentell`).
-
----
-
-### 2.33 JK BMS (Jikong RS-485 Modbus V1.1)
-
-- **Template-ID**: `jk_bms`
-- **Hersteller / Marke**: JK BMS
-- **Unterstützte Hardwaremodelle**: JK-PB / Jikong Inverter BMS (RS-485 Modbus V1.1)
-- **Kommunikationsschnittstelle**: Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (`experimentell`).
-
----
-
-### 2.34 Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)
-
-- **Template-ID**: `seplos_bms`
-- **Hersteller / Marke**: Seplos
-- **Unterstützte Hardwaremodelle**: Seplos V3 48V LiFePO4 Rack BMS (100A / 200A)
-- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (`experimentell`).
-
----
-
-### 2.35 PACE BMS Rack Battery (RS-485 Modbus)
-
-- **Template-ID**: `pace_bms`
-- **Hersteller / Marke**: PACE
-- **Unterstützte Hardwaremodelle**: PACE 48V LiFePO4 Rack BMS (Pylontech-class OEM packs)
-- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Pack voltage (V), pack current (A), battery power (W), and state of charge (%).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (`experimentell`).
-
----
-
-### 2.36 Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)
-
-- **Template-ID**: `felicity_battery`
-- **Hersteller / Marke**: Felicity Solar
-- **Unterstützte Hardwaremodelle**: Felicity Solar LPBF48 / FLB48 / LUX-E LiFePO4 Batteries
-- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Battery pack voltage (V), current (A), active power (W), and state of charge (%).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (`experimentell`).
-
----
-
-## 3. 🇳🇱 Niederlande Nulleinspeisung & PV-Abregelung
+### 3. 🇳🇱 Niederlande Nulleinspeisung & PV-Abregelung
 - **Verhalten**: Schützt Anlagen vor Einspeisegebühren und Netzengpässen nach dem Auslaufen der Saldierungsregelung (*salderingsregeling*).
 - **Aktion**: Priorisiert Speicher- und Fahrzeugladung und regelt Wechselrichter über `SetActivePowerLimit` präzise ab, sobald der Speicher voll ist und das Einspeiselimit erreicht wird.
 
-#
 
-### 3.71 Victron EV Charging Station (EVCS / NS Modbus TCP)
-
-- **Template-ID**: `victron_evcs`
-- **Hersteller / Marke**: Victron
-- **Unterstützte Hardwaremodelle**: Victron EV Charging Station & EVCS NS
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Per-phase & total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Manual charge start/stop (`5010`), dynamic current setpoint (`5016`, 6–32A), and 1P/3P phase switching (`5055`).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (`experimentell`).
-
----
-
-### 3.72 Schneider Electric EVlink Pro AC (Modbus TCP)
-
-- **Template-ID**: `schneider_evlink_modbus`
-- **Hersteller / Marke**: Schneider Electric
-- **Unterstützte Hardwaremodelle**: Schneider Electric EVlink Pro AC / EVB3 Series
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-EV connection state, 3-phase Float32 currents & voltages, total active power (W), and session energy (kWh).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Dynamic current setpoint (`4004`, 6–32A), suspend/restart command (`4001`), and automatic watchdog lifebit (`4000`).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (`experimentell`).
-
----
-
-### 3.73 Siemens VersiCharge Gen 3 (Modbus RTU / TCP)
-
-- **Template-ID**: `siemens_versicharge_modbus`
-- **Hersteller / Marke**: Siemens
-- **Unterstützte Hardwaremodelle**: Siemens VersiCharge AC Gen 3 (11 kW / 22 kW)
-- **Kommunikationsschnittstelle**: Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Charger phase configuration (`1642`), 3-phase currents & voltages (`1647`–`1653`), and charging power sum (`1665` W).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Maximum charging current sum setpoint (`1633` A, automatically scaled across active phases).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (`experimentell`).
-
----
-
-### 3.74 DEFA Power EV Charger (Modbus TCP)
-
-- **Template-ID**: `defa_power_charger`
-- **Hersteller / Marke**: DEFA
-- **Unterstützte Hardwaremodelle**: DEFA Power 22 kW Smart Wallbox
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-3-phase currents (`mA`), CP status (`A`–`F`), and active charging power (`mW`).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-High-resolution eMS current limit (`2000`, `UInt32 mA`) and automatic keepalive register (`2008`).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (`experimentell`).
-
----
-
-### 3.75 VOOL EV Charger (Modbus TCP)
-
-- **Template-ID**: `vool_charger`
-- **Hersteller / Marke**: VOOL
-- **Unterstützte Hardwaremodelle**: VOOL 22 kW 3-Phase Smart EV Charger
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Charger state, active phase bitmask, 3-phase currents & voltages, active power (W), and cumulative energy (kWh).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Start/stop command (`500`), high-resolution current limit (`501`, `0.01 A`), and 1P/3P bitmask phase switching (`502`).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (`experimentell`).
-
----
-
-### 3.76 Compleo SOLO / DUO EV Charger (Modbus TCP)
-
-- **Template-ID**: `compleo_solo_charger`
-- **Hersteller / Marke**: Compleo
-- **Unterstützte Hardwaremodelle**: Compleo SOLO / DUO Commercial AC Charging Stations
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255, Bay 1–2)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Per-connector status, active power (`100 W`), 3-phase currents & voltages, charged energy (`0.1 kWh`), and RFID tag.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Per-connector maximum power setpoint (`base+0` in `100 W` steps).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (`experimentell`).
-
----
-
-### 3.77 DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)
-
-- **Template-ID**: `daheimladen_charger`
-- **Hersteller / Marke**: DaheimLaden
-- **Unterstützte Hardwaremodelle**: DaheimLaden Smart / Touch / PRO 11–22 kW Wallboxes
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Charging state, 3-phase currents & voltages, total power (W), cumulative meter energy (`0.1 kWh`), and active phase status.
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Current limit (`91`, `0.1 A`), start/stop command (`95`), and 1P/3P phase switching (`186` on PRO models).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (`experimentell`).
-
----
-
-### 3.78 KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)
-
-- **Template-ID**: `kathrein_charger`
-- **Hersteller / Marke**: KATHREIN
-- **Unterstützte Hardwaremodelle**: KATHREIN KWB-AC40 / KWB-AC60 Wallboxes
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 0 or 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Float32 3-phase voltages & currents, active power (W), cumulative energy (kWh), CP state (`99`), and relay matrix (`100`).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-EMS enable (`160` = `0x8000`), 1P/3P relay matrix (`161`), and charging current setpoint (`162`, `mA`).
-
-#### Praktische Rolle & Automatisierung in GEMS
-Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (`experimentell`).
-
----
-
-## 4. 💶 Schutz vor Negativen Börsenstrompreisen & Förder-Schutzschild
+### 4. 💶 Schutz vor Negativen Börsenstrompreisen & Förder-Schutzschild
 - **Verhalten**: Schützt Betreiber mit dynamischen EPEX Spot Day-Ahead-Tarifen vor negativen Einspeisevergütungen an sonnenreichen Schwachlasttagen.
 - **Aktion**: Regelt PV-Wechselrichter automatisch ab, sobald der effektive Einspeisepreis unter `min_profitable_export_price` fällt.
 - **Grünstromzertifikate-(GSC)-Schutzschild**: Für Bestandsanlagen mit Zertifikatsförderung berücksichtigt GEMS automatisch den Förderwert:
   $$\text{Effektive Abregelungsschwelle} = \text{min\_profitable\_export\_price} - \frac{\text{gsc\_value\_eur\_mwh}}{1000.0}$$
   Bei 250 €/MWh Förderung bleibt die Einspeisung bis **-0,250 €/kWh** aktiv und wird erst abgeregelt, wenn der negative Börsenpreis den Förderwert übersteigt.
 
-#
 
-### 4.51 Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)
-
-- **Template-ID**: `accuenergy_multicircuit`
-- **Hersteller / Marke**: Accuenergy
-- **Unterstützte Hardwaremodelle**: Accuenergy AcuRev 2100 / 2000 / 4100 Multi-Circuit Meters
-- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)
-
-#### Von GEMS Ausgelesene Telemetriedaten
-Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages & currents (`16384+`).
-
-#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Nur-Lese-Telemetrie (Monitor-Only)
-
-#### Praktische Rolle & Automatisierung in GEMS
-Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (`experimentell`).
-
----
-
-## 5. 🔋 EPEX Day-Ahead Dynamische Batterie-Arbitrage
+### 5. 🔋 EPEX Day-Ahead Dynamische Batterie-Arbitrage
 - **Verhalten**: Kombiniert stündliche bzw. viertelstündliche EPEX Spot Day-Ahead-Strompreise (täglich ab 14:00 Uhr MEZ) mit 24-Stunden-Open-Meteo-Solarprognosen.
 - **Aktion**:
   - **Gezielte Netzladung**: Lädt den Heimspeicher in den günstigsten oder negativen Stunden des Tages (oder in §14a-Modul-3-Niedrigtarifzeiten `NT`) gezielt nach.
@@ -477,7 +113,7 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 
 ## Übersichtsmatrix nach Kategorie
 
-### Übersichtstabelle: Solar- & Hybrid-Wechselrichter (47 Geräte)
+### Übersichtstabelle: Solar- & Hybrid-Wechselrichter (51 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -524,12 +160,16 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 | **SMA Data Manager M (EDMM-10 Plant Controller)** | `sma_data_manager` | SMA | `MODBUS` | Modbus TCP Port 502 (Default Plant Control Unit ID: 2) | SunSpec Model `101–103` / `701` Active Power (W), Energy (kWh), Phase V/I — or SMA Modbus `30775` (W) & `30529` (Wh) with NaN sentinel guards. | Flüchtige Wirkleistungsbegrenzung ausschließlich über SunSpec Modell `123` / `704` (kein zyklisches Schreiben auf EEPROM-Parameter). | Lokale Modbus-TCP-Einbindung für SMA Data Manager M Gewerbeanlagen (Standard-Unit-ID `2`) über SunSpec oder SMA Modbus mit NaN-Filterung. |
 | **Solar-Log Base / 300 / 1200 / 2000 Gateway** | `solarlog_gateway` | Solar-Log | `MODBUS` | Modbus TCP Port 502, FC04 Input Registers (Slave ID: 1, 32-bit LE word order) | Total Plant AC Power (`3502` W), Daily Yield (`3508` Wh), Total Yield (`3516` Wh). | Nur Überwachung (Nur-Lesen-Telemetrie) | Lokale Nur-Lesen-SCADA-Integration für bestehende Solar-Log PV-Anlagen mit Little-Endian-32-Bit-Wortreihenfolge auf FC04-Eingangsregistern. |
 | **Hoymiles HiOne Hybrid Inverter & Storage** | `hoymiles_hione` | Hoymiles | `MODBUS` | Modbus TCP Port 502 / RS485 9600 8N1 (DTS stick) | AC-Wirkleistung (W), kumulierte Energie (kWh), Batterie-SoC (%) bei aktiviertem SunSpec Modell 101–103 / 701 + 124 | Nur Überwachung (Nur-Lesen-Telemetrie) | Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest Messwerte sofort aus, sofern SunSpec Modbus aktiv ist; für projektspezifische Registerkarten ein benutzerdefiniertes Modbus-Profil nutzen. |
-| **Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)** | `ingeteam_inverter` | Ingeteam | `MODBUS` | Modbus TCP Port 502 / RS-485 19200 8N1 (Unit ID: 1) | PV generation (W), battery power (W) & SoC (%), grid active power (W), 3-phase currents/voltages. | Nur-Lese-Telemetrie (Monitor-Only) | Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (`experimentell`) |
-| **KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)** | `kostal_piko_ci` | KOSTAL | `MODBUS` | Modbus TCP Port 502 (SunSpec map 40000+, Unit ID: 1) | Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages & currents via SunSpec. | Nur-Lese-Telemetrie (Monitor-Only) | Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (`experimentell`) |
+| **Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)** | `ingeteam_inverter` | Ingeteam | `MODBUS` | Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1) | PV generation (W), battery power (W) & SoC (%), grid active power (W), 3-phase currents/voltages. | Nur-Lese-Telemetrie (Monitor-Only) | Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (`experimentell`) |
+| **KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)** | `kostal_piko_ci` | KOSTAL | `MODBUS` | Modbus TCP Port 1502 (SunSpec map 40000+, Unit ID: 71) | Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages & currents via SunSpec. | Nur-Lese-Telemetrie (Monitor-Only) | Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (`experimentell`) |
 | **Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)** | `luxpower_inverter` | Luxpower | `MODBUS` | Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1, FC04) | Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh). | Nur-Lese-Telemetrie (Monitor-Only) | Local FC04 input-register telemetry ingestion for Luxpower hybrid solar & battery systems. (`experimentell`) |
 | **Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)** | `megarevo_inverter` | Megarevo | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1) | PV generation (W), battery power (W) & SoC (%), grid import/export power (W), and cumulative energy (kWh). | Nur-Lese-Telemetrie (Monitor-Only) | Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (`experimentell`) |
+| **SMA Sunny Boy Wechselrichter** | `sma_sunnyboy` | SMA | `MODBUS` | Standardport: 502, Unit-ID: 3 | PV-Wirkleistung (W), Gesamtertrag (kWh), AC-Ströme & Spannungen. | Wirkleistungsbegrenzung (W / %) über SMA Modbus. | Lokale PV-Überwachung und aktive Abregelung für SMA Sunny Boy String-Wechselrichter. |
+| **SMA Sunny Tripower / Smart Energy** | `sma_tripower` | SMA | `MODBUS` | Standardport: 502, Unit-ID: 3 | PV-Leistung (W), Hybrid-Batterieleistung (W) & SOC (%), Netzleistung (W), 3-Phasen-Ströme & Spannungen. | Wirkleistungsbegrenzung (W / %) und Smart Energy Batterie-Lade-/Entladesollwerte. | Dreiphasige SMA Tripower & Smart Energy Hybrid-Integration für Spitzenlastkappung, Arbitrage und Abregelung. |
+| **Solis String-Solarwechselrichter** *(Primäre Referenz)* | `solis_inverter` | Solis | `MODBUS` | Standardport: 502 oder 8899, Slave-ID: 1 | PV DC- & AC-Wirkleistung (W), Gesamtertrag (kWh), AC-Ströme & Spannungen. | Wirkleistungsabregelung (W / % über Holding-Register `3051`–`3052`). | Primäres Referenzprofil für Solis String-Wechselrichter: Subsekunden-Abregelung bei negativen Spotpreisen, Nulleinspeisung und §9 EEG. |
+| **Solis Retrofit Wechselrichter (AC-Speicher)** *(Primäre Referenz)* | `solis_retrofit` | Solis | `MODBUS` | Standardport: 502 oder 8899, Slave-ID: 1 | AC-gekoppelte Batterieleistung (W), Batterie-SOC (%), dynamische BMS-Limits (W), Netzzählerleistung (W). | Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Spitzenlastkappung. | Primäres Referenzprofil für AC-gekoppelte Solis Retrofit-Wechselrichter in bestehenden PV-Anlagen. |
 
-### Übersichtstabelle: Dedizierte Batterie-Energiespeichersysteme (BESS) (36 Geräte)
+### Übersichtstabelle: Dedizierte Batterie-Energiespeichersysteme (BESS) (38 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -566,11 +206,13 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 | **BLUETTI EnergyPro 2000 / Balco 260 & 500 (Modbus TCP)** | `bluetti_storage` | BLUETTI | `MODBUS` | Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1) | Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W). | Nur-Lese-Telemetrie (Monitor-Only) | Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (`experimentell`) |
 | **Ferroamp EnergyHub & EnergyBank (Modbus TCP)** | `ferroamp_energyhub` | Ferroamp | `MODBUS` | Modbus TCP Port 502 (Unit ID: 1) | DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power & currents. | Bidirectional battery charge/discharge power dispatch and active power limit control. | Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (`experimentell`) |
 | **JK BMS (Jikong RS-485 Modbus V1.1)** | `jk_bms` | JK BMS | `MODBUS` | Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1) | Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%). | Nur-Lese-Telemetrie (Monitor-Only) | Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (`experimentell`) |
-| **Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)** | `seplos_bms` | Seplos | `MODBUS` | Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1) | Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%). | Nur-Lese-Telemetrie (Monitor-Only) | Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (`experimentell`) |
+| **Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)** | `seplos_bms` | Seplos | `MODBUS` | Modbus RTU 19200 8N1 or TCP gateway Port 502 (Unit ID: 1) | Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%). | Nur-Lese-Telemetrie (Monitor-Only) | Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (`experimentell`) |
 | **PACE BMS Rack Battery (RS-485 Modbus)** | `pace_bms` | PACE | `MODBUS` | Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1) | Pack voltage (V), pack current (A), battery power (W), and state of charge (%). | Nur-Lese-Telemetrie (Monitor-Only) | Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (`experimentell`) |
 | **Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)** | `felicity_battery` | Felicity Solar | `MODBUS` | Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1) | Battery pack voltage (V), current (A), active power (W), and state of charge (%). | Nur-Lese-Telemetrie (Monitor-Only) | Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (`experimentell`) |
+| **SMA Sunny Boy Storage** | `sma_storage` | SMA | `MODBUS` | Standardport: 502, Unit-ID: 3 | Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzleistung (W), AC-Spannungen & Ströme. | Bidirektionale Batterie-Lade-/Entladesollwerte (W) und Rückkehr in den Automatikbetrieb. | Dedizierte AC-Speichersteuerung für SMA Sunny Boy Storage zur Lastspitzenkappung, Eigenverbrauchsoptimierung und EPEX-Arbitrage. |
+| **Solis Retrofit Speichersystem** *(Primäre Referenz)* | `solis_retrofit_battery` | Solis | `MODBUS` | Standardport: 502 oder 8899, Slave-ID: 1 | Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Limits (W), Netzleistung (W), kumulierte Energie (kWh). | Erzwungene Batterie-Lade-/Entladesollwerte (W) innerhalb aktueller BMS-Grenzen. | Primäres Referenzprofil für dedizierte AC-gekoppelte Solis RAI / S6-EA Nachrüstspeicher. |
 
-### Übersichtstabelle: Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (78 Geräte)
+### Übersichtstabelle: Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -652,8 +294,9 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 | **Compleo SOLO / DUO EV Charger (Modbus TCP)** | `compleo_solo_charger` | Compleo | `MODBUS` | Modbus TCP Port 502 (Unit ID: 255, Bay 1–2) | Per-connector status, active power (`100 W`), 3-phase currents & voltages, charged energy (`0.1 kWh`), and RFID tag. | Per-connector maximum power setpoint (`base+0` in `100 W` steps). | Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (`experimentell`) |
 | **DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)** | `daheimladen_charger` | DaheimLaden | `MODBUS` | Modbus TCP Port 502 (Unit ID: 255) | Charging state, 3-phase currents & voltages, total power (W), cumulative meter energy (`0.1 kWh`), and active phase status. | Current limit (`91`, `0.1 A`), start/stop command (`95`), and 1P/3P phase switching (`186` on PRO models). | Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (`experimentell`) |
 | **KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)** | `kathrein_charger` | KATHREIN | `MODBUS` | Modbus TCP Port 502 (Unit ID: 0 or 1) | Float32 3-phase voltages & currents, active power (W), cumulative energy (kWh), CP state (`99`), and relay matrix (`100`). | EMS enable (`160` = `0x8000`), 1P/3P relay matrix (`161`), and charging current setpoint (`162`, `mA`). | Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (`experimentell`) |
+| **EEBUS EV-Ladestation (SHIP/SPINE — OPEV / OSCEV / EVCEM / EVSOC)** | `eebus_evse` | EEBUS | `EEBUS` | TLS-Port `4712` (SHIP 1.0.1 / SPINE 1.3.0, mDNS) | Aktive Ladeleistung (W), Phasenströme (A), kumulierte Sitzungsenergie (kWh), Fahrzeugstatus und EV-Ladezustand (`EVSOC` %). | `CEM OPEV` Überlastschutz-Limits (A/W) und `OSCEV` PV-Überschuss-Ladesollwerte. | Standardisierte lokale EEBUS-Wallbox-Steuerung für PV-Überschussladen, Hausanschlussschutz und §14a EnWG. |
 
-### Übersichtstabelle: Intelligente Netzzähler & Energieanalysatoren (51 Geräte)
+### Übersichtstabelle: Intelligente Netzzähler & Energieanalysatoren (52 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -708,8 +351,9 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 | **Chargee Sparky / Flint P1 Smart Meter (Local HTTP)** | `chargee_sparky_p1` | Chargee | `REST` | Local Wi-Fi HTTP Port 80 (`/api/v1/data` JSON & `/api/v1/telegram` DSMR) | Net Grid Power (W), Import & Export Energy (kWh), Phase Voltages (V) & Currents (A), Gas/Water (m³), Quarter-Hour & Monthly Peak (W), Serial Number (`/api`). | Autonom / Nur Lesen | Cloud-freie lokale WLAN-P1-Integration über `/api/v1/data` JSON mit automatischem Fallback auf rohe DSMR-Telegramme unter `/api/v1/telegram` und Seriennummernabruf über `/api`. |
 | **Smappee Genius Flex Energiezähler (Lokales MQTTS)** | `smappee_genius_flex_mqtt` | Smappee | `NETWORK` | Lokales MQTTS Port 443 (TLS, selbstsigniertes LAN-Zertifikat, MQTT-v3.1.1-Zugangsdaten, abonniert `metering/#`) | Aggregierte Netz-/Erzeugungs-/Speicherleistung (`metering/totals/power`, 5-s-Takt), Phasenströme/-spannungen (`metering/grid/<id>/*`) und kumulierte Bezugs-/Einspeiseenergie (Wh -> kWh). | Nur-Lese-Telemetrieabonnement (keine Schreibbefehle; für lokale Wallbox-Steuerung mit `smappee_genius_flex` Modbus TCP kombinieren). | Lokale LAN-Energiemessung für Smappee-Genius-Flex-Anlagen (inkl. PV-Erzeugungszählerrolle) ohne Cloud-Polling (`experimentell`, Live-Hardwaretest ausstehend). |
 | **Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)** | `accuenergy_multicircuit` | Accuenergy | `MODBUS` | Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1) | Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages & currents (`16384+`). | Nur-Lese-Telemetrie (Monitor-Only) | Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (`experimentell`) |
+| **EEBUS Smart Meter / SMGW (SHIP/SPINE — MA-MGCP / MA-MPC)** | `eebus_meter` | EEBUS | `EEBUS` | TLS-Port `4712` (SHIP 1.0.1 / SPINE 1.3.0, mDNS) | Netto-Netzbezug/-einspeisung (W), kumulierte Bezugs-/Einspeiseenergie (kWh), 3-Phasen-Ströme (A) und Spannungen (V). | Nur Überwachung (Nur-Lese-Telemetrie) | Standardisierte lokale Netzanschlusspunkt-Telemetrie (`MA-MGCP` / `MA-MPC`) von EEBUS Smart Meter Gateways. |
 
-### Übersichtstabelle: Intelligente Relais, Heizstäbe & Wärmepumpen (33 Geräte)
+### Übersichtstabelle: Intelligente Relais, Heizstäbe & Wärmepumpen (34 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -746,6 +390,7 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 | **Thermia Heat Pump (Genesis / Mega / Calibra / Atlas Modbus)** | `thermia_heatpump` | Thermia | `MODBUS` | Modbus RTU 19200 8E1 / TCP Port 502 (Unit ID: 1) | Tap water top temperature (`15`, `0.01 °C`), compressor RPM (`5`), and auxiliary heater demand (`6`). | Tap water & heating enable coils (`8`, `9`) and DHW start/stop temperature band (`22`, `23`, `0.01 °C`). | Local Modbus DHW temperature band shifting and lockout control for Thermia Genesis heat pumps. (`experimentell`) |
 | **HMS Intesis AC / HVAC Modbus Gateway (Daikin / Mitsubishi / Fujitsu / Samsung)** | `intesis_hvac_gateway` | HMS Intesis | `MODBUS` | Modbus RTU 9600 8N1/8N2 / TCP Port 502 (Unit ID: 1) | Unit on/off state (`0`), operating mode (`1`), user setpoint (`4` °C), and ambient reference temperature (`5` °C). | Unit on/off switch (`0`) and direct room temperature setpoint (`4`, `16–30 °C`). | Pre-heating and pre-cooling HVAC zones during surplus solar or low-tariff hours via standard HMS Intesis gateways. (`experimentell`) |
 | **Industrial Modbus I/O Relay (Advantech ADAM / Moxa ioLogik / Brainboxes / Waveshare)** | `industrial_modbus_io` | Advantech / Moxa / Waveshare | `MODBUS` | Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1, Bay -> Coil channel) | Live digital output coil status (`FC01`). | Single-coil relay actuation (`FC05`) on configurable channel (`Bay 1` = Coil `0`; `Bay 17` = Coil `16` for ADAM-6050/6060 DO0). | Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors, and commercial load shedding. (`experimentell`) |
+| **EEBUS Wärmepumpe / Steuerbare Last (SHIP/SPINE — EG-LPC / MA-MPC)** | `eebus_heatpump` | EEBUS | `EEBUS` | TLS-Port `4712` (SHIP 1.0.1 / SPINE 1.3.0, mDNS) | Aktive elektrische Leistungsaufnahme (W), Phasenströme (A) und Bestätigungsstatus aktiver Leistungsbegrenzung. | `EG-LPC` Leistungsaufnahme-Obergrenze (W) und SG-Ready / PV-Überschuss-Boost-Empfehlungen. | Standardisierte lokale EEBUS-Wärmepumpenintegration für §14a EnWG-Dimmung und thermische PV-Überschussspeicherung. |
 
 ---
 
@@ -753,7 +398,7 @@ Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site en
 
 Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 245 nativ in GEMS integrierten Hardwareprofile.
 
-## 1. Solar- & Hybrid-Wechselrichter (47 Geräte)
+## 1. Solar- & Hybrid-Wechselrichter (51 Geräte)
 
 Wechselrichter-Templates kommunizieren direkt über Modbus TCP (Ethernet- / WLAN-Module), industrielle SunSpec-Standards oder lokale HTTP-REST-APIs. Sie erfassen in Echtzeit die Photovoltaik-Erzeugung (PV), den Ladezustand von Hybridbatterien (SOC %), die Lade-/Entladeleistung sowie den Netzaustausch und unterstützen aktive Wirkleistungsabregelung (§9 / §51 EEG, Negativpreise, Nulleinspeisung) sowie gezielte Lade-/Entladesollwerte für Spotmarkt-Arbitrage.
 
@@ -1531,7 +1176,151 @@ Experimentelle lokale Nur-Lesen-Modbus-Überwachung (ohne Schreibbefehle). Liest
 
 ---
 
-## 2. Dedizierte Batterie-Energiespeichersysteme (BESS) (36 Geräte)
+### 1.44 Ingeteam INGECON SUN (1Play / 3Play Storage Modbus TCP)
+
+- **Template-ID**: `ingeteam_inverter`
+- **Hersteller / Marke**: Ingeteam
+- **Unterstützte Hardwaremodelle**: INGECON SUN Storage 1Play / 3Play TL
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV generation (W), battery power (W) & SoC (%), grid active power (W), 3-phase currents/voltages.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local Modbus telemetry integration for Ingeteam INGECON SUN hybrid and PV inverters into live GEMS site balancing. (`experimentell`).
+
+---
+
+### 1.45 KOSTAL PIKO CI (30 / 50 / 60 / 100 Commercial Modbus TCP)
+
+- **Template-ID**: `kostal_piko_ci`
+- **Hersteller / Marke**: KOSTAL
+- **Unterstützte Hardwaremodelle**: PIKO CI 30 / 50 / 60 / 100 Commercial PV Inverters
+- **Kommunikationsschnittstelle**: Modbus TCP Port 1502 (SunSpec map 40000+, Unit ID: 71)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Commercial PV active power (W), cumulative yield (kWh), and 3-phase AC voltages & currents via SunSpec.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Read-only SunSpec Modbus TCP monitoring for commercial KOSTAL PIKO CI rooftop solar arrays. (`experimentell`).
+
+---
+
+### 1.46 Luxpower LXP-LB Hybrid Inverter (Modbus RTU / TCP)
+
+- **Template-ID**: `luxpower_inverter`
+- **Hersteller / Marke**: Luxpower
+- **Unterstützte Hardwaremodelle**: LuxpowerTek LXP-LB / SNA / ECO Hybrid Series
+- **Kommunikationsschnittstelle**: Modbus RTU 19200 8N1 / TCP Port 502 (Unit ID: 1, FC04)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Solar PV power (W), battery charge/discharge power (W), battery SoC (%), grid power (W), cumulative energy (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local FC04 input-register telemetry ingestion for Luxpower hybrid solar & battery systems. (`experimentell`).
+
+---
+
+### 1.47 Megarevo R / REVO Hybrid Inverter (Modbus RTU / TCP)
+
+- **Template-ID**: `megarevo_inverter`
+- **Hersteller / Marke**: Megarevo
+- **Unterstützte Hardwaremodelle**: Megarevo R8K / R10K / R15K / REVO Hybrid Inverters
+- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV generation (W), battery power (W) & SoC (%), grid import/export power (W), and cumulative energy (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local Modbus telemetry monitoring for Megarevo residential and light-commercial hybrid inverters. (`experimentell`).
+
+---
+
+### 1.48 SMA Sunny Boy Wechselrichter
+
+- **Template-ID**: `sma_sunnyboy`
+- **Hersteller / Marke**: SMA
+- **Unterstützte Hardwaremodelle**: SMA Sunny Boy 1.5 / 2.0 / 2.5 / 3.0 / 3.6 / 4.0 / 5.0 / 6.0 & Smart Energy einphasige String-Wechselrichter
+- **Kommunikationsschnittstelle**: Modbus TCP (Standardport: 502, Unit-ID: 3)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV-Wirkleistung (W), kumulierter Energieertrag (kWh), AC-Phasenströme (A) und Netzspannungen (V).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Wirkleistungsbegrenzung (W / %) über SMA Modbus-Steuerregister.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Lokale PV-Überwachung und Subsekunden-Abregelung für SMA Sunny Boy String-Wechselrichter bei negativen EPEX-Spotpreisen, Nulleinspeisung, §9 EEG und Netzbetreiber-Vorgaben.
+
+---
+
+### 1.49 SMA Sunny Tripower / Smart Energy
+
+- **Template-ID**: `sma_tripower`
+- **Hersteller / Marke**: SMA
+- **Unterstützte Hardwaremodelle**: SMA Sunny Tripower 3.0–25000TL, STP X und Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)
+- **Kommunikationsschnittstelle**: Modbus TCP (Standardport: 502, Unit-ID: 3)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV-Wirkleistung (W), Hybrid-Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), Gesamtertrag (kWh) sowie 3-Phasen-Ströme & Spannungen.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Wirkleistungsbegrenzung (W / %) und bidirektionale Batterie-Lade-/Entladesollwerte bei Smart Energy Hybridmodellen.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Dreiphasige Wohn- und Gewerbeintegration für SMA Sunny Tripower mit Echtzeit-PV-Überschussregelung, Negativpreis-Abregelung, Lastspitzenkappung und dynamischer EPEX-Speicherarbitrage.
+
+---
+
+### 1.50 Solis String-Solarwechselrichter (Primäre Referenz)
+
+- **Template-ID**: `solis_inverter`
+- **Hersteller / Marke**: Solis
+- **Unterstützte Hardwaremodelle**: Solis S5 / S6 ein- und dreiphasige netzgekoppelte String-Wechselrichter (S5-GR1P, S5-GR3P, S6-GR1P, S6-GR3P)
+- **Kommunikationsschnittstelle**: Modbus TCP über LAN / Ginlong Wi-Fi/LAN-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV DC- & AC-Wirkleistung (W), kumulierter Gesamtertrag (kWh), 3-Phasen-AC-Ströme (A) und Netzspannungen (V).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Wirkleistungsabregelungsmodus und -limit (W / % über Holding-Register `3051`–`3052`) mit automatischer sicherer Freigabe.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Ausgewiesenes primäres Referenzprofil für Solis String-Wechselrichter: führt subsekundenschnelle Wirkleistungsabregelung bei negativen Spotpreisen, Nulleinspeisung und §9-EEG-Vorgaben aus.
+
+---
+
+### 1.51 Solis Retrofit Wechselrichter (AC-Speicher) (Primäre Referenz)
+
+- **Template-ID**: `solis_retrofit`
+- **Hersteller / Marke**: Solis
+- **Unterstützte Hardwaremodelle**: Solis RAI-3K-48ES-5G, S6-EA1P3.6K-L, S6-EA1P5K-L AC-gekoppelte Retrofit-Speicherwechselrichter
+- **Kommunikationsschnittstelle**: Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+AC-gekoppelte Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Betriebsmodussteuerung unter Einhaltung der Live-BMS-Grenzen.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.
+
+---
+
+## 2. Dedizierte Batterie-Energiespeichersysteme (BESS) (38 Geräte)
 
 Dedizierte stationäre Batteriespeicher (BESS) kommunizieren über Modbus TCP/RTU, binäre LAN-Protokolle oder lokale HTTP-REST-Schnittstellen, um Heim- und Gewerbespeicher unabhängig vom PV-Wechselrichter zu überwachen und zu steuern. Sie liefern Echtzeit-Ladezustand (SOC %), Lade-/Entladeleistung und dynamische BMS-Limits für Eigenverbrauchsoptimierung, Spitzenlastkappung und EPEX-Arbitrage.
 
@@ -2057,7 +1846,169 @@ Lokale Modbus-TCP-Steuerung für AC-gekoppelte Atmoce-Speicher und Mikrowechselr
 
 ---
 
-## 3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (78 Geräte)
+### 2.30 EcoFlow PowerOcean (Modbus TCP)
+
+- **Template-ID**: `ecoflow_powerocean`
+- **Hersteller / Marke**: EcoFlow
+- **Unterstützte Hardwaremodelle**: EcoFlow PowerOcean 3-Phase Hybrid & DC Fit Storage
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV generation (W), battery power (W), battery SoC (%), grid active power (W), 3-phase currents/voltages.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+EMS battery charge/discharge power setpoints and active PV export curtailment.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Closed-loop residential PowerOcean storage dispatch for peak shaving, self-consumption, and dynamic tariff arbitrage. (`experimentell`).
+
+---
+
+### 2.31 BLUETTI EnergyPro 2000 / Balco 260 & 500 (Modbus TCP)
+
+- **Template-ID**: `bluetti_storage`
+- **Hersteller / Marke**: BLUETTI
+- **Unterstützte Hardwaremodelle**: BLUETTI EnergyPro 2000 / EP600 / EP760 / Balco Storage
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Battery power (W), battery SoC (%), PV input power (W), and grid exchange power (W).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local zero-cloud telemetry ingestion for BLUETTI residential and balcony energy storage units. (`experimentell`).
+
+---
+
+### 2.32 Ferroamp EnergyHub & EnergyBank (Modbus TCP)
+
+- **Template-ID**: `ferroamp_energyhub`
+- **Hersteller / Marke**: Ferroamp
+- **Unterstützte Hardwaremodelle**: Ferroamp EnergyHub Wall / XL & EnergyBank DC Nanogrid
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+DC nanogrid solar PV power (W), battery power (W), SoC (%), 3-phase grid active power & currents.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Bidirectional battery charge/discharge power dispatch and active power limit control.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Closed-loop Ferroamp DC nanogrid storage peak shaving, phase balancing, and dynamic spot-price optimization. (`experimentell`).
+
+---
+
+### 2.33 JK BMS (Jikong RS-485 Modbus V1.1)
+
+- **Template-ID**: `jk_bms`
+- **Hersteller / Marke**: JK BMS
+- **Unterstützte Hardwaremodelle**: JK-PB / Jikong Inverter BMS (RS-485 Modbus V1.1)
+- **Kommunikationsschnittstelle**: Modbus RTU 115200/9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Pack voltage (V), pack current (A), calculated battery power (W), and pack SoC (%).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Direct local BMS telemetry monitoring for Jikong LiFePO4 battery packs without cloud dependency. (`experimentell`).
+
+---
+
+### 2.34 Seplos BMS 3.0 (BMS48100 / BMS48200 RS-485)
+
+- **Template-ID**: `seplos_bms`
+- **Hersteller / Marke**: Seplos
+- **Unterstützte Hardwaremodelle**: Seplos V3 48V LiFePO4 Rack BMS (100A / 200A)
+- **Kommunikationsschnittstelle**: Modbus RTU 19200 8N1 or TCP gateway Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Pack voltage (V), pack current (A), computed battery power (W), and battery SoC (%).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local RS-485 Modbus telemetry for Seplos V3 rack battery banks in hybrid installations. (`experimentell`).
+
+---
+
+### 2.35 PACE BMS Rack Battery (RS-485 Modbus)
+
+- **Template-ID**: `pace_bms`
+- **Hersteller / Marke**: PACE
+- **Unterstützte Hardwaremodelle**: PACE 48V LiFePO4 Rack BMS (Pylontech-class OEM packs)
+- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Pack voltage (V), pack current (A), battery power (W), and state of charge (%).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Direct RS-485 Modbus battery pack monitoring for PACE BMS rack storage modules. (`experimentell`).
+
+---
+
+### 2.36 Felicity Solar LiFePO4 (FLB48 / LPBF48 RS-485)
+
+- **Template-ID**: `felicity_battery`
+- **Hersteller / Marke**: Felicity Solar
+- **Unterstützte Hardwaremodelle**: Felicity Solar LPBF48 / FLB48 / LUX-E LiFePO4 Batteries
+- **Kommunikationsschnittstelle**: Modbus RTU 9600 8N1 or TCP gateway Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Battery pack voltage (V), current (A), active power (W), and state of charge (%).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local RS-485 telemetry ingestion for Felicity Solar LiFePO4 residential and commercial packs. (`experimentell`).
+
+---
+
+### 2.37 SMA Sunny Boy Storage
+
+- **Template-ID**: `sma_storage`
+- **Hersteller / Marke**: SMA
+- **Unterstützte Hardwaremodelle**: SMA Sunny Boy Storage 2.5 / 3.7 / 5.0 / 6.0 AC-gekoppelte Batteriewechselrichter
+- **Kommunikationsschnittstelle**: Modbus TCP (Standardport: 502, Unit-ID: 3)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Netzaustauschleistung (W), kumulierte Energie (kWh) sowie AC-Ströme & Spannungen.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Bidirektionale Batterie-Lade-/Entladesollwerte (W) und Rückkehr in den Eigenverbrauchsmodus über SMA Modbus-Register.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Closed-Loop-AC-Speichersteuerung für SMA Sunny Boy Storage: kappt Lastspitzen, speichert PV-Überschuss ein und führt dynamische EPEX Day-Ahead-Arbitrage aus.
+
+---
+
+### 2.38 Solis Retrofit Speichersystem (Primäre Referenz)
+
+- **Template-ID**: `solis_retrofit_battery`
+- **Hersteller / Marke**: Solis
+- **Unterstützte Hardwaremodelle**: Solis RAI-3K-48ES-5G & S6-EA1P AC-gekoppelte Nachrüst-Batteriespeichersysteme
+- **Kommunikationsschnittstelle**: Modbus TCP über LAN / Ginlong-Stick oder RS-485 (Standardport: 502 oder 8899, Slave-ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Erzwungene Batterie-Lade-/Entladesollwerte (W) und Mindestreserve-Schutz innerhalb der Live-BMS-Grenzen.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Ausgewiesenes primäres Referenzprofil für dedizierte AC-gekoppelte Solis-Nachrüstspeicher mit Subsekunden-Spitzenlastkappung, Eigenverbrauchsoptimierung und dynamischer Spotpreis-Arbitrage.
+
+---
+
+## 3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)
 
 EV-Ladestationen werden über **Modbus TCP/RTU-Feldbus (empfohlene Referenzanbindung)**, den **integrierten lokalen OCPP-1.6-J-WebSocket-Server** oder **lokale HTTP-REST-APIs** eingebunden. Sie unterstützen subsekundenschnelle Ladestrommodulation (6 A bis 32 A in 0,1-A- oder 1-A-Schritten), automatische 1-/3-Phasen-Umschaltung (1,4 kW bis 22 kW auf geeigneter Hardware), PV-Überschussladen, §14a-EnWG-Dimmung, VDE-AR-N-4105-Schieflastschutz und Hauptsicherungsschutz — bei voller Koexistenz mit externen CPO-Abrechnungsplattformen.
 
@@ -3321,7 +3272,169 @@ Lokale 1-/3-phasige PV-Überschussladung (bei aktivem DIP-Autoswitch) mit kontin
 
 ---
 
-## 4. Intelligente Netzzähler & Energieanalysatoren (51 Geräte)
+### 3.71 Victron EV Charging Station (EVCS / NS Modbus TCP)
+
+- **Template-ID**: `victron_evcs`
+- **Hersteller / Marke**: Victron
+- **Unterstützte Hardwaremodelle**: Victron EV Charging Station & EVCS NS
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Per-phase & total charging power (W), charging status, actual current (A), cumulative energy (kWh), active phase mode.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Manual charge start/stop (`5010`), dynamic current setpoint (`5016`, 6–32A), and 1P/3P phase switching (`5055`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Full local solar-surplus charging, 1P/3P phase switching, and peak-shaving modulation for Victron EVCS stations. (`experimentell`).
+
+---
+
+### 3.72 Schneider Electric EVlink Pro AC (Modbus TCP)
+
+- **Template-ID**: `schneider_evlink_modbus`
+- **Hersteller / Marke**: Schneider Electric
+- **Unterstützte Hardwaremodelle**: Schneider Electric EVlink Pro AC / EVB3 Series
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+EV connection state, 3-phase Float32 currents & voltages, total active power (W), and session energy (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Dynamic current setpoint (`4004`, 6–32A), suspend/restart command (`4001`), and automatic watchdog lifebit (`4000`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Reliable local Modbus TCP load balancing and peak shaving for commercial Schneider EVlink Pro AC wallboxes. (`experimentell`).
+
+---
+
+### 3.73 Siemens VersiCharge Gen 3 (Modbus RTU / TCP)
+
+- **Template-ID**: `siemens_versicharge_modbus`
+- **Hersteller / Marke**: Siemens
+- **Unterstützte Hardwaremodelle**: Siemens VersiCharge AC Gen 3 (11 kW / 22 kW)
+- **Kommunikationsschnittstelle**: Modbus RTU 38400 8E1 or TCP Port 502 (Unit ID: 2)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Charger phase configuration (`1642`), 3-phase currents & voltages (`1647`–`1653`), and charging power sum (`1665` W).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Maximum charging current sum setpoint (`1633` A, automatically scaled across active phases).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local Modbus load management and grid fuse protection for Siemens VersiCharge Gen 3 chargers. (`experimentell`).
+
+---
+
+### 3.74 DEFA Power EV Charger (Modbus TCP)
+
+- **Template-ID**: `defa_power_charger`
+- **Hersteller / Marke**: DEFA
+- **Unterstützte Hardwaremodelle**: DEFA Power 22 kW Smart Wallbox
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+3-phase currents (`mA`), CP status (`A`–`F`), and active charging power (`mW`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+High-resolution eMS current limit (`2000`, `UInt32 mA`) and automatic keepalive register (`2008`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local Modbus TCP solar-surplus and peak-shaving control for DEFA Power installations. (`experimentell`).
+
+---
+
+### 3.75 VOOL EV Charger (Modbus TCP)
+
+- **Template-ID**: `vool_charger`
+- **Hersteller / Marke**: VOOL
+- **Unterstützte Hardwaremodelle**: VOOL 22 kW 3-Phase Smart EV Charger
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Charger state, active phase bitmask, 3-phase currents & voltages, active power (W), and cumulative energy (kWh).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Start/stop command (`500`), high-resolution current limit (`501`, `0.01 A`), and 1P/3P bitmask phase switching (`502`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Dynamic solar-divert charging with automatic 1-phase/3-phase switching and main-breaker protection. (`experimentell`).
+
+---
+
+### 3.76 Compleo SOLO / DUO EV Charger (Modbus TCP)
+
+- **Template-ID**: `compleo_solo_charger`
+- **Hersteller / Marke**: Compleo
+- **Unterstützte Hardwaremodelle**: Compleo SOLO / DUO Commercial AC Charging Stations
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255, Bay 1–2)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Per-connector status, active power (`100 W`), 3-phase currents & voltages, charged energy (`0.1 kWh`), and RFID tag.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Per-connector maximum power setpoint (`base+0` in `100 W` steps).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local commercial fleet load balancing and peak shaving for Compleo SOLO and DUO charge points. (`experimentell`).
+
+---
+
+### 3.77 DaheimLaden Smart / Touch / PRO EV Charger (Modbus TCP)
+
+- **Template-ID**: `daheimladen_charger`
+- **Hersteller / Marke**: DaheimLaden
+- **Unterstützte Hardwaremodelle**: DaheimLaden Smart / Touch / PRO 11–22 kW Wallboxes
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 255)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Charging state, 3-phase currents & voltages, total power (W), cumulative meter energy (`0.1 kWh`), and active phase status.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Current limit (`91`, `0.1 A`), start/stop command (`95`), and 1P/3P phase switching (`186` on PRO models).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local solar-surplus modulation, 1P/3P switching, and capacity-peak protection for DaheimLaden wallboxes. (`experimentell`).
+
+---
+
+### 3.78 KATHREIN KWB-AC40 / KWB-AC60 EV Charger (Modbus TCP)
+
+- **Template-ID**: `kathrein_charger`
+- **Hersteller / Marke**: KATHREIN
+- **Unterstützte Hardwaremodelle**: KATHREIN KWB-AC40 / KWB-AC60 Wallboxes
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 (Unit ID: 0 or 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Float32 3-phase voltages & currents, active power (W), cumulative energy (kWh), CP state (`99`), and relay matrix (`100`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+EMS enable (`160` = `0x8000`), 1P/3P relay matrix (`161`), and charging current setpoint (`162`, `mA`).
+
+#### Praktische Rolle & Automatisierung in GEMS
+Local EMS Modbus control with dynamic 1P/3P relay switching and grid fuse protection for KATHREIN AC wallboxes. (`experimentell`).
+
+---
+
+### 3.79 EEBUS EV-Ladestation (SHIP/SPINE — OPEV / OSCEV / EVCEM / EVSOC)
+
+- **Template-ID**: `eebus_evse`
+- **Hersteller / Marke**: EEBUS
+- **Unterstützte Hardwaremodelle**: EEBUS-zertifizierte AC/DC-Wallboxen mit `SHIP 1.0.1` / `SPINE 1.3.0` (`OPEV`, `OSCEV`, `EVCEM`, `EVCC`, `EVSOC`)
+- **Kommunikationsschnittstelle**: EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung & SKI-Kopplung)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aktive Ladeleistung (W), Phasenströme (A), kumulierte Sitzungsenergie (kWh), Fahrzeugverbindungsstatus und standardisierter Fahrzeug-Ladezustand (`EVSOC` % sofern gemeldet).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Phasenbezogene `CEM OPEV` Überlastschutz-Limits (A/W) und `OSCEV` Sollwerte für PV-Überschussladen.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Standardisierte lokale EEBUS-Wallbox-Steuerung ohne Cloud-Abhängigkeit: regelt EV-Laden nach PV-Überschuss, schützt die Hausanschlusssicherung, erfüllt §14a EnWG-Dimmung und unterstützt Ziel-SoC-Abfahrtsladen.
+
+---
+
+## 4. Intelligente Netzzähler & Energieanalysatoren (52 Geräte)
 
 Netzzähler am Netzverknüpfungspunkt (PCC) bilden das Fundament des gesamten geschlossenen GEMS-Regelkreises. Sie erfassen kontinuierlich Netto-Netzbezug und -Einspeisung (W), Einzelphasenströme (L1, L2, L3 in A), Phasenspannungen (V), Energie-Zählwerke (kWh), gekoppelte Gaszählerstände (m³) sowie Viertelstunden-Spitzenwerte über optische deutsche mME/iMSys-SML/D0-Leseköpfe, DSMR/P1-Ports oder Hutschienen-Modbus-Zähler.
 
@@ -4224,7 +4337,43 @@ Lokale LAN-Energiemessung für Smappee-Genius-Flex-Anlagen (inkl. PV-Erzeugungsz
 
 ---
 
-## 5. Intelligente Relais, Heizstäbe & Wärmepumpen (33 Geräte)
+### 4.51 Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter (Modbus TCP)
+
+- **Template-ID**: `accuenergy_multicircuit`
+- **Hersteller / Marke**: Accuenergy
+- **Unterstützte Hardwaremodelle**: Accuenergy AcuRev 2100 / 2000 / 4100 Multi-Circuit Meters
+- **Kommunikationsschnittstelle**: Modbus TCP Port 502 / RS-485 9600 8N1 (Unit ID: 1)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Float32 total active power (W), import/export energy (kWh), and 3-phase line voltages & currents (`16384+`).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur-Lese-Telemetrie (Monitor-Only)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Commercial multi-circuit PCC and PV sub-metering over Modbus TCP/RTU for site energy balancing. (`experimentell`).
+
+---
+
+### 4.52 EEBUS Smart Meter / SMGW (SHIP/SPINE — MA-MGCP / MA-MPC)
+
+- **Template-ID**: `eebus_meter`
+- **Hersteller / Marke**: EEBUS
+- **Unterstützte Hardwaremodelle**: EEBUS-fähige Smart Meter Gateways (SMGW), CLS-Zähler und `MA-MGCP` / `MA-MPC` Netzanschlusspunktzähler
+- **Kommunikationsschnittstelle**: EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung & SKI-Kopplung)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Netto-Netzbezug/-einspeiseleistung (W), kumulierte Bezugs- & Einspeiseenergie (kWh), 3-Phasen-Ströme (A) und Phasenspannungen (V).
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Nur Überwachung (Nur-Lese-Telemetrie)
+
+#### Praktische Rolle & Automatisierung in GEMS
+Übernimmt standardisierte lokale EEBUS `MA-MGCP` / `MA-MPC` Netzanschluss-Telemetrie in den 1-Hz-Regelkreis von GEMS für PV-Überschussberechnung, Hausanschlussschutz und Lastspitzenkappung.
+
+---
+
+## 5. Intelligente Relais, Heizstäbe & Wärmepumpen (34 Geräte)
 
 Intelligente Relais, stufenlose PV-Heizleistungsregler, FNN-Steuerbox-Schnittstellen und Wärmepumpen-Gateways steuern thermische Großverbraucher — wie SG-Ready- und Modbus-TCP-Wärmepumpen, Warmwasser-Einschraubheizkörper und Umwälzpumpen. GEMS aktiviert diese Lasten dynamisch bei PV-Überschuss oder günstigen/negativen Börsenstrompreisen und setzt §14a-EnWG- sowie §9-EEG-Signale mit striktem Verdichter-Taktschutz um.
 
@@ -4497,71 +4646,6 @@ Elektrische Wirkleistung in Echtzeit (`300` W), Warmwasserspeicher- & Vorlauftem
 
 #### Praktische Rolle & Automatisierung in GEMS
 Cloudfreie lokale Modbus-TCP-Steuerung für Vaillant aroTHERM und flexoTHERM Wärmepumpen: heizt Warmwasser- und Heizungspuffer bei PV-Überschuss oder negativen EPEX-Preisen vor und befolgt §14a-EnWG-SteuVE-Dimmsignale betriebssicher.
-
----
-
-## Kommunikationsprotokolle & Netzwerkkonfiguration
-
-### 1. Richtlinien für Modbus TCP & RTU Gateways (Empfohlen für Wallboxen & Wechselrichter)
-- **Subsekunden-Reaktionszeit**: Über Modbus TCP liest GEMS Register aus und schreibt Sollwerte innerhalb von 200–500 Millisekunden — unverzichtbar zum Abfangen plötzlicher Lastspitzen und zur Einhaltung von §14a-EnWG- sowie Hauptsicherungsgrenzen.
-- **Geteilter Multi-Drop-RS485-Bus & Single-Socket-Gateways**: Mehrere Modbus-RTU-Teilnehmer am selben USB-RS485-Adapter (oder hinter einer Single-Socket-Ethernet-RS485-Bridge) teilen sich automatisch eine threadsichere Bussperre mit konfigurierbarer Baudrate und Parität (`8N1` / `8E1` / `8O1`).
-- **Persistente `/dev/serial/by-id/*` USB-Zuordnung**: Bei mehreren angeschlossenen USB-RS485- und optischen USB-IR-Leseköpfen erkennt GEMS eindeutige Hardware-Symlinks (`/dev/serial/by-id/usb-FTDI_...`), sodass serielle Schnittstellen auch nach einem Neustart niemals die Portzuordnung vertauschen.
-- **Koexistenz mit externer CPO-Abrechnung**: Bei Dienstwagen-Wallboxen, die per OCPP mit externen CPO-Abrechnungsplattformen oder Arbeitgeber-Erstattungsdiensten verbunden sind, regelt GEMS den Ladestrom lokal über Modbus TCP, ohne die Abrechnungsverbindung zu unterbrechen.
-- **Standardports**: Standard-Modbus-TCP nutzt Port `502`. SolarEdge und KOSTAL nutzen häufig Port `1502`. Solis-, SofarSolar-, GoodWe-WLAN-Sticks sowie das native RCT-Power-Binärprotokoll verwenden Port `8899`.
-
-### 2. Integrierter Lokaler OCPP 1.6-J WebSocket-Server
-- **Eingebetteter CSMS-Server**: GEMS betreibt einen hochperformanten lokalen OCPP-1.6-J-Server auf dem dedizierten Port `8887` sowie Reverse-Proxy-kompatibel auf Port `8080` (`/api/ocpp/<ChargePointID>`).
-- **100 % Cloudfreier Heim- & Flottenbetrieb**: Wallboxen ohne offenes Modbus TCP (z. B. Huawei FusionCharge, EVBox, VW ID. Charger / Elli, Hager witty, Schneider EVlink) verbinden sich direkt mit:
-  ```text
-  ws://<GEMS-Controller-IP>:8887/<ChargePointID>
-  ws://<GEMS-Controller-IP>:8080/api/ocpp/<ChargePointID>
-  ```
-- **Steuerungsmechanismus**: GEMS überträgt dynamische `SetChargingProfile`-Sollwerte mit 0,1-A- bzw. 1-A-Auflösung (inklusive `0,0 A` Ladepause).
-
-### 3. Smart-Meter-Schnittstellen (Optisches SML / D0, DSMR P1 & RS485)
-- **Optischer USB-IR-Lesekopf (Deutschland mME / iMSys)**: Magnetischer USB-Infrarot-Lesekopf (`/dev/ttyUSB0`, `9600 Baud 8N1`) auf der optischen INFO-Schnittstelle moderner Messeinrichtungen (Iskra, EMH, Landis+Gyr, EasyMeter, Holley). Nach Freischaltung der erweiterten Momentanleistung mittels 4-stelliger Messstellenbetreiber-PIN liest GEMS binäre SML-Telegramme (`1b1b1b1b`) sowie IEC-62056-21-D0-OBIS-Datensätze im Sekundentakt aus.
-- **Serielles P1-Kabel & Netzwerk-P1-Bridges (Benelux DSMR)**: Aktives USB-auf-RJ12-P1-Kabel (`115200 Baud` für DSMR 4.x/5.x & Fluvius) oder WLAN-/Ethernet-P1-Gateways auf den Ports `23`, `8088` oder `8260`.
-
-### 4. Lokale REST-, CGI- & JSON-RPC-Schnittstellen
-- Systeme wie SENEC.Home (`POST /lala.cgi`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`, `/rpc/Shelly.GetStatus`), Tasmota SML / EcoTracker, go-e Charger (`/api/status`), Tinkerforge WARP, APsystems EZ1 (`:8050/getOutputData`) und Enphase IQ Gateway werden direkt im lokalen LAN ohne Hersteller-Cloud abgefragt und gesteuert.
-
-### 5. Native EEBUS-Steuerung (`SHIP 1.0.1` / `SPINE 1.3.0`) für Smart Meter Gateway & Steuerbox
-- **Persistente X.509- / SKI-Identität & mDNS-Erkennung**: GEMS agiert als EEBUS Customer Energy Manager (CEM) auf TLS-Port `4712` mit dauerhaft gespeichertem ECDSA-Zertifikat und 40-stelligem hexadezimalem Subject Key Identifier (SKI).
-- **Netzbetreiber- / Smart-Meter-Gateway-Anbindung (`CS-LPC` & `CS-LPP`)**: Direkte Kopplung mit Smart Meter Gateways und digitalen FNN-Steuerboxen zur Umsetzung von **§14a EnWG** Verbrauchsdimmung (`LPC`, inkl. `4,2 kW` Heartbeat-Failsafe) und **§9 EEG** Einspeisebegrenzung (`LPP`).
-- **Native EEBUS-Gerätetemplates**:
-  - `eebus_evse`: **EEBUS EV-Wallbox** (`CEM OPEV` Überlastschutz, `OSCEV` PV-Eigenverbrauchsoptimierung, `EVCC` / `EVCEM` / `EVSECC` Telemetrie).
-  - `eebus_heatpump`: **EEBUS Wärmepumpe / Steuerbare Last** (`EG-LPC` gekoppelt mit SG-Ready-Betriebszuständen + `MA-MPC` Leistungsmessung).
-  - `eebus_meter`: **EEBUS Smart Meter / SMGW** (`MA-MGCP` / `MA-MPC` Netzverknüpfungspunkt-Telemetrie).
-
-### 6. Übersicht der Standard-Netzwerkports
-
-| Port | Protokoll | Typische Zugeordnete Geräte |
-| :--- | :--- | :--- |
-| `502` | Modbus TCP | E3/DC, Viessmann, Vaillant, Stiebel Eltron, SMA, Fronius, Huawei, Sungrow, Victron, ABL, KEBA, RAEDIAN, WAGO, Siemens |
-| `1502` | Modbus TCP (SunSpec) | SolarEdge Wechselrichter & Wallboxen, KOSTAL Plenticore, openWB 2.0 |
-| `8899` | TCP Binär / Modbus TCP | RCT Power Storage DC/AC (Binärprotokoll), Solis, SofarSolar, GoodWe WLAN/LAN-Sticks |
-| `8502` | Modbus TCP | Alpha ESS Storion Baureihe |
-| `4701` | Modbus TCP | cFos Power Brain Wallbox / Solar |
-| `4712` | EEBUS (`SHIP 1.0.1` / TLS) | Smart Meter Gateways, FNN Steuerbox, EEBUS Wallboxen (`eebus_evse`), Wärmepumpen (`eebus_heatpump`), Zähler (`eebus_meter`) |
-| `8887` / `8080` | WebSocket (OCPP 1.6-J) | Integrierter lokaler GEMS OCPP-Server (`:8887/<ID>` oder `:8080/api/ocpp/<ID>`) |
-| `80` / `443` | Lokales HTTP REST / JSON | SENEC.Home (`lala.cgi`), Shelly Pro 3EM / Plus, Tasmota SML, go-e, Tinkerforge WARP, Hardy Barth, sonnenBatterie |
-| `8084` / `8050` | Lokales HTTP REST | FENECON FEMS / OpenEMS (`8084`), APsystems EZ1 Mikrowechselrichter (`8050`) |
-| `8088` / `8260` / `23` | Roher TCP-Telegrammstrom | Netzwerk-P1-Bridges, Ser2Net, ESP-Gateways |
-
-### 7. Test- & Simulations-Engine (Hardwarefreie Demo-Templates)
-
-Für Vorab-Inbetriebnahmen, Schulungen und automatisierte Systemtests ohne angeschlossene Hardware stellt GEMS sechs native Simulationsprofile über alle fünf Gerätekategorien bereit:
-
-| Demo-Template | Kennung | Kategorie | Simulierte Telemetrie & Dynamik | Interaktive Steuersollwerte |
-| :--- | :--- | :--- | :--- | :--- |
-| **Demo Digitaler Smart Meter (DSMR/SML)** | `demo_meter` | `meter` | Realistisches Haushaltslastprofil mit Morgen-/Abendspitzen, unsymmetrischen 3-Phasen-Strömen & Spannungen (230 V ±2 V), Bezugs-/Einspeise-kWh, Gas $m^3$ und 15-Minuten-Spitzenwert (`currentQuarterPeakW`). Bilanzierung automatisch synchronisiert mit simulierter PV, Batterie und Wallbox. | Nur-Lesen (Synchronisierte Netzbilanz) |
-| **Demo Solar-Wechselrichter (PV)** | `demo_solar` | `inverter` | Tageszeitliche Glockenkurve (Sonnenauf- bis -untergang) skaliert auf Nennleistung (z. B. 5,0 kW) mit realistischen Wolkenfluktuationen (±3 %–10 %) sowie 3-Phasen-Strömen. | `SetActivePowerLimit(W)`: dynamische Wirkleistungsabregelung bei Negativpreisen, §9 EEG oder Nulleinspeisung. |
-| **Demo Batteriespeicher (BESS)** | `demo_battery` | `battery` | Physikalische SOC-Integration ($dE/dt = P \cdot \eta$) zwischen 10 % Reserve und 100 % Vollladung mit autonomer Überschussaufnahme und Hauslastdeckung. | `ChargeBattery(W)` und `DischargeBattery(W)`: reagiert auf EPEX-Spotarbitrage und Spitzenlastkappung. |
-| **Demo Hybrid-Wechselrichter & Speicher** | `demo_hybrid_inverter` | `inverter` | Kombinierte PV-Erzeugung und integrierter Batteriespeicher in einer Einheit. | `SetActivePowerLimit(W)`, `ChargeBattery(W)`, `DischargeBattery(W)`. |
-| **Demo Smarte EV-Wallbox** | `demo_charger` | `charger` | Simulation eines angeschlossenen Elektrofahrzeugs mit stromproportionaler Leistungsaufnahme ($P \approx \text{Phasen} \times 230\text{ V} \times I$) und Sitzungsenergiezähler. | `SetChargeCurrent(A)` (6 A–32 A), `SetPhaseMode` (1-phasig / 3-phasig). Voll kompatibel mit §14a EnWG und Flotten-DLB. |
-| **Demo Smartes Relais / Wärmepumpe** | `demo_relay` | `relay` | Simulation eines Wärmepumpenverdichters (~2,1 kW im Betrieb, ~3 W Standby) inkl. Temperaturverlauf. | `SetState(bool)`: schaltet den Ausgang nach Automatisierungsregeln. |
-
-*Schnellbereitstellung:* Installateure können mit einem Klick über die Schaltfläche **„🧪 Demo-Kit schnell hinzufügen“** in der Geräteverwaltung ein abgestimmtes 4-Geräte-Demokit (Smart Meter + PV-Wechselrichter + Batteriespeicher + EV-Wallbox) anlegen oder entfernen.
 
 ---
 
@@ -4893,3 +4977,86 @@ Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors
 
 
 *Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 245 Hardware-Integrationsprofile (260 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
+
+---
+
+### 5.34 EEBUS Wärmepumpe / Steuerbare Last (SHIP/SPINE — EG-LPC / MA-MPC)
+
+- **Template-ID**: `eebus_heatpump`
+- **Hersteller / Marke**: EEBUS
+- **Unterstützte Hardwaremodelle**: EEBUS-zertifizierte Wärmepumpen und steuerbare thermische Verbraucher mit `SHIP 1.0.1` / `SPINE 1.3.0` (`EG-LPC`, `MA-MPC`, `OHPCF`)
+- **Kommunikationsschnittstelle**: EEBUS (`SHIP 1.0.1` / `SPINE 1.3.0` über TLS-Port `4712` mit mDNS-Erkennung & SKI-Kopplung)
+
+#### Von GEMS Ausgelesene Telemetriedaten
+Aktuelle elektrische Leistungsaufnahme (W), Phasenströme (A) und Bestätigungsstatus der aktiven Leistungsbegrenzung.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+`EG-LPC` elektrische Leistungsaufnahme-Obergrenze (W) für Netzdimmung sowie SG-Ready / PV-Überschuss-Boost-Empfehlungen.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Ermöglicht cloudfreie lokale EEBUS-Koordination von Wärmepumpen: setzt §14a EnWG- bzw. Netzbetreiber-Dimmung zuverlässig um und lädt Warmwasser- und Pufferspeicher bei PV-Überschuss oder günstigen EPEX-Stunden vor.
+
+---
+
+## Kommunikationsprotokolle & Netzwerkkonfiguration
+
+### 1. Richtlinien für Modbus TCP & RTU Gateways (Empfohlen für Wallboxen & Wechselrichter)
+- **Subsekunden-Reaktionszeit**: Über Modbus TCP liest GEMS Register aus und schreibt Sollwerte innerhalb von 200–500 Millisekunden — unverzichtbar zum Abfangen plötzlicher Lastspitzen und zur Einhaltung von §14a-EnWG- sowie Hauptsicherungsgrenzen.
+- **Geteilter Multi-Drop-RS485-Bus & Single-Socket-Gateways**: Mehrere Modbus-RTU-Teilnehmer am selben USB-RS485-Adapter (oder hinter einer Single-Socket-Ethernet-RS485-Bridge) teilen sich automatisch eine threadsichere Bussperre mit konfigurierbarer Baudrate und Parität (`8N1` / `8E1` / `8O1`).
+- **Persistente `/dev/serial/by-id/*` USB-Zuordnung**: Bei mehreren angeschlossenen USB-RS485- und optischen USB-IR-Leseköpfen erkennt GEMS eindeutige Hardware-Symlinks (`/dev/serial/by-id/usb-FTDI_...`), sodass serielle Schnittstellen auch nach einem Neustart niemals die Portzuordnung vertauschen.
+- **Koexistenz mit externer CPO-Abrechnung**: Bei Dienstwagen-Wallboxen, die per OCPP mit externen CPO-Abrechnungsplattformen oder Arbeitgeber-Erstattungsdiensten verbunden sind, regelt GEMS den Ladestrom lokal über Modbus TCP, ohne die Abrechnungsverbindung zu unterbrechen.
+- **Standardports**: Standard-Modbus-TCP nutzt Port `502`. SolarEdge und KOSTAL nutzen häufig Port `1502`. Solis-, SofarSolar-, GoodWe-WLAN-Sticks sowie das native RCT-Power-Binärprotokoll verwenden Port `8899`.
+
+### 2. Integrierter Lokaler OCPP 1.6-J WebSocket-Server
+- **Eingebetteter CSMS-Server**: GEMS betreibt einen hochperformanten lokalen OCPP-1.6-J-Server auf dem dedizierten Port `8887` sowie Reverse-Proxy-kompatibel auf Port `8080` (`/api/ocpp/<ChargePointID>`).
+- **100 % Cloudfreier Heim- & Flottenbetrieb**: Wallboxen ohne offenes Modbus TCP (z. B. Huawei FusionCharge, EVBox, VW ID. Charger / Elli, Hager witty, Schneider EVlink) verbinden sich direkt mit:
+  ```text
+  ws://<GEMS-Controller-IP>:8887/<ChargePointID>
+  ws://<GEMS-Controller-IP>:8080/api/ocpp/<ChargePointID>
+  ```
+- **Steuerungsmechanismus**: GEMS überträgt dynamische `SetChargingProfile`-Sollwerte mit 0,1-A- bzw. 1-A-Auflösung (inklusive `0,0 A` Ladepause).
+
+### 3. Smart-Meter-Schnittstellen (Optisches SML / D0, DSMR P1 & RS485)
+- **Optischer USB-IR-Lesekopf (Deutschland mME / iMSys)**: Magnetischer USB-Infrarot-Lesekopf (`/dev/ttyUSB0`, `9600 Baud 8N1`) auf der optischen INFO-Schnittstelle moderner Messeinrichtungen (Iskra, EMH, Landis+Gyr, EasyMeter, Holley). Nach Freischaltung der erweiterten Momentanleistung mittels 4-stelliger Messstellenbetreiber-PIN liest GEMS binäre SML-Telegramme (`1b1b1b1b`) sowie IEC-62056-21-D0-OBIS-Datensätze im Sekundentakt aus.
+- **Serielles P1-Kabel & Netzwerk-P1-Bridges (Benelux DSMR)**: Aktives USB-auf-RJ12-P1-Kabel (`115200 Baud` für DSMR 4.x/5.x & Fluvius) oder WLAN-/Ethernet-P1-Gateways auf den Ports `23`, `8088` oder `8260`.
+
+### 4. Lokale REST-, CGI- & JSON-RPC-Schnittstellen
+- Systeme wie SENEC.Home (`POST /lala.cgi`), Shelly Gen 2/3 (`/rpc/EM.GetStatus`, `/rpc/Shelly.GetStatus`), Tasmota SML / EcoTracker, go-e Charger (`/api/status`), Tinkerforge WARP, APsystems EZ1 (`:8050/getOutputData`) und Enphase IQ Gateway werden direkt im lokalen LAN ohne Hersteller-Cloud abgefragt und gesteuert.
+
+### 5. Native EEBUS-Steuerung (`SHIP 1.0.1` / `SPINE 1.3.0`) für Smart Meter Gateway & Steuerbox
+- **Persistente X.509- / SKI-Identität & mDNS-Erkennung**: GEMS agiert als EEBUS Customer Energy Manager (CEM) auf TLS-Port `4712` mit dauerhaft gespeichertem ECDSA-Zertifikat und 40-stelligem hexadezimalem Subject Key Identifier (SKI).
+- **Netzbetreiber- / Smart-Meter-Gateway-Anbindung (`CS-LPC` & `CS-LPP`)**: Direkte Kopplung mit Smart Meter Gateways und digitalen FNN-Steuerboxen zur Umsetzung von **§14a EnWG** Verbrauchsdimmung (`LPC`, inkl. `4,2 kW` Heartbeat-Failsafe) und **§9 EEG** Einspeisebegrenzung (`LPP`).
+- **Native EEBUS-Gerätetemplates**:
+  - `eebus_evse`: **EEBUS EV-Wallbox** (`CEM OPEV` Überlastschutz, `OSCEV` PV-Eigenverbrauchsoptimierung, `EVCC` / `EVCEM` / `EVSECC` Telemetrie).
+  - `eebus_heatpump`: **EEBUS Wärmepumpe / Steuerbare Last** (`EG-LPC` gekoppelt mit SG-Ready-Betriebszuständen + `MA-MPC` Leistungsmessung).
+  - `eebus_meter`: **EEBUS Smart Meter / SMGW** (`MA-MGCP` / `MA-MPC` Netzverknüpfungspunkt-Telemetrie).
+
+### 6. Übersicht der Standard-Netzwerkports
+
+| Port | Protokoll | Typische Zugeordnete Geräte |
+| :--- | :--- | :--- |
+| `502` | Modbus TCP | E3/DC, Viessmann, Vaillant, Stiebel Eltron, SMA, Fronius, Huawei, Sungrow, Victron, ABL, KEBA, RAEDIAN, WAGO, Siemens |
+| `1502` | Modbus TCP (SunSpec) | SolarEdge Wechselrichter & Wallboxen, KOSTAL Plenticore, openWB 2.0 |
+| `8899` | TCP Binär / Modbus TCP | RCT Power Storage DC/AC (Binärprotokoll), Solis, SofarSolar, GoodWe WLAN/LAN-Sticks |
+| `8502` | Modbus TCP | Alpha ESS Storion Baureihe |
+| `4701` | Modbus TCP | cFos Power Brain Wallbox / Solar |
+| `4712` | EEBUS (`SHIP 1.0.1` / TLS) | Smart Meter Gateways, FNN Steuerbox, EEBUS Wallboxen (`eebus_evse`), Wärmepumpen (`eebus_heatpump`), Zähler (`eebus_meter`) |
+| `8887` / `8080` | WebSocket (OCPP 1.6-J) | Integrierter lokaler GEMS OCPP-Server (`:8887/<ID>` oder `:8080/api/ocpp/<ID>`) |
+| `80` / `443` | Lokales HTTP REST / JSON | SENEC.Home (`lala.cgi`), Shelly Pro 3EM / Plus, Tasmota SML, go-e, Tinkerforge WARP, Hardy Barth, sonnenBatterie |
+| `8084` / `8050` | Lokales HTTP REST | FENECON FEMS / OpenEMS (`8084`), APsystems EZ1 Mikrowechselrichter (`8050`) |
+| `8088` / `8260` / `23` | Roher TCP-Telegrammstrom | Netzwerk-P1-Bridges, Ser2Net, ESP-Gateways |
+
+### 7. Test- & Simulations-Engine (Hardwarefreie Demo-Templates)
+
+Für Vorab-Inbetriebnahmen, Schulungen und automatisierte Systemtests ohne angeschlossene Hardware stellt GEMS sechs native Simulationsprofile über alle fünf Gerätekategorien bereit:
+
+| Demo-Template | Kennung | Kategorie | Simulierte Telemetrie & Dynamik | Interaktive Steuersollwerte |
+| :--- | :--- | :--- | :--- | :--- |
+| **Demo Digitaler Smart Meter (DSMR/SML)** | `demo_meter` | `meter` | Realistisches Haushaltslastprofil mit Morgen-/Abendspitzen, unsymmetrischen 3-Phasen-Strömen & Spannungen (230 V ±2 V), Bezugs-/Einspeise-kWh, Gas $m^3$ und 15-Minuten-Spitzenwert (`currentQuarterPeakW`). Bilanzierung automatisch synchronisiert mit simulierter PV, Batterie und Wallbox. | Nur-Lesen (Synchronisierte Netzbilanz) |
+| **Demo Solar-Wechselrichter (PV)** | `demo_solar` | `inverter` | Tageszeitliche Glockenkurve (Sonnenauf- bis -untergang) skaliert auf Nennleistung (z. B. 5,0 kW) mit realistischen Wolkenfluktuationen (±3 %–10 %) sowie 3-Phasen-Strömen. | `SetActivePowerLimit(W)`: dynamische Wirkleistungsabregelung bei Negativpreisen, §9 EEG oder Nulleinspeisung. |
+| **Demo Batteriespeicher (BESS)** | `demo_battery` | `battery` | Physikalische SOC-Integration ($dE/dt = P \cdot \eta$) zwischen 10 % Reserve und 100 % Vollladung mit autonomer Überschussaufnahme und Hauslastdeckung. | `ChargeBattery(W)` und `DischargeBattery(W)`: reagiert auf EPEX-Spotarbitrage und Spitzenlastkappung. |
+| **Demo Hybrid-Wechselrichter & Speicher** | `demo_hybrid_inverter` | `inverter` | Kombinierte PV-Erzeugung und integrierter Batteriespeicher in einer Einheit. | `SetActivePowerLimit(W)`, `ChargeBattery(W)`, `DischargeBattery(W)`. |
+| **Demo Smarte EV-Wallbox** | `demo_charger` | `charger` | Simulation eines angeschlossenen Elektrofahrzeugs mit stromproportionaler Leistungsaufnahme ($P \approx \text{Phasen} \times 230\text{ V} \times I$) und Sitzungsenergiezähler. | `SetChargeCurrent(A)` (6 A–32 A), `SetPhaseMode` (1-phasig / 3-phasig). Voll kompatibel mit §14a EnWG und Flotten-DLB. |
+| **Demo Smartes Relais / Wärmepumpe** | `demo_relay` | `relay` | Simulation eines Wärmepumpenverdichters (~2,1 kW im Betrieb, ~3 W Standby) inkl. Temperaturverlauf. | `SetState(bool)`: schaltet den Ausgang nach Automatisierungsregeln. |
+
+*Schnellbereitstellung:* Installateure können mit einem Klick über die Schaltfläche **„🧪 Demo-Kit schnell hinzufügen“** in der Geräteverwaltung ein abgestimmtes 4-Geräte-Demokit (Smart Meter + PV-Wechselrichter + Batteriespeicher + EV-Wallbox) anlegen oder entfernen.

@@ -282,4 +282,4 @@ sequenceDiagram
 * Klicken Sie auf **Update installieren (Install Update)**: Vor der nahtlosen Aktualisierung (unter vollständigem Erhalt der lokalen Datenbank und Einstellungen) prüft GEMS die kryptografische Ed25519-Signatur sowie den SHA-256-Prüfwert des Pakets.
 
 ---
-*Handbuchversion 9.2.0 — GEMS Dokumentationsteam*
+*Handbuchversion 9.78.0 — GEMS Dokumentationsteam*

@@ -73,28 +73,28 @@
             <a href="devices.html#inverters" class="sidebar-link active">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
               <span>Onduleurs &amp; Batteries</span>
-              <span class="badge">24</span>
+              <span class="badge">89</span>
             </a>
           </li>
           <li>
             <a href="devices.html#ev-chargers" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-charger"></use></svg>
               <span>Bornes de recharge VE</span>
-              <span class="badge">38</span>
+              <span class="badge">79</span>
             </a>
           </li>
           <li>
             <a href="devices.html#smart-meters" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
               <span>Compteurs &amp; Réseau</span>
-              <span class="badge">26</span>
+              <span class="badge">52</span>
             </a>
           </li>
           <li>
             <a href="devices.html#smart-relays" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-relay"></use></svg>
               <span>Relais &amp; Commutateurs</span>
-              <span class="badge">2</span>
+              <span class="badge">34</span>
             </a>
           </li>
           <li>
@@ -274,6 +274,16 @@
           </p>
         </div>
 
+        <div class="alert alert-note" style="margin: 1.25rem 0; border-radius: var(--radius-md);">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+            <span>🇪🇺 Suite Matérielle Européenne Étendue (254 Profils Physiques &bull; ISO 15118 &amp; Modbus Connect)</span>
+          </div>
+          <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem;">
+            En complément des guides ci-dessous, GEMS intègre des profils locaux natifs pour <strong>Octave Energy BESS</strong> (SunSpec port <code>5021</code>), <strong>Atmoce M-Gateway</strong>, <strong>Pixii Home</strong>, <strong>Tesvolt</strong>, <strong>EcoFlow PowerOcean</strong>, <strong>BLUETTI</strong>, <strong>Ferroamp</strong>, <strong>JK / Seplos / PACE / Felicity BMS</strong>, <strong>Ingeteam</strong>, <strong>KOSTAL PIKO CI</strong>, <strong>Luxpower</strong>, <strong>Megarevo</strong>, <strong>Solar-Log</strong>, <strong>Smappee Genius Flex</strong> (EV Line &amp; Compteur MQTTS local), <strong>Spelsberg Wallbox Smart Pro</strong>, <strong>PCE EV11.3</strong>, <strong>DaheimLaden</strong>, <strong>Compleo</strong>, <strong>DEFA Power</strong>, <strong>KATHREIN</strong>, <strong>Schneider EVlink Pro AC</strong>, <strong>Siemens VersiCharge Gen 3</strong>, <strong>Victron EVCS</strong>, <strong>VOOL</strong>, <strong>Chargee Sparky / Flint P1</strong>, <strong>Accuenergy AcuRev 2100/4100</strong>, <strong>Fronius Ohmpilot</strong>, <strong>Shelly Pro 2 / Pro 3 &amp; PM</strong> et plus de 15 pilotes Modbus locaux pour pompes à chaleur &amp; CVC (<strong>iDM</strong>, <strong>Alpha Innotec / Novelan</strong>, <strong>Samsung EHS</strong>, <strong>Hoval</strong>, <strong>Kermi</strong>, <strong>OCHSNER</strong>, <strong>M-TEC</strong>, <strong>KNV</strong>, <strong>Gree</strong>, <strong>ThermannPro</strong>, <strong>Lambda</strong>, <strong>Weishaupt</strong>, <strong>Panasonic Aquarea</strong>, <strong>Thermia</strong>, <strong>HMS Intesis</strong>, <strong>I/O Modbus Industriel</strong>) &mdash; ainsi que le <strong>SOC VE ISO 15118 local</strong> par câble et l'<strong>import JSON Modbus Connect en 1 clic</strong>. Consultez l'ensemble des profils dans la <a href="gems-supported-hardware-manual-fr.html">Référence Matérielle Interactive (254 Profils)</a>.
+          </p>
+        </div>
+
         <!-- Device Management UI Overview -->
         <div class="doc-screenshot-grid">
           <div class="doc-screenshot-card">
@@ -366,7 +376,7 @@
         </div>
 
         <!-- 1. Solar & Hybrid Inverters -->
-        <h2 id="inverters">1. Onduleurs Solaires &amp; Hybrides (24 Modèles)</h2>
+        <h2 id="inverters">1. Onduleurs Solaires &amp; Hybrides (89 Modèles)</h2>
         <p>
           Les modèles d'onduleurs communiquent directement en Modbus TCP (Ethernet / clé Wi-Fi), RS-485, SunSpec ou API HTTP locales. Ils mesurent en temps réel la production solaire (PV), l'état de charge batterie (SOC %), la puissance de charge/décharge et prennent en charge le bridage actif (écrêtement).
         </p>
@@ -746,7 +756,7 @@
         </div>
 
         <!-- 2. EV Charging Stations -->
-        <h2 id="ev-chargers">2. Bornes de Recharge VE &amp; Wallbox (38 Modèles)</h2>
+        <h2 id="ev-chargers">2. Bornes de Recharge VE &amp; Wallbox (79 Modèles)</h2>
         <p>
           GEMS pilote les bornes de recharge VE via <strong>bus de terrain direct Modbus TCP/RTU (méthode privilégiée)</strong>, le serveur WebSocket embarqué <strong>OCPP 1.6-J Natif Universel</strong> et des <strong>API REST locales</strong>. Les bornes bénéficient du mode Éco automatique (charge au surplus solaire), de l'écrêtage capacitaire flamand, de la protection du disjoncteur principal par phase et de la commutation 1P / 3P sur le matériel compatible.
         </p>
@@ -1016,7 +1026,7 @@
         </div>
 
         <!-- 3. Smart Meters & Grid -->
-        <h2 id="smart-meters">3. Réseau &amp; Compteurs Intelligents (26 Modèles)</h2>
+        <h2 id="smart-meters">3. Réseau &amp; Compteurs Intelligents (52 Modèles)</h2>
         <p>
           Les compteurs réseau fournissent en temps réel le prélèvement et l'injection du foyer, les courants par phase (L1, L2, L3), les tensions et les registres de pointe tarifaire. Une mesure rapide à la seconde est essentielle pour la réactivité de l'écrêtage de pointe et du zéro-export.
         </p>
@@ -1261,7 +1271,7 @@
         </div>
 
         <!-- 4. Smart Relays & Contactors -->
-        <h2 id="smart-relays">4. Relais Intelligents &amp; Actionneurs (2 Modèles)</h2>
+        <h2 id="smart-relays">4. Relais Intelligents &amp; Actionneurs (34 Modèles)</h2>
         <p>
           Les relais intelligents pilotent dynamiquement les charges thermiques (pompes à chaleur via contacts SG-Ready, ballons d'eau chaude sanitaire, résistances électriques et pompes de piscine) en fonction du surplus solaire et des seuils de prix spot EPEX.
         </p>

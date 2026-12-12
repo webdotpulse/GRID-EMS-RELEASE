@@ -73,28 +73,28 @@
             <a href="devices.html#inverters" class="sidebar-link active">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-sun"></use></svg>
               <span>Omvormers &amp; Batterijen</span>
-              <span class="badge">24</span>
+              <span class="badge">89</span>
             </a>
           </li>
           <li>
             <a href="devices.html#ev-chargers" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-charger"></use></svg>
               <span>EV-laadpalen</span>
-              <span class="badge">38</span>
+              <span class="badge">79</span>
             </a>
           </li>
           <li>
             <a href="devices.html#smart-meters" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-gauge"></use></svg>
               <span>Slimme meters &amp; Net</span>
-              <span class="badge">26</span>
+              <span class="badge">52</span>
             </a>
           </li>
           <li>
             <a href="devices.html#smart-relays" class="sidebar-link">
               <svg width="16" height="16"><use href="../assets/icons.svg#icon-relay"></use></svg>
               <span>Relais &amp; Schakelaars</span>
-              <span class="badge">2</span>
+              <span class="badge">34</span>
             </a>
           </li>
           <li>
@@ -274,6 +274,16 @@
           </p>
         </div>
 
+        <div class="alert alert-note" style="margin: 1.25rem 0; border-radius: var(--radius-md);">
+          <div class="alert-header">
+            <svg width="18" height="18"><use href="../assets/icons.svg#icon-bolt"></use></svg>
+            <span>🇪🇺 Uitgebreide Europese Hardwaresuite (254 Fysieke Profielen &bull; ISO 15118 &amp; Modbus Connect)</span>
+          </div>
+          <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem;">
+            Naast de snelstartgidsen hieronder ondersteunt GEMS lokale templates voor <strong>Octave Energy BESS</strong> (SunSpec poort <code>5021</code>), <strong>Atmoce M-Gateway</strong>, <strong>Pixii Home</strong>, <strong>Tesvolt</strong>, <strong>EcoFlow PowerOcean</strong>, <strong>BLUETTI</strong>, <strong>Ferroamp</strong>, <strong>JK / Seplos / PACE / Felicity BMS</strong>, <strong>Ingeteam</strong>, <strong>KOSTAL PIKO CI</strong>, <strong>Luxpower</strong>, <strong>Megarevo</strong>, <strong>Solar-Log</strong>, <strong>Smappee Genius Flex</strong> (EV Line &amp; Lokale MQTTS-meter), <strong>Spelsberg Wallbox Smart Pro</strong>, <strong>PCE EV11.3</strong>, <strong>DaheimLaden</strong>, <strong>Compleo</strong>, <strong>DEFA Power</strong>, <strong>KATHREIN</strong>, <strong>Schneider EVlink Pro AC</strong>, <strong>Siemens VersiCharge Gen 3</strong>, <strong>Victron EVCS</strong>, <strong>VOOL</strong>, <strong>Chargee Sparky / Flint P1</strong>, <strong>Accuenergy AcuRev 2100/4100</strong>, <strong>Fronius Ohmpilot</strong>, <strong>Shelly Pro 2 / Pro 3 &amp; PM</strong> en 15+ lokale Modbus-warmtepompen &amp; HVAC-gateways (<strong>iDM</strong>, <strong>Alpha Innotec / Novelan</strong>, <strong>Samsung EHS</strong>, <strong>Hoval</strong>, <strong>Kermi</strong>, <strong>OCHSNER</strong>, <strong>M-TEC</strong>, <strong>KNV</strong>, <strong>Gree</strong>, <strong>ThermannPro</strong>, <strong>Lambda</strong>, <strong>Weishaupt</strong>, <strong>Panasonic Aquarea</strong>, <strong>Thermia</strong>, <strong>HMS Intesis</strong>, <strong>Industrieel Modbus I/O</strong>) &mdash; inclusief lokale <strong>ISO 15118 EV-SoC</strong> via de laadkabel en <strong>1-klik Modbus Connect JSON-import</strong>. Bekijk alle profielen in de <a href="gems-supported-hardware-manual-nl.html">Interactieve 254-Profielen Hardwarereferentie</a>.
+          </p>
+        </div>
+
         <!-- Device Management UI Overview -->
         <div class="doc-screenshot-grid">
           <div class="doc-screenshot-card">
@@ -366,7 +376,7 @@
         </div>
 
         <!-- 1. Solar & Hybrid Inverters -->
-        <h2 id="inverters">1. Zonne- &amp; Hybride Omvormers (24 Templates)</h2>
+        <h2 id="inverters">1. Zonne- &amp; Hybride Omvormers (89 Templates)</h2>
         <p>
           Omvormertemplates communiceren rechtstreeks via Modbus TCP (Ethernet / Wi-Fi-dongle), RS-485, SunSpec-standaarden of lokale HTTP-API's. Ze meten realtime zonneproductie (PV), batterijlading (SOC %), laad-/ontlaadvermogen in Watt en ondersteunen actieve terugregeling (curtailment).
         </p>
@@ -746,7 +756,7 @@
         </div>
 
         <!-- 2. EV Charging Stations -->
-        <h2 id="ev-chargers">2. EV-laadpalen &amp; Wallboxen (38 Templates)</h2>
+        <h2 id="ev-chargers">2. EV-laadpalen &amp; Wallboxen (79 Templates)</h2>
         <p>
           GEMS ondersteunt EV-laadpalen via <strong>directe Modbus TCP/RTU-veldbus (aanbevolen voorkeur)</strong>, de ingebouwde <strong>Universele Native OCPP 1.6-J</strong> WebSocket-server en <strong>Lokale REST-API's</strong>. Laadpalen ondersteunen automatische Eco-modus (laden op zonne-overschot), Vlaamse kwartierpiekbewaking, hoofdzekeringbeveiliging per fase en optionele 1-fase / 3-fase omschakeling op geschikte hardware.
         </p>
@@ -1016,7 +1026,7 @@
         </div>
 
         <!-- 3. Smart Meters & Grid -->
-        <h2 id="smart-meters">3. Net &amp; Slimme Meters (26 Templates)</h2>
+        <h2 id="smart-meters">3. Net &amp; Slimme Meters (52 Templates)</h2>
         <p>
           Netmeters leveren realtime afname- en injectievermogen, 3-fasestromen (L1, L2, L3), spanningen en kwartierpiekregisters. Snelle sub-seconde meting is essentieel voor nauwkeurige piekbewaking en nul-exportregeling.
         </p>
@@ -1261,7 +1271,7 @@
         </div>
 
         <!-- 4. Smart Relays & Contactors -->
-        <h2 id="smart-relays">4. Slimme Relais &amp; Schakelaars (2 Templates)</h2>
+        <h2 id="smart-relays">4. Slimme Relais &amp; Schakelaars (34 Templates)</h2>
         <p>
           Slimme relais sturen thermische verbruikers (warmtepompen via SG-Ready contacten, warmwaterboilers, elektrische verwarming en zwembadpompen) dynamisch aan op basis van zonne-overschot en dynamische EPEX-spotprijsdrempels.
         </p>

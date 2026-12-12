@@ -283,4 +283,4 @@ sequenceDiagram
 * Klik op **Downloaden & installeren** (of **Updatepakket uploaden & installeren**) om de cryptografische Ed25519-handtekening en SHA-256-hash te verifiëren en het systeem naadloos bij te werken met volledig behoud van uw lokale database en instellingen.
 
 ---
-*Handleiding Versie 9.2.0 — GEMS Documentatieteam*
+*Handleiding Versie 9.78.0 — GEMS Documentatieteam*

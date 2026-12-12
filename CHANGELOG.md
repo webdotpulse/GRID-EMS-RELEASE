@@ -14,6 +14,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.78.1] - 2026-12-12
+
+### Added
+- **26 New Local European Modbus Hardware Templates (`260` Registered Templates — `254` Physical Profiles + Simulation, `GRID-EMS-SERVER` Lockstep):**
+  - **Batteries & Rack BMSs (`experimental`):** Added **EcoFlow PowerOcean** (`ecoflow_powerocean`, bidirectional storage & curtailment control), **BLUETTI EnergyPro / Balco** (`bluetti_storage`), **Ferroamp EnergyHub & EnergyBank** (`ferroamp_energyhub`, bidirectional DC nanogrid storage & curtailment control), **JK BMS (Jikong V1.1)** (`jk_bms`), **Seplos BMS 3.0** (`seplos_bms`), **PACE BMS** (`pace_bms`), and **Felicity Solar LiFePO4** (`felicity_battery`).
+  - **Inverters & Commercial Multi-Circuit Metering (`experimental`):** Added **Ingeteam INGECON SUN** (`ingeteam_inverter`), **KOSTAL PIKO CI** (`kostal_piko_ci`, SunSpec commercial array monitoring), **Luxpower LXP-LB** (`luxpower_inverter`), **Megarevo R / REVO** (`megarevo_inverter`), and **Accuenergy AcuRev 2100 / 4100 Multi-Circuit Submeter** (`accuenergy_multicircuit`).
+  - **Heat Pumps, HVAC Gateways & Industrial I/O Relays (`experimental`):** Added **Panasonic Aquarea** (`panasonic_aquarea`), **Weishaupt WEM / Aeroblock / Biblock** (`weishaupt_heatpump`, respecting the 5-register read limit with PV surplus signaling and DHW push), **Lambda EU08L–EU15L** (`lambda_heatpump`, E-Manager surplus signaling with automatic keepalive), **Thermia Genesis / Calibra / Atlas** (`thermia_heatpump`), **HMS Intesis AC / HVAC Modbus Gateways** (`intesis_hvac_gateway`), and **Industrial Modbus I/O Relays** (`industrial_modbus_io`, supporting Advantech ADAM, Moxa ioLogik, Brainboxes, and Waveshare coil modules).
+  - **Local Modbus EV Chargers (`experimental`):** Added **Victron EVCS / NS** (`victron_evcs`, with 1P/3P phase switching), **Schneider Electric EVlink Pro AC** (`schneider_evlink_modbus`, automatic watchdog lifebit), **Siemens VersiCharge Gen 3** (`siemens_versicharge_modbus`), **DEFA Power** (`defa_power_charger`, automatic keepalive), **VOOL** (`vool_charger`, 1P/3P bitmask switching), **Compleo SOLO / DUO** (`compleo_solo_charger`), **DaheimLaden Smart / Touch / PRO** (`daheimladen_charger`, 1P/3P switching), and **KATHREIN KWB-AC40 / AC60** (`kathrein_charger`, 1P/3P relay matrix switching).
+
+### Fixed
+- **Core Controller Reliability, EV/Battery SoC Isolation, Geocode & Security Hardening:**
+  - Isolated EV charger cable-reported State of Charge (`%`) from home battery storage telemetry, historical analytics, and dynamic battery forecasts so connected EVs never skew home battery metrics; preserved cable-reported ISO 15118 EV SoC across paused/idle OCPP charging states (`SuspendedEV`, `SuspendedEVSE`, `Finishing`, `Preparing`) until the vehicle unplugs or the transaction ends.
+  - Enabled EDF Tempo live day-color status reads for standard homeowner dashboard views while keeping manual refresh cooldown bypass restricted to Installer Mode; resolved automatic offline/online geocoding country and region mapping for France (`FR`), Austria (`AT`), and Switzerland (`CH`).
+  - Strengthened local installer authentication against concurrent burst attempts, bounded authentication failure tracking memory, prevented premature update-lock contention during firmware upload parsing, preserved multi-connector EV charging modes and relay deadline schedules across configuration backups/restores, and improved error handling when cloud telemetry diagnostics are triggered without an active cloud pairing.
+- **Hardware Driver, Modbus TCP Addressing & Local Discovery Refinements:**
+  - Preserved Modbus TCP Unit IDs `248`–`255` (including `255` defaults on **Bender** and **Veton** chargers) and Unit ID `0` on supported gateways (`huawei_smartlogger`, `kathrein_charger`, and Custom Modbus) while keeping serial RS-485 RTU addressing within `1`–`247`, and added `8N2` two-stop-bit RS-485 support (including **Panasonic Aquarea**).
+  - Hardened **Atmoce BESS**, **EcoFlow PowerOcean**, **Ferroamp EnergyHub**, and the newly added European Modbus EV chargers with safe curtailment release, finite setpoint validation, safe-shutdown handlers, and RFID readout support; refined **Smappee Genius Flex Local MQTTS** URL/port parsing, TLS liveness recovery, and PV meter-role reporting; added automatic **AcuRev 2100/4100** detection with signed phase currents, **Panasonic Aquarea** sentinel filtering, **Austrian/Swiss DLMS** unit scaling consistency, and **OCPP** EV SoC capability reporting on Tier-1 DC/AC chargers.
+  - Extended **Custom Modbus** profiles and the **1-Click Modbus Connect JSON Importer** with 64-bit register decoding (`int64`/`uint64`/`float64`), 32-bit watchdog encoding, `MW`/`mW` and `MWh`/`mWh` unit scaling accuracy, solar/EV power mappings, and smarter primary-register selection.
+  - Expanded the local network scanner with TCP port `5021` (**Octave BESS**), multi-Unit-ID SunSpec probing (`1`, `71`, `3`, `2`, `255`), faster HTTP device fingerprinting, and accurate hardware OUI classification.
+- **Web UI, Translations, OTA Verification & Documentation Parity:**
+  - Exposed **Battery Round-Trip Efficiency (%)** and **Battery Max C-Rate** controls in **Settings -> Strategy**, fixed numeric field defaults and empty-input formatting in Contract/Settings views, allowed homeowners to apply signed OTA updates from **System Info** without a conflicting UI lock, updated the Cockpit terminal link to HTTPS, and completed quadrilingual (`EN` / `NL` / `FR` / `DE`) translation parity across UI labels.
+  - Added post-boot firmware verification and automatic rollback support for Web UI `.deb` updates, automated CycloneDX SBOM generation inside release packages, tightened system helper permissions, and repaired quadrilingual (`EN` / `NL` / `FR` / `DE`) hardware compatibility documentation so all `254` physical hardware profiles (`260` total registered templates) render completely across manuals, device overviews, and interactive guides.
+
+---
+
 ## [v9.78.0] - 2026-12-12
 
 ### Added
@@ -42,7 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v9.77.2] - 2026-12-12
 
 ### Changed
-- **Full Quadrilingual Documentation, Brochures, Social Kit & PDF Refresh (`EN` / `NL` / `FR` / `DE`):** Updated all user guides, installer/hardware manuals, visual client & partner brochures, quick-start/ROI/strategy guides, device overview PDFs, and social media assets to reflect all `260` registered templates (`245` physical profiles across 5 hardware categories), European market expansion (`BE`, `NL`, `LU`, `DE`, `FR`, `AT`, `CH`), Belgian DSO telecontrol (`IEC 60870-5-104` & `Modbus TCP`), and automated release-asset packaging for all 60 PDFs.
+- **Full Quadrilingual Documentation, Brochures, Social Kit & PDF Refresh (`EN` / `NL` / `FR` / `DE`):** Updated all user guides, installer/hardware manuals, visual client & partner brochures, quick-start/ROI/strategy guides, device overview PDFs, and social media assets to reflect all `260` registered templates (`254` physical profiles across 5 hardware categories), European market expansion (`BE`, `NL`, `LU`, `DE`, `FR`, `AT`, `CH`), Belgian DSO telecontrol (`IEC 60870-5-104` & `Modbus TCP`), and automated release-asset packaging for all 60 PDFs.
 
 ---
 

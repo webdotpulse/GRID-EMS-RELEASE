@@ -284,4 +284,4 @@ sequenceDiagram
 * Click **Install Update** to verify the cryptographic Ed25519 signature and SHA-256 package digest before updating seamlessly without losing local database settings.
 
 ---
-*Manual Version 9.2.0 — GEMS Documentation Team*
+*Manual Version 9.78.0 — GEMS Documentation Team*
