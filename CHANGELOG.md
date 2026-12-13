@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.78.2] - 2026-12-13
+
+### Fixed
+- **Autonomous Control Loop, Benelux Tariff Accuracy & Field Protocol Resilience:**
+  - Hardened per-phase main-breaker protection across 1-phase low-voltage sag conditions, Belgian `3x230V` delta line-to-line phase wirings (`L1-L2`, `L2-L3`, `L3-L1`), and multi-charger stale-meter fallback budgets so multiple EV chargers share a single site-wide safe current budget on grid-meter loss or graceful shutdown while strictly enforcing the IEC 61851-1 `6.0 A` minimum.
+  - Prevented lagged P1 smart-meter quarter-peak (`OBIS 1.4.0`) and monthly-peak (`OBIS 1.6.0`) frames at midnight on the 1st of a month from spiking the new quarter or carrying last month's peak into the new billing month, and prevented peak-shaving battery discharge from exporting to the grid when net grid import is already zero.
+  - Strengthened 1P/3P EV charger phase-switching contactor protection with per-phase residual current monitoring during the 20-second `0 A` cooldown, deterministic 3-minute anti-chattering hysteresis, explicit unsupported-hardware reporting on generic Modbus and EEBUS chargers, and OCPP 2.0.1 `TxProfile` transaction alignment.
+  - Hardened USB-to-RJ12 P1 serial hotplug recovery and timeout handling, added Luxembourg Creos Smarty AES-128-GCM decryption support, fixed IPv6 Modbus TCP host framing, corrected Austrian `dynamic_at` VAT calculation (`20%`), excluded PV-production sub-meters from grid-meter totals, and removed default external public DNS presets so edge controllers boot and operate 100% locally without WAN or external DNS connectivity.
+  - Improved cloud sync security and OTA reliability with TLS 1.3 minimum transport encryption, randomized reconnect backoff jitter, deterministic offline replay keys, command replay/expiry protection, pinned target-version canary OTA installation, improved database backup/rollback ordering during `.deb` updates, and WCAG 2.2 AA UI contrast refinements.
+
+---
+
 ## [v9.78.1] - 2026-12-12
 
 ### Added
