@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.79.1] - 2026-12-13
+
+### Fixed
+- **Post-Update Cloud Firmware Synchronization & Debian Package OTA Compatibility (`GRID-EMS-SERVER` Lockstep):**
+  - Included the active firmware build version in cloud configuration synchronization checks so updated edge controllers immediately refresh their reported system firmware information in the central cloud portal after an upgrade.
+  - Changed optional utility tools (`curl`, `sqlite3`) in Debian release packages from strict dependencies to recommendations and added a fallback health probe during updates so OTA upgrades install cleanly on existing field appliances without unnecessary package rollbacks.
+
+---
+
 ## [v9.79.0] - 2026-12-13
 
 ### Changed
