@@ -14,6 +14,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.79.0] - 2026-12-13
+
+### Changed
+- **Unified GRID Suite Material Design 3 Theme, Contrast Tiers & Accessibility Upgrade (`EN` / `NL` / `FR` / `DE`):**
+  - Aligned the local edge Web UI with the unified GRID Suite visual identity across Light Mint and Deep Pine-Obsidian Dark themes using a five-tier tonal surface hierarchy and WCAG 2.2 AA/AAA-verified color contrast for primary controls, KPI cards, and status indicators.
+  - Added user-selectable **Standard**, **Medium**, and **High Contrast** display tiers in the top navigation bar (automatically honoring OS high-contrast preferences via `prefers-contrast: more`), alongside a keyboard theme shortcut (`Alt+Shift+D`).
+  - Improved keyboard, screen-reader, and touch ergonomics with a **Skip to main content** link, `Escape`-key mobile drawer dismissal, live connection status announcements with non-color icon cues, `48×48dp` coarse touch targets, pill active indicators across the collapsed desktop rail and mobile bottom bar, and automatic `prefers-reduced-motion` animation reduction.
+
+---
+
 ## [v9.78.2] - 2026-12-13
 
 ### Fixed
