@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.1] - 2026-12-14
+
+### Fixed
+- **Commissioning CT Polarity & Phase-Mapping Step Reliability:**
+  - Automatically holds hybrid home batteries (and sibling storage units) at `0 W` during Step 6 (**CT Polarity & Phase-Mapping Check**) and restores autonomous operation afterward so Self-Use battery discharge/charge compensation no longer masks EV or battery grid-meter step responses.
+  - Replaced the fixed short EV pause/resume sleep with live EV power settle detection (waiting for clean `0 W` pause before baselining and up to `15 s` with early exit for slow-waking vehicles to ramp up to `+6.0 A`), averaged post-step grid readings over `2 s`, and added clear diagnostics when a plugged-in EV stays at `0 W` (e.g. full battery or in-car schedule).
+
+---
+
 ## [v9.81.0] - 2026-12-14
 
 ### Added
