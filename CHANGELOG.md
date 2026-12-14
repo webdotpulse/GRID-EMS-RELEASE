@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.4] - 2026-12-14
+
+### Fixed
+- **Automatic Edge Hardware Platform Model Reporting (`GRID-EMS-SERVER` Lockstep):**
+  - Updated cloud registration and configuration sync to report the controller's actual detected hardware board and architecture (such as `Hardkernel ODROID-M1S (linux/arm64)`, `Raspberry Pi 4 Model B Rev 1.5 (linux/arm64)`, or `Raspberry Pi 5 Model B Rev 1.1 (linux/arm64)`) instead of a static generic placeholder, ensuring the cloud fleet inventory always displays authentic hardware models automatically.
+
+---
+
 ## [v9.81.3] - 2026-12-14
 
 ### Fixed
