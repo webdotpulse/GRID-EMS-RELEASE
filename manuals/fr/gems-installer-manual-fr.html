@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Micrologiciel / Version</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.81.2-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.81.3-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Plateforme Produit</span>
@@ -882,9 +882,9 @@
       <div class="decision-item" style="border-left: 3px solid #10b981;">
         <div class="decision-item-title">Modbus TCP / RTU (Recommandé &amp; Privilégié)</div>
         <div class="decision-item-desc">
-          <strong>Réponse inférieure à la seconde :</strong> Module de 6 A à 32 A en moins de 200 ms.<br>
+          <strong>Réponse inférieure à la seconde :</strong> Module de 6&nbsp;A à 32&nbsp;A par pas de 1&nbsp;A en moins de 200&nbsp;ms (NEO/NEX TCP &amp; RS-485 <code>9600 8N1</code> dès FW <code>V1.3.3+</code>, max. 1 connexion TCP simultanée).<br>
           <strong>Coexistence split-billing employeur :</strong> N'interfère PAS avec la connexion OCPP cloud de la borne (plateformes de facturation CPO externes ou services de remboursement employeur). Les deux fonctionnent simultanément !<br>
-          <strong>Note RAEDIAN Gemini :</strong> Activez <em>Load management with EMS</em> dans l'interface WebConfig locale Gemini afin d'autoriser le pilotage Modbus TCP sur le port <code>502</code> (sinon la borne reste en télémétrie HTTPS lecture seule).
+          <strong>Note RAEDIAN Gemini :</strong> Modbus TCP uniquement (FW <code>V1.0.3+</code>, pas de RS-485 RTU, max. 1 connexion TCP simultanée). Activez <em>Load management with EMS</em> dans l'interface WebConfig locale Gemini afin d'autoriser le pilotage global sur le port <code>502</code> (limite globale <code>0&ndash;64&nbsp;A</code> : <code>6&ndash;12&nbsp;A</code> = 1 prise, <code>&ge;&nbsp;12&nbsp;A</code> = répartition égale sur les deux prises) avec Démarrage/Arrêt indépendant par prise (sinon la borne reste en télémétrie HTTPS lecture seule).
         </div>
       </div>
       <div class="decision-item" style="border-left: 3px solid #0284c7;">

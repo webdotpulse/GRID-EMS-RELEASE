@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.81.2-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.81.3-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -883,9 +883,9 @@
       <div class="decision-item" style="border-left: 3px solid #10b981;">
         <div class="decision-item-title">Modbus TCP / RTU (Recommended &amp; Preferred)</div>
         <div class="decision-item-desc">
-          <strong>Sub-second response:</strong> Throttles from 6A to 32A in under 200ms.<br>
+          <strong>Sub-second response:</strong> Throttles from 6&nbsp;A to 32&nbsp;A (1&nbsp;A steps; NEO/NEX TCP &amp; RS-485 <code>9600 8N1</code> on FW <code>V1.3.3+</code>, max 1 concurrent TCP connection) in under 200&nbsp;ms.<br>
           <strong>Employer billing coexistence:</strong> Does NOT interfere with the charger's cloud OCPP connection (external CPO billing platforms or employer reimbursement services). Both work simultaneously!<br>
-          <strong>RAEDIAN Gemini note:</strong> Enable <em>Load management with EMS</em> in the local Gemini WebConfig to activate port <code>502</code> Modbus TCP control (otherwise Gemini remains in read-only HTTPS telemetry mode).
+          <strong>RAEDIAN Gemini note:</strong> Modbus TCP only (FW <code>V1.0.3+</code>, no RS-485 RTU, max 1 concurrent TCP connection). Enable <em>Load management with EMS</em> in the local Gemini WebConfig to activate port <code>502</code> aggregate current control (<code>0&ndash;64&nbsp;A</code> whole-EVSE limit: <code>6&ndash;12&nbsp;A</code> = 1 socket, <code>&ge;&nbsp;12&nbsp;A</code> = both sockets evenly divided) plus independent per-socket Start/Stop (otherwise Gemini remains in read-only HTTPS telemetry mode).
         </div>
       </div>
       <div class="decision-item" style="border-left: 3px solid #0284c7;">

@@ -973,12 +973,12 @@
 
         <div class="device-guide-card">
           <div class="guide-header">
-            <h4>RAEDIAN NEO / NEX / Gemini AC-Wallbox (Modbus TCP)</h4>
+            <h4>RAEDIAN NEO / NEX / Gemini AC-Wallbox (Modbus TCP / RTU)</h4>
             <span class="badge-pill badge-blue">Vorlage: raedian_charger / raedian_gemini</span>
           </div>
           <div class="guide-body">
             <ol>
-              <li><strong>Netzwerkverbindung:</strong> Verbinden Sie Ihre RAEDIAN-Wallbox mit Ihrem Heim-WLAN oder Ethernet. Prüfen Sie die lokale IP-Adresse in der RAEDIAN-App (z.&nbsp;B. <code>192.168.1.120</code>). Modbus-TCP-Port <code>502</code> ist bei NEO/NEX ab Werk aktiv; bei der <strong>RAEDIAN Gemini</strong> öffnen Sie das lokale Gemini-WebConfig und aktivieren <strong>Load management with EMS</strong>, um die Modbus-TCP-Stromregelung freizuschalten (andernfalls arbeitet GEMS im schreibgeschützten HTTPS-Telemetriemodus).</li>
+              <li><strong>Netzwerk- oder Busverbindung:</strong> Verbinden Sie Ihre RAEDIAN-Wallbox mit Ihrem lokalen Ethernet oder WLAN (max. <strong>1 gleichzeitige Modbus-TCP-Verbindung</strong>). <strong>NEO / NEX</strong> unterstützt Modbus TCP (Port <code>502</code>) und RS-485 Modbus RTU (<code>9600 8N1</code>) ab Firmware <code>V1.3.3+</code> (Installer-App <code>V1.2+</code>). <strong>RAEDIAN Gemini</strong> unterstützt <strong>ausschließlich Modbus TCP</strong> ab Firmware <code>V1.0.3+</code> (RS-485 RTU wird nicht unterstützt): öffnen Sie das lokale Gemini-WebConfig und aktivieren Sie <strong>Load management with EMS</strong>, um die Modbus-TCP-Stromregelung auf Port <code>502</code> freizuschalten (andernfalls arbeitet GEMS im schreibgeschützten HTTPS-Telemetriemodus).</li>
               <li><strong>In GEMS hinzufügen:</strong> Navigieren Sie zu <strong>Einstellungen &rarr; Geräte &rarr; + Gerät hinzufügen</strong>.
                 <ul>
                   <li><strong>Kategorie:</strong> <em>EV-Wallboxen</em></li>
@@ -988,7 +988,7 @@
                   <li><strong>Lademodus:</strong> <em>Eco (Solar-Priorität)</em> oder <em>Schnell</em> auswählen.</li>
                 </ul>
               </li>
-              <li><strong>Prüfen:</strong> Klicken Sie auf <strong>Gerät speichern</strong>. Der Status wechselt auf <span class="badge-pill badge-green">● Online</span>. Sobald ein Fahrzeug angesteckt wird, überwacht GEMS die Live-Ladeleistung und moduliert den Ladestrom automatisch (6&nbsp;A&ndash;32&nbsp;A bei NEO/NEX, 0&nbsp;A&ndash;64&nbsp;A bei Gemini) gemäß PV-Überschuss, &sect;14a EnWG, Schieflast- und Spitzenlastgrenzen.</li>
+              <li><strong>Prüfen:</strong> Klicken Sie auf <strong>Gerät speichern</strong>. Der Status wechselt auf <span class="badge-pill badge-green">● Online</span>. Sobald ein Fahrzeug angesteckt wird, überwacht GEMS Live-Ladeleistung und IEC-61851-Zustände und moduliert den Ladestrom automatisch in 1-A-Schritten (6&nbsp;A&ndash;32&nbsp;A bei NEO/NEX; 0&nbsp;A&ndash;64&nbsp;A Gesamtstromlimit bei Gemini, wobei 6&ndash;12&nbsp;A eine Buchse und &ge;&nbsp;12&nbsp;A beide Buchsen gleichmäßig verteilt freigeben, zuzüglich unabhängigem Start/Stopp je Ladepunkt).</li>
             </ol>
           </div>
         </div>

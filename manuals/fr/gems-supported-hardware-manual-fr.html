@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version Logicielle</span>
-          <span class="cover-meta-val" data-version-release>v9.81.2-release (Tag Officiel)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.3-release (Tag Officiel)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèles Natifs</span>
@@ -2751,11 +2751,11 @@
             <td><code>raedian_gemini</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN (Port par défaut : 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP uniquement via LAN (Port par défaut : 502</span>
             </td>
-            <td>Puissance active combinée (W), Puissance de charge individuelle Prise 1 &amp; Prise 2 (W), Énergie par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), état du connecteur par prise.</td>
-            <td>Modulation dynamique continue du courant (plage totale de 0 A à 64 A répartie dynamiquement entre Prise 1 &amp; Prise 2), Mode individuel par prise (Eco / Rapide / Arrêt).</td>
-            <td>Gestion dynamique avancée double prise : répartit simultanément la puissance entre deux véhicules, ajuste le courant combiné de 0 A à 64 A et protège les fusibles principaux tout en maximisant l&#039;autoconsommation solaire.</td>
+            <td>Puissance active combinée (W), Puissance de charge individuelle Prise 1 &amp; Prise 2 (W), Énergie de session par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), tensions triphasées, état CEI 61851 par prise, verrouillage câble &amp; codes d&#039;erreur.</td>
+            <td>Modulation dynamique du courant global de la borne (0 A à 64 A par pas de 1 A ; &lt;6 A suspend la charge, 6 A–12 A active une prise, &gt;=12 A répartit équitablement sur les deux prises), Démarrage/Arrêt &amp; mode indépendants par prise (Eco / Rapide / Arrêt).</td>
+            <td>Gestion dynamique avancée double prise : coordonne la limite globale de 0 A à 64 A afin que les deux véhicules partagent équitablement la capacité disponible, gère le démarrage/arrêt indépendant par prise sans interrompre l&#039;autre prise et protège les fusibles principaux tout en maximisant l&#039;autoconsommation solaire.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="1">
             <td>
@@ -2766,11 +2766,11 @@
             <td><code>raedian_charger</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502) ou RS-485 Modbus RTU (9600 8N1 ; ID esclave par défaut : 1 ou 2 ; Firmware V1.3.3+ ; max. 1 connexion TCP simultanée)</span>
             </td>
-            <td>Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État de la prise &amp; codes d&#039;erreur.</td>
-            <td>Modulation dynamique continue du courant (A, 6 A à 32 A par pas de 0,1 A), Pause &amp; reprise automatiques de session.</td>
-            <td>Intégration phare Modbus TCP de référence : interroge les tensions et courants triphasés en une seule requête groupée ; la modulation sous la seconde réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.</td>
+            <td>Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État CEI 61851, verrouillage câble &amp; codes d&#039;erreur.</td>
+            <td>Modulation dynamique du courant (6 A à 32 A par pas de 1 A ; &lt;6 A met la session en pause), Démarrage/Arrêt &amp; pause/reprise automatiques de session.</td>
+            <td>Intégration phare Modbus TCP/RTU de référence : interroge les tensions, courants triphasés et états CEI 61851 en une seule requête groupée ; la modulation sous la seconde par pas de 1 A réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -9067,22 +9067,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> RAEDIAN</div>
-        <div><strong>Interface de Communication :</strong> Modbus TCP via LAN (Port par défaut : 502, ID esclave : 1)</div>
+        <div><strong>Interface de Communication :</strong> Modbus TCP uniquement via LAN (Port par défaut : 502, ID esclave : 1 ; Firmware V1.0.3+ ; max. 1 connexion TCP simultanée ; Modbus RTU non pris en charge)</div>
         <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> RAEDIAN Gemini Borne AC Double Prise Tertiaire &amp; Flotte (Jusqu&#039;à 2x 22kW, 44kW total)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
-          <p>Puissance active combinée (W), Puissance de charge individuelle Prise 1 &amp; Prise 2 (W), Énergie par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), état du connecteur par prise.</p>
+          <p>Puissance active combinée (W), Puissance de charge individuelle Prise 1 &amp; Prise 2 (W), Énergie de session par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), tensions triphasées, état CEI 61851 par prise, verrouillage câble &amp; codes d&#039;erreur.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Consignes Pilotables</div>
-          <p>Modulation dynamique continue du courant (plage totale de 0 A à 64 A répartie dynamiquement entre Prise 1 &amp; Prise 2), Mode individuel par prise (Eco / Rapide / Arrêt).</p>
+          <p>Modulation dynamique du courant global de la borne (0 A à 64 A par pas de 1 A ; &lt;6 A suspend la charge, 6 A–12 A active une prise, &gt;=12 A répartit équitablement sur les deux prises), Démarrage/Arrêt &amp; mode indépendants par prise (Eco / Rapide / Arrêt).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
-          <p>Gestion dynamique avancée double prise : répartit simultanément la puissance entre deux véhicules, ajuste le courant combiné de 0 A à 64 A et protège les fusibles principaux tout en maximisant l&#039;autoconsommation solaire.</p>
+          <p>Gestion dynamique avancée double prise : coordonne la limite globale de 0 A à 64 A afin que les deux véhicules partagent équitablement la capacité disponible, gère le démarrage/arrêt indépendant par prise sans interrompre l&#039;autre prise et protège les fusibles principaux tout en maximisant l&#039;autoconsommation solaire.</p>
         </div>
       </div>
     </div>
@@ -9102,22 +9102,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> RAEDIAN</div>
-        <div><strong>Interface de Communication :</strong> Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502, ID esclave : 1 ou 2)</div>
+        <div><strong>Interface de Communication :</strong> Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502) ou RS-485 Modbus RTU (9600 8N1 ; ID esclave par défaut : 1 ou 2 ; Firmware V1.3.3+ ; max. 1 connexion TCP simultanée)</div>
         <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
-          <p>Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État de la prise &amp; codes d&#039;erreur.</p>
+          <p>Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État CEI 61851, verrouillage câble &amp; codes d&#039;erreur.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Consignes Pilotables</div>
-          <p>Modulation dynamique continue du courant (A, 6 A à 32 A par pas de 0,1 A), Pause &amp; reprise automatiques de session.</p>
+          <p>Modulation dynamique du courant (6 A à 32 A par pas de 1 A ; &lt;6 A met la session en pause), Démarrage/Arrêt &amp; pause/reprise automatiques de session.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
-          <p>Intégration phare Modbus TCP de référence : interroge les tensions et courants triphasés en une seule requête groupée ; la modulation sous la seconde réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.</p>
+          <p>Intégration phare Modbus TCP/RTU de référence : interroge les tensions, courants triphasés et états CEI 61851 en une seule requête groupée ; la modulation sous la seconde par pas de 1 A réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.</p>
         </div>
       </div>
     </div>

@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.3] - 2026-12-14
+
+### Fixed
+- **RAEDIAN NEO / NEX & Gemini Dual-Socket Modbus Control & Status Accuracy (Protocol V0.8):**
+  - Updated **RAEDIAN Gemini** load management to control the station's whole-EVSE aggregate current limit (`0–64 A` in `1 A` steps) instead of splitting and writing an unsupported secondary current register, preventing dual-socket installations from inadvertently shutting off the second socket under moderate budgets.
+  - Isolated per-socket Start/Stop controls on **RAEDIAN Gemini** so turning one socket `Off` stops only that socket without interrupting charging on the sibling socket.
+  - Corrected IEC 61851 charging-state and cable-lock detection on **RAEDIAN NEO / NEX / Gemini** so plugged-in, waiting, paused, and actively charging vehicles report accurate live connection and socket status across dashboards and dynamic load balancing.
+  - Prevented single-socket **RAEDIAN NEO / NEX** wallboxes from being misclassified as dual-socket **Gemini** units during automatic discovery, removed the inaccurate 1P/3P phase-switch capability flag from RAEDIAN discovery results, and updated RAEDIAN setup hints and quadrilingual (`EN` / `NL` / `FR` / `DE`) hardware manuals.
+
+---
+
 ## [v9.81.2] - 2026-12-14
 
 ### Fixed

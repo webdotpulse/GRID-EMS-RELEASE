@@ -248,8 +248,8 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **Phoenix Contact EV-CC / CHARX SEC-3050 / SEC-3150 (Modbus TCP / ISO 15118)** | `phoenix_contact_evcc` | Phoenix Contact | `MODBUS` | Modbus TCP (Standardport: 502 / Slave-ID: 255 / 1) | Aktive Ladeleistung (W), Gesamtenergie (kWh), CP-Status (`1299`), lokaler ISO 15118 EV-SoC (`1264`). | Dynamische Stromregelung (Ampere, 6 A bis 32 A), Phasenumschaltung (1P / 3P). | Direkte Modbus-Registersteuerung und native CHARX SEC-3050 / SEC-3150 ISO 15118 EV-SoC-Auslesung für Spitzenlastkappung, §14a EnWG, PV-Überschuss und Ziel-SoC-Abfahrtsplanung. |
 | **Externe CPO-Wallbox (OCPP 1.6-J Proxy)** | `generic_cpo_ocpp` | Generisches OCPP | `OCPP` | Nativer OCPP 1.6-J WebSocket-Server (`ws://<EMS-IP>:8080/api/ocpp/<ChargePointID>`) | Wirkleistung (W), Gelieferte Energie (kWh), 3-phasige Ströme und Spannungen. | Dynamische Stromregelung (Ampere, 6 A bis 32 A). | Lokales Smart Charging und transparente OCPP-Proxy-Lastregelung mit externen CPO-Abrechnungsplattformen und Arbeitgeber-Erstattungsdiensten nach PV-Überschuss und Sicherungsgrenzen. |
 | **Porsche Wallbox / Mobile Charger Connect** | `porsche_wallbox` | Porsche | `OCPP` | Nativer OCPP 1.6-J WebSocket-Server (Port: 8887) | Aktive Ladeleistung (W), Gelieferte Energie (kWh), 3-phasige Ströme und Spannungen. | Dynamische Stromregelung (Ampere, 6 A bis 32 A), Phasenumschaltung (1P / 3P). | Verbindet Porsche-Ladesysteme ohne Abonnement direkt mit GEMS und schützt zuverlässig vor Lastspitzen und Hausanschlussüberlastung. |
-| **RAEDIAN Gemini AC Wallbox (Primäre Referenz Dual-Socket)** | `raedian_gemini` | RAEDIAN | `MODBUS` | Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1) | Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 & Ladepunkt 2 (W), Energie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), Steckerstatus je Buchse. | Kontinuierliche dynamische Strommodulation (0 A bis 64 A Gesamtbereich, dynamisch aufgeteilt auf Ladepunkt 1 & 2), Modus je Ladepunkt (Eco / Schnell / Aus). | Fortschrittliches Doppelladepunkt-Lastmanagement: balanciert Ladeströme gleichzeitig zwischen zwei Fahrzeugen (0 A bis 64 A), schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch. |
-| **RAEDIAN NEO / NEX AC Wallbox (Primäre Referenz)** | `raedian_charger` | RAEDIAN | `MODBUS` | Modbus TCP über LAN oder WLAN (Standardport: 502 / Slave-ID: 1 oder 2) | Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), Buchsenstatus & Fehlercodes. | Kontinuierliche dynamische Ladestromregelung (Ampere, 6 A bis 32 A in 0,1-A-Schritten), automatisches Pausieren & Fortsetzen der Ladesitzung. | Ausgewiesene primäre Modbus-TCP-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme und -Spannungen gebündelt in einer Abfrage aus und regelt im Subsekundentakt auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen. |
+| **RAEDIAN Gemini AC Wallbox (Primäre Referenz Dual-Socket)** | `raedian_gemini` | RAEDIAN | `MODBUS` | Nur Modbus TCP über LAN (Port: 502 / Slave-ID: 1; FW V1.0.3+) | Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 & Ladepunkt 2 (W), Sitzungsenergie je Ladepunkt (kWh), separate 3-Phasen-Ströme und -Spannungen, IEC-61851-Ladestatus, Kabelverriegelung & Fehlercodes. | Dynamische Gesamtstromregelung der Wallbox (0 A bis 64 A in 1-A-Schritten; <6 A pausiert, 6–12 A ein Ladepunkt, >=12 A gleichmäßig auf beide Ladepunkte verteilt), unabhängiger Start/Stopp & Modus je Ladepunkt (Eco / Schnell / Aus). | Fortschrittliches Doppelladepunkt-Lastmanagement: steuert das Gesamtstromlimit (0 A bis 64 A) für gleichmäßige Verteilung, schaltet einzelne Buchsen unabhängig ohne Unterbrechung der Nachbarbuchse, schützt Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch. |
+| **RAEDIAN NEO / NEX AC Wallbox (Primäre Referenz)** | `raedian_charger` | RAEDIAN | `MODBUS` | Modbus TCP (Port: 502) oder RS-485 RTU (9600 8N1; Slave-ID: 1 oder 2; FW V1.3.3+) | Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), IEC-61851-Ladestatus, Kabelverriegelung & Fehlercodes. | Dynamische Ladestromregelung (6 A bis 32 A in 1-A-Schritten; <6 A pausiert Sitzung), automatisches Starten/Stoppen & Pausieren/Fortsetzen der Ladesitzung. | Ausgewiesene primäre Modbus-TCP/RTU-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme, Spannungen und IEC-61851-Zustände gebündelt aus und regelt im Subsekundentakt auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen. |
 | **SMA EV Charger (7.4 / 22 / eCharger)** | `sma_evcharger` | SMA | `REST` | Lokale HTTP REST-API (Standardport: 80 / 443) | Wirkleistung (W), Kumulierte Energie (kWh), 3-phasige Ströme (L1, L2, L3 in A). | Lokale HTTP REST-Steuerung & Telemetrieerfassung (kompatibel mit SMA-Energiebilanz). | Erfasst und steuert Leistungsaufnahme und Sitzungsenergie des SMA EV Chargers für das ganzheitliche Hausenergiemanagement. |
 | **Schneider Electric EVlink (Wallbox / Pro AC)** | `schneider_evlink` | Schneider Electric | `OCPP` | Nativer OCPP 1.6-J WebSocket-Server (Port: 8887) | Aktive Ladeleistung (W), Energie (kWh), 3-phasige Ströme (L1, L2, L3 in A), 3-phasige Spannungen. | Dynamische Stromregelung über `SetChargingProfile` (6 A bis 32 A), Phasenumschaltung (1P / 3P). | Native OCPP-Sollwertregelung für stufenloses PV-Überschussladen und zuverlässige Vermeidung von Leistungsspitzen. |
 | **Siemens VersiCharge GEN3 Wallbox** | `siemens_versicharge` | Siemens | `OCPP` | Nativer OCPP 1.6-J WebSocket-Server (Port: 8887 | Echtzeitleistung (W), Kumulierte Energie (kWh), 3-phasige Ströme (L1, L2, L3 in A), 3-phasige Spannungen. | Dynamische Stromregelung (Ampere, 6 A bis 32 A), Phasenumschaltung (1P / 3P). | Bindet die Siemens VersiCharge GEN3 lokal über OCPP an GEMS an und führt Spitzenlastkappung, §14a-EnWG-Dimmung und PV-Überschussladen aus. |
@@ -2593,16 +2593,16 @@ Verbindet Porsche-Ladesysteme ohne Abonnement direkt mit GEMS und schützt zuver
 - **Template-ID**: `raedian_gemini`
 - **Hersteller / Marke**: RAEDIAN
 - **Unterstützte Hardwaremodelle**: RAEDIAN Gemini Dual-Socket AC Gewerbe- & Flotten-Wallbox (bis 2× 22 kW, 44 kW gesamt)
-- **Kommunikationsschnittstelle**: Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1)
+- **Kommunikationsschnittstelle**: Nur Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1; Firmware V1.0.3+; max. 1 gleichzeitige TCP-Verbindung; Modbus RTU nicht unterstützt)
 
 #### Von GEMS Ausgelesene Telemetriedaten
-Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 & Ladepunkt 2 (W), Energie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), Steckerstatus je Buchse.
+Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 & Ladepunkt 2 (W), Sitzungsenergie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), 3-Phasen-Spannungen, IEC-61851-Ladestatus je Buchse, Kabelverriegelung & Fehlercodes.
 
 #### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Kontinuierliche dynamische Strommodulation (0 A bis 64 A Gesamtbereich, dynamisch aufgeteilt auf Ladepunkt 1 & 2), Modus je Ladepunkt (Eco / Schnell / Aus).
+Dynamische Gesamtstrommodulation der gesamten Wallbox (0 A bis 64 A in 1-A-Schritten; <6 A pausiert, 6 A–12 A aktiviert einen Ladepunkt, >=12 A teilt den Gesamtstrom gleichmäßig auf beide Ladepunkte auf), unabhängiger Start/Stopp & Modus je Ladepunkt (Eco / Schnell / Aus).
 
 #### Praktische Rolle & Automatisierung in GEMS
-Fortschrittliches Doppelladepunkt-Lastmanagement: balanciert Ladeströme gleichzeitig zwischen zwei Fahrzeugen (0 A bis 64 A), schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.
+Fortschrittliches Doppelladepunkt-Lastmanagement: steuert das Gesamtstromlimit (0 A bis 64 A) für eine gleichmäßige Aufteilung zwischen zwei Fahrzeugen, schaltet einzelne Buchsen unabhängig ohne Unterbrechung der Nachbarbuchse, schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.
 
 ---
 
@@ -2611,16 +2611,16 @@ Fortschrittliches Doppelladepunkt-Lastmanagement: balanciert Ladeströme gleichz
 - **Template-ID**: `raedian_charger`
 - **Hersteller / Marke**: RAEDIAN
 - **Unterstützte Hardwaremodelle**: RAEDIAN NEO Serie, RAEDIAN NEX Serie AC Smart Wallbox (7,4 kW, 11 kW, 22 kW)
-- **Kommunikationsschnittstelle**: Modbus TCP über LAN oder WLAN (Standardport: 502 / Slave-ID: 1 oder 2)
+- **Kommunikationsschnittstelle**: Modbus TCP über LAN oder WLAN (Standardport: 502) oder RS-485 Modbus RTU (9600 8N1; Standard-Slave-ID: 1 oder 2; Firmware V1.3.3+; max. 1 gleichzeitige TCP-Verbindung)
 
 #### Von GEMS Ausgelesene Telemetriedaten
-Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), Buchsenstatus & Fehlercodes.
+Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), IEC-61851-Ladestatus, Kabelverriegelung & Fehlercodes.
 
 #### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
-Kontinuierliche dynamische Ladestromregelung (Ampere, 6 A bis 32 A in 0,1-A-Schritten), automatisches Pausieren & Fortsetzen der Ladesitzung.
+Dynamische Ladestromregelung (6 A bis 32 A in 1-A-Schritten; <6 A pausiert Sitzung), automatisches Starten/Stoppen & Pausieren/Fortsetzen der Ladesitzung.
 
 #### Praktische Rolle & Automatisierung in GEMS
-Ausgewiesene primäre Modbus-TCP-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme und -Spannungen gebündelt in einer Abfrage aus und regelt im Subsekundentakt auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.
+Ausgewiesene primäre Modbus-TCP/RTU-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme, Spannungen und IEC-61851-Zustände gebündelt aus und regelt im Subsekundentakt in 1-A-Schritten auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.
 
 ---
 

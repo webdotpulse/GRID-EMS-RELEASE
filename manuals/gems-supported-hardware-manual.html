@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Software Version</span>
-          <span class="cover-meta-val" data-version-release>v9.81.2-release (Official Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.3-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Templates</span>
@@ -2751,11 +2751,11 @@
             <td><code>raedian_gemini</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN (Default Port: 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP only via LAN (Default Port: 502</span>
             </td>
-            <td>Combined active power (W), Individual Socket 1 &amp; Socket 2 charging power (W), Per-socket energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), Per-socket plug status.</td>
-            <td>Continuous Dynamic Current Modulation (0A to 64A total range, dynamically split across Socket 1 &amp; Socket 2), Individual Socket Mode (Eco / Fast / Off).</td>
-            <td>Advanced dual-socket load management: balances charging speeds between two vehicles simultaneously; dynamically adjusts combined current from 0A to 64A; protects building electrical service fuses while maximizing solar self-consumption.</td>
+            <td>Combined active power (W), Individual Socket 1 &amp; Socket 2 charging power (W), Per-socket session energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), 3-phase voltages, Per-socket IEC 61851 charging state, cable lock state &amp; error codes.</td>
+            <td>Dynamic Whole-EVSE Aggregate Current Modulation (0A to 64A in 1A steps; &lt;6A suspends charging, 6A–12A enables one socket, &gt;=12A shares evenly across both sockets), Independent Per-Socket Start/Stop &amp; Mode (Eco / Fast / Off).</td>
+            <td>Advanced dual-socket load management: coordinates the station&#039;s 0A–64A aggregate current limit so both vehicles share available capacity evenly, supports independent per-socket Start/Stop without interrupting the sibling socket, and protects building electrical service fuses while maximizing solar self-consumption.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="1">
             <td>
@@ -2766,11 +2766,11 @@
             <td><code>raedian_charger</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN or Wi-Fi (Default Port: 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN or Wi-Fi (Default Port: 502) or RS-485 Modbus RTU (9600 8N1; Default Slave ID: 1 or 2; Firmware V1.3.3+; max 1 concurrent TCP connection)</span>
             </td>
-            <td>Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), Socket status &amp; error codes.</td>
-            <td>Continuous Dynamic Current Throttling (Amps, 6A to 32A in 0.1A increments), Automated Session Pause &amp; Resume.</td>
-            <td>Preferred Modbus TCP flagship integration: single-read batching polls all 3-phase currents and voltages in a single request; sub-second current throttling responds instantly to solar surplus and Flanders capacity tariff peaks.</td>
+            <td>Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), IEC 61851 charging state, cable lock state &amp; error codes.</td>
+            <td>Dynamic Current Throttling (6A to 32A in 1A steps; &lt;6A pauses session), Automated Session Start/Stop &amp; Pause/Resume.</td>
+            <td>Preferred Modbus TCP/RTU flagship integration: single-read batching polls all 3-phase currents, voltages, and IEC 61851 states in a single request; sub-second integer-ampere throttling responds instantly to solar surplus and Flanders capacity tariff peaks.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -9067,22 +9067,22 @@
 
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> RAEDIAN</div>
-        <div><strong>Communication Interface:</strong> Modbus TCP via LAN (Default Port: 502, Slave ID: 1)</div>
+        <div><strong>Communication Interface:</strong> Modbus TCP only via LAN (Default Port: 502, Slave ID: 1; Firmware V1.0.3+; max 1 concurrent TCP connection; Modbus RTU not supported)</div>
         <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> RAEDIAN Gemini Dual-Socket AC Commercial &amp; Fleet Wallbox (Up to 2x 22kW, 44kW total)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Telemetry Read Out</div>
-          <p>Combined active power (W), Individual Socket 1 &amp; Socket 2 charging power (W), Per-socket energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), Per-socket plug status.</p>
+          <p>Combined active power (W), Individual Socket 1 &amp; Socket 2 charging power (W), Per-socket session energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), 3-phase voltages, Per-socket IEC 61851 charging state, cable lock state &amp; error codes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Controlled Setpoints</div>
-          <p>Continuous Dynamic Current Modulation (0A to 64A total range, dynamically split across Socket 1 &amp; Socket 2), Individual Socket Mode (Eco / Fast / Off).</p>
+          <p>Dynamic Whole-EVSE Aggregate Current Modulation (0A to 64A in 1A steps; &lt;6A suspends charging, 6A–12A enables one socket, &gt;=12A shares evenly across both sockets), Independent Per-Socket Start/Stop &amp; Mode (Eco / Fast / Off).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
-          <p>Advanced dual-socket load management: balances charging speeds between two vehicles simultaneously; dynamically adjusts combined current from 0A to 64A; protects building electrical service fuses while maximizing solar self-consumption.</p>
+          <p>Advanced dual-socket load management: coordinates the station&#039;s 0A–64A aggregate current limit so both vehicles share available capacity evenly, supports independent per-socket Start/Stop without interrupting the sibling socket, and protects building electrical service fuses while maximizing solar self-consumption.</p>
         </div>
       </div>
     </div>
@@ -9102,22 +9102,22 @@
 
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> RAEDIAN</div>
-        <div><strong>Communication Interface:</strong> Modbus TCP via LAN or Wi-Fi (Default Port: 502, Slave ID: 1 or 2)</div>
+        <div><strong>Communication Interface:</strong> Modbus TCP via LAN or Wi-Fi (Default Port: 502) or RS-485 Modbus RTU (9600 8N1; Default Slave ID: 1 or 2; Firmware V1.3.3+; max 1 concurrent TCP connection)</div>
         <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Telemetry Read Out</div>
-          <p>Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), Socket status &amp; error codes.</p>
+          <p>Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), IEC 61851 charging state, cable lock state &amp; error codes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Controlled Setpoints</div>
-          <p>Continuous Dynamic Current Throttling (Amps, 6A to 32A in 0.1A increments), Automated Session Pause &amp; Resume.</p>
+          <p>Dynamic Current Throttling (6A to 32A in 1A steps; &lt;6A pauses session), Automated Session Start/Stop &amp; Pause/Resume.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
-          <p>Preferred Modbus TCP flagship integration: single-read batching polls all 3-phase currents and voltages in a single request; sub-second current throttling responds instantly to solar surplus and Flanders capacity tariff peaks.</p>
+          <p>Preferred Modbus TCP/RTU flagship integration: single-read batching polls all 3-phase currents, voltages, and IEC 61851 states in a single request; sub-second integer-ampere throttling responds instantly to solar surplus and Flanders capacity tariff peaks.</p>
         </div>
       </div>
     </div>

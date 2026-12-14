@@ -251,8 +251,8 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **Phoenix Contact EV-CC / CHARX SEC-3050 / SEC-3150 (Modbus TCP / ISO 15118)** | `phoenix_contact_evcc` | Phoenix Contact | `MODBUS` | Port par défaut : 502, ID esclave : 255 / 1 | Puissance active de charge (W), Énergie totale (kWh), État CP (`1299`), SoC VE local ISO 15118 (`1264`). | Modulation dynamique du courant (A, 6 A à 32 A), Commutation de phases (1P / 3P). | Pilotage direct Modbus TCP et lecture native du SoC VE ISO 15118 pour l'écrêtage, le suivi solaire et la planification de départ par SoC cible. |
 | **Borne CPO Externe (OCPP 1.6-J)** | `generic_cpo_ocpp` | OCPP Générique | `OCPP` | `ws://<EMS-IP>:8080/api/ocpp/<ChargePointID>` | Puissance active (W), Énergie délivrée (kWh), Courants et tensions triphasés. | Modulation dynamique du courant (A, 6 A à 32 A). | Recharge intelligente locale et arbitrage de charge via proxy OCPP transparent avec les plateformes de facturation CPO externes selon le surplus solaire et les limites du disjoncteur. |
 | **Porsche Wallbox / Mobile Charger Connect** | `porsche_wallbox` | Porsche | `OCPP` | Port : 8887 | Puissance active de charge (W), Énergie délivrée (kWh), Courants et tensions triphasés. | Modulation dynamique du courant (A, 6 A à 32 A), Commutation de phases (1P / 3P). | Connecte directement les bornes Porsche à GEMS sans abonnement et applique strictement les plafonds capacitaires flamands. |
-| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Port par défaut : 502, ID esclave : 1 | Puissance active combinée (W), Puissance de charge individuelle Prise 1 & Prise 2 (W), Énergie par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), état du connecteur par prise. | Modulation dynamique continue du courant (plage totale de 0 A à 64 A répartie dynamiquement entre Prise 1 & Prise 2), Mode individuel par prise (Eco / Rapide / Arrêt). | Gestion dynamique avancée double prise : répartit simultanément la puissance entre deux véhicules, ajuste le courant combiné de 0 A à 64 A et protège les fusibles principaux tout en maximisant l'autoconsommation solaire. |
-| **RAEDIAN NEO / NEX AC Wallbox** *(Référence Principale)* | `raedian_charger` | RAEDIAN | `MODBUS` | Port par défaut : 502, ID esclave : 1 ou 2 | Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État de la prise & codes d'erreur. | Modulation dynamique continue du courant (A, 6 A à 32 A par pas de 0,1 A), Pause & reprise automatiques de session. | Intégration phare Modbus TCP de référence : interroge les tensions et courants triphasés en une seule requête groupée ; la modulation sous la seconde réagit instantanément au surplus solaire et aux pointes capacitaires flamandes. |
+| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Modbus TCP uniquement (Port : 502, ID esclave : 1 ; FW V1.0.3+) | Puissance active combinée (W), Puissance de charge individuelle Prise 1 & Prise 2 (W), Énergie de session par prise (kWh), Courants et tensions triphasés par prise, état CEI 61851, verrouillage câble & codes d'erreur. | Modulation dynamique du courant global de la borne (0 A à 64 A par pas de 1 A ; <6 A suspend, 6–12 A active 1 prise, >=12 A répartit également sur les deux prises), Démarrage/Arrêt & mode indépendants par prise (Eco / Rapide / Arrêt). | Gestion dynamique avancée double prise : pilote la limite globale de 0 A à 64 A pour une répartition équilibrée, arrête chaque prise indépendamment sans interrompre l'autre et protège les fusibles principaux tout en maximisant l'autoconsommation solaire. |
+| **RAEDIAN NEO / NEX AC Wallbox** *(Référence Principale)* | `raedian_charger` | RAEDIAN | `MODBUS` | Modbus TCP (Port : 502) ou RS-485 RTU (9600 8N1 ; ID esclave : 1 ou 2 ; FW V1.3.3+) | Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État CEI 61851, verrouillage câble & codes d'erreur. | Modulation dynamique du courant (6 A à 32 A par pas de 1 A ; <6 A met en pause), Démarrage/Arrêt & pause/reprise automatiques de session. | Intégration phare Modbus TCP/RTU de référence : interroge les tensions, courants triphasés et états CEI 61851 en une seule requête groupée ; la modulation sous la seconde réagit instantanément au surplus solaire et aux pointes capacitaires flamandes. |
 | **SMA Borne de Recharge VE (7.4 / 22 / eCharger)** | `sma_evcharger` | SMA | `REST` | Port par défaut : 80 / 443 | Puissance active (W), Énergie cumulée (kWh), Courants triphasés (L1, L2, L3 en A). | Lecture seule (Télémétrie uniquement — la borne SMA Borne de Recharge VE requiert SEMP/SHM2 pour le pilotage actif). | Supervise en temps réel la puissance appelée et l'énergie de session du SMA EV Charger pour le bilan énergétique global du foyer. |
 | **Schneider Electric EVlink (Wallbox / Pro AC)** | `schneider_evlink` | Schneider Electric | `OCPP` | Port : 8887 | Puissance active de charge (W), Énergie (kWh), Courants triphasés (L1, L2, L3 en A), Tensions triphasées. | Modulation dynamique du courant via SetChargingProfile (6 A à 32 A), Commutation de phases (1P / 3P). | Régulation native des consignes OCPP assurant une charge fluide au surplus solaire et la prévention des pointes capacitaires. |
 | **Siemens VersiCharge GEN3 Wallbox** | `siemens_versicharge` | Siemens | `OCPP` | Port : 8887, ws://<EMS-IP>:8887/<ChargePointID> | Puissance en temps réel (W), Énergie cumulée (kWh), Courants triphasés (L1, L2, L3 en A), Tensions triphasées. | Modulation dynamique du courant (A, 6 A à 32 A), Commutation de phases (1P / 3P). | Relie la borne Siemens VersiCharge GEN3 à GEMS via OCPP pour exécuter l'écrêtage flamand et le suivi du surplus solaire. |
@@ -2596,16 +2596,16 @@ Connecte directement les bornes Porsche à GEMS sans abonnement et applique stri
 - **Identifiant du Modèle**: `raedian_gemini`
 - **Fabricant / Marque**: RAEDIAN
 - **Modèles Matériels Compatibles**: RAEDIAN Gemini Borne AC Double Prise Tertiaire & Flotte (Jusqu'à 2x 22kW, 44kW total)
-- **Interface de Communication**: Modbus TCP via LAN (Port par défaut : 502, ID esclave : 1)
+- **Interface de Communication**: Modbus TCP uniquement via LAN (Port par défaut : 502, ID esclave : 1 ; Firmware V1.0.3+ ; max. 1 connexion TCP simultanée ; Modbus RTU non pris en charge)
 
 #### Données de Télémétrie Lues par GEMS
-Puissance active combinée (W), Puissance de charge individuelle Prise 1 & Prise 2 (W), Énergie par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), état du connecteur par prise.
+Puissance active combinée (W), Puissance de charge individuelle Prise 1 & Prise 2 (W), Énergie de session par prise (kWh), Courants triphasés individuels pour Prise 1 (L1, L2, L3) et Prise 2 (L1, L2, L3 en A), tensions triphasées, état CEI 61851 par prise, verrouillage câble & codes d'erreur.
 
 #### Consignes Pilotables & Données Écrites par GEMS
-Modulation dynamique continue du courant (plage totale de 0 A à 64 A répartie dynamiquement entre Prise 1 & Prise 2), Mode individuel par prise (Eco / Rapide / Arrêt).
+Modulation dynamique du courant global de la borne (0 A à 64 A par pas de 1 A ; <6 A suspend la charge, 6 A–12 A active une prise, >=12 A répartit équitablement sur les deux prises), Démarrage/Arrêt & mode indépendants par prise (Eco / Rapide / Arrêt).
 
 #### Rôle Pratique & Automatisation GEMS
-Gestion dynamique avancée double prise : répartit simultanément la puissance entre deux véhicules, ajuste le courant combiné de 0 A à 64 A et protège les fusibles principaux tout en maximisant l'autoconsommation solaire.
+Gestion dynamique avancée double prise : coordonne la limite globale de 0 A à 64 A afin que les deux véhicules partagent équitablement la capacité disponible, gère le démarrage/arrêt indépendant par prise sans interrompre l'autre prise et protège les fusibles principaux tout en maximisant l'autoconsommation solaire.
 
 ---
 
@@ -2614,16 +2614,16 @@ Gestion dynamique avancée double prise : répartit simultanément la puissance 
 - **Identifiant du Modèle**: `raedian_charger`
 - **Fabricant / Marque**: RAEDIAN
 - **Modèles Matériels Compatibles**: RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)
-- **Interface de Communication**: Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502, ID esclave : 1 ou 2)
+- **Interface de Communication**: Modbus TCP via LAN ou Wi-Fi (Port par défaut : 502) ou RS-485 Modbus RTU (9600 8N1 ; ID esclave par défaut : 1 ou 2 ; Firmware V1.3.3+ ; max. 1 connexion TCP simultanée)
 
 #### Données de Télémétrie Lues par GEMS
-Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État de la prise & codes d'erreur.
+Puissance active de charge en temps réel (W), Énergie de session (kWh), Courants de charge triphasés (L1, L2, L3 en A), Tensions de charge triphasées (L1, L2, L3 en V), État CEI 61851, verrouillage câble & codes d'erreur.
 
 #### Consignes Pilotables & Données Écrites par GEMS
-Modulation dynamique continue du courant (A, 6 A à 32 A par pas de 0,1 A), Pause & reprise automatiques de session.
+Modulation dynamique du courant (6 A à 32 A par pas de 1 A ; <6 A met la session en pause), Démarrage/Arrêt & pause/reprise automatiques de session.
 
 #### Rôle Pratique & Automatisation GEMS
-Intégration phare Modbus TCP de référence : interroge les tensions et courants triphasés en une seule requête groupée ; la modulation sous la seconde réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.
+Intégration phare Modbus TCP/RTU de référence : interroge les tensions, courants triphasés et états CEI 61851 en une seule requête groupée ; la modulation sous la seconde par pas de 1 A réagit instantanément au surplus solaire et aux pointes capacitaires flamandes.
 
 ---
 

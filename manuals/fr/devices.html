@@ -973,12 +973,12 @@
 
         <div class="device-guide-card">
           <div class="guide-header">
-            <h4>Wallbox AC RAEDIAN NEO / NEX / Gemini (Modbus TCP)</h4>
+            <h4>Wallbox AC RAEDIAN NEO / NEX / Gemini (Modbus TCP / RTU)</h4>
             <span class="badge-pill badge-blue">Modèle : raedian_charger / raedian_gemini</span>
           </div>
           <div class="guide-body">
             <ol>
-              <li><strong>Connexion réseau :</strong> Connectez votre borne RAEDIAN à votre réseau Wi-Fi ou Ethernet domestique. Relevez son adresse IP locale dans l'application RAEDIAN (par ex. <code>192.168.1.120</code>). Le port Modbus TCP <code>502</code> est actif par défaut sur NEO/NEX ; sur <strong>RAEDIAN Gemini</strong>, ouvrez l'interface WebConfig locale de la borne et activez <strong>Load management with EMS</strong> pour autoriser la modulation Modbus TCP (à défaut, GEMS fonctionne en télémétrie HTTPS lecture seule).</li>
+              <li><strong>Connexion réseau ou bus :</strong> Connectez votre borne RAEDIAN à votre réseau Ethernet ou Wi-Fi local (max. <strong>1 connexion Modbus TCP simultanée</strong>). <strong>NEO / NEX</strong> prend en charge Modbus TCP (port <code>502</code>) et RS-485 Modbus RTU (<code>9600 8N1</code>) dès le Firmware <code>V1.3.3+</code> (application installateur <code>V1.2+</code>). <strong>RAEDIAN Gemini</strong> prend en charge <strong>Modbus TCP uniquement</strong> dès le Firmware <code>V1.0.3+</code> (RS-485 RTU non pris en charge) : ouvrez l'interface WebConfig locale de la borne et activez <strong>Load management with EMS</strong> pour autoriser la modulation Modbus TCP sur le port <code>502</code> (à défaut, GEMS fonctionne en télémétrie HTTPS lecture seule).</li>
               <li><strong>Ajout dans GEMS :</strong> Dans GEMS, accédez à <strong>Paramètres &rarr; Appareils &rarr; + Ajouter un appareil énergétique</strong>.
                 <ul>
                   <li><strong>Catégorie :</strong> <em>Bornes VE</em></li>
@@ -988,7 +988,7 @@
                   <li><strong>Mode de charge :</strong> Choisissez <em>Eco (Priorité Solaire)</em> ou <em>Fast</em>.</li>
                 </ul>
               </li>
-              <li><strong>Vérification :</strong> Cliquez sur <strong>Enregistrer</strong>. Le statut passe à <span class="badge-pill badge-green">● En ligne</span>. Dès qu'un véhicule est branché, GEMS surveille la puissance réelle et module automatiquement les consignes d'intensité (6 A–32 A sur NEO/NEX, 0 A–64 A sur Gemini) selon le surplus solaire et vos limites capacitaires.</li>
+              <li><strong>Vérification :</strong> Cliquez sur <strong>Enregistrer</strong>. Le statut passe à <span class="badge-pill badge-green">● En ligne</span>. Dès qu'un véhicule est branché, GEMS surveille la puissance réelle et les états CEI 61851 et module les consignes d'intensité par pas de 1&nbsp;A (6&nbsp;A&ndash;32&nbsp;A sur NEO/NEX ; 0&nbsp;A&ndash;64&nbsp;A limite globale sur Gemini, où 6&ndash;12&nbsp;A active 1 prise et &ge;&nbsp;12&nbsp;A répartit équitablement sur les deux prises, avec Démarrage/Arrêt indépendant par prise).</li>
             </ol>
           </div>
         </div>

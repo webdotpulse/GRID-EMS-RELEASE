@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversie</span>
-          <span class="cover-meta-val" data-version-release>v9.81.2-release (Officiële Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.3-release (Officiële Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Ingebouwde Templates</span>
@@ -2751,11 +2751,11 @@
             <td><code>raedian_gemini</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN (Standaardpoort: 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Enkel Modbus TCP via LAN (Standaardpoort: 502</span>
             </td>
-            <td>Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 &amp; Socket 2 (W), Energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), stekkerstatus per laadaansluiting.</td>
-            <td>Continue dynamische stroommodulatie (0A tot 64A totaalbereik, dynamisch verdeeld over Socket 1 &amp; Socket 2), Modus per laadaansluiting (Eco / Snel / Uit).</td>
-            <td>Geavanceerde load balancing voor dubbele laadaansluitingen: verdeelt het laadvermogen gelijktijdig over twee voertuigen, regelt de gecombineerde stroom dynamisch van 0A tot 64A en beschermt de hoofdzekering met maximaal zonnezelfverbruik.</td>
+            <td>Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 &amp; Socket 2 (W), Sessie-energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), 3-fasenspanningen, IEC 61851 laadstatus per aansluiting, kabelvergrendeling &amp; foutcodes.</td>
+            <td>Dynamische totale stroommodulatie voor de volledige laadpaal (0A tot 64A in stappen van 1A; &lt;6A pauzeert, 6A–12A activeert één aansluiting, &gt;=12A verdeelt gelijkmatig over beide aansluitingen), Onafhankelijke Start/Stop &amp; modus per laadaansluiting (Eco / Snel / Uit).</td>
+            <td>Geavanceerde load balancing voor dubbele laadaansluitingen: stuurt de gezamenlijke 0A–64A stroomlimiet zodat twee voertuigen de beschikbare capaciteit gelijkmatig delen, ondersteunt onafhankelijke Start/Stop per aansluiting zonder de andere te onderbreken en beschermt de hoofdzekering met maximaal zonnezelfverbruik.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="1">
             <td>
@@ -2766,11 +2766,11 @@
             <td><code>raedian_charger</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502) of RS-485 Modbus RTU (9600 8N1; Standaard Slave-ID: 1 of 2; Firmware V1.3.3+; max. 1 gelijktijdige TCP-verbinding)</span>
             </td>
-            <td>Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), Socketstatus &amp; foutcodes.</td>
-            <td>Continue dynamische stroomregeling (Ampère, 6A tot 32A in stappen van 0,1A), Automatisch pauzeren &amp; hervatten van sessies.</td>
-            <td>Aanbevolen Modbus TCP-referentie-integratie: leest alle driefasige stromen en spanningen in één gebundeld verzoek uit; sub-seconde stroomregeling reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.</td>
+            <td>Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), IEC 61851 laadstatus, kabelvergrendeling &amp; foutcodes.</td>
+            <td>Dynamische stroomregeling (6A tot 32A in stappen van 1A; &lt;6A pauzeert sessie), Automatisch starten/stoppen &amp; pauzeren/hervatten van sessies.</td>
+            <td>Aanbevolen Modbus TCP/RTU-referentie-integratie: leest alle driefasige stromen, spanningen en IEC 61851-statussen in één gebundeld verzoek uit; sub-seconde stroomregeling in stappen van 1A reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -9067,22 +9067,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabrikant / Merk:</strong> RAEDIAN</div>
-        <div><strong>Communicatie-interface:</strong> Modbus TCP via LAN (Standaardpoort: 502, Slave-ID: 1)</div>
-        <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> RAEDIAN Gemini Dubbele AC Zakelijke &amp; Vloot-wallbox (Tot 2x 22kW, 44kW total)</div>
+        <div><strong>Communicatie-interface:</strong> Enkel Modbus TCP via LAN (Standaardpoort: 502, Slave-ID: 1; Firmware V1.0.3+; max. 1 gelijktijdige TCP-verbinding; Modbus RTU niet ondersteund)</div>
+        <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> RAEDIAN Gemini Dubbele AC Zakelijke &amp; Vloot-wallbox (Tot 2x 22kW, 44kW totaal)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Uitgelezen Telemetrie</div>
-          <p>Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 &amp; Socket 2 (W), Energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), stekkerstatus per laadaansluiting.</p>
+          <p>Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 &amp; Socket 2 (W), Sessie-energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), 3-fasenspanningen, IEC 61851 laadstatus per aansluiting, kabelvergrendeling &amp; foutcodes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Stuurbare Setpoints</div>
-          <p>Continue dynamische stroommodulatie (0A tot 64A totaalbereik, dynamisch verdeeld over Socket 1 &amp; Socket 2), Modus per laadaansluiting (Eco / Snel / Uit).</p>
+          <p>Dynamische totale stroommodulatie voor de volledige laadpaal (0A tot 64A in stappen van 1A; &lt;6A pauzeert, 6A–12A activeert één aansluiting, &gt;=12A verdeelt gelijkmatig over beide aansluitingen), Onafhankelijke Start/Stop &amp; modus per laadaansluiting (Eco / Snel / Uit).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rol &amp; Automatisering</div>
-          <p>Geavanceerde load balancing voor dubbele laadaansluitingen: verdeelt het laadvermogen gelijktijdig over twee voertuigen, regelt de gecombineerde stroom dynamisch van 0A tot 64A en beschermt de hoofdzekering met maximaal zonnezelfverbruik.</p>
+          <p>Geavanceerde load balancing voor dubbele laadaansluitingen: stuurt de gezamenlijke 0A–64A stroomlimiet zodat twee voertuigen de beschikbare capaciteit gelijkmatig delen, ondersteunt onafhankelijke Start/Stop per aansluiting zonder de andere te onderbreken en beschermt de hoofdzekering met maximaal zonnezelfverbruik.</p>
         </div>
       </div>
     </div>
@@ -9102,22 +9102,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabrikant / Merk:</strong> RAEDIAN</div>
-        <div><strong>Communicatie-interface:</strong> Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502, Slave-ID: 1 of 2)</div>
+        <div><strong>Communicatie-interface:</strong> Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502) of RS-485 Modbus RTU (9600 8N1; Standaard Slave-ID: 1 of 2; Firmware V1.3.3+; max. 1 gelijktijdige TCP-verbinding)</div>
         <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Uitgelezen Telemetrie</div>
-          <p>Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), Socketstatus &amp; foutcodes.</p>
+          <p>Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), IEC 61851 laadstatus, kabelvergrendeling &amp; foutcodes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Stuurbare Setpoints</div>
-          <p>Continue dynamische stroomregeling (Ampère, 6A tot 32A in stappen van 0,1A), Automatisch pauzeren &amp; hervatten van sessies.</p>
+          <p>Dynamische stroomregeling (6A tot 32A in stappen van 1A; &lt;6A pauzeert sessie), Automatisch starten/stoppen &amp; pauzeren/hervatten van sessies.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rol &amp; Automatisering</div>
-          <p>Aanbevolen Modbus TCP-referentie-integratie: leest alle driefasige stromen en spanningen in één gebundeld verzoek uit; sub-seconde stroomregeling reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.</p>
+          <p>Aanbevolen Modbus TCP/RTU-referentie-integratie: leest alle driefasige stromen, spanningen en IEC 61851-statussen in één gebundeld verzoek uit; sub-seconde stroomregeling in stappen van 1A reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.</p>
         </div>
       </div>
     </div>

@@ -255,8 +255,8 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **Phoenix Contact EV-CC / CHARX SEC-3050 / SEC-3150 (Modbus TCP / ISO 15118)** | `phoenix_contact_evcc` | Phoenix Contact | `MODBUS` | Default Port: 502, Slave ID: 255 / 1 | Real-time Charging Power (W), Session Energy (kWh), 3-Phase Currents & Voltages, CP State (`1299`), Local ISO 15118 EV SoC (`1264`) | Dynamic Charging Current Throttling (6A–32A) | Direct Modbus TCP register control and native CHARX SEC-3050 / SEC-3150 ISO 15118 cable EV SoC readout for Target-SoC departure charging. |
 | **External CPO Wallbox (OCPP 1.6-J)** | `generic_cpo_ocpp` | Generic OCPP | `OCPP` | Port: 8080 (`/api/ocpp/<ID>`) | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Zero-cloud smart charging; modulates curre... |
 | **Porsche Wallbox / Mobile Charger Connect** | `porsche_wallbox` | Porsche | `OCPP` | Port: 8887 | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Connects Porsche chargers directly to GEMS... |
-| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+3 more) | Dynamic Charging Current Throttling (... | Advanced dual-socket load management: bala... |
-| **RAEDIAN NEO / NEX AC Wallbox** | `raedian_charger` | RAEDIAN | `MODBUS` | Default Port: 502, Slave ID: 1 or 2 | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+2 more) | Dynamic Charging Current Throttling (... | Preferred Modbus TCP flagship integration:... |
+| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Modbus TCP only (Port: 502, Slave ID: 1; FW V1.0.3+) | Combined & per-socket active power (W), session energy (kWh), 3P currents/voltages, IEC 61851 state & lock state | Whole-EVSE aggregate current limit (0A–64A, 1A steps), independent per-socket Start/Stop | Advanced dual-socket load management: coordinates aggregate 0A–64A capacity evenly across both sockets with independent per-socket Start/Stop. |
+| **RAEDIAN NEO / NEX AC Wallbox** | `raedian_charger` | RAEDIAN | `MODBUS` | Modbus TCP (Port: 502) or RS-485 RTU (9600 8N1; Slave ID: 1/2; FW V1.3.3+) | Real-time active power (W), session energy (kWh), 3P currents & voltages, IEC 61851 state & cable lock state | Dynamic current throttling (6A–32A, 1A steps; <6A pauses), Start/Stop | Preferred Modbus TCP/RTU flagship integration: single-read batching and sub-second integer-ampere throttling for solar surplus and peak shaving. |
 | **SMA EV Charger (7.4 / 22 / eCharger)** | `sma_evcharger` | SMA | `REST` | Default Port: 80 / 443 | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) | Monitor-Only (Read-Only Telemetry) | Local telemetry monitoring for SMA EV Charger installations. |
 | **Schneider Electric EVlink (Wallbox / Pro AC)** | `schneider_evlink` | Schneider Electric | `OCPP` | Port: 8887 | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Native OCPP setpoint regulation; provides ... |
 | **Siemens VersiCharge GEN3 Wallbox** | `siemens_versicharge` | Siemens | `OCPP` | Port: 8887, ws://<EMS-IP>:8887/<... | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Connects Siemens VersiCharge GEN3 to GEMS ... |
@@ -2594,16 +2594,16 @@ Connects Porsche chargers directly to GEMS without subscription; enforces Flande
 - **Template Identifier**: `raedian_gemini`
 - **Manufacturer / Vendor**: RAEDIAN
 - **Supported Hardware Models**: RAEDIAN Gemini Dual-Socket AC Commercial & Fleet Wallbox (Up to 2x 22kW, 44kW total)
-- **Communication Interface**: Modbus TCP via LAN (Default Port: 502, Slave ID: 1)
+- **Communication Interface**: Modbus TCP only via LAN (Default Port: 502, Slave ID: 1; Firmware V1.0.3+; max 1 concurrent TCP connection; Modbus RTU not supported)
 
 #### Telemetry Data Read by GEMS
-Combined active power (W), Individual Socket 1 & Socket 2 charging power (W), Per-socket energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), Per-socket plug status.
+Combined active power (W), Individual Socket 1 & Socket 2 charging power (W), Per-socket session energy (kWh), Individual 3-phase currents for Socket 1 (L1, L2, L3) and Socket 2 (L1, L2, L3 in Amps), 3-phase voltages, Per-socket IEC 61851 charging state, cable lock state & error codes.
 
 #### Controllable Setpoints & Data Written by GEMS
-Continuous Dynamic Current Modulation (0A to 64A total range, dynamically split across Socket 1 & Socket 2), Individual Socket Mode (Eco / Fast / Off).
+Dynamic Whole-EVSE Aggregate Current Modulation (0A to 64A in 1A steps; <6A suspends charging, 6A–12A enables one socket, >=12A shares evenly across both sockets), Independent Per-Socket Start/Stop & Mode (Eco / Fast / Off).
 
 #### What GEMS Actually Does With This Device
-Advanced dual-socket load management: balances charging speeds between two vehicles simultaneously; dynamically adjusts combined current from 0A to 64A; protects building electrical service fuses while maximizing solar self-consumption.
+Advanced dual-socket load management: coordinates the station's 0A–64A aggregate current limit so both vehicles share available capacity evenly, supports independent per-socket Start/Stop without interrupting the sibling socket, and protects building electrical service fuses while maximizing solar self-consumption.
 
 ---
 
@@ -2612,16 +2612,16 @@ Advanced dual-socket load management: balances charging speeds between two vehic
 - **Template Identifier**: `raedian_charger`
 - **Manufacturer / Vendor**: RAEDIAN
 - **Supported Hardware Models**: RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)
-- **Communication Interface**: Modbus TCP via LAN or Wi-Fi (Default Port: 502, Slave ID: 1 or 2)
+- **Communication Interface**: Modbus TCP via LAN or Wi-Fi (Default Port: 502) or RS-485 Modbus RTU (9600 8N1; Default Slave ID: 1 or 2; Firmware V1.3.3+; max 1 concurrent TCP connection)
 
 #### Telemetry Data Read by GEMS
-Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), Socket status & error codes.
+Real-time active charging power (W), Session energy (kWh), 3-Phase charging currents (L1, L2, L3 in Amps), 3-Phase charging voltages (L1, L2, L3 in Volts), IEC 61851 charging state, cable lock state & error codes.
 
 #### Controllable Setpoints & Data Written by GEMS
-Continuous Dynamic Current Throttling (Amps, 6A to 32A in 0.1A increments), Automated Session Pause & Resume.
+Dynamic Current Throttling (6A to 32A in 1A steps; <6A pauses session), Automated Session Start/Stop & Pause/Resume.
 
 #### What GEMS Actually Does With This Device
-Preferred Modbus TCP flagship integration: single-read batching polls all 3-phase currents and voltages in a single request; sub-second current throttling responds instantly to solar surplus and Flanders capacity tariff peaks.
+Preferred Modbus TCP/RTU flagship integration: single-read batching polls all 3-phase currents, voltages, and IEC 61851 states in a single request; sub-second integer-ampere throttling responds instantly to solar surplus and Flanders capacity tariff peaks.
 
 ---
 

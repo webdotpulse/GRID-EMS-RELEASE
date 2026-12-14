@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversion</span>
-          <span class="cover-meta-val" data-version-release>v9.81.2-release (Offizielles Release)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.3-release (Offizielles Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Vorlagen</span>
@@ -2751,11 +2751,11 @@
             <td><code>raedian_gemini</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1)</span>
+              <span style="font-size: 7pt; color: #64748b;">Nur Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1; Firmware V1.0.3+; max. 1 gleichzeitige TCP-Verbindung; Modbus RTU nicht unterstützt)</span>
             </td>
-            <td>Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 &amp; Ladepunkt 2 (W), Energie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), Steckerstatus je Buchse.</td>
-            <td>Kontinuierliche dynamische Strommodulation (0 A bis 64 A Gesamtbereich, dynamisch aufgeteilt auf Ladepunkt 1 &amp; 2), Modus je Ladepunkt (Eco / Schnell / Aus).</td>
-            <td>Fortschrittliches Doppelladepunkt-Lastmanagement: balanciert Ladeströme gleichzeitig zwischen zwei Fahrzeugen (0 A bis 64 A), schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.</td>
+            <td>Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 &amp; Ladepunkt 2 (W), Sitzungsenergie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), 3-Phasen-Spannungen, IEC-61851-Ladestatus je Buchse, Kabelverriegelung &amp; Fehlercodes.</td>
+            <td>Dynamische Gesamtstrommodulation der gesamten Wallbox (0 A bis 64 A in 1-A-Schritten; &lt;6 A pausiert, 6 A–12 A aktiviert einen Ladepunkt, &gt;=12 A teilt den Gesamtstrom gleichmäßig auf beide Ladepunkte auf), unabhängiger Start/Stopp &amp; Modus je Ladepunkt (Eco / Schnell / Aus).</td>
+            <td>Fortschrittliches Doppelladepunkt-Lastmanagement: steuert das Gesamtstromlimit (0 A bis 64 A) für eine gleichmäßige Aufteilung zwischen zwei Fahrzeugen, schaltet einzelne Buchsen unabhängig ohne Unterbrechung der Nachbarbuchse, schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="1">
             <td>
@@ -2766,11 +2766,11 @@
             <td><code>raedian_charger</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN oder WLAN (Standardport: 502 / Slave-ID: 1 oder 2)</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP über LAN oder WLAN (Standardport: 502) oder RS-485 Modbus RTU (9600 8N1; Standard-Slave-ID: 1 oder 2; Firmware V1.3.3+; max. 1 gleichzeitige TCP-Verbindung)</span>
             </td>
-            <td>Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), Buchsenstatus &amp; Fehlercodes.</td>
-            <td>Kontinuierliche dynamische Ladestromregelung (Ampere, 6 A bis 32 A in 0,1-A-Schritten), automatisches Pausieren &amp; Fortsetzen der Ladesitzung.</td>
-            <td>Ausgewiesene primäre Modbus-TCP-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme und -Spannungen gebündelt in einer Abfrage aus und regelt im Subsekundentakt auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.</td>
+            <td>Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), IEC-61851-Ladestatus, Kabelverriegelung &amp; Fehlercodes.</td>
+            <td>Dynamische Ladestromregelung (6 A bis 32 A in 1-A-Schritten; &lt;6 A pausiert Sitzung), automatisches Starten/Stoppen &amp; Pausieren/Fortsetzen der Ladesitzung.</td>
+            <td>Ausgewiesene primäre Modbus-TCP/RTU-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme, Spannungen und IEC-61851-Zustände gebündelt aus und regelt im Subsekundentakt in 1-A-Schritten auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -9067,22 +9067,22 @@
 
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> RAEDIAN</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1)</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Nur Modbus TCP über LAN (Standardport: 502 / Slave-ID: 1; Firmware V1.0.3+; max. 1 gleichzeitige TCP-Verbindung; Modbus RTU nicht unterstützt)</div>
         <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> RAEDIAN Gemini Dual-Socket AC Gewerbe- &amp; Flotten-Wallbox (bis 2× 22 kW, 44 kW gesamt)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 &amp; Ladepunkt 2 (W), Energie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), Steckerstatus je Buchse.</p>
+          <p>Kombinierte Wirkleistung (W), Einzelleistung Ladepunkt 1 &amp; Ladepunkt 2 (W), Sitzungsenergie je Ladepunkt (kWh), separate 3-Phasen-Ströme für Ladepunkt 1 (L1, L2, L3) und Ladepunkt 2 (L1, L2, L3 in A), 3-Phasen-Spannungen, IEC-61851-Ladestatus je Buchse, Kabelverriegelung &amp; Fehlercodes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Kontinuierliche dynamische Strommodulation (0 A bis 64 A Gesamtbereich, dynamisch aufgeteilt auf Ladepunkt 1 &amp; 2), Modus je Ladepunkt (Eco / Schnell / Aus).</p>
+          <p>Dynamische Gesamtstrommodulation der gesamten Wallbox (0 A bis 64 A in 1-A-Schritten; &lt;6 A pausiert, 6 A–12 A aktiviert einen Ladepunkt, &gt;=12 A teilt den Gesamtstrom gleichmäßig auf beide Ladepunkte auf), unabhängiger Start/Stopp &amp; Modus je Ladepunkt (Eco / Schnell / Aus).</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Fortschrittliches Doppelladepunkt-Lastmanagement: balanciert Ladeströme gleichzeitig zwischen zwei Fahrzeugen (0 A bis 64 A), schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.</p>
+          <p>Fortschrittliches Doppelladepunkt-Lastmanagement: steuert das Gesamtstromlimit (0 A bis 64 A) für eine gleichmäßige Aufteilung zwischen zwei Fahrzeugen, schaltet einzelne Buchsen unabhängig ohne Unterbrechung der Nachbarbuchse, schützt Gebäude-Hauptsicherungen, erfüllt §14a-EnWG-Vorgaben und maximiert den PV-Eigenverbrauch.</p>
         </div>
       </div>
     </div>
@@ -9102,22 +9102,22 @@
 
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> RAEDIAN</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN oder WLAN (Standardport: 502 / Slave-ID: 1 oder 2)</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über LAN oder WLAN (Standardport: 502) oder RS-485 Modbus RTU (9600 8N1; Standard-Slave-ID: 1 oder 2; Firmware V1.3.3+; max. 1 gleichzeitige TCP-Verbindung)</div>
         <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> RAEDIAN NEO Serie, RAEDIAN NEX Serie AC Smart Wallbox (7,4 kW, 11 kW, 22 kW)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), Buchsenstatus &amp; Fehlercodes.</p>
+          <p>Aktive Ladeleistung in Echtzeit (W), Sitzungsenergie (kWh), 3-phasige Ladeströme (L1, L2, L3 in A), 3-phasige Ladespannungen (L1, L2, L3 in V), IEC-61851-Ladestatus, Kabelverriegelung &amp; Fehlercodes.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Kontinuierliche dynamische Ladestromregelung (Ampere, 6 A bis 32 A in 0,1-A-Schritten), automatisches Pausieren &amp; Fortsetzen der Ladesitzung.</p>
+          <p>Dynamische Ladestromregelung (6 A bis 32 A in 1-A-Schritten; &lt;6 A pausiert Sitzung), automatisches Starten/Stoppen &amp; Pausieren/Fortsetzen der Ladesitzung.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Ausgewiesene primäre Modbus-TCP-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme und -Spannungen gebündelt in einer Abfrage aus und regelt im Subsekundentakt auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.</p>
+          <p>Ausgewiesene primäre Modbus-TCP/RTU-Referenzintegration für EV-Wallboxen: liest alle 3-Phasen-Ströme, Spannungen und IEC-61851-Zustände gebündelt aus und regelt im Subsekundentakt in 1-A-Schritten auf PV-Überschuss, §14a-EnWG-Dimmung, VDE-AR-N 4105 Schieflastschutz und Lastspitzen.</p>
         </div>
       </div>
     </div>

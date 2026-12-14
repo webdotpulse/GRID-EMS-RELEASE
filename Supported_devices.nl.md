@@ -251,8 +251,8 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **Phoenix Contact EV-CC / CHARX SEC-3050 / SEC-3150 (Modbus TCP / ISO 15118)** | `phoenix_contact_evcc` | Phoenix Contact | `MODBUS` | Standaardpoort: 502, Slave-ID: 255 / 1 | Actief laadvermogen (W), Totale energie (kWh), CP-status (`1299`), lokale ISO 15118 EV-SoC (`1264`). | Dynamische stroomregeling (Ampère, 6A tot 32A), Faseomschakeling (1F / 3F). | Directe Modbus-registeraansturing en lokale ISO 15118 EV-SoC-uitlezing voor piekbewaking, zonne-overschot en doel-SoC-vertrekplanning. |
 | **Externe CPO-wallbox (OCPP 1.6-J)** | `generic_cpo_ocpp` | Generiek OCPP | `OCPP` | `ws://<EMS-IP>:8080/api/ocpp/<ChargePointID>` | Actief vermogen (W), Geleverde energie (kWh), 3-fasenstromen en -spanningen. | Dynamische stroomregeling (Ampère, 6A tot 32A). | Lokaal slim laden en straight-through OCPP-proxy load balancing met externe CPO-verrekenplatformen op basis van zonne-overschot en hoofdzekeringslimieten. |
 | **Porsche Wallbox / Mobile Charger Connect** | `porsche_wallbox` | Porsche | `OCPP` | Poort: 8887 | Actief laadvermogen (W), Geleverde energie (kWh), 3-fasenstromen en -spanningen. | Dynamische stroomregeling (Ampère, 6A tot 32A), Faseomschakeling (1F / 3F). | Verbindt Porsche-laadpalen rechtstreeks met GEMS zonder abonnement en bewaakt strikt de Vlaamse capaciteitspieklimieten. |
-| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Standaardpoort: 502, Slave-ID: 1 | Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 & Socket 2 (W), Energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), stekkerstatus per laadaansluiting. | Continue dynamische stroommodulatie (0A tot 64A totaalbereik, dynamisch verdeeld over Socket 1 & Socket 2), Modus per laadaansluiting (Eco / Snel / Uit). | Geavanceerde load balancing voor dubbele laadaansluitingen: verdeelt het laadvermogen gelijktijdig over twee voertuigen, regelt de gecombineerde stroom dynamisch van 0A tot 64A en beschermt de hoofdzekering met maximaal zonnezelfverbruik. |
-| **RAEDIAN NEO / NEX AC Wallbox** *(Primaire Referentie)* | `raedian_charger` | RAEDIAN | `MODBUS` | Standaardpoort: 502, Slave-ID: 1 of 2 | Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), Socketstatus & foutcodes. | Continue dynamische stroomregeling (Ampère, 6A tot 32A in stappen van 0,1A), Automatisch pauzeren & hervatten van sessies. | Aanbevolen Modbus TCP-referentie-integratie: leest alle driefasige stromen en spanningen in één gebundeld verzoek uit; sub-seconde stroomregeling reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken. |
+| **RAEDIAN Gemini AC Wallbox** | `raedian_gemini` | RAEDIAN | `MODBUS` | Enkel Modbus TCP (Poort: 502, Slave-ID: 1; FW V1.0.3+) | Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 & Socket 2 (W), Sessie-energie per aansluiting (kWh), Afzonderlijke 3-fasenstromen en -spanningen, IEC 61851 laadstatus & foutcodes. | Dynamische totale stroommodulatie (0A tot 64A in stappen van 1A; <6A pauzeert, 6–12A 1 aansluiting, >=12A gelijkmatig verdeeld over beide), Onafhankelijke Start/Stop & modus per aansluiting (Eco / Snel / Uit). | Geavanceerde load balancing voor dubbele laadaansluitingen: stuurt de gezamenlijke 0A–64A stroomlimiet voor gelijkmatige verdeling, stopt individuele aansluitingen zonder de andere te onderbreken en beschermt de hoofdzekering met maximaal zonnezelfverbruik. |
+| **RAEDIAN NEO / NEX AC Wallbox** *(Primaire Referentie)* | `raedian_charger` | RAEDIAN | `MODBUS` | Modbus TCP (Poort: 502) of RS-485 RTU (9600 8N1; Slave-ID: 1 of 2; FW V1.3.3+) | Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), IEC 61851 laadstatus, kabelvergrendeling & foutcodes. | Dynamische stroomregeling (6A tot 32A in stappen van 1A; <6A pauzeert sessie), Automatisch starten/stoppen & pauzeren/hervatten van sessies. | Aanbevolen Modbus TCP/RTU-referentie-integratie: leest alle driefasige stromen, spanningen en IEC 61851-statussen in één gebundeld verzoek uit; sub-seconde stroomregeling reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken. |
 | **SMA EV-laadpaal (7.4 / 22 / eCharger)** | `sma_evcharger` | SMA | `REST` | Standaardpoort: 80 / 443 | Actief vermogen (W), Cumulatieve energie (kWh), 3-fasenstromen (L1, L2, L3 in Ampère). | Enkel uitlezing (Alleen-lezen telemetrie — SMA EV-laadpaal vereist SEMP/SHM2 voor actieve stroomsturing). | Monitort het realtime laadvermogen en de sessie-energie van de SMA EV Charger voor nauwkeurige verwerking in het huishoudelijke energieoverzicht. |
 | **Schneider Electric EVlink (Wallbox / Pro AC)** | `schneider_evlink` | Schneider Electric | `OCPP` | Poort: 8887 | Actief laadvermogen (W), Energie (kWh), 3-fasenstromen (L1, L2, L3 in Ampère), 3-fasenspanningen. | Dynamische stroomregeling via SetChargingProfile (6A tot 32A), Faseomschakeling (1F / 3F). | Ingebouwde OCPP-setpointregeling voor vloeiend laden op zonne-overschot en het vermijden van capaciteitspieken. |
 | **Siemens VersiCharge GEN3 Wallbox** | `siemens_versicharge` | Siemens | `OCPP` | Poort: 8887, ws://<EMS-IP>:8887/<ChargePointID> | Realtime vermogen (W), Cumulatieve energie (kWh), 3-fasenstromen (L1, L2, L3 in Ampère), 3-fasenspanningen. | Dynamische stroomregeling (Ampère, 6A tot 32A), Faseomschakeling (1F / 3F). | Koppelt de Siemens VersiCharge GEN3 via OCPP aan GEMS en voert Vlaamse piekbewaking en zonne-overschotsturing uit. |
@@ -2595,17 +2595,17 @@ Verbindt Porsche-laadpalen rechtstreeks met GEMS zonder abonnement en bewaakt st
 
 - **Template-ID**: `raedian_gemini`
 - **Fabrikant / Merk**: RAEDIAN
-- **Ondersteunde Hardwaremodellen**: RAEDIAN Gemini Dubbele AC Zakelijke & Vloot-wallbox (Tot 2x 22kW, 44kW total)
-- **Communicatie-interface**: Modbus TCP via LAN (Standaardpoort: 502, Slave-ID: 1)
+- **Ondersteunde Hardwaremodellen**: RAEDIAN Gemini Dubbele AC Zakelijke & Vloot-wallbox (Tot 2x 22kW, 44kW totaal)
+- **Communicatie-interface**: Enkel Modbus TCP via LAN (Standaardpoort: 502, Slave-ID: 1; Firmware V1.0.3+; max. 1 gelijktijdige TCP-verbinding; Modbus RTU niet ondersteund)
 
 #### Uitgelezen Telemetrie door GEMS
-Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 & Socket 2 (W), Energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), stekkerstatus per laadaansluiting.
+Gecombineerd actief vermogen (W), Afzonderlijk laadvermogen Socket 1 & Socket 2 (W), Sessie-energie per laadaansluiting (kWh), Afzonderlijke 3-fasenstromen voor Socket 1 (L1, L2, L3) en Socket 2 (L1, L2, L3 in Ampère), 3-fasenspanningen, IEC 61851 laadstatus per aansluiting, kabelvergrendeling & foutcodes.
 
 #### Stuurbare Setpoints & Geschreven Data door GEMS
-Continue dynamische stroommodulatie (0A tot 64A totaalbereik, dynamisch verdeeld over Socket 1 & Socket 2), Modus per laadaansluiting (Eco / Snel / Uit).
+Dynamische totale stroommodulatie voor de volledige laadpaal (0A tot 64A in stappen van 1A; <6A pauzeert, 6A–12A activeert één aansluiting, >=12A verdeelt gelijkmatig over beide aansluitingen), Onafhankelijke Start/Stop & modus per laadaansluiting (Eco / Snel / Uit).
 
 #### Wat GEMS Concreet met dit Toestel Doet
-Geavanceerde load balancing voor dubbele laadaansluitingen: verdeelt het laadvermogen gelijktijdig over twee voertuigen, regelt de gecombineerde stroom dynamisch van 0A tot 64A en beschermt de hoofdzekering met maximaal zonnezelfverbruik.
+Geavanceerde load balancing voor dubbele laadaansluitingen: stuurt de gezamenlijke 0A–64A stroomlimiet zodat twee voertuigen de beschikbare capaciteit gelijkmatig delen, ondersteunt onafhankelijke Start/Stop per aansluiting zonder de andere te onderbreken en beschermt de hoofdzekering met maximaal zonnezelfverbruik.
 
 ---
 
@@ -2614,16 +2614,16 @@ Geavanceerde load balancing voor dubbele laadaansluitingen: verdeelt het laadver
 - **Template-ID**: `raedian_charger`
 - **Fabrikant / Merk**: RAEDIAN
 - **Ondersteunde Hardwaremodellen**: RAEDIAN NEO Series, RAEDIAN NEX Series AC Smart Wallbox (7.4kW, 11kW, 22kW)
-- **Communicatie-interface**: Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502, Slave-ID: 1 of 2)
+- **Communicatie-interface**: Modbus TCP via LAN of Wi-Fi (Standaardpoort: 502) of RS-485 Modbus RTU (9600 8N1; Standaard Slave-ID: 1 of 2; Firmware V1.3.3+; max. 1 gelijktijdige TCP-verbinding)
 
 #### Uitgelezen Telemetrie door GEMS
-Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), Socketstatus & foutcodes.
+Realtime actief laadvermogen (W), Sessie-energie (kWh), 3-fasen laadstromen (L1, L2, L3 in Ampère), 3-fasen laadspanningen (L1, L2, L3 in Volt), IEC 61851 laadstatus, kabelvergrendeling & foutcodes.
 
 #### Stuurbare Setpoints & Geschreven Data door GEMS
-Continue dynamische stroomregeling (Ampère, 6A tot 32A in stappen van 0,1A), Automatisch pauzeren & hervatten van sessies.
+Dynamische stroomregeling (6A tot 32A in stappen van 1A; <6A pauzeert sessie), Automatisch starten/stoppen & pauzeren/hervatten van sessies.
 
 #### Wat GEMS Concreet met dit Toestel Doet
-Aanbevolen Modbus TCP-referentie-integratie: leest alle driefasige stromen en spanningen in één gebundeld verzoek uit; sub-seconde stroomregeling reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.
+Aanbevolen Modbus TCP/RTU-referentie-integratie: leest alle driefasige stromen, spanningen en IEC 61851-statussen in één gebundeld verzoek uit; sub-seconde stroomregeling in stappen van 1A reageert onmiddellijk op zonne-overschotten en Vlaamse capaciteitspieken.
 
 ---
 

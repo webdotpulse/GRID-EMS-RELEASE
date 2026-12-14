@@ -973,12 +973,12 @@
 
         <div class="device-guide-card">
           <div class="guide-header">
-            <h4>RAEDIAN NEO / NEX / Gemini AC Wallbox (Modbus TCP)</h4>
+            <h4>RAEDIAN NEO / NEX / Gemini AC Wallbox (Modbus TCP / RTU)</h4>
             <span class="badge-pill badge-blue">Template: raedian_charger / raedian_gemini</span>
           </div>
           <div class="guide-body">
             <ol>
-              <li><strong>Network Connection:</strong> Connect your RAEDIAN wallbox to your home Wi-Fi or Ethernet network. Use the RAEDIAN app to confirm its local IP address (e.g. <code>192.168.1.120</code>). Modbus TCP port <code>502</code> is enabled by default on NEO/NEX; on <strong>RAEDIAN Gemini</strong>, open the local Gemini WebConfig and enable <strong>Load management with EMS</strong> to activate Modbus TCP current control (otherwise GEMS operates in read-only HTTPS telemetry mode).</li>
+              <li><strong>Network / Bus Connection:</strong> Connect your RAEDIAN wallbox to your local network (Ethernet or Wi-Fi; max <strong>1 concurrent Modbus TCP connection</strong>). <strong>NEO / NEX</strong> supports Modbus TCP (port <code>502</code>) and RS-485 Modbus RTU (<code>9600 8N1</code>) from Firmware <code>V1.3.3+</code> (Installer App <code>V1.2+</code>). <strong>RAEDIAN Gemini</strong> supports <strong>Modbus TCP only</strong> from Firmware <code>V1.0.3+</code> (RS-485 RTU is not supported): open the local Gemini WebConfig and enable <strong>Load management with EMS</strong> to activate port <code>502</code> Modbus TCP control (otherwise GEMS operates in read-only HTTPS telemetry mode).</li>
               <li><strong>Add in GEMS:</strong> In GEMS, go to <strong>Settings &rarr; Devices &rarr; + Add Device</strong>.
                 <ul>
                   <li><strong>Category:</strong> <em>EV Chargers</em></li>
@@ -988,7 +988,7 @@
                   <li><strong>Charging Mode:</strong> Choose <em>Eco (Solar Priority)</em> or <em>Fast</em>.</li>
                 </ul>
               </li>
-              <li><strong>Verify:</strong> Click <strong>Save Device</strong>. The status switches to <span class="badge-pill badge-green">● Online</span>. When a vehicle plugs in, GEMS monitors real-time charging wattage and automatically modulates current setpoints (6A–32A for NEO/NEX, 0A–64A for Gemini) according to your solar excess and Flanders peak capacity limits.</li>
+              <li><strong>Verify:</strong> Click <strong>Save Device</strong>. The status switches to <span class="badge-pill badge-green">● Online</span>. When a vehicle plugs in, GEMS monitors live charging wattage and IEC 61851 socket states and modulates current setpoints in 1&nbsp;A steps (6&nbsp;A&ndash;32&nbsp;A for NEO/NEX; 0&nbsp;A&ndash;64&nbsp;A whole-EVSE aggregate for Gemini, where 6&ndash;12&nbsp;A enables 1 socket and &ge;&nbsp;12&nbsp;A shares evenly across both sockets, alongside independent per-socket Start/Stop).</li>
             </ol>
           </div>
         </div>

@@ -973,12 +973,12 @@
 
         <div class="device-guide-card">
           <div class="guide-header">
-            <h4>RAEDIAN NEO / NEX / Gemini AC Wallbox (Modbus TCP)</h4>
+            <h4>RAEDIAN NEO / NEX / Gemini AC Wallbox (Modbus TCP / RTU)</h4>
             <span class="badge-pill badge-blue">Template: raedian_charger / raedian_gemini</span>
           </div>
           <div class="guide-body">
             <ol>
-              <li><strong>Netwerkverbinding:</strong> Verbind uw RAEDIAN-wallbox met uw lokale Wi-Fi- of Ethernetnetwerk. Controleer het lokale IP-adres in de RAEDIAN-app (bijv. <code>192.168.1.120</code>). Modbus TCP-poort <code>502</code> staat standaard aan op NEO/NEX; schakel op de <strong>RAEDIAN Gemini</strong> in de lokale Gemini WebConfig <strong>Load management with EMS</strong> in om actieve Modbus TCP-stroomregeling te activeren (anders leest GEMS uitsluitend telemetrie uit in alleen-lezen HTTPS-modus).</li>
+              <li><strong>Netwerk- of busverbinding:</strong> Verbind uw RAEDIAN-wallbox met uw lokale Ethernet- of Wi-Fi-netwerk (max. <strong>1 gelijktijdige Modbus TCP-verbinding</strong>). <strong>NEO / NEX</strong> ondersteunt Modbus TCP (poort <code>502</code>) en RS-485 Modbus RTU (<code>9600 8N1</code>) vanaf Firmware <code>V1.3.3+</code> (Installer App <code>V1.2+</code>). <strong>RAEDIAN Gemini</strong> ondersteunt <strong>uitsluitend Modbus TCP</strong> vanaf Firmware <code>V1.0.3+</code> (RS-485 RTU wordt niet ondersteund): schakel in de lokale Gemini WebConfig <strong>Load management with EMS</strong> in om Modbus TCP-stroomregeling op poort <code>502</code> te activeren (anders werkt GEMS in alleen-lezen HTTPS-telemetriemodus).</li>
               <li><strong>Toevoegen in GEMS:</strong> Ga in GEMS naar <strong>Instellingen &rarr; Toestellen &rarr; + Nieuw energietoestel toevoegen</strong>.
                 <ul>
                   <li><strong>Categorie:</strong> <em>EV-laadpalen</em></li>
@@ -988,7 +988,7 @@
                   <li><strong>Laadmodus:</strong> Kies <em>Eco (Zonne-prioriteit)</em> of <em>Fast</em>.</li>
                 </ul>
               </li>
-              <li><strong>Controleren:</strong> Klik op <strong>Opslaan</strong>. De status springt naar <span class="badge-pill badge-green">● Online</span>. Zodra een wagen wordt ingeplugd, bewaakt GEMS het realtime laadvermogen en regelt de stroomsetpoints automatisch bij (6A–32A voor NEO/NEX, 0A–64A voor Gemini) op basis van zonne-overschot en het Vlaams piekplafond.</li>
+              <li><strong>Controleren:</strong> Klik op <strong>Opslaan</strong>. De status springt naar <span class="badge-pill badge-green">● Online</span>. Zodra een wagen wordt ingeplugd, bewaakt GEMS het realtime laadvermogen en de IEC 61851-socketstatussen en regelt de stroomsetpoints automatisch bij in stappen van 1&nbsp;A (6&nbsp;A&ndash;32&nbsp;A voor NEO/NEX; 0&nbsp;A&ndash;64&nbsp;A gezamenlijk voor Gemini, waarbij 6&ndash;12&nbsp;A één aansluiting en &ge;&nbsp;12&nbsp;A beide aansluitingen gelijkmatig verdeeld vrijgeeft, met onafhankelijke Start/Stop per aansluiting).</li>
             </ol>
           </div>
         </div>
