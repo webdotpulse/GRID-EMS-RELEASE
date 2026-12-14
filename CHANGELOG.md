@@ -14,10 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v9.81.7] - 2026-12-14
+## [v9.82.0] - 2026-12-15
+
+### Added
+- **Unified 7-Market Contract & Supplier Preset Catalog (`BE` / `NL` / `DE` / `LU` / `FR` / `AT` / `CH`, `GRID-EMS-SERVER` Lockstep):**
+  - Added dedicated **Luxembourg (`Dynamic-LU`)** tariff wizard support with verified **8% VAT**, **Enovos Dynamic** preset, and **Creos 2026** volumetric grid-fee presets (`€0.0510/kWh` excl. VAT).
+  - Added a global **Customer Segment & VAT** selector (**Private / Residential**, **Business (Commercial VAT)**, and **Business — Net (0% VAT deductible)**) across all seven supported European markets, preserving explicit `0%` VAT optimization for VAT-deductible commercial sites.
+  - Added optional **custom 6-rate EDF Tempo tariff editing** (Bleu / Blanc / Rouge HC & HP rates) directly in the Contract configurator alongside official EDF reference presets, plus full dynamic formula editors and regional DNO presets for **France** (Enedis TURPE 7), **Austria** (aWATTar AT, smartENERGY, Spotty, oekostrom, Wiener Netze, Netz NÖ), and **Switzerland** (`CHF`, `8.1% MwSt`, EKZ, BKW, ewz, Groupe E, CKW).
+  - Added native support for **negative solar feed-in deductions (export bonuses)** on dynamic tariffs (such as Zonneplan's `-€0.0100/kWh` *Zonnebonus* in the Netherlands).
 
 ### Changed
-- **Maintenance & Documentation Synchronization (`v9.81.7`):** Synchronized updated quadrilingual (`EN` / `NL` / `FR` / `DE`) field manuals, hardware compatibility documentation, and signed appliance packages for release `v9.81.7`.
+- **Reconciled 2026 Energy Supplier Presets & Clean Structural Contract Modes (`GRID-EMS-SERVER` Lockstep):**
+  - Standardized all contract wizards, supplier presets, DNO presets, and both Edge and Cloud Strategy Advisors on a single synchronized 2026 tariff catalog across Belgium, the Netherlands, Germany, Luxembourg, France, Austria, and Switzerland while retaining full backwards compatibility for existing legacy direct-supplier profiles.
+  - Updated Wallonia and Brussels flat DNO presets (**ORES**, **RESA**, **Sibelga** 2026/2027) to include Belgian federal excise levies consistently alongside Flemish Fluvius presets, and ensured switching away from hourly (`60m`) supplier presets automatically restores quarter-hour (`15m`) spot settlement when appropriate.
+
+### Fixed
+- **Offline Scheduling for Fixed/TOU Markets, Luxembourg VAT & Address Country Detection (`GRID-EMS-SERVER` Lockstep):**
+  - Fixed a scheduling issue where spot-independent contracts (**EDF Tempo**, **France Heures Creuses / Pleines**, and **Swiss HT/NT Dual Tariff**) could stall autonomous battery optimization if external day-ahead spot feeds were temporarily unavailable.
+  - Corrected Luxembourg default VAT (`8%`) across live pricing, savings, and What-If simulations, anchored postal address country detection to the final address segment so Belgian streets containing foreign country names (such as *Rue de France* or *Avenue de Suisse*) are no longer misclassified, removed Belgian-only contract options from the Dutch Strategy Advisor, and fixed live tariff preview parity across all seven European markets.
+  - Added strict validation rejecting unknown contract types and out-of-range formula inputs on API saves while preserving backwards compatibility with existing installations.
 
 ---
 

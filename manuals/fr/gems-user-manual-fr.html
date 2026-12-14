@@ -786,7 +786,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version du Système</span>
-          <span class="cover-meta-val">GEMS v9.81.7</span>
+          <span class="cover-meta-val">GEMS v9.82.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">À Qui S'adresse Ce Guide</span>
@@ -1555,42 +1555,45 @@
         </td>
       </tr>
       <tr>
-        <td><strong>3. Dynamic-BE (EPEX Horaire Belgique)</strong></td>
-        <td>Particuliers ou entreprises en Belgique disposant d'un contrat dynamique horaire.</td>
+        <td><strong>3. Dynamic-BE (EPEX 15m / 60m Belgique)</strong></td>
+        <td>Particuliers ou entreprises en Belgique disposant d'un contrat dynamique quart-horaire ou horaire.</td>
         <td>
-          • <strong>Segment Client :</strong> <code>Particulier (TVA 6 %)</code> ou <code>Entreprise (TVA 21 %)</code>.<br>
-          • <strong>Préréglage Fournisseur Belge &amp; Date de Souscription :</strong> Pré-remplit les formules officielles vérifiées :<br>
-          &nbsp;&nbsp;– <code>consumption_multiplier</code> &amp; <code>consumption_adder</code> (appliqués à <code>EPEX * 0.001 * mult + adder</code>)<br>
-          &nbsp;&nbsp;– <code>injection_multiplier</code> &amp; <code>injection_adder</code> (gère les pénalités d'injection négative)<br>
-          &nbsp;&nbsp;– <code>Redevance Fixe Annuelle (€/an)</code>.
+          • <strong>Segment Client &amp; TVA :</strong> Choisissez <code>Particulier (TVA 6&nbsp;%)</code>, <code>Professionnel (TVA 21&nbsp;%)</code> ou <code>Professionnel — Net (0&nbsp;% TVA déductible)</code>.<br>
+          • <strong>Préréglages Fournisseurs Belges 2026 :</strong> Pré-remplit les formules HTVA 2026 vérifiées (Engie Dynamic, Luminus Dynamic, TotalEnergies Pixel Dynamic, Ecopower Dynamic, Eneco Dynamic, Bolt, Frank Energie BE, Mega, Dats 24, Octa+, Trevion, Aspiravi) avec multiplicateur spot, marge, redevance annuelle, injection solaire et granularité <code>15m</code> / <code>60m</code>.
         </td>
       </tr>
       <tr>
         <td><strong>4. Flex-BE (Plages Horaires + EPEX Mensuel)</strong></td>
         <td>Contrats belges variables/flex comportant les tranches Heures Pleines, Heures Creuses et Super-Dal (01:00–07:00).</td>
         <td>
-          • <strong>Supplément Pleines / Creuses / Super-Dal (€/kWh) :</strong> Tarif fournisseur propre à chaque tranche horaire.<br>
-          • <strong>Multiplicateur &amp; Terme Fixe d'Injection :</strong> Calcul de la rémunération d'injection solaire.<br>
+          • <strong>Supplément Pleines / Creuses / Super-Dal (€/kWh) :</strong> Tarif fournisseur pour Pleines (<code>07:00–22:00</code>), Creuses (<code>22:00–01:00 &amp; Week-ends</code>) et Super-Dal (<code>01:00–07:00</code>), plus multiplicateurs et redevance annuelle.<br>
           • <strong>Charger Automatiquement la Batterie en Fenêtre Super-Dal (01:00–07:00) :</strong> Interrupteur rapide + <strong>SoC Cible (%)</strong> pour remplir la batterie la nuit au tarif Super-Dal.
         </td>
       </tr>
       <tr>
         <td><strong>5. Dynamic-NL (EPEX 15m / 60m Pays-Bas)</strong></td>
-        <td>Ménages néerlandais disposant d'un contrat dynamique quart-horaire ou horaire aux Pays-Bas.</td>
+        <td>Ménages ou entreprises néerlandais disposant d'un contrat dynamique quart-horaire ou horaire aux Pays-Bas.</td>
         <td>
           • <strong>Granularité Spot :</strong> Choix entre <code>Quart d'heure 15 min (15m)</code> et <code>Moyenne horaire (60m)</code>.<br>
-          • <strong>Préréglages Fournisseurs NL :</strong> Inclut <strong>Vattenfall Nederland — FlexPrijs</strong> (<code>1,00× EPEX NL + 0,0211 €/kWh</code> de marge, <code>95,40 €/an</code> Vastrecht, préréglages HTVA d'Energiebelasting 2026 <code>0,09161 €/kWh</code> &amp; 2027 <code>0,08802 €/kWh</code>, <code>21 %</code> BTW, injection <code>1,00×</code>), <strong>Eneco Dynamic</strong> et <strong>Frank Energie Dynamic</strong> :<br>
-          &nbsp;&nbsp;– <code>Inkoopvergoeding Prélèvement / Injection (€/kWh)</code> (frais d'achat fournisseur)<br>
-          &nbsp;&nbsp;– <code>Energiebelasting (€/kWh, HTVA 21 %)</code> (préréglages 2026 <code>0,09161</code> et 2027 <code>0,08802 €/kWh</code>)<br>
-          &nbsp;&nbsp;– <code>Terugleverkosten (€/kWh)</code> (frais de réinjection solaire) &amp; <code>Vastrecht (€/an)</code>.
+          • <strong>Préréglages Fournisseurs NL 2026 :</strong> Inclut <strong>Zonneplan</strong> (avec prise en charge de la prime d'injection négative / <em>Zonnebonus</em>), <strong>Tibber NL</strong>, <strong>Frank Energie NL</strong>, <strong>Vattenfall FlexPrijs</strong>, <strong>NextEnergy</strong>, <strong>ANWB Energie</strong>, <strong>EnergyZero</strong> et <strong>Vandebron</strong> — avec Energiebelasting HTVA (2026 <code>0,09161</code> / 2027 <code>0,08802 €/kWh</code>) et <code>21&nbsp;%</code> BTW (ou <code>0&nbsp;%</code> Pro Net).
         </td>
       </tr>
       <tr>
         <td><strong>6. Dynamic-DE (EPEX 15m / 60m Allemagne &amp; &sect;14a Modul 3)</strong></td>
         <td>Foyers allemands sous contrat dynamique &sect;41a EnWG (Tibber DE, Ostrom, Octopus Energy DE, Rabot Charge, aWATTar DE, E.ON/Vattenfall/EnBW).</td>
         <td>
-          • <strong>EPEX Spot DE-LU (15m / 60m) + TVA 19 % :</strong> Cotation quart-horaire ou horaire plus marge fournisseur, abonnement annuel (<em>Grundpreis</em> €/an) et tarif fixe EEG.<br>
+          • <strong>EPEX Spot DE-LU (15m / 60m) + TVA 19&nbsp;% :</strong> Cotation quart-horaire ou horaire plus marge fournisseur, abonnement annuel (<em>Grundpreis</em> €/an) et tarif fixe EEG.<br>
           • <strong>Taxes Allemandes 2026 &amp; <em>Netzentgelte</em> &sect;14a EnWG Modul 3 :</strong> Préréglage 1 clic des taxes légales 2026 (<code>0,06656 €/kWh</code> HT) combiné à des <em>Netzentgelte</em> plats (<code>0,15556 €/kWh</code>) ou horaires variables <strong>&sect;14a EnWG Modul 3 (<code>NT / ST / HT</code>)</strong> (Westnetz, Bayernwerk, Netze BW) afin de charger en créneaux creux <code>NT</code> et d'éviter les pointes <code>17h00–21h00 HT</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>7. Luxembourg, France, Autriche &amp; Suisse (LU / FR / AT / CH)</strong></td>
+        <td>Installations au Luxembourg, en France, en Autriche et en Suisse avec grilles tarifaires, devises et GRD régionaux dédiés.</td>
+        <td>
+          • <strong>Luxembourg (<code>Dynamic-LU</code>) :</strong> Assistant EPEX DE-LU avec <code>TVA 8&nbsp;%</code>, préréglage <strong>Enovos Dynamic</strong> et GRD <strong>Creos 2026</strong> (<code>0,0510 €/kWh</code> HT).<br>
+          • <strong>France (<code>EDF Tempo</code>, <code>Heures Creuses / Pleines</code>, <code>Dynamic-FR</code>) :</strong> Éditeur 6 tarifs <strong>EDF Tempo</strong> (Bleu/Blanc/Rouge HC &amp; HP TTC modifiables + surplus EDF OA + précharge et délestage Jours Rouges), plages HC Enedis 7j/7 personnalisées et <code>Dynamic-FR</code> (<code>TVA 20&nbsp;%</code> + <strong>Enedis TURPE 7</strong>).<br>
+          • <strong>Autriche (<code>Dynamic-AT</code>) :</strong> EPEX Spot AT (<code>20&nbsp;% USt</code>), <strong>aWATTar AT</strong> (<code>1,03×</code>), <strong>smartENERGY</strong>, <strong>Spotty</strong>, <strong>oekostrom</strong> et GRD <strong>Wiener Netze / Netz NÖ</strong>.<br>
+          • <strong>Suisse (<code>Tarif Double HT/NT</code> &amp; <code>Dynamic-CH</code>) :</strong> Devise <code>CHF</code> native et précision <code>8,1&nbsp;% MwSt</code> avec préréglages 2026 (<strong>EKZ</strong>, <strong>BKW</strong>, <strong>ewz</strong>, <strong>Groupe E</strong>, <strong>CKW</strong>).
         </td>
       </tr>
     </tbody>

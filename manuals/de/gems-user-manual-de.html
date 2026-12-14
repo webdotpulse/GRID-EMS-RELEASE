@@ -785,7 +785,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System-Release</span>
-          <span class="cover-meta-val">GEMS v9.81.7</span>
+          <span class="cover-meta-val">GEMS v9.82.0</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Zielgruppe</span>
@@ -1553,34 +1553,27 @@
         </td>
       </tr>
       <tr>
-        <td><strong>3. Dynamic-BE (Belgischer EPEX-Tarif)</strong></td>
+        <td><strong>3. Dynamic-BE (Belgischer 15m-/60m-EPEX-Tarif)</strong></td>
         <td>Belgische Haushalte oder Unternehmen mit dynamischem Börsentarif.</td>
         <td>
-          • <strong>Kundensegment:</strong> <code>Privat (6&nbsp;% MwSt)</code> oder <code>Gewerbe (21&nbsp;% MwSt)</code>.<br>
-          • <strong>Belgische Anbietervorlage &amp; Abschlussdatum:</strong> Füllt verifizierte Anbieterformeln vor:<br>
-          &nbsp;&nbsp;&ndash; <code>consumption_multiplier</code> &amp; <code>consumption_adder</code> (auf <code>EPEX * 0.001 * mult + adder</code>)<br>
-          &nbsp;&nbsp;&ndash; <code>injection_multiplier</code> &amp; <code>injection_adder</code> (inkl. negativer Einspeiseentgelte)<br>
-          &nbsp;&nbsp;&ndash; <code>Jährlicher Grundpreis (&euro;/Jahr)</code>.
+          • <strong>Kundensegment &amp; MwSt.:</strong> Wählen Sie <code>Privat (6&nbsp;% MwSt)</code>, <code>Gewerbe (21&nbsp;% MwSt)</code> oder <code>Gewerbe &mdash; Netto (0&nbsp;% vorsteuerabzugsberechtigt)</code>.<br>
+          • <strong>Verifizierte belgische Anbietervorlagen 2026:</strong> Füllt aktuelle Netto-Anbieterformeln (Engie Dynamic, Luminus Dynamic, TotalEnergies Pixel Dynamic, Ecopower Dynamic, Eneco Dynamic, Bolt, Frank Energie BE, Mega, Dats 24, Octa+, Trevion, Aspiravi) inkl. Spot-Multiplikator, Aufschlag, Grundpreis, Einspeiseformel und <code>15m</code>-/<code>60m</code>-Abrechnung vor.
         </td>
       </tr>
       <tr>
         <td><strong>4. Flex-BE (Zeitfenster + Monats-EPEX)</strong></td>
         <td>Belgische variable/Flex-Verträge mit HT, NT und Super-Dal (01:00&ndash;07:00&nbsp;Uhr).</td>
         <td>
-          • <strong>Aufschlag HT / NT / Super-Dal (&euro;/kWh):</strong> Anbietertarif je Zeitfenster.<br>
-          • <strong>Einspeise-Multiplikator &amp; -Aufschlag:</strong> Berechnung der PV-Vergütung.<br>
+          • <strong>Aufschlag HT / NT / Super-Dal (&euro;/kWh):</strong> Anbietertarif für HT (<code>07:00&ndash;22:00</code>), NT (<code>22:00&ndash;01:00 &amp; Wochenende</code>) und Super-Dal (<code>01:00&ndash;07:00</code>) inkl. Spot-/Einspeise-Multiplikatoren und Grundpreis.<br>
           • <strong>Heimspeicher automatisch im Super-Dal laden (01:00&ndash;07:00):</strong> Ein-Klick-Schalter + <strong>Ziel-SoC (%)</strong>.
         </td>
       </tr>
       <tr>
         <td><strong>5. Dynamic-NL (Niederländischer 15m-/60m-EPEX)</strong></td>
-        <td>Niederländische Haushalte mit dynamischem Viertelstunden- oder Stundentarif.</td>
+        <td>Niederländische Haushalte oder Gewerbe mit dynamischem Viertelstunden- oder Stundentarif.</td>
         <td>
           • <strong>Abrechnungsintervall:</strong> <code>15-Minuten-Viertelstunde (15m)</code> oder <code>Stundenmittel (60m)</code>.<br>
-          • <strong>NL-Anbietervorlagen:</strong> Inkl. <strong>Vattenfall Nederland &mdash; FlexPrijs</strong> (<code>1,00&times; EPEX NL + 0,0211&nbsp;&euro;/kWh</code>, <code>95,40&nbsp;&euro;/Jahr</code> Vastrecht, Netto-Energiebelasting 2026: <code>0,09161&nbsp;&euro;/kWh</code> &amp; 2027: <code>0,08802&nbsp;&euro;/kWh</code>, <code>21&nbsp;%</code> BTW, <code>1,00&times;</code> Einspeisung), <strong>Eneco Dynamic</strong> und <strong>Frank Energie Dynamic</strong>:<br>
-          &nbsp;&nbsp;&ndash; <code>Inkoopvergoeding Bezug / Einspeisung (&euro;/kWh)</code><br>
-          &nbsp;&nbsp;&ndash; <code>Energiebelasting (&euro;/kWh netto zzgl. 21&nbsp;% BTW)</code><br>
-          &nbsp;&nbsp;&ndash; <code>Terugleverkosten (&euro;/kWh)</code> &amp; <code>Vastrecht (&euro;/Jahr)</code>.
+          • <strong>Verifizierte NL-Anbietervorlagen 2026:</strong> Inkl. <strong>Zonneplan</strong> (mit negativem Einspeisebonus / <em>Zonnebonus</em>), <strong>Tibber NL</strong>, <strong>Frank Energie NL</strong>, <strong>Vattenfall FlexPrijs</strong>, <strong>NextEnergy</strong>, <strong>ANWB Energie</strong>, <strong>EnergyZero</strong> und <strong>Vandebron</strong> &mdash; kombiniert mit Netto-Energiebelasting (2026: <code>0,09161</code> / 2027: <code>0,08802&nbsp;&euro;/kWh</code>) und <code>21&nbsp;%</code> BTW (oder <code>0&nbsp;%</code> Gewerbe Netto).
         </td>
       </tr>
       <tr>
@@ -1589,6 +1582,16 @@
         <td>
           • <strong>EPEX Spot DE-LU (15m / 60m) + 19&nbsp;% MwSt:</strong> Native Viertelstunden- oder Stunden-Börsenpreise plus Anbieteraufschlag, jährlicher <em>Grundpreis</em> (&euro;/Jahr) und feste EEG-Einspeisevergütung.<br>
           • <strong>Deutsche Umlagen 2026 &amp; &sect;14a EnWG Modul&nbsp;3 <em>Netzentgelte</em>:</strong> Ein-Klick-Vorlage für gesetzliche Abgaben/Umlagen 2026 (<code>0,06656&nbsp;&euro;/kWh</code> netto: <em>Stromsteuer, KWK-Umlage, Offshore-Netzumlage, &sect;19-StromNEV-Umlage, Konzessionsabgabe</em>) wahlweise mit pauschalen All-in-<em>Netzentgelten</em> (<code>0,15556&nbsp;&euro;/kWh</code>) oder zeitvariablen <strong>&sect;14a EnWG Modul&nbsp;3 (<code>NT / ST / HT</code>)</strong> VNB-Zeitfenstern (Westnetz, Bayernwerk, Netze BW), damit Heimspeicher und Wallboxen im günstigen <code>NT</code> laden und teure <code>17:00&ndash;21:00 HT</code>-Spitzen überbrücken.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>7. Luxemburg, Frankreich, Österreich &amp; Schweiz (LU / FR / AT / CH)</strong></td>
+        <td>Anlagen in Luxemburg, Frankreich, Österreich und der Schweiz mit eigenen Tarifmodellen, Währungen und VNB-Vorlagen.</td>
+        <td>
+          • <strong>Luxemburg (<code>Dynamic-LU</code>):</strong> Eigener EPEX-DE-LU-Assistent mit <code>8&nbsp;% MwSt.</code>, <strong>Enovos Dynamic</strong> und <strong>Creos 2026</strong> Netzentgelt-Vorlage (<code>0,0510&nbsp;&euro;/kWh</code> netto).<br>
+          • <strong>Frankreich (<code>EDF Tempo</code>, <code>Heures Creuses / Pleines</code>, <code>Dynamic-FR</code>):</strong> 6-Tarife-<strong>EDF-Tempo</strong>-Editor (anpassbare Bleu/Blanc/Rouge HC- &amp; HP-Bruttopreise + EDF-OA-Vergütung + Rote-Tage-Vorladung &amp; Lastabwurf), 7T/7-Enedis-HC-Fenster sowie <code>Dynamic-FR</code> (<code>20&nbsp;% TVA</code> + <strong>Enedis TURPE 7</strong>).<br>
+          • <strong>Österreich (<code>Dynamic-AT</code>):</strong> EPEX Spot AT (<code>20&nbsp;% USt</code>), <strong>aWATTar AT</strong> (<code>1,03&times;</code>), <strong>smartENERGY</strong>, <strong>Spotty</strong>, <strong>oekostrom</strong> sowie <strong>Wiener Netze / Netz NÖ</strong>.<br>
+          • <strong>Schweiz (<code>Schweizer HT/NT-Doppeltarif</code> &amp; <code>Dynamic-CH</code>):</strong> Native <code>CHF</code>-Währung und <code>8,1&nbsp;% MwSt.</code>-Präzision mit 2026-Vorlagen (<strong>EKZ</strong>, <strong>BKW</strong>, <strong>ewz</strong>, <strong>Groupe E</strong>, <strong>CKW</strong>).
         </td>
       </tr>
     </tbody>
