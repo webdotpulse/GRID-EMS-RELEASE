@@ -14,6 +14,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.80.1] - 2026-12-14
+
+### Changed
+- **Maintenance & Documentation Synchronization (`v9.80.1`):** Synchronized updated quadrilingual (`EN` / `NL` / `FR` / `DE`) field manuals, hardware compatibility documentation, and signed appliance packages for release `v9.80.1`.
+
+---
+
+## [v9.80.0] - 2026-12-14
+
+### Added
+- **Industrial Headless ARM64 Appliance Image (`ODROID-M1S`) & Onboard Hardware UART Auto-Discovery:**
+  - Added official support and automated release packaging for a headless Debian 13 (`arm64`) **Hardkernel ODROID-M1S** edge appliance image (`gems-os-image-odroid-m1s.img.xz`) sharing the unified signed `arm64` `.deb` OTA update stream, wired-only Ethernet hardening, automatic first-boot storage expansion, hardware watchdog supervision, and flash wear protection tailored for soldered eMMC storage.
+  - Extended automatic serial port discovery to detect active non-console onboard `/dev/ttyS*` hardware UARTs alongside USB P1/RS-485 adapters and existing expansion HAT UARTs, while automatically excluding active system serial consoles and unbacked virtual ports.
+
+---
+
 ## [v9.79.1] - 2026-12-13
 
 ### Fixed
