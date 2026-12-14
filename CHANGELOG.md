@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.6] - 2026-12-14
+
+### Fixed
+- **Belgian Dynamic Tariff Presets, Fluvius 2026 Regional DNO Rates & Direct Supplier Formula Sync (`GRID-EMS-SERVER` Lockstep):**
+  - Updated the built-in **Luminus Dynamic** preset to reflect the April 2026 Flemish residential tariff terms (including spot multiplier `1.019`, supplier markup with green power & CHP certificate fees `€0.0343/kWh` excl. VAT, annual standing fee `€70.75/yr` excl. VAT, solar feed-in deduction `€0.0127/kWh`, and hourly `60m` `Belpex H` settlement).
+  - Added official 2026 regional **Fluvius** DNO presets for all eight Flemish grid areas (Antwerpen, Halle-Vilvoorde, Imewo, Kempen, Limburg, Midden-Vlaanderen, West, and Zenne-Dijle) pre-filling accurate volumetric distribution tariffs plus federal levies and regional capacity tariff rates.
+  - Fixed direct supplier dynamic contract profiles (such as **Luminus Dynamic**, **Eneco Dynamic**, and **Engie Dynamic**) so formula adjustments saved from the cloud portal—including solar feed-in deductions—are applied accurately on the edge controller and displayed consistently in the local contract configurator.
+- **Verified 15-Minute Peak-Shaving Savings & Cloud Synchronization (`GRID-EMS-SERVER` Lockstep):**
+  - Updated cloud telemetry synchronization for Flemish installations to report the verified 15-minute averaged counterfactual unshaved peak and monthly peak-shaving savings breakdown alongside total monthly savings, ensuring cloud dashboards reflect exact 15-minute peak-shaving performance without inflation from brief load spikes.
+
+---
+
 ## [v9.81.5] - 2026-12-14
 
 ### Fixed
