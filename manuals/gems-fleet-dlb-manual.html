@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Applicable Release</span>
-            <span class="cover-meta-val">v9.80.1-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.81.0-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balancing Engine Cycle</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Confidential Field Reference</span>
-        <span>Documentation v9.80.1</span>
+        <span>Documentation v9.81.0</span>
       </div>
     </div>
 
@@ -647,6 +647,7 @@
       <li>Calculates <code>ShareA = AvailableClusterA / ActiveStations</code>.</li>
       <li>If local solar surplus is available, solar Amperes are distributed equally on top of grid headroom.</li>
       <li><strong>Automatic Shedding Protection:</strong> If <code>ShareA &lt; 6.0A</code>, GEMS calculates <code>MaxSupported = floor(AvailableClusterA / 6.0A)</code>. It allocates full available current across the first <em>MaxSupported</em> stations and safely suspends the remainder until headroom increases.</li>
+      <li><strong>ECO &amp; PV-Only Mode Respect:</strong> Chargers set to <code>ECO</code> or <code>PV Only</code> strictly remain on verified solar surplus (plus cheapest dynamic-tariff windows or active departure schedules in <code>ECO</code>) and never override into unmanaged grid charging or drain home batteries under Equal Share or Priority Fleet DLB.</li>
     </ul>
 
     <h2 class="subsection-title">3.2 Mode 2: Priority Queue (VIP First)</h2>

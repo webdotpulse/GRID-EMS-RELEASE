@@ -14,10 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v9.80.1] - 2026-12-14
+## [v9.81.0] - 2026-12-14
 
-### Changed
-- **Maintenance & Documentation Synchronization (`v9.80.1`):** Synchronized updated quadrilingual (`EN` / `NL` / `FR` / `DE`) field manuals, hardware compatibility documentation, and signed appliance packages for release `v9.80.1`.
+### Added
+- **Alfen Eve Double Automatic 2-Channel Detection & Unified Multi-Channel Power Flow (`GRID-EMS-SERVER` Lockstep):**
+  - Selecting the **Alfen Charger** Modbus TCP template on Unit ID `1` now automatically detects **Alfen Eve Double** dual-socket stations and exposes both sockets individually for live monitoring and per-socket mode control, while keeping existing manual two-device Unit ID `1` + Unit ID `2` setups cleanly separated without double-counting.
+  - Upgraded the local **Power Flow** view so multi-channel and multi-charger installations (including 2- to 4-bay EV Fleet setups) display live per-channel status, power, and mode directly in an integrated split-bay card with per-channel modal controls.
+
+### Fixed
+- **EV Fleet `ECO` Mode Solar Respect & Home Battery Drain Protection:**
+  - Fixed an issue where enabling EV Fleet Dynamic Load Balancing (`Equal Share`, `Priority`, or `FIFO`) caused chargers set to `ECO` mode to draw unmanaged grid power outside scheduled departure or cheapest dynamic-tariff windows, and prevented low/zero solar readings from triggering phantom solar-surplus charging.
+  - Strengthened the home battery discharge guard so active EV charging without sufficient solar surplus holds hybrid home batteries at `0 W` instead of draining stored battery energy into the vehicle (unless peak shaving, forced discharge, or an active VPP event requires battery discharge).
+  - Fixed multi-charger telemetry synchronization and per-channel mode switching so all channels of dual-socket and multi-device EV setups remain visible and individually controllable across both local and cloud dashboards, and stale dual-channel layouts clear cleanly when reverted to a single charger.
 
 ---
 

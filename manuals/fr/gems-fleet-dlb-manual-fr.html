@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version Applicable</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.80.1-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.81.0-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Cycle du Moteur DLB</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Référence Terrain Confidentielle</span>
-        <span>Documentation v9.80.1</span>
+        <span>Documentation v9.81.0</span>
       </div>
     </div>
 
@@ -645,6 +645,7 @@
       <li>Calcule <code>ShareA = AvailableClusterA / ActiveStations</code>.</li>
       <li>En présence d'un surplus solaire local, les ampères photovoltaïques sont répartis équitablement en sus de la marge réseau.</li>
       <li><strong>Protection par Délestage Automatique :</strong> Si <code>ShareA &lt; 6,0 A</code>, GEMS calcule <code>MaxSupported = floor(AvailableClusterA / 6,0 A)</code>. Il alloue le courant disponible aux premières bornes <em>MaxSupported</em> et met proprement en veille les bornes excédentaires jusqu'au retour d'une marge suffisante.</li>
+      <li><strong>Respect des modes ECO &amp; PV Only :</strong> Les bornes configurées en mode <code>ECO</code> ou <code>PV Only</code> restent strictement alimentées par le surplus solaire vérifié (ainsi que par les créneaux tarifaires les moins chers ou les horaires de départ actifs en mode <code>ECO</code>) et ne déclenchent jamais de charge réseau forcée ni de décharge des batteries domestiques en mode Equal Share ou Priority.</li>
     </ul>
 
     <h2 class="subsection-title">3.2 Mode 2 : Priority Queue (File Prioritaire VIP)</h2>

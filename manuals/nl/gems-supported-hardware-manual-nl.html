@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversie</span>
-          <span class="cover-meta-val" data-version-release>v9.80.1-release (Officiële Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.0-release (Officiële Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Ingebouwde Templates</span>
@@ -2333,9 +2333,9 @@
               <span class="badge badge-modbus">MODBUS</span><br>
               <span style="font-size: 7pt; color: #64748b;">Modbus TCP / Active Load Balancing-licentie (Standaardpoort: 502</span>
             </td>
-            <td>Actief laadvermogen (W), Totale energie (kWh), Laadstromen per fase (Ampère).</td>
-            <td>Modbus Slave max. laadstroom (<code>1210</code> IEEE-754 Float32 Ampère met station-watchdog) en contactor-faseomschakeling (<code>1215</code>: <code>1</code> = 1-Fase, <code>3</code> = 3-Fasen).</td>
-            <td>Aanbevolen Benelux Modbus TCP-integratie voor Alfen Eve Single &amp; Double Pro-line: sub-seconde zonne-overschotvolging, hoofdzekeringbeveiliging en automatische 1F/3F-omschakeling.</td>
+            <td>Actief laadvermogen (W), Totale energie (kWh), Laadstromen per fase (Ampère) en live status/vermogen per laadpunt op Eve Double-stations.</td>
+            <td>Modbus Slave max. laadstroom (<code>1210</code> IEEE-754 Float32 Ampère met station-watchdog), contactor-faseomschakeling (<code>1215</code>: <code>1</code> = 1-Fase, <code>3</code> = 3-Fasen) en afzonderlijke modusregeling per laadpunt op Eve Double.</td>
+            <td>Aanbevolen Benelux Modbus TCP-integratie voor Alfen Eve Single &amp; Double Pro-line: automatische 2-kanaalsdetectie op Eve Double, sub-seconde zonne-overschotvolging, hoofdzekeringbeveiliging en automatische 1F/3F-omschakeling.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -8087,22 +8087,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabrikant / Merk:</strong> Alfen</div>
-        <div><strong>Communicatie-interface:</strong> Modbus TCP / Active Load Balancing-licentie (Standaardpoort: 502, Slave-ID: 1)</div>
+        <div><strong>Communicatie-interface:</strong> Modbus TCP / Active Load Balancing-licentie (Standaardpoort: 502, Slave-ID: 1; detecteert automatisch laadpunt 2 op Unit-ID 2 bij Alfen Eve Double Pro-line, of voeg laadpunt 2 afzonderlijk toe met Unit-ID 2 voor onafhankelijke Fleet-laadpunten)</div>
         <div style="grid-column: span 2;"><strong>Ondersteunde Hardwaremodellen:</strong> Alfen Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direct Modbus TCP)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Uitgelezen Telemetrie</div>
-          <p>Actief laadvermogen (W), Totale energie (kWh), Laadstromen per fase (Ampère).</p>
+          <p>Actief laadvermogen (W), Totale energie (kWh), Laadstromen per fase (Ampère) en live status/vermogen per laadpunt op Eve Double-stations.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Stuurbare Setpoints</div>
-          <p>Modbus Slave max. laadstroom (<code>1210</code> IEEE-754 Float32 Ampère met station-watchdog) en contactor-faseomschakeling (<code>1215</code>: <code>1</code> = 1-Fase, <code>3</code> = 3-Fasen).</p>
+          <p>Modbus Slave max. laadstroom (<code>1210</code> IEEE-754 Float32 Ampère met station-watchdog), contactor-faseomschakeling (<code>1215</code>: <code>1</code> = 1-Fase, <code>3</code> = 3-Fasen) en afzonderlijke modusregeling per laadpunt op Eve Double.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rol &amp; Automatisering</div>
-          <p>Aanbevolen Benelux Modbus TCP-integratie voor Alfen Eve Single &amp; Double Pro-line: sub-seconde zonne-overschotvolging, hoofdzekeringbeveiliging en automatische 1F/3F-omschakeling.</p>
+          <p>Aanbevolen Benelux Modbus TCP-integratie voor Alfen Eve Single &amp; Double Pro-line: automatische 2-kanaalsdetectie op Eve Double, sub-seconde zonne-overschotvolging, hoofdzekeringbeveiliging en automatische 1F/3F-omschakeling.</p>
         </div>
       </div>
     </div>

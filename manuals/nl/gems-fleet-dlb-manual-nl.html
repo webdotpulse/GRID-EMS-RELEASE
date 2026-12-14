@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.80.1-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.81.0-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balanceringscyclus</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.80.1</span>
+        <span>Documentatie v9.81.0</span>
       </div>
     </div>
 
@@ -645,6 +645,7 @@
       <li>Berekent <code>ShareA = AvailableClusterA / ActiveStations</code>.</li>
       <li>Wanneer er lokaal zonne-overschot beschikbaar is, worden de extra zonne-ampères evenredig bovenop de beschikbare netruimte verdeeld.</li>
       <li><strong>Automatische Afschakelbeveiliging:</strong> Als <code>ShareA &lt; 6,0A</code>, berekent GEMS <code>MaxSupported = floor(AvailableClusterA / 6,0A)</code>. Het systeem wijst de beschikbare stroom toe aan de eerste <em>MaxSupported</em> laadpunten en zet de overige laadpunten veilig in pauzestand tot er weer voldoende stroomruimte vrijkomt.</li>
+      <li><strong>Respect voor ECO- &amp; PV-Only-modus:</strong> Laadpunten in <code>ECO</code>- of <code>PV Only</code>-modus blijven strikt op geverifieerd zonne-overschot (plus goedkoopste dynamische tariefuren of actieve vertrekschema's in <code>ECO</code>) en forceren onder Equal Share of Priority Fleet DLB geen ongewenste netafname of ontlading van thuisbatterijen.</li>
     </ul>
 
     <h2 class="subsection-title">3.2 Modus 2: Priority Queue (VIP Eerst)</h2>

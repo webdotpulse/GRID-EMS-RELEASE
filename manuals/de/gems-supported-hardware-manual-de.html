@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversion</span>
-          <span class="cover-meta-val" data-version-release>v9.80.1-release (Offizielles Release)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.0-release (Offizielles Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Vorlagen</span>
@@ -2331,11 +2331,11 @@
             <td><code>alfen_charger</code></td>
             <td>
               <span class="badge badge-modbus">MODBUS</span><br>
-              <span style="font-size: 7pt; color: #64748b;">Modbus TCP / Active Load Balancing Lizenz (Standardport: 502 / Slave-ID: 1)</span>
+              <span style="font-size: 7pt; color: #64748b;">Modbus TCP / Active Load Balancing Lizenz (Standardport: 502 / Slave-ID: 1; erkennt automatisch Ladepunkt 2 auf Unit-ID 2 bei Alfen Eve Double Pro-line</span>
             </td>
-            <td>Aktive Ladeleistung (W), Gesamtenergie (kWh), Ladeströme je Phase (A).</td>
-            <td>Modbus-Slave Maximalstrom (<code>1210</code> IEEE-754 Float32 A mit Stations-Watchdog) und Schütz-Phasenumschaltung (<code>1215</code>: <code>1</code> = 1-phasig, <code>3</code> = 3-phasig).</td>
-            <td>Bevorzugte Modbus-TCP-Integration für Alfen Eve Single &amp; Double Pro-line: subsekundenschnelle PV-Überschussführung, Hauptsicherungsschutz und automatische 1P/3P-Umschaltung.</td>
+            <td>Aktive Ladeleistung (W), Gesamtenergie (kWh), Ladeströme je Phase (A) sowie Live-Status und Leistung je Ladepunkt bei Eve Double-Stationen.</td>
+            <td>Modbus-Slave Maximalstrom (<code>1210</code> IEEE-754 Float32 A mit Stations-Watchdog), Schütz-Phasenumschaltung (<code>1215</code>: <code>1</code> = 1-phasig, <code>3</code> = 3-phasig) und getrennte Modussteuerung je Ladepunkt auf Eve Double.</td>
+            <td>Bevorzugte Modbus-TCP-Integration für Alfen Eve Single &amp; Double Pro-line: automatische 2-Kanal-Erkennung auf Eve Double, subsekundenschnelle PV-Überschussführung, Hauptsicherungsschutz und automatische 1P/3P-Umschaltung.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -8087,22 +8087,22 @@
 
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> Alfen</div>
-        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP / Active Load Balancing Lizenz (Standardport: 502 / Slave-ID: 1)</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP / Active Load Balancing Lizenz (Standardport: 502 / Slave-ID: 1; erkennt automatisch Ladepunkt 2 auf Unit-ID 2 bei Alfen Eve Double Pro-line, oder konfigurieren Sie Ladepunkt 2 separat als Unit-ID 2 für unabhängige Fleet-Ladepunkte)</div>
         <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Alfen Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direktes Modbus TCP)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
-          <p>Aktive Ladeleistung (W), Gesamtenergie (kWh), Ladeströme je Phase (A).</p>
+          <p>Aktive Ladeleistung (W), Gesamtenergie (kWh), Ladeströme je Phase (A) sowie Live-Status und Leistung je Ladepunkt bei Eve Double-Stationen.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
-          <p>Modbus-Slave Maximalstrom (<code>1210</code> IEEE-754 Float32 A mit Stations-Watchdog) und Schütz-Phasenumschaltung (<code>1215</code>: <code>1</code> = 1-phasig, <code>3</code> = 3-phasig).</p>
+          <p>Modbus-Slave Maximalstrom (<code>1210</code> IEEE-754 Float32 A mit Stations-Watchdog), Schütz-Phasenumschaltung (<code>1215</code>: <code>1</code> = 1-phasig, <code>3</code> = 3-phasig) und getrennte Modussteuerung je Ladepunkt auf Eve Double.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
-          <p>Bevorzugte Modbus-TCP-Integration für Alfen Eve Single &amp; Double Pro-line: subsekundenschnelle PV-Überschussführung, Hauptsicherungsschutz und automatische 1P/3P-Umschaltung.</p>
+          <p>Bevorzugte Modbus-TCP-Integration für Alfen Eve Single &amp; Double Pro-line: automatische 2-Kanal-Erkennung auf Eve Double, subsekundenschnelle PV-Überschussführung, Hauptsicherungsschutz und automatische 1P/3P-Umschaltung.</p>
         </div>
       </div>
     </div>

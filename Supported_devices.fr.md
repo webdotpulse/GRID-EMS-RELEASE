@@ -223,7 +223,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **ABL eM4 Single/Twin (SBCx)** | `abl_em4_charger` | ABL | `MODBUS` | Port par défaut : 502, ID d'unité : 255 ou 1 | Puissance active de charge (W, reg 0x300D), Énergie totale (kWh, reg 0x300F). | Modulation dynamique du courant de charge (A, reg 0x3001, 6 A à 32 A). | Contrôle Modbus direct : module le courant sur borne simple ou double prise pour suivre le surplus solaire et respecter les limites capacitaires flamandes sans interrompre la facturation professionnelle. |
 | **ABL eMH1 / eMH2 / eMH3** | `abl_emh_charger` | ABL | `MODBUS` | Port par défaut : 502, ID esclave : 1 | Puissance de charge en temps réel (W), Énergie de session (kWh). | Modulation du courant de charge (A, 6 A à 32 A). | Intègre les bornes ABL eMH existantes et récentes pour offrir une charge asservie au surplus solaire et un écrêtage automatisé des pointes. |
 | **AUTEL AC MaxiCharger** | `autel_charger` | AUTEL | `OCPP` | Port : 8887, ws://<EMS-IP>:8887/<ChargePointID> | Puissance de charge en temps réel (W), Énergie de session (kWh), État de connexion du véhicule, Courants triphasés (L1, L2, L3 en A), Tensions triphasées (L1, L2, L3 en V). | Modulation dynamique du courant via SetChargingProfile (6 A à 32 A), Commutation de phases (1P / 3P). | Charge résidentielle autonome via OCPP natif : adapte la vitesse de charge à l'excédent solaire et suspend la session durant les périodes de pointe tarifaire. |
-| **Alfen Charger** | `alfen_charger` | Alfen | `MODBUS` | Port par défaut : 502, ID esclave : 1 | Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A). | Courant max. esclave Modbus (`1210` Float32 IEEE-754 en A avec chien de garde) et commutation de phases par contacteur (`1215`: `1` = Monophasé, `3` = Triphasé). | Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single & Double Pro-line : suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P. |
+| **Alfen Charger** | `alfen_charger` | Alfen | `MODBUS` | Port par défaut : 502, ID esclave : 1 (détection auto prise 2 Eve Double sur Unit ID 2) | Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A), Télémétrie double prise. | Courant max. esclave Modbus (`1210` Float32 IEEE-754 en A avec chien de garde), commutation de phases (`1215`: `1` = Monophasé, `3` = Triphasé) et pilotage par prise. | Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single & Double Pro-line : détection automatique 2 prises, suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P. |
 | **Alpitronic Hypercharger (HYC50–400 DC / ISO 15118)** | `alpitronic_charger` | Alpitronic | `MODBUS` | Port par défaut : 502, Unit ID : 1 (Baie 1–8) | Puissance DC (W), Énergie de session (kWh), État connecteur, SoC EV ISO 15118 en direct (`0,01 %`), Garde puissance min/max EV, EVCCID & RFID | Limite de puissance DC dynamique avec protection plancher véhicule | Écrêtage de pointe pour bornes rapides DC avec garde automatique du seuil minimal véhicule et télémétrie SoC ISO 15118. |
 | **BMW i Wallbox (Connect/Pro)** | `bmw_charger` | BMW | `MODBUS` | Port par défaut : 502, ID esclave : 1 | Puissance de charge (W), Énergie de session (kWh). | Consigne dynamique de courant (A, 6 A à 32 A). | Régulation locale du courant sur réseau LAN ; coordonne la charge avec la production solaire domestique et les heures creuses EPEX. |
 | **Bender CC612 / CC613 / MENNEKES AMTRON (Modbus TCP / ISO 15118)** | `bender_charger` | Bender | `MODBUS` | Port par défaut : 502, Unit ID : 255 | Puissance de charge (W), Énergie cumulée (kWh), État CP (`122`), SoC EV ISO 15118 local (`740`/`730` & MENNEKES `2200`), EVCCID (`741`), RFID (`720`) | Modulation dynamique du courant (6A–32A) & commutation 1P/3P | Modulation Modbus TCP directe, écrêtage de pointe et lecture SoC EV ISO 15118 locale pour la charge cible par heure de départ. |
@@ -2092,16 +2092,16 @@ Charge résidentielle autonome via OCPP natif : adapte la vitesse de charge à l
 - **Identifiant du Modèle**: `alfen_charger`
 - **Fabricant / Marque**: Alfen
 - **Modèles Matériels Compatibles**: Alfen Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direct Modbus TCP)
-- **Interface de Communication**: Modbus TCP / licence Active Load Balancing (Port par défaut : 502, ID esclave : 1)
+- **Interface de Communication**: Modbus TCP / licence Active Load Balancing (Port par défaut : 502, ID esclave : 1 ; détecte automatiquement la prise 2 sur l'Unit ID 2 sur Alfen Eve Double Pro-line, ou ajoutez la prise 2 séparément en Unit ID 2 pour des baies Fleet indépendantes)
 
 #### Données de Télémétrie Lues par GEMS
-Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A).
+Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A) et statut/puissance en direct par prise sur les bornes Eve Double.
 
 #### Consignes Pilotables & Données Écrites par GEMS
-Courant max. esclave Modbus (`1210` Float32 IEEE-754 en A avec chien de garde) et commutation de phases par contacteur (`1215`: `1` = Monophasé, `3` = Triphasé).
+Courant max. esclave Modbus (`1210` Float32 IEEE-754 en A avec chien de garde), commutation de phases par contacteur (`1215`: `1` = Monophasé, `3` = Triphasé) et pilotage de mode indépendant par prise sur Eve Double.
 
 #### Rôle Pratique & Automatisation GEMS
-Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single & Double Pro-line : suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.
+Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single & Double Pro-line : détection automatique 2 prises sur Eve Double, suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.
 
 ---
 

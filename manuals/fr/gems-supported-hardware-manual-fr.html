@@ -701,7 +701,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version Logicielle</span>
-          <span class="cover-meta-val" data-version-release>v9.80.1-release (Tag Officiel)</span>
+          <span class="cover-meta-val" data-version-release>v9.81.0-release (Tag Officiel)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèles Natifs</span>
@@ -2333,9 +2333,9 @@
               <span class="badge badge-modbus">MODBUS</span><br>
               <span style="font-size: 7pt; color: #64748b;">Modbus TCP / licence Active Load Balancing (Port par défaut : 502</span>
             </td>
-            <td>Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A).</td>
-            <td>Courant max. esclave Modbus (<code>1210</code> Float32 IEEE-754 en A avec chien de garde) et commutation de phases par contacteur (<code>1215</code>: <code>1</code> = Monophasé, <code>3</code> = Triphasé).</td>
-            <td>Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single &amp; Double Pro-line : suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.</td>
+            <td>Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A) et statut/puissance en direct par prise sur les bornes Eve Double.</td>
+            <td>Courant max. esclave Modbus (<code>1210</code> Float32 IEEE-754 en A avec chien de garde), commutation de phases par contacteur (<code>1215</code>: <code>1</code> = Monophasé, <code>3</code> = Triphasé) et pilotage de mode indépendant par prise sur Eve Double.</td>
+            <td>Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single &amp; Double Pro-line : détection automatique 2 prises sur Eve Double, suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.</td>
           </tr>
           <tr class="matrix-device-row" data-cat="evse" data-preferred="0">
             <td>
@@ -8087,22 +8087,22 @@
 
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> Alfen</div>
-        <div><strong>Interface de Communication :</strong> Modbus TCP / licence Active Load Balancing (Port par défaut : 502, ID esclave : 1)</div>
+        <div><strong>Interface de Communication :</strong> Modbus TCP / licence Active Load Balancing (Port par défaut : 502, ID esclave : 1 ; détecte automatiquement la prise 2 sur l&#039;Unit ID 2 sur Alfen Eve Double Pro-line, ou ajoutez la prise 2 séparément en Unit ID 2 pour des baies Fleet indépendantes)</div>
         <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> Alfen Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direct Modbus TCP)</div>
       </div>
 
       <div class="capability-grid">
         <div class="cap-box read">
           <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
-          <p>Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A).</p>
+          <p>Puissance active de charge (W), Énergie totale (kWh), Courants de charge par phase (A) et statut/puissance en direct par prise sur les bornes Eve Double.</p>
         </div>
         <div class="cap-box control">
           <div class="cap-box-title">🎛️ Consignes Pilotables</div>
-          <p>Courant max. esclave Modbus (<code>1210</code> Float32 IEEE-754 en A avec chien de garde) et commutation de phases par contacteur (<code>1215</code>: <code>1</code> = Monophasé, <code>3</code> = Triphasé).</p>
+          <p>Courant max. esclave Modbus (<code>1210</code> Float32 IEEE-754 en A avec chien de garde), commutation de phases par contacteur (<code>1215</code>: <code>1</code> = Monophasé, <code>3</code> = Triphasé) et pilotage de mode indépendant par prise sur Eve Double.</p>
         </div>
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
-          <p>Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single &amp; Double Pro-line : suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.</p>
+          <p>Intégration Modbus TCP privilégiée au Benelux pour Alfen Eve Single &amp; Double Pro-line : détection automatique 2 prises sur Eve Double, suivi du surplus solaire sous la seconde, protection du disjoncteur principal et commutation automatique 1P/3P.</p>
         </div>
       </div>
     </div>

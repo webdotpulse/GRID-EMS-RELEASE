@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Gültige Softwareversion</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.80.1-release (Offizielle Ausgabe)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.81.0-release (Offizielle Ausgabe)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Regelzyklus Lastmanagement</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrauliche Fachreferenz</span>
-        <span>Dokumentation v9.80.1</span>
+        <span>Dokumentation v9.81.0</span>
       </div>
     </div>
 
@@ -646,6 +646,7 @@
       <li>Berechnet sekündlich <code>ShareA = VerfügbareClusterReserveA / AktiveLadepunkte</code>.</li>
       <li>Steht lokaler PV-Überschuss zur Verfügung, wird der Solarstrom gleichmäßig zusätzlich zur Netzreserve auf alle aktiven Ladepunkte verteilt.</li>
       <li><strong>Automatischer Phasen- &amp; Mindeststromschutz:</strong> Fällt <code>ShareA &lt; 6,0 A</code>, ermittelt GEMS <code>MaxUnterstützt = floor(VerfügbareClusterReserveA / 6,0 A)</code>, versorgt die ersten <em>MaxUnterstützt</em> Ladepunkte mit gültigem Ladestrom und versetzt die übrigen Ladepunkte sauber in den Pausenzustand, bis wieder ausreichend Leistung frei wird.</li>
+      <li><strong>Wahrung von ECO- &amp; PV-Only-Modus:</strong> Ladepunkte im Modus <code>ECO</code> oder <code>PV Only</code> bleiben strikt auf verifiziertem PV-Überschuss (zuzüglich günstigster dynamischer Tarifstunden oder aktiver Abfahrtspläne im Modus <code>ECO</code>) und lösen unter Equal Share oder Priority Fleet DLB weder ungewollten Netzbezug noch eine Entladung von Heimspeichern aus.</li>
     </ul>
 
     <h2 class="subsection-title" id="section-3-2">3.2 Modus 2: Priority Queue (Prioritätssteuerung / VIP zuerst)</h2>
