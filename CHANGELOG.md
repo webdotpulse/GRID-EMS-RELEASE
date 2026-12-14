@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.5] - 2026-12-14
+
+### Fixed
+- **Solar Forecast Post-Reboot Recovery & Cloud Synchronization (`GRID-EMS-SERVER` Lockstep):**
+  - Fixed an issue where starting up before the local network interface finished initializing could delay 24-hour solar PV forecast retrieval for 5 minutes and hold back cloud forecast updates for up to 15 minutes after an OTA firmware reboot.
+  - Reduced the retry backoff for transient startup network unavailability, automatically reset solar forecast retry timers as soon as cloud connectivity comes online, avoided pushing empty solar curves during transient outages, and skipped solar forecast syncing when solar forecasting is disabled on battery-only sites.
+
+---
+
 ## [v9.81.4] - 2026-12-14
 
 ### Fixed
