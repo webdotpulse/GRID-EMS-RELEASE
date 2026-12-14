@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.81.2] - 2026-12-14
+
+### Fixed
+- **Alfen Eve Unplugged Socket Idle Status:**
+  - Fixed an issue on **Alfen Eve Single/Double** chargers where a healthy, unplugged socket waiting in Alfen's standard Idle State (`E`) or operative standby was displayed as `Fault` on the Power Flow dashboard; GEMS now cross-checks the socket's live **Availability** state so healthy unplugged sockets display `Idle` while genuinely inoperative/faulted sockets continue to report `Fault`.
+
+---
+
 ## [v9.81.1] - 2026-12-14
 
 ### Fixed
