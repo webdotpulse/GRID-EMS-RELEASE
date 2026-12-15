@@ -14,6 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.82.2] - 2026-12-15
+
+### Security
+- **Appliance Update, Network Validation & Remote Access Hardening (`GRID-EMS-SERVER` Lockstep):**
+  - Hardened firmware update staging, device and outbound network target validation, local administrative rate limits, WebSocket connection caps, and EEBUS grid-operator curtailment peer authorization.
+  - Excluded alert webhook URLs from remote settings snapshots and scrubbed sensitive authentication tokens from forwarded diagnostic logs.
+
+### Fixed
+- **Main Breaker Safety, Flanders Peak Shaving, Multi-Market Pricing, Forecasting, Protocols & Stability (`GRID-EMS-SERVER` Lockstep):**
+  - Strengthened per-phase **Main Breaker Protection** so single-phase EV chargers and batteries without an explicit phase assignment can no longer mask live overloads on other phases, added accurate `230 W/A` current scaling for 3×230V delta two-wire battery connections (`L1-L2`, `L2-L3`, `L3-L1`), and hardened current-direction inference against reactive loads and asymmetric 3×230V delta loads.
+  - Improved **Flanders Capacity Tariff** EV peak shaving to cap planned EV charging against remaining 15-minute grid headroom, prevent rapid start/stop contactor cycling via pause cooldown hysteresis, keep `"eco"` mode inside the configured ramp-up deadband, and enforce the 1st-of-month 15-minute grace window on smart-meter monthly peak registers.
+  - Excluded solar production certificates (GSC) from battery arbitrage export valuation so batteries do not discharge prematurely during low-price hours, excluded offline or faulted devices from live dashboard power totals, and improved **VDE-AR-N 4105** phase-imbalance protection, **BNetzA §14a** multi-heat-pump and priority EV dimming, automatic 1P/3P solar phase switching, fleet equal-share solar redistribution, VPP charging stability, and multi-rule smart relay control.
+  - Preserved explicit `0%` VAT for German VAT-deductible commercial (`business_net`) dynamic contracts, Flemish capacity tariffs, and Dutch export floors; converted Swiss (`CH`) day-ahead spot prices from EUR to CHF using a cached daily ECB reference exchange rate with an automatic fallback feed; corrected Austrian default dynamic markup to avoid double VAT; and aligned default tariff timezones automatically by country.
+  - Improved **EDF Tempo** calendar reliability so manual today-color overrides never alter unlogged historical days and promoted Red days persist cleanly across the `06:00` rollover during temporary internet outages.
+  - Improved **Savings Reports**, **What-If Simulations**, and **Solar Forecasting** accuracy: lifted 62-day cutoffs on annual/lifetime Flanders peak shaving and smart EV savings, included dedicated PV production submeters in hourly rollups, eliminated negative-price EV double-counting, hydrated Belgian/Luxembourg dynamic defaults in What-If comparisons, added per-inverter AC clipping, weather irradiance hour alignment, solar cell temperature derating, and live unrolled export tracking for Dutch annual export caps.
+  - Resolved retried cloud commands being marked failed after already executing, improved OCPP smart-charging proxy protection and OCPP 2.0.1 meter scaling, fixed Energy Sharing Cluster keepalive refreshes and ramp-rate progression, improved dual-socket Alfen and custom Modbus safety clamping, chunked historical database pruning for Raspberry Pi SD-card reliability, restored the live solar curtailment indicator on Power Flow, and prevented background refreshes from overwriting unsaved Settings edits.
+
+---
+
 ## [v9.82.1] - 2026-12-15
 
 ### Fixed
