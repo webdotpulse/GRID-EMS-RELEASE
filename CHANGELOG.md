@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.82.1] - 2026-12-15
+
+### Fixed
+- **Battery Charge Stability, Meterless Active 0 W Hold, Post-Upgrade Preset Preservation & Boot Resilience (`GRID-EMS-SERVER` Lockstep):**
+  - Fixed a control-loop race on meterless AC retrofit batteries (such as **Solis** AC-coupled storage) where fast smart-meter updates immediately after engaging an active `0 W` hold could be misinterpreted as solar surplus and repeatedly release the hold back into uncommanded grid charging.
+  - Eliminated periodic grid force-charging oscillations under **Main Breaker Protection** and **Flanders Capacity Tariff** ceilings caused by fast smart-meter readings updating ahead of slower inverter telemetry during battery power ramp-up, while preserving instant safety throttling on real phase overloads.
+  - Fixed annual maintenance cleanup of grid voltage diagnostic events so historical records older than 365 days prune cleanly without errors.
+  - Automatically preserved existing energy supplier presets during firmware upgrades so post-update cloud synchronization does not clear the active supplier preset.
+  - Improved post-reboot startup reliability by waiting for local network readiness before launching the controller service, suppressing transient startup meter/charger/solar-forecast noise while interfaces initialize, and avoiding redundant permission warnings on optional web ports when running behind the local web proxy.
+
+---
+
 ## [v9.82.0] - 2026-12-15
 
 ### Added
