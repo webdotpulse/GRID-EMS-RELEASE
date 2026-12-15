@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.82.3] - 2026-12-15
+
+### Fixed
+- **Round-2 Deep-Dive Hardening — Electrical Safety, Protocols, Pricing, Hardware Drivers & Dashboard Accuracy (`GRID-EMS-SERVER` Lockstep):**
+  - Strengthened **Main Breaker**, **German VDE-AR-N 4105 Schieflast**, **§14a EnWG / EEBUS**, and **Fleet Load Balancing** protection for 2-phase EV onboard chargers, Belgian `3×230 V` delta single-phase charging, autonomous Self-Use hybrid batteries, offline/read-only chargers, and configured grid-import ceilings.
+  - Resolved PV curtailment deadlocks on hybrid inverters during active battery discharge, improved smooth setpoint ramp filtering against wrong-way overshoot on sudden target drops, stabilized VPP discharge pacing on mixed-speed meters, and corrected clear-sky 7-day solar health alignment and temperature-derating accuracy.
+  - Hardened **OCPP 1.6-J / 2.0.1**, **EEBUS LPC/LPP**, **IEC 60870-5-104**, **DSO Modbus**, **Energy Sharing Cluster**, and **LocalBus / MQTT** integrations for accurate line-to-line voltage and 3×230 V delta power math, clean EV unplug resets, failsafe timer recovery, non-operational test-frame isolation, and continuous 15-minute energy reconciliation.
+  - Corrected negative retail-price solar self-consumption savings, `business_net` (0% VAT) handling across all tariff modes, French **EDF Tempo** annual standing-charge VAT calculation and autumn DST day transitions, German **§14a Modul 3** grid-fee isolation, What-If benchmark isolation, Austrian catalog defaults, and Dashboard daily/monthly energy conservation charts.
+  - Improved hardware driver reliability and recovery across **SMA**, **Solis**, **Huawei**, **RAEDIAN Gemini**, **Linky TIC**, **Austrian/Swiss DLMS**, and **Custom Modbus** devices, preserved historical telemetry across backup restores, protected locally configured alert webhooks across cloud settings updates, and ensured Swiss (`CHF`) currency display consistency across advisors and replay views.
+
+---
+
 ## [v9.82.2] - 2026-12-15
 
 ### Security
