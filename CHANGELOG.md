@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.83.0] - 2026-12-15
+
+### Added
+- **Annual & All-Time Estimated Savings Cloud Synchronization (`GRID-EMS-SERVER` Lockstep):**
+  - Extended cloud telemetry synchronization to report verified **Year-to-Date** and **All-Time (Lifetime)** estimated GRID-EMS financial savings alongside daily and monthly totals, giving homeowners and multi-site operators full historical savings parity in the cloud portal—including savings recorded locally prior to cloud pairing.
+
+---
+
 ## [v9.82.3] - 2026-12-15
 
 ### Fixed
