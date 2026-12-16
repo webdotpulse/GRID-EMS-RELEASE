@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.83.2] - 2026-12-16
+
+### Fixed
+- **Meter-Equipped Hybrid Battery PV Charging During Peak-Tariff Hold & Zero-Export Configuration Clarity (`GRID-EMS-SERVER` Lockstep):**
+  - Fixed an issue in **Dynamic Forecast** mode where hybrid inverters with their own wired grid meter (such as **Solis** and **Huawei**) could remain locked in an active `0 W` battery hold during pre-peak `"hold"` slots even when surplus solar PV was exporting to the grid, preventing excess solar power from charging the battery while capacity was available. GEMS now cleanly releases the active hold to native Self-Use whenever live PV surplus is detected (while still blocking premature discharge on net import deficits and preserving explicit morning `solar_hold` headroom reservation).
+  - Clarified **Allowed Grid Export (kW)** and **Base Export Price Threshold** guidance across the Settings UI (EN/NL/FR/DE) and quadrilingual user/installer manuals so `0 kW` is clearly identified as unlimited fuse capacity and strict `0 W` Zero-Export setup (`Active Inverter Curtailment` with threshold `999` or via the **Strategy Advisor**) is immediately clear.
+
+---
+
 ## [v9.83.1] - 2026-12-16
 
 ### Fixed

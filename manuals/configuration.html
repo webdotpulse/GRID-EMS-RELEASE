@@ -356,7 +356,7 @@
                 <td><code>allowed_grid_export_kw</code></td>
                 <td>Float (kW)</td>
                 <td><code>0.0</code></td>
-                <td>Hard limit on continuous grid export. Set to <code>0.0</code> for strict zero-export in the Netherlands.</td>
+                <td>Optional continuous grid export cap in kW (<code>0.0</code> = unlimited / physical fuse capacity). For strict 0 W Zero-Export (NL/DE/FR), enable <code>active_inverter_curtailment</code> and set <code>min_profitable_export_price</code> to <code>999</code>.</td>
               </tr>
               <tr>
                 <td><code>active_inverter_curtailment</code></td>

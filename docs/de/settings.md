@@ -74,7 +74,7 @@ Diese Einstellungsgruppe legt das grundlegende Verhalten des EMS fest — also d
 * **`allowed_grid_import_kw`**
   * **Beschreibung:** Dauerhafte harte Obergrenze für den Netzbezug in kW.
 * **`allowed_grid_export_kw`**
-  * **Beschreibung:** Dauerhafte harte Obergrenze für die PV-Netzeinspeisung in kW (`0.0` für strikte Nulleinspeisung).
+  * **Beschreibung:** Optionale dauerhafte Obergrenze für die PV-Netzeinspeisung in kW (`0.0` = unbegrenzt / physikalische Anschlussleistung; `0.0` aktiviert **keine** Nulleinspeisung). Für strikte `0 W` Nulleinspeisung (NL/DE/FR) aktivieren Sie `active_inverter_curtailment` und setzen `min_profitable_export_price` auf `999`.
 
 ---
 

@@ -350,7 +350,7 @@
                 <td><code>allowed_grid_export_kw</code></td>
                 <td>Float (kW)</td>
                 <td><code>0.0</code></td>
-                <td>Limite stricte d'injection continue vers le réseau. Réglez sur <code>0.0</code> pour un zéro-export intégral.</td>
+                <td>Plafond optionnel d'injection continue vers le réseau en kW (<code>0.0</code> = illimité / capacité physique du disjoncteur). Pour une zéro-injection stricte 0 W (NL/DE/FR), activez <code>active_inverter_curtailment</code> et réglez <code>min_profitable_export_price</code> sur <code>999</code>.</td>
               </tr>
               <tr>
                 <td><code>active_inverter_curtailment</code></td>

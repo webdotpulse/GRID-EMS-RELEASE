@@ -74,7 +74,7 @@ Deze groep instellingen bepaalt het kerngedrag van het EMS: hoe het samenwerkt m
 * **`allowed_grid_import_kw`**
   * **Beschrijving:** Continue harde bovengrens op het afnamevermogen uit het net in kW.
 * **`allowed_grid_export_kw`**
-  * **Beschrijving:** Continue harde bovengrens op teruglevering aan het net in kW (stel in op `0.0` voor strikte zero-export).
+  * **Beschrijving:** Optionele continue bovengrens op teruglevering aan het net in kW (`0.0` = onbegrensd / fysieke zekeringscapaciteit; `0.0` schakelt **geen** nul-teruglevering in). Voor strikte `0 W` nul-teruglevering (NL/DE/FR) schakelt u `active_inverter_curtailment` in en stelt u `min_profitable_export_price` in op `999`.
 
 ---
 

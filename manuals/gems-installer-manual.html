@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.83.1-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.83.2-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -996,7 +996,7 @@
         <td><code>Allowed Grid Export (kW)</code></td>
         <td>Auto (or manual kW)</td>
         <td>
-          Maximum continuous power allowed to be injected into the utility grid. Set to <code>0.0 kW</code> for strict <strong>zero-export compliance</strong> (inverter is dynamically throttled to match house consumption).
+          Optional continuous power cap allowed to be injected into the utility grid (leave at <code>0</code> to use physical fuse capacity; <code>0</code> does not enable Zero-Export). For strict <strong>0 W zero-export compliance</strong> (NL/DE/FR), enable <strong>Active Inverter Curtailment</strong> with <strong>Base Export Price Threshold</strong> set to <code>999</code> or select <strong>Strict 0 W Zero Export</strong> in the Strategy Advisor.
         </td>
       </tr>
       <tr>

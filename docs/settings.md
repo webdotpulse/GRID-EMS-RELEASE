@@ -74,7 +74,7 @@ This group of settings defines the core behavior of the EMS, governing how it in
 * **`allowed_grid_import_kw`**
   * **Description:** A continuous hard cap on grid import power in kW.
 * **`allowed_grid_export_kw`**
-  * **Description:** A continuous hard cap on solar grid feed-in in kW (set to `0.0` for strict zero-export).
+  * **Description:** Optional continuous hard cap on solar grid feed-in in kW (`0.0` = unlimited / use physical fuse capacity; `0.0` does **not** enable Zero-Export). For strict `0 W` Zero-Export (NL/DE/FR), enable `active_inverter_curtailment` and set `min_profitable_export_price` to `999`.
 
 ---
 

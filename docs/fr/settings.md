@@ -74,7 +74,7 @@ Ce groupe de paramètres définit le comportement fondamental de l'EMS : son int
 * **`allowed_grid_import_kw`**
   * **Description :** Limite stricte continue sur la puissance prélevée au réseau en kW.
 * **`allowed_grid_export_kw`**
-  * **Description :** Limite stricte continue sur la puissance injectée au réseau en kW (régler sur `0.0` pour un zéro-export strict).
+  * **Description :** Plafond continu optionnel sur la puissance injectée au réseau en kW (`0.0` = illimité / capacité physique du disjoncteur ; `0.0` n'active **pas** le zéro-export). Pour un zéro-export strict `0 W` (NL/DE/FR), activez `active_inverter_curtailment` et réglez `min_profitable_export_price` sur `999`.
 
 ---
 
