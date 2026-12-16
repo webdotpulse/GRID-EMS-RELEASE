@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.83.3] - 2026-12-16
+
+### Changed
+- **Alfen NG9xx Driver Display Name (`GRID-EMS-SERVER` Lockstep):**
+  - Renamed the existing Alfen Modbus TCP charger driver display name from **Alfen Charger** to **Alfen NG9xx** across device setup, hardware catalogs, and quadrilingual hardware manuals to clearly distinguish NG9xx Eve Single / Eve Double models from upcoming Alfen generations while preserving full compatibility with existing installations.
+
+---
+
 ## [v9.83.2] - 2026-12-16
 
 ### Fixed
@@ -27,9 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Dual-Socket EV Charger Stability (Alfen Eve Double & RAEDIAN Gemini) & Faster Telemetry Sync:**
-  - Eliminated repeated 30-second current throttling and Socket 2 start/stop cycling on auto-detected dual-socket **Alfen Eve Double** and **RAEDIAN Gemini** wallboxes when charging two single-phase vehicles simultaneously across phase-rotated grid phases under **Flanders Capacity Tariff** ceilings.
-  - Added smart-meter-to-charger ramp settling for EV charging under Flanders capacity ceilings so fast smart-meter readings during vehicle wake-up are no longer mistaken for sudden household loads before the charger's next telemetry refresh, while preserving immediate throttling for genuine household appliances and main-breaker protection.
-  - Added dual-socket split hysteresis on **Alfen Eve Double** stations to prevent contactor chatter when available capacity fluctuates near the `12 A` dual-socket boundary, and reduced dual-socket polling latency by streamlining redundant register reads.
+  - Eliminated repeated 30-second current throttling, 60-second restart/pause cycles, and plug-in ramp drops on auto-detected dual-socket **Alfen Eve Double** and **RAEDIAN Gemini** wallboxes under **Flanders Capacity Tariff** ceilings, accounting for charger meter reporting lag during startup and vehicle plug-in while still throttling immediately for genuine household loads and main-breaker protection.
+  - Improved dual-socket load sharing on **Alfen Eve Double** stations so actively charging vehicles receive priority below `12 A`, finished or idle plugged-in vehicles automatically yield surplus capacity to an actively charging partner after a short grace period while keeping a `6 A` ready signal for instant wake-up, and mixed per-socket charge modes (such as Socket 1 on `Eco`/`Solar Only` and Socket 2 on `Charge Now`) remain strictly isolated.
+  - Added dual-socket split hysteresis near the `12 A` boundary, accurate per-phase Main Breaker Protection for phase-rotated dual-socket wallboxes (preventing false battery throttling or spurious step-downs), reduced idle Modbus setpoint churn when no vehicle is plugged in, eliminated brief home-battery hold flickers when an EV pauses, and hardened dual-socket polling timeouts and error recovery so transient glitches never reset the second socket's state.
 
 ---
 

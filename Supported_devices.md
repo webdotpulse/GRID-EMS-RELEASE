@@ -223,7 +223,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **ABL eM4 Single/Twin (SBCx)** | `abl_em4_charger` | ABL | `MODBUS` | Default Port: 502, Unit ID: 255 ... | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Direct Modbus control: throttles single or... |
 | **ABL eMH1 / eMH2 / eMH3** | `abl_emh_charger` | ABL | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-time Charging Power (W), 3-Phase Charging Currents (L1, L2, L3 in Amps) | Dynamic Charging Current Throttling (... | Integrates legacy and modern ABL eMH charg... |
 | **AUTEL AC MaxiCharger** | `autel_charger` | AUTEL | `OCPP` | Port: 8887, ws://<EMS-IP>:8887/<... | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Charging Currents (L1, L2, L3 in Amps) (+1 more) | Dynamic Charging Current Throttling (... | Autonomous residential charging over nativ... |
-| **Alfen Charger** | `alfen_charger` | Alfen | `MODBUS` | Default Port: 502, Slave ID: 1 (auto-detects Eve Double Socket 2 on Unit ID 2) | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Currents, Dual-Socket Telemetry | Dynamic Charging Current Throttling (6A–32A), 1P/3P Phase Switching & Per-Socket Mode Control | Preferred Modbus TCP integration for Alfen Eve Single & Double Pro-line: automatic 2-socket detection, sub-second dynamic load balancing, and solar surplus tracking. |
+| **Alfen NG9xx** | `alfen_charger` | Alfen | `MODBUS` | Default Port: 502, Slave ID: 1 (auto-detects Eve Double Socket 2 on Unit ID 2) | Real-time Charging Power (W), Cumulative Session Energy (kWh), 3-Phase Currents, Dual-Socket Telemetry | Dynamic Charging Current Throttling (6A–32A), 1P/3P Phase Switching & Per-Socket Mode Control | Preferred Modbus TCP integration for Alfen NG9xx (Eve Single & Double Pro-line): automatic 2-socket detection, sub-second dynamic load balancing, and solar surplus tracking. |
 | **Alpitronic Hypercharger (HYC50–400 DC / ISO 15118)** | `alpitronic_charger` | Alpitronic | `MODBUS` | Default Port: 502, Unit ID: 1 (Bay 1–8) | Real-time DC Charging Power (W), Session Energy (kWh), Connector State, Live ISO 15118 EV SoC (`0.01%`), EV Min/Max DC Power Guard, EVCCID & RFID | Dynamic DC Power Limit Guarded Against Vehicle Min/Max Floor | Commercial DC fast-charger peak shaving with automatic vehicle min-power floor protection and live ISO 15118 SoC telemetry. |
 | **BMW i Wallbox (Connect/Pro)** | `bmw_charger` | BMW | `MODBUS` | Default Port: 502, Slave ID: 1 | Real-time Charging Power (W), Cumulative Session Energy (kWh) | Dynamic Charging Current Throttling (... | Local LAN current regulation; coordinates ... |
 | **Bender CC612 / CC613 / MENNEKES AMTRON (Modbus TCP / ISO 15118)** | `bender_charger` | Bender | `MODBUS` | Default Port: 502, Unit ID: 255 | Real-time Charging Power (W), Cumulative Energy (kWh), CP State (`122`), Local ISO 15118 EV SoC (`740`/`730` & MENNEKES `2200`), EVCCID (`741`), RFID (`720`) | Dynamic Charging Current Throttling (6A–32A) & 1P/3P Phase Switching | Direct Modbus TCP current modulation, peak shaving, and local ISO 15118 EV SoC readout for Target-SoC departure charging. |
@@ -2085,11 +2085,11 @@ Autonomous residential charging over native OCPP: adjusts charging speed to sola
 
 ---
 
-### 3.5 Alfen Charger
+### 3.5 Alfen NG9xx
 
 - **Template Identifier**: `alfen_charger`
 - **Manufacturer / Vendor**: Alfen
-- **Supported Hardware Models**: Alfen Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direct Modbus TCP)
+- **Supported Hardware Models**: Alfen NG9xx — Eve Single Pro-line, Eve Single S-line, Eve Double Pro-line (Direct Modbus TCP)
 - **Communication Interface**: Modbus TCP / Active Load Balancing license (Default Port: 502, Slave ID: 1; automatically detects Socket 2 on Unit ID 2 for Alfen Eve Double Pro-line, or configure Socket 2 separately as Unit ID 2 for independent Fleet bays)
 
 #### Telemetry Data Read by GEMS
