@@ -14,6 +14,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.83.1] - 2026-12-16
+
+### Fixed
+- **Dual-Socket EV Charger Stability (Alfen Eve Double & RAEDIAN Gemini) & Faster Telemetry Sync:**
+  - Eliminated repeated 30-second current throttling and Socket 2 start/stop cycling on auto-detected dual-socket **Alfen Eve Double** and **RAEDIAN Gemini** wallboxes when charging two single-phase vehicles simultaneously across phase-rotated grid phases under **Flanders Capacity Tariff** ceilings.
+  - Added smart-meter-to-charger ramp settling for EV charging under Flanders capacity ceilings so fast smart-meter readings during vehicle wake-up are no longer mistaken for sudden household loads before the charger's next telemetry refresh, while preserving immediate throttling for genuine household appliances and main-breaker protection.
+  - Added dual-socket split hysteresis on **Alfen Eve Double** stations to prevent contactor chatter when available capacity fluctuates near the `12 A` dual-socket boundary, and reduced dual-socket polling latency by streamlining redundant register reads.
+
+---
+
 ## [v9.83.0] - 2026-12-15
 
 ### Added
