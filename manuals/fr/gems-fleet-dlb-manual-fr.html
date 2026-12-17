@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Version Applicable</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.83.3-release (Version Officielle)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.84.0-release (Version Officielle)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Cycle du Moteur DLB</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Référence Terrain Confidentielle</span>
-        <span>Documentation v9.83.3</span>
+        <span>Documentation v9.84.0</span>
       </div>
     </div>
 
@@ -1031,6 +1031,15 @@ ws://&lt;IP_LOCALE_GEMS&gt;:8080/api/ocpp/{chargePointId}</pre>
 [INFO] DLB Safety Arbitration: Capping external CPO limit (32.0 A) to local fuse headroom (13.5 A)
 [INFO] Cluster Setpoints Dispatched: Bay 01=16.0A, Bay 02=16.0A, Bay 03=11.0A, Bay 04=13.5A
     </pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>🪪 Liste Locale de Badges RFID &amp; Attribution kWh des Sessions (CSV)</span>
+      </div>
+      <div>
+        Autorisez vos bornes localement sans plateforme de facturation externe en enregistrant des badges RFID dans l'espace <strong>Flotte VE</strong> (ou en les synchronisant depuis <strong>GRID-EMS-SERVER</strong>) et en activant si souhaité l'option <strong>Appliquer la liste locale RFID</strong> pour bloquer les badges OCPP 1.6-J / 2.0.1 non reconnus. Les sessions terminées sont journalisées avec les <strong>kWh</strong> délivrés, le libellé RFID et la répartition solaire/réseau, et exportables en CSV en lecture seule pour le remboursement employeur ou un opérateur CPO externe.
+      </div>
+    </div>
 
     <div class="callout callout-tip">
       <div class="callout-title">

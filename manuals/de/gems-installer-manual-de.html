@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System-Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.83.3-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.84.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Produktplattform</span>
@@ -1633,6 +1633,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>Netzqualität (EN 50160), PV/BESS-Status &amp; Deadline-Relais</strong></td>
         <td>EN-50160-Überspannungsdiagnose (&gt;253&nbsp;V), 7-Tage-PV-Health / 30-Tage-BESS-Wirkungsgrad, optionale &bdquo;Günstigste Stunden vor Frist&ldquo;-Relaisregeln, Strategie-Berater What-If-Replay und automatischen OTA-Rollback geprüft.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Controller-Zustand &amp; Cloud-Marktpreis-Fallback</strong></td>
+        <td>Installateur-PIN-geschützte <strong>Controller-Zustandsdiagnose</strong> geprüft (SoC-Temperatur, Unterspannungs-/Temperaturflags, freier RAM/Speicherplatz und DB-WAL-Größe) im Inbetriebnahmetest; aktiven Cloud-Day-Ahead-Marktpreis-Fallback bei gekoppeltem Controller bestätigt.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>36h-Dynamikplaner, ISO 15118-20 / EEBUS &amp; Opt-in-MQTT-Befehle</strong></td>
+        <td>Geprüft, dass der dynamische Batterieplaner den 24h–36h-Horizont nutzt, ISO 15118-20 / OCPP 2.0.1 bzw. EEBUS (<code>CEVC</code>/<code>VABD</code>/<code>VAPD</code>) wo unterstützt verifiziert und bestätigt, dass <strong>Lokale MQTT-Befehle erlauben</strong> standardmäßig deaktiviert bleibt, sofern keine Home-Assistant-Steuerung innerhalb der GEMS-Sicherheitsgrenzen gewünscht ist.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

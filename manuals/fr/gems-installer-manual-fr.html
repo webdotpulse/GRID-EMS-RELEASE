@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Micrologiciel / Version</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.83.3-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.84.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Plateforme Produit</span>
@@ -1614,6 +1614,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>Qualité Réseau (EN 50160), Santé PV/BESS &amp; Relais à Échéance</strong></td>
         <td>Vérifié le suivi des surtensions EN 50160 (&gt;253 V), la santé PV sur 7 jours / rendement BESS sur 30 jours, les règles relais « Heures les Moins Chères avant Échéance », la simulation What-If et la restauration OTA automatique.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Santé du Contrôleur &amp; Secours Prix de Marché Cloud</strong></td>
+        <td>Vérifié le panneau <strong>Diagnostic de santé du contrôleur</strong> protégé par code PIN installateur (température SoC, sous-tension/limitation thermique, RAM disponible, espace libre et taille WAL) dans l'onglet Mise en Service ; confirmé le secours automatique des prix day-ahead via le cloud.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Planificateur Dynamique 36h, ISO 15118-20 / EEBUS &amp; Commandes MQTT</strong></td>
+        <td>Vérifié la planification batterie 24h–36h dès publication des prix day-ahead, la prise en charge ISO 15118-20 / OCPP 2.0.1 ou EEBUS (<code>CEVC</code>/<code>VABD</code>/<code>VAPD</code>) si applicable, et confirmé que l'option <strong>Autoriser les commandes MQTT locales</strong> reste désactivée par défaut sauf demande explicite de pilotage Home Assistant dans les limites de sécurité GEMS.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

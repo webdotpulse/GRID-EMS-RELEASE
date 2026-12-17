@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">System Firmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.83.3-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.84.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Product Platform</span>
@@ -1615,6 +1615,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>Grid Quality (EN 50160), PV/BESS Health &amp; Deadline Relays</strong></td>
         <td>Reviewed EN 50160 overvoltage (&gt;253 V) diagnostics, 7-day PV health / 30-day BESS RTE metrics, optional Cheapest Hours Before Deadline relay rules, Strategy Advisor What-If Replay, and automatic OTA rollback protection.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Controller Health &amp; Cloud Market Price Fallback</strong></td>
+        <td>Checked Installer-PIN-protected <strong>Controller Health Diagnostics</strong> (SoC temperature, power-supply undervoltage/thermal flags, available RAM, free storage, and database WAL size) inside Commissioning &amp; Diagnostics; verified cloud day-ahead market price fallback is active when paired.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>36h Dynamic Optimizer, ISO 15118-20 / EEBUS &amp; Opt-In MQTT Commands</strong></td>
+        <td>Verified next-day 24h–36h battery scheduling, cable-reported ISO 15118-20 / OCPP 2.0.1 EV charging needs or EEBUS (<code>CEVC</code>/<code>VABD</code>/<code>VAPD</code>) where supported, and confirmed <strong>Allow Local MQTT Commands</strong> remains disabled unless Home Assistant control inside GEMS safety rails is explicitly requested (plus optional redacted fixture export via <code>?format=fixture</code>).</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

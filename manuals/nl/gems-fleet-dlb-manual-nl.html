@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Toepasselijke Release</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.83.3-release (Officiële Release)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.84.0-release (Officiële Release)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balanceringscyclus</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrouwelijke Veldreferentie</span>
-        <span>Documentatie v9.83.3</span>
+        <span>Documentatie v9.84.0</span>
       </div>
     </div>
 
@@ -1031,6 +1031,15 @@ ws://&lt;GEMS_LOKAAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
 [INFO] DLB Safety Arbitration: Capping external CPO limit (32.0 A) to local fuse headroom (13.5 A)
 [INFO] Cluster Setpoints Dispatched: Bay 01=16.0A, Bay 02=16.0A, Bay 03=11.0A, Bay 04=13.5A
     </pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>🪪 Lokale RFID-toegangslijst &amp; Alleen-lezen Sessie-kWh-toewijzing (CSV)</span>
+      </div>
+      <div>
+        Beheer laadpalen volledig lokaal zonder extern facturatieplatform door geautoriseerde RFID-tags toe te voegen in het tabblad <strong>EV-laadcluster</strong> (of te synchroniseren vanuit <strong>GRID-EMS-SERVER</strong>) en optioneel <strong>Lokale RFID-toegangslijst afdwingen</strong> in te schakelen om onbekende OCPP 1.6-J / 2.0.1 tags te blokkeren. Voltooide laadsessies worden vastgelegd met geleverde <strong>kWh</strong>, RFID-label en zon/net-aandeel en zijn als alleen-lezen CSV te exporteren voor werkgeversvergoeding of externe CPO-rapportage.
+      </div>
+    </div>
 
     <div class="callout callout-tip">
       <div class="callout-title">

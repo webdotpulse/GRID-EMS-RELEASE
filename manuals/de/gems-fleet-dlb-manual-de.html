@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Gültige Softwareversion</span>
-            <span class="cover-meta-val" data-version-tag="release">v9.83.3-release (Offizielle Ausgabe)</span>
+            <span class="cover-meta-val" data-version-tag="release">v9.84.0-release (Offizielle Ausgabe)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Regelzyklus Lastmanagement</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Vertrauliche Fachreferenz</span>
-        <span>Dokumentation v9.83.3</span>
+        <span>Dokumentation v9.84.0</span>
       </div>
     </div>
 
@@ -1033,6 +1033,15 @@ ws://&lt;GEMS_LOKALE_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
 [INFO] DLB Safety Arbitration: Capping external CPO limit (32.0 A) to local fuse headroom (13.5 A)
 [INFO] Cluster Setpoints Dispatched: Bay 01=16.0A, Bay 02=16.0A, Bay 03=11.0A, Bay 04=13.5A
     </pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>🪪 Lokale RFID-Freigabeliste &amp; Schreibgeschützter Sitzungs-CSV-Export (kWh)</span>
+      </div>
+      <div>
+        Betreiben Sie Ladestationen lokal ohne externe Abrechnungsplattform, indem Sie autorisierte RFID-Tags im Bereich <strong>EV-Flotte</strong> hinterlegen (oder aus <strong>GRID-EMS-SERVER</strong> synchronisieren) und optional <strong>Lokale RFID-Freigabeliste erzwingen</strong> aktivieren, um unbekannte OCPP-1.6-J-/2.0.1-Tags zu sperren. Abgeschlossene Ladevorgänge werden mit gelieferten <strong>kWh</strong>, RFID-Bezeichnung und Solar-/Netzanteil protokolliert und lassen sich als schreibgeschützte CSV-Datei für Arbeitgeber-Erstattungen oder externe CPO-Berichte exportieren.
+      </div>
+    </div>
 
     <div class="callout callout-tip">
       <div class="callout-title">

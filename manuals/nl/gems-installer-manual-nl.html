@@ -416,7 +416,7 @@
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Systeemfirmware / Build</span>
-          <span class="cover-meta-val" data-version-tag="release">v9.83.3-release</span>
+          <span class="cover-meta-val" data-version-tag="release">v9.84.0-release</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Productplatform</span>
@@ -1614,6 +1614,16 @@
         <td>[ &nbsp; ]</td>
         <td><strong>Netkwaliteit (EN 50160), PV/BESS-Gezondheid &amp; Deadline-Relais</strong></td>
         <td>EN 50160 overspanningsbewaking (&gt;253 V), 7-daagse PV-gezondheid / 30-daagse BESS-efficiëntie, optionele Goedkoopste Uren vóór Deadline relaisregels, Strategie-adviseur Wat-Als Replay en automatische OTA-terugrolbeveiliging gecontroleerd.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>Controller-gezondheid &amp; Cloud-marktprijsback-up</strong></td>
+        <td>Installateur-PIN-beveiligde <strong>Controller-gezondheidsdiagnose</strong> gecontroleerd (SoC-temperatuur, onderspanning/thermische vlaggen, beschikbaar geheugen, vrije opslag en database-WAL-grootte) in Opleveringstest; gecontroleerd of de cloud-day-ahead-marktprijsback-up actief is bij koppeling.</td>
+      </tr>
+      <tr>
+        <td>[ &nbsp; ]</td>
+        <td><strong>36u Dynamische Planner, ISO 15118-20 / EEBUS &amp; Opt-in MQTT-commando's</strong></td>
+        <td>Gecontroleerd dat de dynamische batterijplanner een 24u–36u horizon gebruikt zodra dagprijzen beschikbaar zijn, ISO 15118-20 / OCPP 2.0.1 of EEBUS (<code>CEVC</code>/<code>VABD</code>/<code>VAPD</code>) indien aanwezig geverifieerd, en bevestigd dat <strong>Lokale MQTT-commando's toestaan</strong> standaard uit staat tenzij Home Assistant-bediening binnen de GEMS-veiligheidsgrenzen gewenst is.</td>
       </tr>
       <tr>
         <td>[ &nbsp; ]</td>

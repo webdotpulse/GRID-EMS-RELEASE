@@ -415,7 +415,7 @@
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Applicable Release</span>
-            <span class="cover-meta-val">v9.83.3-release (Official Tag)</span>
+            <span class="cover-meta-val">v9.84.0-release (Official Tag)</span>
           </div>
           <div class="cover-meta-item">
             <span class="cover-meta-label">Balancing Engine Cycle</span>
@@ -442,7 +442,7 @@
 
       <div class="cover-footer">
         <span>© 2026 New Energy Grid • Confidential Field Reference</span>
-        <span>Documentation v9.83.3</span>
+        <span>Documentation v9.84.0</span>
       </div>
     </div>
 
@@ -1035,6 +1035,15 @@ ws://&lt;GEMS_LOCAL_IP&gt;:8080/api/ocpp/{chargePointId}</pre>
 [INFO] DLB Safety Arbitration: Capping external CPO limit (32.0 A) to local fuse headroom (13.5 A)
 [INFO] Cluster Setpoints Dispatched: Bay 01=16.0A, Bay 02=16.0A, Bay 03=11.0A, Bay 04=13.5A
     </pre>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <span>🪪 Local RFID Allowlist &amp; Read-Only Session kWh Attribution (CSV)</span>
+      </div>
+      <div>
+        Operate charging stations locally without an external billing backend by registering authorized RFID tags directly in the <strong>EV Fleet</strong> workspace (or syncing them from <strong>GRID-EMS-SERVER</strong>) and optionally enabling <strong>Enforce local RFID allowlist</strong> to block unrecognized OCPP 1.6-J / 2.0.1 tags. Completed charging sessions across OCPP and supported Modbus wallboxes are logged with delivered <strong>kWh</strong>, RFID label, and solar/grid supply shares, and can be exported as a read-only CSV for employer reimbursement or external CPO reporting.
+      </div>
+    </div>
 
     <div class="callout callout-tip">
       <div class="callout-title">

@@ -14,6 +14,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.84.0] - 2026-12-17
+
+### Security
+- **Appliance Factory Reset, OCPP 2.0.1 Authorization, Local Host Helper & Diagnostic Scrubbing (`GRID-EMS-SERVER` Lockstep):**
+  - Expanded **Factory Reset** to remove stored local RFID allowlists, EV charging session logs, and pre-reset database backup snapshots so decommissioned or transferred controllers leave no prior site data behind.
+  - Strengthened local **OCPP 2.0.1** RFID allowlist enforcement for anonymous and updated charging transactions, hardened local host-helper access checks and remote support tunnel host verification, restricted outbound cloud redirects to the configured server origin over HTTPS, and enhanced diagnostic log and hardware fixture redaction.
+- **EU CRA Appliance Hardening, Process Sandboxing & Local Log Redaction (`GRID-EMS-SERVER` Lockstep):**
+  - Removed default factory operating-system passwords and disabled SSH by default on newly provisioned Raspberry Pi and ODROID-M1S appliance images so remote support access activates strictly on demand while preserving existing configurations during upgrades.
+  - Isolated privileged appliance actions behind a dedicated least-privilege host helper so the core energy management service runs inside a strict systemd sandbox, added automatic credential redaction to local diagnostic log views and exports, and added German (`de`) to the appliance's `security.txt` preferred languages.
+
+### Added
+- **Rolling 36-Hour Battery Optimizer, EV & Heat-Pump Co-Optimization, ISO 15118-20 & Extended EEBUS Use Cases:**
+  - Extended the dynamic battery planner from a fixed 24-hour window to a rolling **24h–36h (up to 48h)** horizon as soon as next-day wholesale electricity prices publish, with smooth 15-minute linearly interpolated solar forecasts, planner-scheduled battery-to-grid export arbitrage above configured export thresholds, and load co-optimization for scheduled EV departures and heat-pump thermal preheat windows.
+  - Added standards-based **OCPP 2.0.1 / ISO 15118-20 `NotifyEVChargingNeeds`** intake and multi-period charging schedule dispatch so compatible EV chargers automatically communicate target SoC, energy needs, and departure times over the charging cable (zero external vehicle cloud logins required), and expanded local **EEBUS** support with **CEVC** (Coordinated EV Charging), **VABD** (Battery Visualization), and **VAPD** (Photovoltaic Visualization).
+- **Opt-In Bidirectional Local MQTT Control, Commercial BACnet/IP Client, `amd64` Appliance Packages & Hardware Fixture Export (`GRID-EMS-SERVER` Lockstep):**
+  - Added an opt-in **Allow Local MQTT Commands** setting (off by default) enabling safe local Home Assistant and home-automation controls for EV charging mode, battery control mode, and smart relays strictly subordinate to main-breaker, DSO, and battery SoC safety rails, alongside enriched MQTT telemetry (cable EV SoC, heat pump power, active VPP state, and DSO power cap).
+  - Added commercial building integration readiness with a lightweight **BACnet/IP** UDP client for HVAC/BMS points, signed **`amd64` Debian appliance packages** alongside `arm64` for industrial x86_64 gateways, and a PII-redacted **Hardware Register Fixture Export** (`?format=fixture`) to help installers verify new device models without exposing site network details.
+- **Local RFID Allowlist & Read-Only EV Session `kWh` Attribution CSV (`GRID-EMS-SERVER` Lockstep):**
+  - Added local **RFID Allowlist** authorization for OCPP 1.6-J and 2.0.1 charging stations directly on the edge controller (with optional enforcement to block unrecognized RFID tags when operating without an external CPO backend, and one-click synchronization from the cloud portal).
+  - Added automatic physical **EV Charging Session Logging** across OCPP and supported Modbus wallboxes, recording delivered `kWh`, RFID tag label, and solar/grid/battery supply share percentages, with one-click read-only **CSV export** for employer reimbursement or external CPO reporting (no payment or invoicing data).
+- **Cloud-Backed European Day-Ahead Market Price Fallback (`GRID-EMS-SERVER` Lockstep):**
+  - Added automatic fallback to central cloud-cached European day-ahead wholesale prices (covering `BE`, `NL`, `DE-LU`, `FR`, `AT`, and `CH` with CHF conversion) whenever public zero-key feeds are temporarily unreachable, keeping dynamic tariff optimization resilient without per-device API credentials.
+- **Installer-Only Edge Controller Health Diagnostics (`GRID-EMS-SERVER` Lockstep):**
+  - Added an Installer-PIN-protected **Controller Health Diagnostics** panel inside the Commissioning & Diagnostics view reporting SoC temperature, power-supply undervoltage and thermal-throttling indicators, available memory, free storage space, and database storage size (kept strictly hidden from homeowner views) while reporting periodic health status to the cloud fleet portal for proactive installer alerts.
+
+### Changed
+- **Faster Edge Web Interface Startup via Route Splitting & On-Demand Translations:**
+  - Optimized the local web dashboard to load secondary views and non-active interface languages on demand, cutting the initial startup JavaScript download by over 85% for snappier responsiveness on mobile devices and Raspberry Pi browsers.
+- **Faster Offline Boot, Raspberry Pi Flash-Wear Protection & Self-Healing Database Recovery:**
+  - Decoupled controller startup from external network availability so local main-breaker protection, smart-meter polling, and energy flows start immediately on power-up even without internet access.
+  - Enabled volatile in-memory system logging on Raspberry Pi appliance images to minimize SD-card flash wear, streamlined database startup version checks, and added automated verified rolling database snapshots with automatic recovery if unexpected power loss corrupts the active database.
+
+### Fixed
+- **Post-Wave Reliability, Optimizer Accuracy, EV Protocols & Dashboard Resilience (`GRID-EMS-SERVER` Lockstep):**
+  - Improved **Dynamic Forecast** battery arbitrage so Flanders solar production certificates (GSC) no longer distort battery export profitability, enabled automatic execution of planned battery-to-grid export windows above the configured export price threshold, excluded AC-coupled retrofit batteries from hybrid PV inverter capacity estimates, and aligned month-rollover capacity-tariff headroom checks across forecast and EV departure schedules.
+  - Improved **Modbus & OCPP EV Charging Session Attribution** so completed charging sessions are reliably saved when wallbox energy counters reset or settle slowly after unplugging, and calculated session solar/grid/battery shares across the full energy-weighted charging duration rather than at the moment of unplugging.
+  - Improved **OCPP 1.6-J / 2.0.1**, **ISO 15118-20**, **EEBUS**, **BACnet/IP**, and **Local MQTT** interoperability: harmonized OCPP 1.6-J smart-charging profiles and OCPP 2.0.1 schedule dispatch, preserved manual EV departure times alongside cable-reported charging needs, ignored expired departure deadlines, fixed routed BACnet/IP setpoint writes and object-ID parsing, kept EEBUS consumption and production failsafe timers independent, and aligned local MQTT EV mode commands with live charger controls and safety limits.
+  - Improved **SQLite Self-Healing Recovery & Appliance Startup**: ensured automatic database recovery runs before startup checks abort if power loss damages the beginning of the active database, checked available storage space prior to creating rolling backups, and improved systemd host-helper permissions and local diagnostics log access on packaged Raspberry Pi and `amd64` installations.
+  - Aligned **Local Web UI Tariff Previews** across Germany (**§14a EnWG Modul 3** grid fees), Luxembourg (**Enovos Dynamic** `8%` VAT), France & Switzerland (standing-fee VAT treatment), and VAT-deductible commercial sites (`business_net`), and added automatic recovery for interrupted lazy-loaded views and rapid interface language switches.
+
+---
+
 ## [v9.83.3] - 2026-12-16
 
 ### Changed
