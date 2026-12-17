@@ -14,10 +14,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v9.84.1] - 2026-12-17
+## [v9.84.2] - 2026-12-17
 
-### Changed
-- **Maintenance & Documentation Synchronization (`v9.84.1`):** Synchronized updated quadrilingual (`EN` / `NL` / `FR` / `DE`) field manuals, hardware compatibility documentation, and signed appliance packages for release `v9.84.1`.
+### Security
+- **Deep-Dive Appliance Privilege Boundaries, LAN Access Control & TLS Chain Hardening (`GRID-EMS-SERVER` Lockstep):**
+  - Hardened Debian appliance packaging, service startup units, certificate initialization sandboxing, firmware update staging, and database pre-upgrade backups so the core binary and static web assets remain strictly root-owned and unmodifiable by the unprivileged runtime account, and removed broad network-manager sudoers rules superseded by the dedicated host helper.
+  - Required Installer authentication on local **RFID Allowlist** and **EV Charging Session** read/export endpoints, added rate limiting and caching to local diagnostic probe and geocoding routes, verified local TLS leaf-to-CA signature chains on startup, preserved active authentication load counters on PIN rotation, stopped on-demand support SSH daemons cleanly when closing tunnels, and enforced strict input validation across fleet, relay, battery-cost, and network rollback endpoints.
+
+### Fixed
+- **Deep-Dive Safety, Real-Time Telemetry, Optimizer, Hardware Drivers & Web UI Hardening (`GRID-EMS-SERVER` Lockstep):**
+  - Strengthened real-time electrical protection so urgent battery discharge stops execute immediately during per-phase export breaker overloads, active DSO/IEC-104 curtailment, and EV-dump holds; added full main-breaker, DSO/§14a, and meter-failsafe guardrails to Installer Commissioning active load tests and inverter restoration; and prevented non-phase-switching EV chargers from entering false phase-switch cooldown stalls or over-drawing current.
+  - Eliminated telemetry lag on network-attached **P1 Smart Meters** by draining buffered 1 Hz telegrams on every poll cycle, corrected **SMA Energy Meter** Modbus fallback to read true grid PCC phase currents and export energy, and fixed **Huawei**, **EEBUS**, **SML v1.04**, **Shelly Pro EM**, **SG-Ready**, **Smappee MQTTS**, **IEC-104**, and **Custom Modbus** hardware drivers for clean curtailment release, disconnect energy resets, reconnect recovery, and safe relay transitions.
+  - Hardened **OCPP Proxy** offline transaction synchronization so completed charging sessions are reliably preserved across mid-session and dual connectivity outages, fixed dual-socket OCPP session energy attribution and reset-to-zero charger baselines, fixed **Energy Sharing Cluster** 15-minute boundary conservation, and protected **BACnet/IP** parsing on 32-bit appliances.
+  - Fixed **Winter Fallback** target SoC latching when configured at `100%` or above `MaxBatterySoc`, enabled Belgian **`flex_be`** Super-Dal battery charging, added **EDF Tempo Red** shedding to thermostat-controlled heat pumps, enforced the **Dutch Annual Export Cap** in `Eco` mode, restored **Dynamic Forecast** heat-pump thermal preheat and battery-only retrofit weather forecasting, closed remaining 600-second heat-pump compressor anti-short-cycle gaps, improved **What-If Contract Comparison** for direct dynamic suppliers and generic dynamic tariffs, and aligned **Custom Modbus JSON** imports with the web builder.
+  - Fixed **`amd64` OTA Firmware Updates** architecture selection and verification, improved **Cloud Telemetry** reporting of measured heat-pump power and non-dynamic retail tariffs, ensured blocked remote commands report accurate failure status, kept multi-connector EV modes synchronized, serialized commissioning report uploads, and reduced Raspberry Pi SD-card overhead by caching timezones, schedules, and one-time schema checks.
+  - Aligned **Mobile Dashboard** self-sufficiency percentages with the desktop dashboard, hydrated **What-If Replay** defaults from active site tariffs, clamped default 25 A **EV Fleet** and fuse-downgrade limits cleanly in **Strategy Advisor** and **Settings**, prevented empty numeric fields from breaking contract previews or saves, fixed desktop viewport resize lockout when closing the mobile sidebar, and debounced tariff visualizer previews.
 
 ---
 
