@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.85.1] - 2026-12-18
+
+### Fixed
+- **Flanders 3-Phase EV Charging Stability, Solis Low-SoC Battery Maintenance & Offline Charger Diagnostics:**
+  - Stabilized 3-phase EV charging in **Charge Now** mode under Flemish capacity tariff ceilings by using smoother proportional current reductions on minor ceiling touches, respecting the configured peak-shaving ramp-up deadband while actively capped, and preventing lagging charger power readings after step-downs from inflating available headroom.
+  - Eliminated repeated error log flooding when a local EV charger (such as **Alfen NG9xx**) is temporarily unreachable or undergoing automatic IP relocation, while preserving immediate setpoint dispatch the moment the charger reconnects.
+  - Prevented false uncommanded grid-charging warnings and active hold commands during normal low-power BMS cell-protection maintenance charging at the `10%` reserve floor on hybrid battery inverters (such as **Solis**).
+  - Added a brief post-reboot local network bring-up grace window so transient `network is unreachable` polls immediately after firmware updates or power restarts do not falsely flag local chargers as degraded in communication health diagnostics.
+
+---
+
 ## [v9.85.0] - 2026-12-17
 
 ### Added
