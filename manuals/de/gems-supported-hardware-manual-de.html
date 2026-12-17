@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEMS Handbuch Unterstützte Hardware &amp; Geräte</title>
-  <meta name="description" content="Vollständige technische Referenz für alle 254 nativen Hardwareprofile (260 registrierte Vorlagen): ausgelesene Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle und Automatisierungsfunktionen.">
+  <meta name="description" content="Vollständige technische Referenz für alle 256 nativen Hardwareprofile (262 registrierte Vorlagen): ausgelesene Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle und Automatisierungsfunktionen.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
   <style>
@@ -654,7 +654,7 @@
         type="text"
         id="hardwareSearchInput"
         class="toolbar-search"
-        placeholder="🔍 Suche in 254 Hardwareprofilen (260 Vorlagen) nach Marke, Modell, template_id, Modbus/OCPP/P1/SML..."
+        placeholder="🔍 Suche in 256 Hardwareprofilen (262 Vorlagen) nach Marke, Modell, template_id, Modbus/OCPP/P1/SML..."
         oninput="applyHardwareFilters()"
       >
       <div class="toolbar-actions">
@@ -669,8 +669,8 @@
       </div>
     </div>
     <div class="toolbar-pills">
-      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Alle (254)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Wechselrichter (51)</button>
+      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Alle (256)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Wechselrichter (53)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="battery" onclick="setCategoryFilter('battery')">🔋 2. Speicher (38)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="evse" onclick="setCategoryFilter('evse')">⚡ 3. Wallboxen (79)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="meter" onclick="setCategoryFilter('meter')">📊 4. Zähler (52)</button>
@@ -695,17 +695,17 @@
       <div class="cover-badge">⚡ OFFIZIELLES HARDWARE-KOMPATIBILITÄTS- &amp; INTEGRATIONS-HANDBUCH</div>
       <h1 class="cover-title">GEMS Referenz Unterstützte Hardware &amp; Geräte</h1>
       <div class="cover-subtitle">
-        Umfassende technische Spezifikation für alle 254 nativen Hardwareprofile (260 registrierte Vorlagen): Echtzeit-Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle, §14a EnWG / Solarspitzengesetz und lokale Regelung.
+        Umfassende technische Spezifikation für alle 256 nativen Hardwareprofile (262 registrierte Vorlagen): Echtzeit-Telemetrie, steuerbare Sollwerte, Kommunikationsprotokolle, §14a EnWG / Solarspitzengesetz und lokale Regelung.
       </div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Softwareversion</span>
-          <span class="cover-meta-val" data-version-release>v9.84.2-release (Offizielles Release)</span>
+          <span class="cover-meta-val" data-version-release>v9.85.0-release (Offizielles Release)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Vorlagen</span>
-          <span class="cover-meta-val">254 Hardwareprofile (260 gesamt)</span>
+          <span class="cover-meta-val">256 Hardwareprofile (262 gesamt)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Gerätekategorien</span>
@@ -731,7 +731,7 @@
           
           <div class="toc-item">
             <span><strong>1. Solar- &amp; Hybrid-Wechselrichter</strong></span>
-            <span class="count-badge">51 Geräte</span>
+            <span class="count-badge">53 Geräte</span>
           </div>
           <div class="toc-item">
             <span><strong>2. Batteriespeicher (BESS)</strong></span>
@@ -751,7 +751,7 @@
           </div>
           <div class="toc-item">
             <span><strong>Gesamtzahl verifizierter Hardwareprofile</strong></span>
-            <span class="count-badge" style="background: #0284c7; color: #fff;">254 Profile</span>
+            <span class="count-badge" style="background: #0284c7; color: #fff;">256 Profile</span>
           </div>
         </div>
       </div>
@@ -781,7 +781,7 @@
     
     <div class="strategy-card">
       <h3>Universelle Telemetrie-Erfassung</h3>
-      <p>Unterstützt über alle 254 Hardwareprofile (260 registrierte Vorlagen). Vereinheitlicht Verbindungsüberwachung, Wirkleistung (W), Speicherleistung (W), Netzsaldo (W), kumulierte Energie (kWh) und Ladezustand (SoC %).</p>
+      <p>Unterstützt über alle 256 Hardwareprofile (262 registrierte Vorlagen). Vereinheitlicht Verbindungsüberwachung, Wirkleistung (W), Speicherleistung (W), Netzsaldo (W), kumulierte Energie (kWh) und Ladezustand (SoC %).</p>
     </div>
     <div class="strategy-card">
       <h3>Dynamische EV-Strom- &amp; Phasenregelung</h3>
@@ -865,11 +865,11 @@
   <!-- Section 3: Summary Matrix by Category -->
   <div class="page-break"></div>
   <h1 id="sec-matrix" class="section-title">3. Hardware-Übersichtsmatrix nach Kategorie</h1>
-  <p>Die folgenden Tabellen bieten eine schnelle Übersicht über alle 254 nativ unterstützten Hardwareprofile in GEMS:</p>
+  <p>Die folgenden Tabellen bieten eine schnelle Übersicht über alle 256 nativ unterstützten Hardwareprofile in GEMS:</p>
 
   
   <div class="matrix-category-block" data-category-block="inverter">
-    <h2 class="subsection-title">☀️ 1. Solar- &amp; Hybrid-Wechselrichter (51 Geräte)</h2>
+    <h2 class="subsection-title">☀️ 1. Solar- &amp; Hybrid-Wechselrichter (53 Geräte)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Wechselrichter-Vorlagen kommunizieren über Modbus TCP (SunSpec oder herstellerspezifische Register, inkl. E3/DC S10 Hauskraftwerk) oder lokale HTTP-REST-APIs. Sie liefern PV-Erzeugung, Speicherleistung, Ladezustand (SoC %) und Netzfluss und unterstützen Wirkleistungsbegrenzung für §9/§51 EEG (60 %-Limit &amp; negative Spotpreise).</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -1649,6 +1649,36 @@
             <td>AC-gekoppelte Batterie-Lade-/Entladeleistung (W), Batterie-SOC (%), Live-BMS-Lade-/Entladelimits (W), Netzzählerleistung (W) und kumulierte Energie (kWh).</td>
             <td>Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Betriebsmodussteuerung unter Einhaltung der Live-BMS-Grenzen.</td>
             <td>Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>GSL Energy All-in-One Hybrid-Wechselrichter &amp; LiFePO4-Speicher (GSL48-5.5K)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">GSL Energy</span>
+              
+            </td>
+            <td><code>gsl_energy_aio</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>PV-Leistung (W, automatische 1-MPPT / 2-MPPT Anpassung), 15S-48V-LiFePO4-Batteriespannung (V), Lade-/Entladeleistung (W) &amp; Ladezustand (SoC %), AC-Netz-/Wechselrichterspannung (V) &amp; Strom (A), Lastleistung (W), Netzleistung (W) sowie PV-Tagesertrag (kWh) über SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) mit automatischem GSL-H Deye-1P Telemetrie-Fallback.</td>
+            <td>Aktive Batterie-Lade-/Entladesteuerung über SRNE-V1.7-Holding-Register (<code>0xE204</code> Ausgangspriorität, <code>0xE20F</code> Ladequellenpriorität, <code>0xE205</code> Max. Netzladestrom in <code>0,1 A</code>) mit Schreib-Deduplizierung und automatischer Wiederherstellung der Ausgangswerte.</td>
+            <td>Bindet GSL Energy All-in-One-Speichersysteme lokal und cloud-frei in GEMS-Eigenverbrauch, Spitzenlastkappung und dynamisches EPEX-Laden ein. (<code>experimentell</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Hopewind Gewerbe- / Utility-String-Wechselrichter (HSHV / HSNV / hopeSun)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Hopewind</span>
+              
+            </td>
+            <td><code>hopewind_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>PV-DC- &amp; AC-Wirkleistung (W, Hochleistungs-Dekodierung für 385+ kW Geräte), AC-Blindleistung (var), Tages- &amp; Gesamtertrag (kWh) sowie 3-Phasen-Spannungen (V) &amp; Phasenströme (A) über Hopewind Protokoll 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) mit automatischem Fallback auf <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>) und SunSpec Modell <code>101–103</code>.</td>
+            <td>Dynamische Wirkleistungsbegrenzung (<code>40011</code> Regelmodus + <code>40013</code> Leistungsverhältnis <code>0,01 %</code> mit sauberer Freigabe) und Blindleistungsregelung (<code>40002</code> / <code>40005</code>) plus SunSpec-Modell-<code>123</code>-Fallback.</td>
+            <td>Ermöglicht lokale Closed-Loop-Überwachung, Negativpreis-Abregelung (§51 EEG), Nulleinspeisung und VNB-Blindleistungsregelung (§9 EEG) für gewerbliche und Utility-Hopewind-PV-Anlagen. (<code>experimentell</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -4786,14 +4816,14 @@
 
   <!-- Section 4: Detailed Hardware Specification -->
   <div class="page-break"></div>
-  <h1 id="sec-specs" class="section-title">4. Detaillierte Gerätespezifikationen nach Kategorie (Alle 254 Geräte)</h1>
+  <h1 id="sec-specs" class="section-title">4. Detaillierte Gerätespezifikationen nach Kategorie (Alle 256 Geräte)</h1>
   <p>Dieser Abschnitt enthält das vollständige technische Profil für jede native Hardwarevorlage in GEMS, einschließlich unterstützter Modelle, Schnittstellen, Telemetrie, Sollwerte und Automatisierungsrolle.</p>
 
   
   <div class="spec-category-block" data-category-block="inverter">
     
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 16px;">
-      ☀️ Kategorie 1: Solar- &amp; Hybrid-Wechselrichter (51 Native Vorlagen)
+      ☀️ Kategorie 1: Solar- &amp; Hybrid-Wechselrichter (53 Native Vorlagen)
     </h2>
     <p>Wechselrichter-Vorlagen kommunizieren über Modbus TCP (SunSpec oder herstellerspezifische Register, inkl. E3/DC S10 Hauskraftwerk) oder lokale HTTP-REST-APIs. Sie liefern PV-Erzeugung, Speicherleistung, Ladezustand (SoC %) und Netzfluss und unterstützen Wirkleistungsbegrenzung für §9/§51 EEG (60 %-Limit &amp; negative Spotpreise).</p>
 
@@ -5305,7 +5335,7 @@
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> SMA</div>
         <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP über Speedwire / SunSpec (Standardport: 502 / Slave-ID: 126 oder 3)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Boy (1.5–6.0), Sunny Tripower (3.0–10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Boy (1.5–6.0), Sunny Tripower (3.0–25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybrid), Sunny Island, Sunny Boy Storage</div>
       </div>
 
       <div class="capability-grid">
@@ -6495,7 +6525,7 @@
       <div class="device-meta-row">
         <div><strong>Hersteller / Marke:</strong> SMA</div>
         <div><strong>Kommunikationsschnittstelle:</strong> Modbus TCP (Standardport: 502, Unit-ID: 3)</div>
-        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Tripower 3.0–25000TL, STP X und Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6-MPPT) und Sunny Tripower Smart Energy Hybrid (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
       </div>
 
       <div class="capability-grid">
@@ -6580,6 +6610,76 @@
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
           <p>Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.52</span>
+          <span class="device-name">GSL Energy All-in-One Hybrid-Wechselrichter &amp; LiFePO4-Speicher (GSL48-5.5K)</span>
+          <span class="device-template-code">gsl_energy_aio</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> GSL Energy</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit-ID: <code>1</code>) oder Modbus TCP (<code>Port 502</code>) über Ethernet-/WLAN-RS-485-DTU</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> GSL Energy GSL48-5.5K-20KWH (5,5 kW / 48 VDC 15S LiFePO4 / 20 kWh Integriertes System), GSL-ESS, GSL-AIO und GSL-H LV Hybrid-Serie</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV-Leistung (W, automatische 1-MPPT / 2-MPPT Anpassung), 15S-48V-LiFePO4-Batteriespannung (V), Lade-/Entladeleistung (W) &amp; Ladezustand (SoC %), AC-Netz-/Wechselrichterspannung (V) &amp; Strom (A), Lastleistung (W), Netzleistung (W) sowie PV-Tagesertrag (kWh) über SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) mit automatischem GSL-H Deye-1P Telemetrie-Fallback.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Aktive Batterie-Lade-/Entladesteuerung über SRNE-V1.7-Holding-Register (<code>0xE204</code> Ausgangspriorität, <code>0xE20F</code> Ladequellenpriorität, <code>0xE205</code> Max. Netzladestrom in <code>0,1 A</code>) mit Schreib-Deduplizierung und automatischer Wiederherstellung der Ausgangswerte.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Bindet GSL Energy All-in-One-Speichersysteme lokal und cloud-frei in GEMS-Eigenverbrauch, Spitzenlastkappung und dynamisches EPEX-Laden ein. (<code>experimentell</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.53</span>
+          <span class="device-name">Hopewind Gewerbe- / Utility-String-Wechselrichter (HSHV / HSNV / hopeSun)</span>
+          <span class="device-template-code">hopewind_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Hersteller / Marke:</strong> Hopewind</div>
+        <div><strong>Kommunikationsschnittstelle:</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit-ID: <code>1</code>) oder Modbus TCP (<code>Port 502</code>) über HopeComBox / PLC03 oder RS-485-Ethernet-Gateway</div>
+        <div style="grid-column: span 2;"><strong>Unterstützte Hardwaremodelle:</strong> Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), HSHV / HSNV Gewerbe- &amp; Utility-String-Wechselrichter, hopeSun-Serie und HopeComBox PLC-Anlagenlogger</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Von GEMS ausgelesene Telemetrie</div>
+          <p>PV-DC- &amp; AC-Wirkleistung (W, Hochleistungs-Dekodierung für 385+ kW Geräte), AC-Blindleistung (var), Tages- &amp; Gesamtertrag (kWh) sowie 3-Phasen-Spannungen (V) &amp; Phasenströme (A) über Hopewind Protokoll 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) mit automatischem Fallback auf <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>) und SunSpec Modell <code>101–103</code>.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Steuerbare Sollwerte</div>
+          <p>Dynamische Wirkleistungsbegrenzung (<code>40011</code> Regelmodus + <code>40013</code> Leistungsverhältnis <code>0,01 %</code> mit sauberer Freigabe) und Blindleistungsregelung (<code>40002</code> / <code>40005</code>) plus SunSpec-Modell-<code>123</code>-Fallback.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Praktische Rolle &amp; Automatisierung</div>
+          <p>Ermöglicht lokale Closed-Loop-Überwachung, Negativpreis-Abregelung (§51 EEG), Nulleinspeisung und VNB-Blindleistungsregelung (§9 EEG) für gewerbliche und Utility-Hopewind-PV-Anlagen. (<code>experimentell</code>).</p>
         </div>
       </div>
     </div>
@@ -13818,7 +13918,7 @@
   (function () {
     var activeCat = 'all';
     var statusTpl = "{shown} von {total} Hardwareprofilen angezeigt";
-    var totalDevices = 254;
+    var totalDevices = 256;
 
     window.setCategoryFilter = function (cat) {
       activeCat = cat;

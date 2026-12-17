@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manuel du Matériel &amp; des Appareils Supportés GEMS</title>
-  <meta name="description" content="Référence Technique Complète pour les 254 Profils Matériels Natifs (260 Modèles Enregistrés) : Télémétrie Lue, Consignes Pilotables, Protocoles de Communication et Capacités d&#039;Automatisation.">
+  <meta name="description" content="Référence Technique Complète pour les 256 Profils Matériels Natifs (262 Modèles Enregistrés) : Télémétrie Lue, Consignes Pilotables, Protocoles de Communication et Capacités d&#039;Automatisation.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/print.css" media="print">
   <style>
@@ -654,7 +654,7 @@
         type="text"
         id="hardwareSearchInput"
         class="toolbar-search"
-        placeholder="🔍 Rechercher parmi 254 profils matériels (260 modèles) par marque, modèle, template_id, Modbus/OCPP/P1/SML ou fonction..."
+        placeholder="🔍 Rechercher parmi 256 profils matériels (262 modèles) par marque, modèle, template_id, Modbus/OCPP/P1/SML ou fonction..."
         oninput="applyHardwareFilters()"
       >
       <div class="toolbar-actions">
@@ -669,8 +669,8 @@
       </div>
     </div>
     <div class="toolbar-pills">
-      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Tous (254)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Onduleurs (51)</button>
+      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">Tous (256)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Onduleurs (53)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="battery" onclick="setCategoryFilter('battery')">🔋 2. Batteries (38)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="evse" onclick="setCategoryFilter('evse')">⚡ 3. Bornes VE (79)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="meter" onclick="setCategoryFilter('meter')">📊 4. Compteurs (52)</button>
@@ -695,17 +695,17 @@
       <div class="cover-badge">⚡ MANUEL OFFICIEL DE COMPATIBILITÉ MATÉRIELLE &amp; D’INTÉGRATION D’APPAREILS</div>
       <h1 class="cover-title">Référentiel du Matériel &amp; des Appareils Supportés GEMS</h1>
       <div class="cover-subtitle">
-        Spécification Technique Exhaustive pour les 254 Profils Matériels Natifs (260 Modèles Enregistrés) : Lecture Télémétrique en Temps Réel, Consignes Pilotables, Protocoles de Communication et Automatisation en Boucle Fermée.
+        Spécification Technique Exhaustive pour les 256 Profils Matériels Natifs (262 Modèles Enregistrés) : Lecture Télémétrique en Temps Réel, Consignes Pilotables, Protocoles de Communication et Automatisation en Boucle Fermée.
       </div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Version Logicielle</span>
-          <span class="cover-meta-val" data-version-release>v9.84.2-release (Tag Officiel)</span>
+          <span class="cover-meta-val" data-version-release>v9.85.0-release (Tag Officiel)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Modèles Natifs</span>
-          <span class="cover-meta-val">254 Profils Matériels (260 au Total)</span>
+          <span class="cover-meta-val">256 Profils Matériels (262 au Total)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Catégories Matérielles</span>
@@ -731,7 +731,7 @@
           
           <div class="toc-item">
             <span><strong>1. Onduleurs Solaires &amp; Hybrides</strong></span>
-            <span class="count-badge">51 Appareils</span>
+            <span class="count-badge">53 Appareils</span>
           </div>
           <div class="toc-item">
             <span><strong>2. Stockage par Batterie (BESS)</strong></span>
@@ -751,7 +751,7 @@
           </div>
           <div class="toc-item">
             <span><strong>Total des Profils Natifs Vérifiés</strong></span>
-            <span class="count-badge" style="background: #0284c7; color: #fff;">254 Profils</span>
+            <span class="count-badge" style="background: #0284c7; color: #fff;">256 Profils</span>
           </div>
         </div>
       </div>
@@ -781,7 +781,7 @@
     
     <div class="strategy-card">
       <h3>Acquisition Télémétrique Universelle</h3>
-      <p>Prise en charge sur les 254 profils matériels (260 modèles enregistrés). Normalise la supervision de connexion, l’état de santé, la puissance active en temps réel (W), la puissance batterie (W), le flux réseau (W), l’énergie cumulée (kWh) et le SOC batterie (%).</p>
+      <p>Prise en charge sur les 256 profils matériels (262 modèles enregistrés). Normalise la supervision de connexion, l’état de santé, la puissance active en temps réel (W), la puissance batterie (W), le flux réseau (W), l’énergie cumulée (kWh) et le SOC batterie (%).</p>
     </div>
     <div class="strategy-card">
       <h3>Pilotage Dynamique Courant &amp; Phases VE</h3>
@@ -865,11 +865,11 @@
   <!-- Section 3: Summary Matrix by Category -->
   <div class="page-break"></div>
   <h1 id="sec-matrix" class="section-title">3. Matrice Récapitulative du Matériel par Catégorie</h1>
-  <p>Les tableaux ci-dessous offrent une vue synthétique des 254 profils matériels natifs pris en charge par GEMS dans chaque catégorie :</p>
+  <p>Les tableaux ci-dessous offrent une vue synthétique des 256 profils matériels natifs pris en charge par GEMS dans chaque catégorie :</p>
 
   
   <div class="matrix-category-block" data-category-block="inverter">
-    <h2 class="subsection-title">☀️ 1. Onduleurs Solaires &amp; Hybrides (51 Appareils)</h2>
+    <h2 class="subsection-title">☀️ 1. Onduleurs Solaires &amp; Hybrides (53 Appareils)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Les modèles d’onduleurs communiquent via Modbus TCP (registres SunSpec ou propriétaires) ou API HTTP REST locales. Ils remontent en continu la production photovoltaïque (PV), la puissance de charge/décharge batterie, l’état de charge (SOC %) et le flux réseau. Les unités avancées prennent en charge le bridage actif de puissance à prix spot négatifs ainsi que la charge/décharge forcée pour l’arbitrage Day-Ahead EPEX.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -1649,6 +1649,36 @@
             <td>Puissance charge/décharge batterie couplée AC (W), SOC batterie (%), limites de puissance BMS temps réel (W), puissance compteur réseau (W) et énergie cumulée (kWh).</td>
             <td>Consignes de charge/décharge forcée (W) et mode opératoire dynamique respectant strictement les limites BMS.</td>
             <td>Profil de référence principal pour onduleurs retrofit couplés AC : ajoute l&#039;écrêtage de pointe, l&#039;absorption du surplus solaire et l&#039;arbitrage EPEX Day-Ahead aux installations PV existantes.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Onduleur Hybride Tout-en-Un &amp; Stockage LiFePO4 GSL Energy (GSL48-5.5K)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">GSL Energy</span>
+              
+            </td>
+            <td><code>gsl_energy_aio</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>Puissance PV solaire (W, adaptation automatique 1-MPPT / 2-MPPT), tension batterie LiFePO4 15S 48 V (V), puissance charge/décharge (W) &amp; état de charge (SoC %), tension (V) &amp; courant (A) AC réseau/onduleur, puissance charge (W), puissance réseau (W) et production PV du jour (kWh) via SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) avec secours télémétrique automatique GSL-H Deye-1P.</td>
+            <td>Pilotage actif charge/décharge batterie via registres SRNE V1.7 (<code>0xE204</code> Priorité de sortie, <code>0xE20F</code> Priorité de charge, <code>0xE205</code> Courant max charge secteur en <code>0,1 A</code>) avec déduplication d&#039;écriture et restauration automatique des paramètres d&#039;origine.</td>
+            <td>Intègre les armoires tout-en-un GSL Energy dans l&#039;autoconsommation locale GEMS, l&#039;écrêtage capacitaire et la charge forcée EPEX heures creuses sans dépendance cloud. (<code>expérimental</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Onduleur String Tertiaire / Centrale Hopewind (HSHV / HSNV / hopeSun)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Hopewind</span>
+              
+            </td>
+            <td><code>hopewind_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>Puissance active PV DC &amp; AC (W, décodage haute capacité pour unités 385+ kW), puissance réactive AC (var), production journalière &amp; cumulée (kWh) et tensions (V) &amp; courants (A) triphasés via Protocole Hopewind 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) avec secours automatique vers <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>) et SunSpec Modèles <code>101–103</code>.</td>
+            <td>Écrêtage dynamique de puissance active (<code>40011</code> Mode de régulation + <code>40013</code> Ratio <code>0,01 %</code> avec libération propre) et pilotage réactif (<code>40002</code> / <code>40005</code>), plus secours SunSpec Modèle <code>123</code>.</td>
+            <td>Assure la supervision locale en boucle fermée, le bridage solaire sur prix négatifs, le zéro-injection et la conformité réactive GRD pour les centrales photovoltaïques Hopewind. (<code>expérimental</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -4786,14 +4816,14 @@
 
   <!-- Section 4: Detailed Hardware Specification -->
   <div class="page-break"></div>
-  <h1 id="sec-specs" class="section-title">4. Spécifications Matérielles Détaillées par Catégorie (Les 254 Appareils)</h1>
+  <h1 id="sec-specs" class="section-title">4. Spécifications Matérielles Détaillées par Catégorie (Les 256 Appareils)</h1>
   <p>Cette section présente la fiche technique complète de chaque modèle matériel natif supporté par GEMS : séries compatibles, interfaces de communication, données de télémétrie lues, consignes d’écriture et rôle concret d’automatisation.</p>
 
   
   <div class="spec-category-block" data-category-block="inverter">
     
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 16px;">
-      ☀️ Catégorie 1 : Onduleurs Solaires &amp; Hybrides (51 Modèles Natifs)
+      ☀️ Catégorie 1 : Onduleurs Solaires &amp; Hybrides (53 Modèles Natifs)
     </h2>
     <p>Les modèles d’onduleurs communiquent via Modbus TCP (registres SunSpec ou propriétaires) ou API HTTP REST locales. Ils remontent en continu la production photovoltaïque (PV), la puissance de charge/décharge batterie, l’état de charge (SOC %) et le flux réseau. Les unités avancées prennent en charge le bridage actif de puissance à prix spot négatifs ainsi que la charge/décharge forcée pour l’arbitrage Day-Ahead EPEX.</p>
 
@@ -5305,7 +5335,7 @@
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> SMA</div>
         <div><strong>Interface de Communication :</strong> Modbus TCP via Speedwire / SunSpec (Port par défaut : 502, ID esclave : 126 ou 3)</div>
-        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybride), Sunny Island, Sunny Boy Storage</div>
       </div>
 
       <div class="capability-grid">
@@ -6495,7 +6525,7 @@
       <div class="device-meta-row">
         <div><strong>Fabricant / Marque :</strong> SMA</div>
         <div><strong>Interface de Communication :</strong> Modbus TCP (Port par défaut : 502, Unit ID : 3)</div>
-        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> SMA Sunny Tripower 3.0–25000TL, STP X et Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6 MPPT) et Sunny Tripower Smart Energy Hybride (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
       </div>
 
       <div class="capability-grid">
@@ -6580,6 +6610,76 @@
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
           <p>Profil de référence principal pour onduleurs retrofit couplés AC : ajoute l&#039;écrêtage de pointe, l&#039;absorption du surplus solaire et l&#039;arbitrage EPEX Day-Ahead aux installations PV existantes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.52</span>
+          <span class="device-name">Onduleur Hybride Tout-en-Un &amp; Stockage LiFePO4 GSL Energy (GSL48-5.5K)</span>
+          <span class="device-template-code">gsl_energy_aio</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Fabricant / Marque :</strong> GSL Energy</div>
+        <div><strong>Interface de Communication :</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit ID : <code>1</code>) ou Modbus TCP (<code>Port 502</code>) via passerelle Ethernet/Wi-Fi RS-485 DTU</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> GSL Energy GSL48-5.5K-20KWH (Unité Intégrée 5,5 kW / 48 VDC 15S LiFePO4 / 20 kWh), GSL-ESS, GSL-AIO et Série Hybride BT GSL-H</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
+          <p>Puissance PV solaire (W, adaptation automatique 1-MPPT / 2-MPPT), tension batterie LiFePO4 15S 48 V (V), puissance charge/décharge (W) &amp; état de charge (SoC %), tension (V) &amp; courant (A) AC réseau/onduleur, puissance charge (W), puissance réseau (W) et production PV du jour (kWh) via SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) avec secours télémétrique automatique GSL-H Deye-1P.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Consignes Pilotables</div>
+          <p>Pilotage actif charge/décharge batterie via registres SRNE V1.7 (<code>0xE204</code> Priorité de sortie, <code>0xE20F</code> Priorité de charge, <code>0xE205</code> Courant max charge secteur en <code>0,1 A</code>) avec déduplication d&#039;écriture et restauration automatique des paramètres d&#039;origine.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
+          <p>Intègre les armoires tout-en-un GSL Energy dans l&#039;autoconsommation locale GEMS, l&#039;écrêtage capacitaire et la charge forcée EPEX heures creuses sans dépendance cloud. (<code>expérimental</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.53</span>
+          <span class="device-name">Onduleur String Tertiaire / Centrale Hopewind (HSHV / HSNV / hopeSun)</span>
+          <span class="device-template-code">hopewind_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Fabricant / Marque :</strong> Hopewind</div>
+        <div><strong>Interface de Communication :</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit ID : <code>1</code>) ou Modbus TCP (<code>Port 502</code>) via HopeComBox / PLC03 ou passerelle RS-485 Ethernet</div>
+        <div style="grid-column: span 2;"><strong>Modèles Matériels Compatibles :</strong> Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), Onduleurs String Tertiaires &amp; Centrales HSHV / HSNV, Série hopeSun et HopeComBox PLC</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Télémétrie Lue par GEMS</div>
+          <p>Puissance active PV DC &amp; AC (W, décodage haute capacité pour unités 385+ kW), puissance réactive AC (var), production journalière &amp; cumulée (kWh) et tensions (V) &amp; courants (A) triphasés via Protocole Hopewind 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) avec secours automatique vers <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>) et SunSpec Modèles <code>101–103</code>.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Consignes Pilotables</div>
+          <p>Écrêtage dynamique de puissance active (<code>40011</code> Mode de régulation + <code>40013</code> Ratio <code>0,01 %</code> avec libération propre) et pilotage réactif (<code>40002</code> / <code>40005</code>), plus secours SunSpec Modèle <code>123</code>.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Rôle Pratique &amp; Automatisation</div>
+          <p>Assure la supervision locale en boucle fermée, le bridage solaire sur prix négatifs, le zéro-injection et la conformité réactive GRD pour les centrales photovoltaïques Hopewind. (<code>expérimental</code>).</p>
         </div>
       </div>
     </div>
@@ -13818,7 +13918,7 @@
   (function () {
     var activeCat = 'all';
     var statusTpl = "{shown} sur {total} profils matériels affichés";
-    var totalDevices = 254;
+    var totalDevices = 256;
 
     window.setCategoryFilter = function (cat) {
       activeCat = cat;

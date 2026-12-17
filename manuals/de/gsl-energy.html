@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSL Energy All-in-One Hybrid-Wechselrichter &amp; LiFePO4-Speicher Handbuch - GEMS</title>
+  <meta name="description" content="Vollständiges Verdrahtungs-, 15S-48V-LiFePO4-Sicherheits-, LCD-Inbetriebnahme-, RS-485-Modbus- und GEMS-Handbuch für das GSL Energy GSL48-5.5K-20KWH All-in-One-System.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20"><use href="../assets/icons.svg#icon-menu"></use></svg>
+      </button>
+      <a href="index.html" class="logo-link"><span class="logo-badge">⚡</span><span>GEMS Docs</span></a>
+      <span class="version-tag">GSL Energy All-in-One Leitfaden</span>
+    </div>
+    <div class="header-right">
+      <a href="gems-gsl-energy-manual-de.html" class="nav-link-btn" target="_blank"><span>Druckfähiges A4-Handbuch öffnen</span></a>
+      <a href="configuration.html" class="nav-link-btn"><span>Konfiguration</span></a>
+      <nav class="lang-switcher no-print" aria-label="Switch documentation language">
+        <a href="../gsl-energy.html" hreflang="en">EN</a>
+        <a href="../nl/gsl-energy.html" hreflang="nl">NL</a>
+        <a href="../fr/gsl-energy.html" hreflang="fr">FR</a>
+        <a href="../de/gsl-energy.html" class="active" aria-current="page" hreflang="de">DE</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme">
+        <svg width="18" height="18"><use href="../assets/icons.svg#icon-sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="docs-container">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="docs-sidebar">
+      <div class="sidebar-nav-group">
+        <ul class="sidebar-links">
+          <li><a href="index.html" class="sidebar-link"><span>Dokumentations-Hub</span></a></li>
+          <li><a href="devices.html" class="sidebar-link"><span>Alle Geräte-Templates</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-group-title">GSL Energy All-in-One Leitfaden</div>
+        <ul class="sidebar-links">
+          <li><a href="#overview" class="sidebar-link active"><span>1. Specs &amp; 15S Safety</span></a></li>
+          <li><a href="#wiring" class="sidebar-link"><span>2. Wiring &amp; RS-485</span></a></li>
+          <li><a href="#startup" class="sidebar-link"><span>3. Soft-Start &amp; Shutdown</span></a></li>
+          <li><a href="#lcd-menu" class="sidebar-link"><span>4. LCD Menu Settings</span></a></li>
+          <li><a href="#gems-setup" class="sidebar-link"><span>5. GEMS Onboarding</span></a></li>
+          <li><a href="#troubleshooting" class="sidebar-link"><span>6. Troubleshooting</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="docs-content">
+      <div class="content-wrapper">
+        <div class="hero-banner">
+          <h1 class="hero-title">GSL Energy All-in-One Hybrid-Wechselrichter &amp; LiFePO<sub>4</sub>-Speicherleitfaden</h1>
+          <p class="hero-lead">Vollständiges Installations- und Betriebshandbuch für Verdrahtung, Konfiguration und Betrieb des <strong>GSL Energy <code>GSL48-5.5K-20KWH</code></strong> (5,5 kW einphasiger Hybrid-Wechselrichter + integrierter <strong>48 VDC 15S / 20 kWh LiFePO<sub>4</sub></strong>-Speicher) mit <strong>GRID-EMS (GEMS)</strong>.</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="gems-gsl-energy-manual-de.html" target="_blank" class="tab-btn active" style="border-radius:var(--radius-md); background:#0d9488; color:#fff; padding:0.6rem 1.2rem; text-decoration:none;">Druckfähiges A4-Handbuch öffnen</a>
+            <a href="gems-gsl-energy-manual-de.pdf" target="_blank" class="tab-btn" style="border-radius:var(--radius-md); padding:0.6rem 1.2rem; text-decoration:none;">GSL Energy PDF (Release-Build)</a>
+          </div>
+        </div>
+
+        <h2 id="overview">Abschnitt 1: Hardware-Übersicht &amp; Exakte Typenschilddaten</h2>
+        <p>Das <strong>GSL Energy <code>GSL48-5.5K-20KWH</code></strong> (<em>Optical-Lithium-Storage Integrated Machine</em>) vereint einen <strong>5,5 kW einphasigen Hybrid-Wechselrichter</strong> und einen <strong>48 VDC 20 kWh LiFePO<sub>4</sub></strong>-Batteriespeicher in einem Standgehäuse.</p>
+        <div class="callout callout-warning"><strong>⚠️ KRITISCHE 15S- (48,0 V) vs. 16S- (51,2 V) LiFePO4-SPANNUNGSWARNUNG</strong><br>Das Typenschild des <code>GSL48-5.5K-20KWH</code> spezifiziert ausdrücklich <strong><code>48VDC (Li-3.2VDC*15)</code></strong> — eine <strong>15-Zellen-Architektur (15S)</strong>. Wählen Sie <strong>NIEMALS</strong> ein 16-Zellen-Profil (<code>L16</code> / <code>51,2 V</code> mit <code>57,6–58,4 V</code>), da <code>3,89 V/Zelle</code> BMS-Überspannungsfehler oder Zellschäden verursachen! Nutzen Sie Closed-Loop-BMS (<code>GSL</code> / <code>PYL</code> / <code>L15</code>) oder strikte 15S-Werte: <strong>Boost 53,2–54,0 V</strong>, <strong>Float 52,5 V</strong>, <strong>Cutoff 44,0–45,0 V</strong>.</div>
+        <div style="margin:1rem 0; background:#fff; padding:12px; border-radius:10px;"><svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GSL48-5.5K-20KWH Verdrahtungs- und GEMS-Integrationsschema" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif;">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <!-- PV Array -->
+  <rect x="20" y="24" width="170" height="72" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="105" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">☀️ PV-Solarstring</text>
+  <text x="105" y="64" text-anchor="middle" font-size="9.5" fill="#78350f">MPPT: 120–450 VDC</text>
+  <text x="105" y="80" text-anchor="middle" font-size="8.8" fill="#b45309">Max Voc 500V • 2P DC ISO + SPD</text>
+  <!-- Grid / AC IN -->
+  <rect x="20" y="118" width="170" height="74" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="105" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">⚡ AC-Netzeingang (AC IN)</text>
+  <text x="105" y="158" text-anchor="middle" font-size="9.5" fill="#1e3a8a">170–280 VAC • 50/60 Hz</text>
+  <text x="105" y="174" text-anchor="middle" font-size="8.8" fill="#1d4ed8">32A MCB + 30mA RCD • 6 mm²</text>
+  <!-- Utility Meter -->
+  <rect x="20" y="214" width="170" height="72" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="105" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">📊 Netzzähler (PCC)</text>
+  <text x="105" y="255" text-anchor="middle" font-size="9.2" fill="#15803d">P1 / SDM / DTSU666 (PCC)</text>
+  <text x="105" y="271" text-anchor="middle" font-size="8.8" fill="#166534">Einspeisung &amp; Spitzenlast</text>
+  <!-- Center GSL48-5.5K-20KWH Unit -->
+  <rect x="255" y="24" width="285" height="176" rx="10" fill="#0f172a" stroke="#0d9488" stroke-width="2.2"/>
+  <text x="397" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">GSL48-5.5K-20KWH</text>
+  <text x="397" y="66" text-anchor="middle" font-size="9.5" fill="#5eead4">Optical-Lithium-Storage Integrated Machine</text>
+  <rect x="273" y="78" width="249" height="44" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="397" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">5.5 kW 1P Hybrid Inverter (230V / 50Hz)</text>
+  <text x="397" y="112" text-anchor="middle" font-size="8.8" fill="#94a3b8">External RS-485 COM (9600 8N1, ID 1) • PE ≥ 6 mm²</text>
+  <rect x="273" y="132" width="249" height="54" rx="6" fill="#115e59" stroke="#14b8a6"/>
+  <text x="397" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">🔋 20 kWh LiFePO4 (15S • 48 VDC = 3.2V×15)</text>
+  <text x="397" y="166" text-anchor="middle" font-size="8.8" fill="#ccfbf1">Internal BMS CAN/485 (GSL / PYL) • 125–150A DC MCCB</text>
+  <text x="397" y="179" text-anchor="middle" font-size="8.5" fill="#fef08a">⚠ 15S Limits: Boost 53.5V • Float 52.5V • Cutoff 44.5V</text>
+  <!-- AC OUT Critical Loads -->
+  <rect x="610" y="24" width="190" height="82" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="705" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">🏠 Notstromlast (AC OUT)</text>
+  <text x="705" y="65" text-anchor="middle" font-size="9.5" fill="#7f1d1d">AC OUT: 220/230 VAC • 5.5 kW</text>
+  <text x="705" y="81" text-anchor="middle" font-size="8.8" fill="#b91c1c">32A MCB + 30mA RCD • 6 mm²</text>
+  <text x="705" y="96" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">NIEMALS AC OUT auf AC IN brücken!</text>
+  <!-- GEMS Controller -->
+  <rect x="255" y="218" width="285" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="397" y="241" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">⚡ GRID-EMS (GEMS) Edge Controller</text>
+  <text x="397" y="258" text-anchor="middle" font-size="9.2" fill="#115e59">Template: gsl_energy_aio • SRNE V1.7 Modbus</text>
+  <text x="397" y="274" text-anchor="middle" font-size="8.8" fill="#134e4a">USB-RS485 (A+/B-/GND) or Ethernet DTU (:502)</text>
+  <!-- Raedian EVSE & Relays -->
+  <rect x="610" y="218" width="190" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="705" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">🚗 Wallboxen &amp; Relais</text>
+  <text x="705" y="258" text-anchor="middle" font-size="9.2" fill="#6d28d9">RAEDIAN NEO / NEX / Gemini</text>
+  <text x="705" y="274" text-anchor="middle" font-size="8.6" fill="#5b21b6">Wallbox immer vor AC IN anschließen</text>
+  <!-- Connectors -->
+  <line x1="190" y1="60" x2="251" y2="60" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="190" y1="152" x2="251" y2="152" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+  <line x1="540" y1="65" x2="606" y2="65" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <line x1="397" y1="200" x2="397" y2="215" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)"/>
+  <line x1="190" y1="252" x2="251" y2="252" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+  <line x1="540" y1="252" x2="606" y2="252" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+</svg></div>
+        <div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>GSL48-5.5K-20KWH</th><th>Note</th></tr></thead><tbody><tr><td><strong>Modell / Typ</strong></td><td><code>GSL48-5.5K-20KWH</code> (Optical-Lithium-Storage Integrated Machine)</td><td>Vor Sicherungs- &amp; Leitungsauslegung stets Typenschild prüfen</td></tr>
+<tr><td><strong>AC-Nennleistung</strong></td><td><strong>5,5 kW</strong> (5.500 W), 220/230 VAC 50/60 Hz, 1-phasig reiner Sinus</td><td>Wallboxen immer netzseitig vor AC IN belassen</td></tr>
+<tr><td><strong>AC-Netzeingang</strong></td><td><strong>170–280 VAC</strong>, 50/60 Hz (L + N + PE)</td><td>32 A C-LS 2-polig + 30 mA RCD Typ A/B, 6 mm² Cu</td></tr>
+<tr><td><strong>PV-MPPT-Bereich</strong></td><td><strong>120–450 VDC</strong> (Absolutes Max. Voc <code>500 VDC</code>)</td><td>Kälte-Voc (-10 °C) strikt &lt; 450–480 VDC auslegen</td></tr>
+<tr><td><strong>Batteriespeicher</strong></td><td><strong>48 VDC (Li-3,2 VDC × 15, 15S LiFePO<sub>4</sub>) • 20 kWh</strong></td><td>15S nominal 48,0 V (~18 kWh nutzbar bei 90 % DoD)</td></tr>
+<tr><td><strong>Externer EMS-Bus</strong></td><td><strong>RS-485 Modbus RTU (9600 8N1, Unit-ID 1)</strong> / TCP :502</td><td>Ausschließlich am externen RS-485/COM-Port (nie BMS-Port)</td></tr></tbody></table></div>
+
+        <h2 id="wiring">Abschnitt 2: Aufstellort, Schutzeinrichtungen &amp; Verdrahtung</h2>
+        <div class="callout callout-warning"><strong>⚡ VERPFLICHTENDES FREISCHALTEN VOR DER VERDRAHTUNG</strong><br>Alle AC-Sicherungen (AC IN / AC OUT), PV-DC-Trennschalter, Batterie-DC-MCCB und Modulschalter strikt auf <strong>AUS</strong> stellen und mit CAT-III-Multimeter <code>0 V</code> prüfen.</div>
+        <ol><li><strong>1. Schutzleiter (PE):</strong> Gehäuse-Erdungsbolzen zuerst mit <code>&ge; 6 mm²</code> (<code>10 mm²</code> bei SPD) an die Hauptpotentialausgleichsschiene anschließen.</li>
+<li><strong>2. Interne Batteriemodule:</strong> Alle Schalter AUS; binäre <code>ADD</code>-DIP-Schalter stromlos einstellen (Master 1 = <code>1</code>, Slave 2 = <code>2</code>); <code>P+/P-</code>-Brücken festziehen (<code>8–10 N·m</code>); <code>RS485-Link</code> verbinden; Master-<code>BMS</code> mit Wechselrichter-<code>BMS</code> verbinden.</li>
+<li><strong>3. PV-String:</strong> Ungepolter 2P-DC-Trennschalter (<code>&ge; 500–600 VDC / 25 A</code>) + Typ-II-DC-SPD mit <code>4–6 mm²</code> Solarkabel. Polarität &amp; Kälte-Voc &lt; 480 V prüfen.</li>
+<li><strong>4. Trennung AC IN &amp; AC OUT:</strong> <code>AC IN</code> über 32 A LS + 30 mA RCD (<code>6 mm²</code>) anschließen. Notstromkreise ab <code>AC OUT</code> in separate EPS-Verteilung führen. <strong>NIEMALS</strong> AC OUT auf AC IN zurückführen!</li>
+<li><strong>5. GEMS RS-485 Modbus:</strong> Externen <code>RS485-A (+)</code> &rarr; GEMS USB-RS485 <code>A/D+</code>, <code>RS485-B (-)</code> &rarr; <code>B/D-</code> und <code>GND</code> geschirmt verdrillt verdrahten (oder Ethernet-DTU auf Port <code>502</code> mit fester IP).</li></ol>
+
+        <h2 id="startup">Abschnitt 3: Verpflichtende Soft-Start-Einschalt- &amp; Abschaltreihenfolge</h2>
+        <ol><li>Internen Batterie-DC-MCCB (<code>125–150 A</code>) schließen, Master <code>POWER / SW</code> <code>2–3 s</code> drücken (<code>RUN</code> grün, <code>ALM</code> aus). <code>5–10 s</code> DC-Vorladung abwarten.</li>
+<li>Wechselrichter-Hauptschalter <strong>EIN</strong>; <code>~48 V</code> und BMS-<code>SoC %</code> am Display prüfen (kein Fehler 58).</li>
+<li>LCD-Menüwerte kontrollieren (<code>L15</code> / 15S-Spannungen, <code>230 V / 50 Hz</code>, <code>Modbus ID = 1</code>).</li>
+<li>Externen <strong>PV-DC-Trenner</strong> einschalten und <code>120–450 VDC</code> bestätigen.</li>
+<li>Zuerst <strong>AC IN</strong> (Synchronisation 230 V / 50 Hz), danach <strong>AC OUT</strong> einschalten.</li></ol>
+        <div class="callout callout-warning">Streng umgekehrt: <strong>AC OUT AUS &rarr; AC IN AUS &rarr; PV-DC-Trenner AUS &rarr; Wechselrichter-Schalter AUS &rarr; Master-Batterie POWER 3 s &rarr; Batterie-DC-MCCB AUS</strong>. <strong>&ge; 5 Minuten</strong> warten (<code>&lt; 5 VDC</code> messen).</div>
+
+        <h2 id="lcd-menu">Abschnitt 4: LCD-Inbetriebnahmemenü (GSL48-5.5K-20KWH)</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Menu</th><th>Parameter</th><th>Value</th><th>GEMS / Notes</th></tr></thead><tbody><tr><td><code>01</code></td><td><strong>Ausgangspriorität</strong></td><td><span class='val-good'>SBU</span></td><td>Solar &rarr; Batterie &rarr; Netz. GEMS schaltet <code>0xE204</code> beim EPEX-Laden auf <code>UTI (1)</code> und stellt <code>SBU (2)</code> wieder her.</td></tr>
+<tr><td><code>02</code></td><td><strong>AC-Eingangsbereich</strong></td><td><span class='val-good'>UPS (170–280 V)</span></td><td>Schnelle ~10-ms-Umschaltung (<code>APL</code> nur bei Generatoren).</td></tr>
+<tr><td><code>06</code></td><td><strong>Ladequellenpriorität</strong></td><td><span class='val-good'>CSO (Solar zuerst)</span></td><td>Reguläres PV-Laden; GEMS schaltet <code>0xE20F</code> auf <code>SNU (2)</code> (EPEX) bzw. <code>OSO (3)</code> (Entladen).</td></tr>
+<tr><td><code>07 / 28</code></td><td><strong>Max. Gesamt- / Netzladestrom</strong></td><td><span class='val-good'>80 A / 40–60 A</span></td><td>Schonende ~0,2 C für 20 kWh; GEMS regelt <code>0xE205</code> (0,1 A) dynamisch.</td></tr>
+<tr><td><code>08</code></td><td><strong>Batterietyp</strong></td><td><span class='val-good'>L15 (oder USE)</span></td><td><strong>KRITISCH:</strong> 15S LiFePO4 (48 VDC). Niemals <code>L16</code> wählen!</td></tr>
+<tr><td><code>09 / 11 / 14</code></td><td><strong>15S Boost / Float / Cutoff</strong></td><td><span class='val-good'>53,5 V / 52,5 V / 44,5 V</span></td><td>Strikter 15S-Zellschutz (3,57 V / 3,50 V / 2,97 V je Zelle) im <code>USE</code>-Modus.</td></tr>
+<tr><td><code>30</code></td><td><strong>Modbus RS-485 Adresse</strong></td><td><span class='val-good'>1 (9600 8N1)</span></td><td>Standard-Slave-ID von <code>gsl_energy_aio</code> in GEMS.</td></tr>
+<tr><td><code>32 / 33</code></td><td><strong>BMS-Komm. &amp; Protokoll</strong></td><td><span class='val-good'>485 / CAN &rarr; GSL (oder PYL)</span></td><td>Aktiviert Closed-Loop-BMS (SoC %, Zelltemperatur &amp; Stromgrenzen).</td></tr>
+<tr><td><code>58–62</code></td><td><strong>BMS-SoC-Grenzen</strong></td><td><span class='val-good'>Alarm 15 % • Cutoff 10 % • Max 100 %</span></td><td>Erhält ~18 kWh Nutzkapazität + ~2 kWh Notstromreserve.</td></tr></tbody></table></div>
+
+        <h2 id="gems-setup">Abschnitt 5: Einbindung, Betrieb &amp; Optimierung in GRID-EMS (GEMS)</h2>
+        <ol><li><strong>1. Netzzähler zuerst anlegen:</strong> Legen Sie SML/P1/DLMS oder SDM/DTSU666 unter <strong>Einstellungen &rarr; Geräte</strong> an.</li>
+<li><strong>2. <code>gsl_energy_aio</code> hinzufügen:</strong> <strong>Installateurmodus 🔒</strong> entsperren, <strong>Experimentelle Treiber anzeigen</strong> aktivieren und <strong>GSL Energy All-in-One Hybrid Inverter &amp; LiFePO4 Storage (GSL48-5.5K)</strong> wählen.</li>
+<li><strong>3. Gerätekarte konfigurieren:</strong> <code>/dev/serial/by-id/usb-...</code> (<code>9600 8N1</code>) oder DTU-IP <code>:502</code>, <code>Modbus ID = 1</code>, <code>5.5 kW</code>, <code>Batterie = Ja</code>, <code>20.0 kWh</code>, <code>Abfrage = 5 s</code>. Über <strong>Debug</strong> prüfen.</li>
+<li><strong>4. Optimale Strategien:</strong> <strong>Eco / Eigenverbrauch</strong> (lädt 20 kWh zuerst, dann <strong>Raedian</strong> Wallbox &amp; Relais), <strong>EPEX-Spot-Arbitrage</strong> für günstige Nachtladung und <strong>Lastspitzenkappung</strong>.</li></ol>
+
+        <h2 id="troubleshooting">Abschnitt 6: Wartung &amp; Fehlercode-Diagnose</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Fault / Symptom</th><th>Probable Cause</th><th>Corrective Action</th></tr></thead><tbody><tr><td><strong>Fehler 58 — BMS-Kommunikation</strong></td><td>Falscher Port, falsches Menü-33-Protokoll oder DIPs unter Spannung verstellt</td><td>Alles AUS; Master-DIP=1/Slave=2, Master-BMS &rarr; Wechselrichter-BMS, Menü 32=485/CAN, Menü 33=GSL/PYL.</td></tr>
+<tr><td><strong>Fehler 06 — Lade-Überspannung</strong></td><td>16S-Profil (L16) auf 15S-Speicher (48 V) gewählt</td><td>Sofort Menü 08 = <code>L15</code> (oder <code>USE</code> Boost &le; 53,8 V, Float &le; 52,5 V) setzen.</td></tr>
+<tr><td><strong>Fehler 01 / 04 — Unterspannung</strong></td><td>Tiefentladung unter 44,5 V</td><td>AC IN oder PV wiederherstellen; Menü 59 &ge; 10 % und Menü 14 &ge; 44,5 V prüfen.</td></tr>
+<tr><td><strong>Fehler 09 — PV-Überspannung</strong></td><td>Kälte-Voc über 500 VDC</td><td>PV-DC-Trenner sofort öffnen und String verkürzen (Voc &lt; 450 VDC bei -10 °C).</td></tr>
+<tr><td><strong>Fehler 13 / 14 — Überlast</strong></td><td>AC-OUT-Last über 5,5 kW</td><td>Großverbraucher &amp; Wallboxen auf AC-IN-Netzseite umklemmen.</td></tr>
+<tr><td><strong>GEMS RS-485 Timeout / CRC</strong></td><td>A+/B- vertauscht, falsche Baudrate oder am internen BMS-Port</td><td>Externen RS-485/COM-Port nutzen; 9600 8N1, Menü 30=1, A+/B- tauschen, GND verbinden.</td></tr></tbody></table></div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/search-index.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

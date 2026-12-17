@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.85.0] - 2026-12-17
+
+### Added
+- **GSL Energy All-in-One Hybrid Storage (`gsl_energy_aio`), Hopewind Commercial String Inverters (`hopewind_inverter`) & Quadrilingual GSL Energy Manual (`GRID-EMS-SERVER` Lockstep):**
+  - Added a dedicated local Modbus RTU / TCP hardware template for **GSL Energy All-in-One Hybrid Inverters & LiFePO4 Storage** (including `GSL48-5.5K-20KWH` 5.5 kW / 20 kWh 15S 48 V systems and `GSL-H` hybrid series), providing real-time PV, battery SoC, grid/load telemetry, and automated peak-shaving & tariff-driven charge/discharge control.
+  - Added a dedicated local Modbus RTU / TCP hardware template for **Hopewind Commercial & Utility String Inverters** (including the 385 kW `HSHV385K-G02` with `PLC03` / HopeComBox plant logger fallback and SunSpec fallback), supporting high-capacity PV telemetry above 327 kW, active power curtailment (`0–100%`), and reactive power setpoint control.
+  - Added a complete quadrilingual (**EN / NL / FR / DE**) installation, wiring, LCD commissioning, and GEMS optimization manual for the **GSL Energy All-in-One Hybrid Inverter & LiFePO4 Storage Unit** (`GSL48-5.5K-20KWH`), including critical 15S (`48.0 V`) LiFePO4 battery voltage guardrails, PV/AC-In/EPS wiring diagrams, and isolated RS-485 pinouts.
+
+### Fixed
+- **SMA Sunny Tripower CORE1 & Multi-MPPT String PV Telemetry Accuracy:**
+  - Improved solar power readout for pure-PV multi-MPPT **SMA Sunny Tripower** string inverters (such as the 6-MPPT **Sunny Tripower CORE1 `STP 50-40` / `STP 50-41`** and 3-MPPT **Tripower X**) so GEMS reads total aggregate AC generation across all MPPT strings instead of summing only the first two DC trackers, while preserving dedicated DC tracker summation on hybrid battery inverters such as **Sunny Tripower Smart Energy**.
+
+---
+
 ## [v9.84.2] - 2026-12-17
 
 ### Security

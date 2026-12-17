@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEMS Supported Hardware &amp; Devices Manual</title>
-  <meta name="description" content="Complete Technical Reference for All 254 Native Hardware Profiles (260 Registered Templates): Telemetry Read Out, Writable Control Setpoints, Communication Protocols, and Automation Capabilities.">
+  <meta name="description" content="Complete Technical Reference for All 256 Native Hardware Profiles (262 Registered Templates): Telemetry Read Out, Writable Control Setpoints, Communication Protocols, and Automation Capabilities.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
   <style>
@@ -654,7 +654,7 @@
         type="text"
         id="hardwareSearchInput"
         class="toolbar-search"
-        placeholder="🔍 Search 254 hardware profiles (260 templates) by brand, model, template_id, Modbus/OCPP/P1/SML, or capability..."
+        placeholder="🔍 Search 256 hardware profiles (262 templates) by brand, model, template_id, Modbus/OCPP/P1/SML, or capability..."
         oninput="applyHardwareFilters()"
       >
       <div class="toolbar-actions">
@@ -669,8 +669,8 @@
       </div>
     </div>
     <div class="toolbar-pills">
-      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">All (254)</button>
-      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Inverters (51)</button>
+      <button type="button" class="toolbar-pill active-filter" data-cat-filter="all" onclick="setCategoryFilter('all')">All (256)</button>
+      <button type="button" class="toolbar-pill" data-cat-filter="inverter" onclick="setCategoryFilter('inverter')">☀️ 1. Inverters (53)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="battery" onclick="setCategoryFilter('battery')">🔋 2. BESS (38)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="evse" onclick="setCategoryFilter('evse')">⚡ 3. EV Chargers (79)</button>
       <button type="button" class="toolbar-pill" data-cat-filter="meter" onclick="setCategoryFilter('meter')">📊 4. Smart Meters (52)</button>
@@ -695,17 +695,17 @@
       <div class="cover-badge">⚡ OFFICIAL HARDWARE COMPATIBILITY &amp; DEVICE INTEGRATION MANUAL</div>
       <h1 class="cover-title">GEMS Supported Hardware &amp; Devices Reference</h1>
       <div class="cover-subtitle">
-        Exhaustive Technical Specification for All 254 Native Hardware Profiles (260 Registered Templates): Real-Time Telemetry Read Out, Writable Control Setpoints, Communication Protocols, and Closed-Loop Automation Capabilities.
+        Exhaustive Technical Specification for All 256 Native Hardware Profiles (262 Registered Templates): Real-Time Telemetry Read Out, Writable Control Setpoints, Communication Protocols, and Closed-Loop Automation Capabilities.
       </div>
 
       <div class="cover-meta-grid">
         <div class="cover-meta-item">
           <span class="cover-meta-label">Software Version</span>
-          <span class="cover-meta-val" data-version-release>v9.84.2-release (Official Tag)</span>
+          <span class="cover-meta-val" data-version-release>v9.85.0-release (Official Tag)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Native Templates</span>
-          <span class="cover-meta-val">254 Hardware Profiles (260 Total)</span>
+          <span class="cover-meta-val">256 Hardware Profiles (262 Total)</span>
         </div>
         <div class="cover-meta-item">
           <span class="cover-meta-label">Hardware Categories</span>
@@ -731,7 +731,7 @@
           
           <div class="toc-item">
             <span><strong>1. Solar &amp; Hybrid Inverters</strong></span>
-            <span class="count-badge">51 Devices</span>
+            <span class="count-badge">53 Devices</span>
           </div>
           <div class="toc-item">
             <span><strong>2. Battery Energy Storage (BESS)</strong></span>
@@ -751,7 +751,7 @@
           </div>
           <div class="toc-item">
             <span><strong>Total Verified Native Profiles</strong></span>
-            <span class="count-badge" style="background: #0284c7; color: #fff;">254 Profiles</span>
+            <span class="count-badge" style="background: #0284c7; color: #fff;">256 Profiles</span>
           </div>
         </div>
       </div>
@@ -781,7 +781,7 @@
     
     <div class="strategy-card">
       <h3>Universal Telemetry Ingestion</h3>
-      <p>Supported across all 254 hardware profiles (260 registered templates). Standardizes connection supervision, health monitoring, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).</p>
+      <p>Supported across all 256 hardware profiles (262 registered templates). Standardizes connection supervision, health monitoring, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).</p>
     </div>
     <div class="strategy-card">
       <h3>Dynamic EV Current &amp; Phase Control</h3>
@@ -865,11 +865,11 @@
   <!-- Section 3: Summary Matrix by Category -->
   <div class="page-break"></div>
   <h1 id="sec-matrix" class="section-title">3. Hardware Summary Matrix by Category</h1>
-  <p>The tables below provide a quick-reference overview of all 254 native hardware profiles supported in GEMS across each category:</p>
+  <p>The tables below provide a quick-reference overview of all 256 native hardware profiles supported in GEMS across each category:</p>
 
   
   <div class="matrix-category-block" data-category-block="inverter">
-    <h2 class="subsection-title">☀️ 1. Solar &amp; Hybrid Inverters (51 Devices)</h2>
+    <h2 class="subsection-title">☀️ 1. Solar &amp; Hybrid Inverters (53 Devices)</h2>
     <p style="font-size: 8.2pt; color: #64748b; margin-bottom: 6px;">Inverter templates interface via Modbus TCP (SunSpec or vendor-specific registers) or local HTTP REST APIs. They continuously report photovoltaic (PV) generation, battery charge/discharge wattage, state of charge (SOC %), and grid flow. Advanced units support real-time active power curtailment for negative spot price protection and battery force-charge/discharge commands for day-ahead spot arbitrage.</p>
     <div class="table-container">
       <table class="matrix-table">
@@ -1649,6 +1649,36 @@
             <td>AC-coupled battery charge/discharge power (W), battery SOC (%), live BMS charge/discharge power limits (W), grid meter power (W), and cumulative energy (kWh).</td>
             <td>Forced battery charge/discharge power setpoints (W) and dynamic operating mode control honoring real-time BMS limits.</td>
             <td>Designated primary reference AC-coupled retrofit inverter profile: adds closed-loop battery peak shaving, solar surplus sinking, and EPEX day-ahead arbitrage to existing PV installations without re-wiring solar strings.</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>GSL Energy All-in-One Hybrid Inverter &amp; LiFePO4 Storage (GSL48-5.5K)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">GSL Energy</span>
+              
+            </td>
+            <td><code>gsl_energy_aio</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>Solar PV generation power (W, auto-adapting 1-MPPT / 2-MPPT), 15S 48 V LiFePO4 battery voltage (V), charge/discharge power (W) &amp; State of Charge (SoC %), AC grid/inverter voltage (V) &amp; current (A), load active power (W), grid power (W), and daily PV energy yield (kWh) via SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) with automatic GSL-H Deye-1P telemetry fallback.</td>
+            <td>Active battery charge/discharge dispatch via SRNE V1.7 holding registers (<code>0xE204</code> Output Source Priority, <code>0xE20F</code> Charger Source Priority, <code>0xE205</code> Mains Max Charge Current in <code>0.1 A</code>) with write deduplication and automatic restoration of original unit settings on normal-mode return.</td>
+            <td>Integrates GSL Energy all-in-one hybrid storage cabinets into local GEMS self-consumption, Flemish capacity peak shaving, and Day-Ahead EPEX off-peak force-charging without cloud dependencies. (<code>experimental</code>).</td>
+          </tr>
+          <tr class="matrix-device-row" data-cat="inverter" data-preferred="0">
+            <td>
+              <strong>Hopewind Commercial / Utility String Inverter (HSHV / HSNV / hopeSun)</strong><br>
+              <span style="font-size: 7.2pt; color: #64748b;">Hopewind</span>
+              
+            </td>
+            <td><code>hopewind_inverter</code></td>
+            <td>
+              <span class="badge badge-modbus">MODBUS</span><br>
+              <span style="font-size: 7pt; color: #64748b;">RS-485 Modbus RTU (`9600 bps</span>
+            </td>
+            <td>Solar PV DC &amp; AC active generation power (W, high-capacity decoding supporting 385+ kW units), AC reactive power (var), daily &amp; total cumulative energy yield (kWh), and 3-phase voltages (V) &amp; phase currents (A) across Hopewind Protocol 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) with automatic fallback to <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>), and SunSpec Model <code>101–103</code>.</td>
+            <td>Dynamic active power curtailment (<code>40011</code> Active Power Regulation Mode + <code>40013</code> Power Ratio <code>0.01%</code>, with clean release to unrestricted) and reactive power ratio dispatch (<code>40002</code> / <code>40005</code>), plus SunSpec Model <code>123</code> fallback.</td>
+            <td>Provides local closed-loop monitoring, negative-price PV curtailment, zero-export enforcement, and DSO reactive power compliance for commercial and utility-scale Hopewind solar plants. (<code>experimental</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -4786,14 +4816,14 @@
 
   <!-- Section 4: Detailed Hardware Specification -->
   <div class="page-break"></div>
-  <h1 id="sec-specs" class="section-title">4. Detailed Hardware Specification by Category (All 254 Devices)</h1>
+  <h1 id="sec-specs" class="section-title">4. Detailed Hardware Specification by Category (All 256 Devices)</h1>
   <p>This section provides the complete technical breakdown for every single native hardware template supported by GEMS, detailing hardware models, connection interfaces, readable telemetry, controllable setpoints, and practical automation roles.</p>
 
   
   <div class="spec-category-block" data-category-block="inverter">
     
     <h2 class="subsection-title" style="font-size: 13pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; margin-top: 16px;">
-      ☀️ Category 1: Solar &amp; Hybrid Inverters (51 Native Templates)
+      ☀️ Category 1: Solar &amp; Hybrid Inverters (53 Native Templates)
     </h2>
     <p>Inverter templates interface via Modbus TCP (SunSpec or vendor-specific registers) or local HTTP REST APIs. They continuously report photovoltaic (PV) generation, battery charge/discharge wattage, state of charge (SOC %), and grid flow. Advanced units support real-time active power curtailment for negative spot price protection and battery force-charge/discharge commands for day-ahead spot arbitrage.</p>
 
@@ -5305,7 +5335,7 @@
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> SMA</div>
         <div><strong>Communication Interface:</strong> Modbus TCP via Speedwire / SunSpec (Default Port: 502, Slave ID: 126 or 3)</div>
-        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybrid), Sunny Island, Sunny Boy Storage</div>
       </div>
 
       <div class="capability-grid">
@@ -6495,7 +6525,7 @@
       <div class="device-meta-row">
         <div><strong>Manufacturer / Vendor:</strong> SMA</div>
         <div><strong>Communication Interface:</strong> Modbus TCP (Default Port: 502, Unit ID: 3)</div>
-        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> SMA Sunny Tripower 3.0–25000TL, STP X, and Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6-MPPT), and Sunny Tripower Smart Energy Hybrid (5.0 / 6.0 / 8.0 / 10.0 SE)</div>
       </div>
 
       <div class="capability-grid">
@@ -6580,6 +6610,76 @@
         <div class="cap-box role">
           <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
           <p>Designated primary reference AC-coupled retrofit inverter profile: adds closed-loop battery peak shaving, solar surplus sinking, and EPEX day-ahead arbitrage to existing PV installations without re-wiring solar strings.</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.52</span>
+          <span class="device-name">GSL Energy All-in-One Hybrid Inverter &amp; LiFePO4 Storage (GSL48-5.5K)</span>
+          <span class="device-template-code">gsl_energy_aio</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Manufacturer / Vendor:</strong> GSL Energy</div>
+        <div><strong>Communication Interface:</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit ID: <code>1</code>) or Modbus TCP (<code>Port 502</code>) via Ethernet/Wi-Fi RS-485 DTU</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> GSL Energy GSL48-5.5K-20KWH (5.5 kW / 48 VDC 15S LiFePO4 / 20 kWh Integrated Machine), GSL-ESS, GSL-AIO, and GSL-H LV Hybrid Series</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Telemetry Read Out</div>
+          <p>Solar PV generation power (W, auto-adapting 1-MPPT / 2-MPPT), 15S 48 V LiFePO4 battery voltage (V), charge/discharge power (W) &amp; State of Charge (SoC %), AC grid/inverter voltage (V) &amp; current (A), load active power (W), grid power (W), and daily PV energy yield (kWh) via SRNE V1.7 (<code>0x0100</code>–<code>0x0111</code>, <code>0x0212</code>–<code>0x021F</code>, <code>0xF02F</code>) with automatic GSL-H Deye-1P telemetry fallback.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Controlled Setpoints</div>
+          <p>Active battery charge/discharge dispatch via SRNE V1.7 holding registers (<code>0xE204</code> Output Source Priority, <code>0xE20F</code> Charger Source Priority, <code>0xE205</code> Mains Max Charge Current in <code>0.1 A</code>) with write deduplication and automatic restoration of original unit settings on normal-mode return.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
+          <p>Integrates GSL Energy all-in-one hybrid storage cabinets into local GEMS self-consumption, Flemish capacity peak shaving, and Day-Ahead EPEX off-peak force-charging without cloud dependencies. (<code>experimental</code>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="device-card " data-cat="inverter" data-preferred="0">
+      <div class="device-header">
+        <div class="device-title-wrap">
+          <span class="device-number">1.53</span>
+          <span class="device-name">Hopewind Commercial / Utility String Inverter (HSHV / HSNV / hopeSun)</span>
+          <span class="device-template-code">hopewind_inverter</span>
+        </div>
+        <div class="device-tags">
+          
+          
+          <span class="badge badge-modbus">MODBUS</span>
+        </div>
+      </div>
+
+      <div class="device-meta-row">
+        <div><strong>Manufacturer / Vendor:</strong> Hopewind</div>
+        <div><strong>Communication Interface:</strong> RS-485 Modbus RTU (<code>9600 bps, 8N1</code>, Unit ID: <code>1</code>) or Modbus TCP (<code>Port 502</code>) via HopeComBox / PLC03 or RS-485 Ethernet gateway</div>
+        <div style="grid-column: span 2;"><strong>Supported Hardware Models:</strong> Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), HSHV / HSNV Commercial &amp; Utility String Inverters, hopeSun Series, and HopeComBox PLC Plant Loggers</div>
+      </div>
+
+      <div class="capability-grid">
+        <div class="cap-box read">
+          <div class="cap-box-title">🔍 Telemetry Read Out</div>
+          <p>Solar PV DC &amp; AC active generation power (W, high-capacity decoding supporting 385+ kW units), AC reactive power (var), daily &amp; total cumulative energy yield (kWh), and 3-phase voltages (V) &amp; phase currents (A) across Hopewind Protocol 0237 (<code>40532</code>–<code>40551</code>, <code>40645</code>–<code>40647</code>) with automatic fallback to <code>40300</code>, HopeComBox PLC (<code>2600</code>–<code>2617</code>), and SunSpec Model <code>101–103</code>.</p>
+        </div>
+        <div class="cap-box control">
+          <div class="cap-box-title">🎛️ Controlled Setpoints</div>
+          <p>Dynamic active power curtailment (<code>40011</code> Active Power Regulation Mode + <code>40013</code> Power Ratio <code>0.01%</code>, with clean release to unrestricted) and reactive power ratio dispatch (<code>40002</code> / <code>40005</code>), plus SunSpec Model <code>123</code> fallback.</p>
+        </div>
+        <div class="cap-box role">
+          <div class="cap-box-title">⚡ Handled &amp; Automation Role</div>
+          <p>Provides local closed-loop monitoring, negative-price PV curtailment, zero-export enforcement, and DSO reactive power compliance for commercial and utility-scale Hopewind solar plants. (<code>experimental</code>).</p>
         </div>
       </div>
     </div>
@@ -13818,7 +13918,7 @@
   (function () {
     var activeCat = 'all';
     var statusTpl = "Showing {shown} of {total} hardware profiles";
-    var totalDevices = 254;
+    var totalDevices = 256;
 
     window.setCategoryFilter = function (cat) {
       activeCat = cat;

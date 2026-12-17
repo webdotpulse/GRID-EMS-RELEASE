@@ -2,7 +2,7 @@
 
 > 🌐 **Langue** : [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | **🇫🇷 Français** | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 254 profils matériels (260 modèles enregistrés).
+> **GEMS (Grid Energy Management System)** — Référentiel complet de compatibilité matérielle, registres de télémétrie, consignes pilotables et automatisations concrètes pour l'ensemble des 256 profils matériels (262 modèles enregistrés).
 
 ---
 
@@ -11,13 +11,13 @@
 1. [Vue d'Ensemble & Architecture Système](#vue-densemble-architecture-système)
 2. [Rôle Concret de GEMS avec Vos Appareils](#rôle-concret-de-gems-avec-vos-appareils)
 3. [Matrice Récapitulative par Catégorie](#matrice-récapitulative-par-catégorie)
-   - [Onduleurs Solaires & Hybrides (51 Appareils)](#tableau-récapitulatif-onduleurs-solaires-hybrides-51-appareils)
+   - [Onduleurs Solaires & Hybrides (53 Appareils)](#tableau-récapitulatif-onduleurs-solaires-hybrides-53-appareils)
    - [Systèmes Dédiés de Stockage par Batterie (38 Appareils)](#tableau-récapitulatif-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-38-appareils)
    - [Bornes de Recharge VE & Wallbox (79 Appareils)](#tableau-récapitulatif-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-79-appareils)
    - [Compteurs Intelligents & Analyseurs de Réseau (52 Appareils)](#tableau-récapitulatif-compteurs-intelligents-analyseurs-de-réseau-52-appareils)
    - [Relais Intelligents & Actionneurs Thermiques (34 Appareils)](#tableau-récapitulatif-relais-intelligents-actionneurs-thermiques-34-appareils)
 4. [Spécifications Détaillées par Appareil](#spécifications-détaillées-par-appareil)
-   - [1. Onduleurs Solaires & Hybrides (51 Appareils)](#1-onduleurs-solaires-hybrides-51-appareils)
+   - [1. Onduleurs Solaires & Hybrides (53 Appareils)](#1-onduleurs-solaires-hybrides-53-appareils)
    - [2. Systèmes Dédiés de Stockage par Batterie (38 Appareils)](#2-systèmes-dédiés-de-stockage-dénergie-par-batterie-bess-38-appareils)
    - [3. Bornes de Recharge VE & Wallbox (79 Appareils)](#3-bornes-de-recharge-pour-véhicules-électriques-ve-wallbox-79-appareils)
    - [4. Compteurs Intelligents & Analyseurs de Réseau (52 Appareils)](#4-compteurs-intelligents-analyseurs-de-réseau-52-appareils)
@@ -39,7 +39,7 @@ Chaque pilote matériel natif dans GEMS est classé selon un niveau de validatio
 ### Profils Fonctionnels Matériels Standardisés
 Chaque intégration matérielle dans GEMS expose un socle normalisé de télémétrie et de contrôle actif :
 
-- **Acquisition Télémétrique Universelle** : Prise en charge sur les 254 profils matériels (260 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
+- **Acquisition Télémétrique Universelle** : Prise en charge sur les 256 profils matériels (262 modèles enregistrés), normalisant la supervision de connectivité, la puissance active en temps réel (W), le flux batterie (W), l'échange réseau (W), l'énergie cumulée (kWh) et l'état de charge batterie (%).
 - **Modulation Dynamique du Courant VE & Commutation de Phases** : Implémentée par les bornes VE intelligentes pour moduler l'intensité en temps réel (6 A–32 A) et basculer automatiquement le contacteur entre monophasé et triphasé.
 - **Pilotage Bidirectionnel de Stockage & Limites BMS Dynamiques** : Implémenté par les onduleurs hybrides et systèmes BESS pour forcer la charge ou la décharge tout en respectant en direct les limites thermiques et d'intensité du BMS.
 - **Bridage Solaire Actif (Écrêtement)** : Implémenté par les onduleurs photovoltaïques pour réduire proportionnellement la production lors des prix spot négatifs, des ordres de téléconduite gestionnaire de réseau ou des contraintes zéro-injection.
@@ -116,7 +116,7 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 
 ## Matrice Récapitulative par Catégorie
 
-### Tableau Récapitulatif : Onduleurs Solaires & Hybrides (51 Appareils)
+### Tableau Récapitulatif : Onduleurs Solaires & Hybrides (53 Appareils)
 
 | Nom de l'Appareil | Identifiant | Marque | Protocole | Port / Bus par Défaut | Données Lues | Consignes Pilotées | Rôle d'Automatisation GEMS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -171,6 +171,8 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 | **SMA Sunny Tripower / Smart Energy** | `sma_tripower` | SMA | `MODBUS` | Port par défaut : 502, Unit ID : 3 | Puissance PV (W), puissance batterie hybride (W) & SOC (%), puissance réseau (W), courants & tensions triphasés. | Limite de bridage actif (W / %) et consignes charge/décharge batterie Smart Energy. | Intégration triphasée SMA Tripower & Smart Energy pour écrêtage de pointe, arbitrage et bridage solaire. |
 | **Onduleur Solaire String Solis** *(Référence Principale)* | `solis_inverter` | Solis | `MODBUS` | Port par défaut : 502 ou 8899, Slave ID : 1 | Puissance active PV DC & AC (W), rendement cumulé (kWh), courants & tensions AC. | Mode et limite de bridage actif (W / % via registres `3051`–`3052`). | Profil de référence principal pour onduleurs string Solis : bridage sous la seconde en heures spot négatives et zéro-injection. |
 | **Onduleur Solis Retrofit (Stockage AC)** *(Référence Principale)* | `solis_retrofit` | Solis | `MODBUS` | Port par défaut : 502 ou 8899, Slave ID : 1 | Puissance charge/décharge batterie couplée AC (W), SOC batterie (%), limites BMS temps réel (W), puissance réseau (W). | Consignes de charge/décharge forcée batterie (W) et écrêtage dynamique. | Profil de référence principal pour onduleurs retrofit couplés AC Solis sur installations PV existantes. |
+| **Onduleur Hybride Tout-en-Un & Stockage LiFePO4 GSL Energy (GSL48-5.5K)** | `gsl_energy_aio` | GSL Energy | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID : 1) | Puissance PV (W), puissance batterie LiFePO4 15S 48V (W) & SoC (%), puissance réseau/charge (W), tension & courant 1P, production PV journalière (kWh). | Pilotage actif charge/décharge batterie via SRNE V1.7 (`0xE204`, `0xE20F`, `0xE205`) avec restauration automatique des réglages d'origine. | Supervision locale en boucle fermée et pilotage batterie EPEX/écrêtage pour systèmes tout-en-un GSL Energy GSL48-5.5K-20KWH (avec secours GSL-H Deye-1P). (`expérimental`) |
+| **Onduleur String Tertiaire / Centrale Hopewind (HSHV / HSNV / hopeSun)** | `hopewind_inverter` | Hopewind | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID : 1) | Puissance active PV & AC (W jusqu'à 385+ kW), puissance réactive (var), rendement journalier & cumulé (kWh), tensions & courants 3P. | Écrêtage actif (`40011` / `40013` au pas 0,01 %) et pilotage réactif (`40002` / `40005`), plus secours SunSpec M123. | Supervision solaire tertiaire/centrale et bridage dynamique actif/réactif pour centrales Hopewind HSHV385K-G02 (PLC03 / RS-485), HSNV, hopeSun et HopeComBox. (`expérimental`) |
 
 ### Tableau Récapitulatif : Systèmes Dédiés de Stockage d'Énergie par Batterie (BESS) (38 Appareils)
 
@@ -399,9 +401,9 @@ GEMS orchestre l'ensemble des appareils raccordés au sein d'un écosystème én
 
 ## Spécifications Détaillées par Appareil
 
-Vous trouverez ci-dessous la spécification technique exhaustive des 254 profils matériels pris en charge nativement par GEMS.
+Vous trouverez ci-dessous la spécification technique exhaustive des 256 profils matériels pris en charge nativement par GEMS.
 
-## 1. Onduleurs Solaires & Hybrides (51 Appareils)
+## 1. Onduleurs Solaires & Hybrides (53 Appareils)
 
 Les modèles d'onduleurs communiquent directement en Modbus TCP (clés Ethernet / Wi-Fi), selon les standards industriels SunSpec ou via des API HTTP REST locales. Ils supervisent en temps réel la production photovoltaïque (PV), l'état de charge batterie (SOC %), la puissance de charge/décharge et les flux réseau. Les pilotes avancés assurent le bridage actif de puissance lors des heures à prix spot négatifs ainsi que le forçage charge/décharge pour l'arbitrage tarifaire.
 
@@ -661,7 +663,7 @@ Gestion hybride en boucle fermée des systèmes SAJ H1/H2 : coordonne le bridage
 
 - **Identifiant du Modèle**: `sma_inverter`
 - **Fabricant / Marque**: SMA
-- **Modèles Matériels Compatibles**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage
+- **Modèles Matériels Compatibles**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybride), Sunny Island, Sunny Boy Storage
 - **Interface de Communication**: Modbus TCP via Speedwire / SunSpec (Port par défaut : 502, ID esclave : 126 ou 3)
 
 #### Données de Télémétrie Lues par GEMS
@@ -1273,7 +1275,7 @@ Supervision locale en boucle fermée et bridage solaire sous la seconde pour les
 
 - **Identifiant du Modèle**: `sma_tripower`
 - **Fabricant / Marque**: SMA
-- **Modèles Matériels Compatibles**: SMA Sunny Tripower 3.0–25000TL, STP X et Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)
+- **Modèles Matériels Compatibles**: SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6 MPPT) et Sunny Tripower Smart Energy Hybride (5.0 / 6.0 / 8.0 / 10.0 SE)
 - **Interface de Communication**: Modbus TCP (Port par défaut : 502, Unit ID : 3)
 
 #### Données de Télémétrie Lues par GEMS
@@ -1320,6 +1322,42 @@ Consignes de charge/décharge forcée (W) et mode opératoire dynamique respecta
 
 #### Rôle Pratique & Automatisation GEMS
 Profil de référence principal pour onduleurs retrofit couplés AC : ajoute l'écrêtage de pointe, l'absorption du surplus solaire et l'arbitrage EPEX Day-Ahead aux installations PV existantes.
+
+---
+
+### 1.52 Onduleur Hybride Tout-en-Un & Stockage LiFePO4 GSL Energy (GSL48-5.5K)
+
+- **Identifiant du Modèle**: `gsl_energy_aio`
+- **Fabricant / Marque**: GSL Energy
+- **Modèles Matériels Compatibles**: GSL Energy GSL48-5.5K-20KWH (Unité Intégrée 5,5 kW / 48 VDC 15S LiFePO4 / 20 kWh), GSL-ESS, GSL-AIO et Série Hybride BT GSL-H
+- **Interface de Communication**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit ID : `1`) ou Modbus TCP (`Port 502`) via passerelle Ethernet/Wi-Fi RS-485 DTU
+
+#### Données de Télémétrie Lues par GEMS
+Puissance PV solaire (W, adaptation automatique 1-MPPT / 2-MPPT), tension batterie LiFePO4 15S 48 V (V), puissance charge/décharge (W) & état de charge (SoC %), tension (V) & courant (A) AC réseau/onduleur, puissance charge (W), puissance réseau (W) et production PV du jour (kWh) via SRNE V1.7 (`0x0100`–`0x0111`, `0x0212`–`0x021F`, `0xF02F`) avec secours télémétrique automatique GSL-H Deye-1P.
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Pilotage actif charge/décharge batterie via registres SRNE V1.7 (`0xE204` Priorité de sortie, `0xE20F` Priorité de charge, `0xE205` Courant max charge secteur en `0,1 A`) avec déduplication d'écriture et restauration automatique des paramètres d'origine.
+
+#### Rôle Pratique & Automatisation GEMS
+Intègre les armoires tout-en-un GSL Energy dans l'autoconsommation locale GEMS, l'écrêtage capacitaire et la charge forcée EPEX heures creuses sans dépendance cloud. (`expérimental`).
+
+---
+
+### 1.53 Onduleur String Tertiaire / Centrale Hopewind (HSHV / HSNV / hopeSun)
+
+- **Identifiant du Modèle**: `hopewind_inverter`
+- **Fabricant / Marque**: Hopewind
+- **Modèles Matériels Compatibles**: Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), Onduleurs String Tertiaires & Centrales HSHV / HSNV, Série hopeSun et HopeComBox PLC
+- **Interface de Communication**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit ID : `1`) ou Modbus TCP (`Port 502`) via HopeComBox / PLC03 ou passerelle RS-485 Ethernet
+
+#### Données de Télémétrie Lues par GEMS
+Puissance active PV DC & AC (W, décodage haute capacité pour unités 385+ kW), puissance réactive AC (var), production journalière & cumulée (kWh) et tensions (V) & courants (A) triphasés via Protocole Hopewind 0237 (`40532`–`40551`, `40645`–`40647`) avec secours automatique vers `40300`, HopeComBox PLC (`2600`–`2617`) et SunSpec Modèles `101–103`.
+
+#### Consignes Pilotables & Données Écrites par GEMS
+Écrêtage dynamique de puissance active (`40011` Mode de régulation + `40013` Ratio `0,01 %` avec libération propre) et pilotage réactif (`40002` / `40005`), plus secours SunSpec Modèle `123`.
+
+#### Rôle Pratique & Automatisation GEMS
+Assure la supervision locale en boucle fermée, le bridage solaire sur prix négatifs, le zéro-injection et la conformité réactive GRD pour les centrales photovoltaïques Hopewind. (`expérimental`).
 
 ---
 
@@ -4979,7 +5017,7 @@ Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors
 ---
 
 
-*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 245 profils d'intégration matérielle (260 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*
+*Document maintenu automatiquement par GEMS (Grid Energy Management System). Référentiel canonique des 245 profils d'intégration matérielle (262 modèles enregistrés au total, incluant les alias multi-modèles, les profils EEBUS et les 6 modèles de simulation).*
 
 ---
 

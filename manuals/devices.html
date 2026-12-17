@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supported Device Templates & Step-by-Step Hardware Manual - GEMS</title>
-  <meta name="description" content="Complete step-by-step onboarding manuals for all 260 supported hardware templates in GEMS: Solis, RAEDIAN, Huawei, SMA, Fronius, SolarEdge, Sungrow, Victron, KOSTAL, EVBox, Mennekes, go-e, P1 DSMR, HomeWizard, Shelly, Eastron, my-PV, NIBE, Daikin, and more.">
+  <meta name="description" content="Complete step-by-step onboarding manuals for all 262 supported hardware templates in GEMS: Solis, RAEDIAN, Huawei, SMA, Fronius, SolarEdge, Sungrow, Victron, KOSTAL, EVBox, Mennekes, go-e, P1 DSMR, HomeWizard, Shelly, Eastron, my-PV, NIBE, Daikin, and more.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 </head>
@@ -20,14 +20,14 @@
         <span class="logo-badge">⚡</span>
         <span>GEMS Docs</span>
       </a>
-      <span class="version-tag">260 Templates</span>
+      <span class="version-tag">262 Templates</span>
     </div>
 
     <div class="header-center">
       <button class="search-trigger-btn" aria-label="Search documentation (Ctrl+K)">
         <span class="search-icon-text">
           <svg width="16" height="16"><use href="assets/icons.svg#icon-search"></use></svg>
-          <span>Search 260 hardware templates, ports, Modbus IDs, OCPP...</span>
+          <span>Search 262 hardware templates, ports, Modbus IDs, OCPP...</span>
         </span>
         <span class="kbd-shortcut">Ctrl K</span>
       </button>
@@ -73,7 +73,7 @@
             <a href="devices.html#inverters" class="sidebar-link active">
               <svg width="16" height="16"><use href="assets/icons.svg#icon-sun"></use></svg>
               <span>Inverters & Batteries</span>
-              <span class="badge">89</span>
+              <span class="badge">91</span>
             </a>
           </li>
           <li>
@@ -162,6 +162,13 @@
             </a>
           </li>
           <li>
+            <a href="gsl-energy.html" class="sidebar-link">
+              <svg width="16" height="16"><use href="assets/icons.svg#icon-bolt"></use></svg>
+              <span>GSL Energy All-in-One</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEW</span>
+            </a>
+          </li>
+          <li>
             <a href="troubleshooting.html" class="sidebar-link">
               <svg width="16" height="16"><use href="assets/icons.svg#icon-wrench"></use></svg>
               <span>Troubleshooting & FAQ</span>
@@ -229,6 +236,13 @@
               <span class="badge" style="background:#0d9488; color:#fff; font-size:10px;">3.2 MB</span>
             </a>
           </li>
+          <li>
+            <a href="gems-gsl-energy-manual.pdf" class="sidebar-link" target="_blank">
+              <svg width="16" height="16"><use href="assets/icons.svg#icon-download"></use></svg>
+              <span>GSL Energy AIO (PDF)</span>
+              <span class="badge" style="background:#0284c7; color:#fff; font-size:10px;">NEW</span>
+            </a>
+          </li>
         </ul>
       </div>
     </aside>
@@ -246,14 +260,14 @@
 
         <h1>Supported Device Templates & Step-by-Step Configuration Guides</h1>
         <p class="hero-lead">
-          GEMS includes <strong>254 native hardware integration templates</strong> (260 total incl. 6 simulation profiles) spanning 100+ leading manufacturers across solar inverters, home battery storage systems, EV charging stations, digital smart meters, linear solar diverters, SG-Ready heat pumps, and smart contactors.
+          GEMS includes <strong>256 native hardware integration templates</strong> (262 total incl. 6 simulation profiles) spanning 100+ leading manufacturers across solar inverters, home battery storage systems, EV charging stations, digital smart meters, linear solar diverters, SG-Ready heat pumps, and smart contactors.
         </p>
 
         <!-- PDF Field Manual Callout Banner -->
         <div class="alert alert-tip" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; border-radius: var(--radius-md);">
           <div>
             <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">📕 Official Hardware Compatibility Reference (PDF)</div>
-            <div style="font-size: 0.85rem; color: var(--text-secondary);">Download the complete field reference covering all 254 supported native templates (260 total): telemetry read out, controllable setpoints, and automation roles.</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">Download the complete field reference covering all 256 supported native templates (262 total): telemetry read out, controllable setpoints, and automation roles.</div>
           </div>
           <div style="display: flex; gap: 0.5rem;">
             <a href="gems-supported-hardware-manual.pdf" target="_blank" class="tab-btn active" style="background: var(--brand-primary); color: #fff; text-decoration: none; padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.4rem;">
@@ -277,10 +291,10 @@
         <div class="alert alert-note" style="margin: 1.25rem 0; border-radius: var(--radius-md);">
           <div class="alert-header">
             <svg width="18" height="18"><use href="assets/icons.svg#icon-bolt"></use></svg>
-            <span>🇪🇺 Expanded European Hardware Suite (254 Physical Profiles &bull; ISO 15118 &amp; Modbus Connect)</span>
+            <span>🇪🇺 Expanded European Hardware Suite (256 Physical Profiles &bull; ISO 15118 &amp; Modbus Connect)</span>
           </div>
           <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem;">
-            Beyond the quick-start guides below, GEMS includes native local templates for <strong>Octave Energy BESS</strong> (SunSpec port <code>5021</code>), <strong>Atmoce M-Gateway</strong>, <strong>Pixii Home</strong>, <strong>Tesvolt</strong>, <strong>EcoFlow PowerOcean</strong>, <strong>BLUETTI</strong>, <strong>Ferroamp</strong>, <strong>JK / Seplos / PACE / Felicity BMS</strong>, <strong>Ingeteam</strong>, <strong>KOSTAL PIKO CI</strong>, <strong>Luxpower</strong>, <strong>Megarevo</strong>, <strong>Solar-Log</strong>, <strong>Smappee Genius Flex</strong> (EV Line &amp; Local MQTTS Meter), <strong>Spelsberg Wallbox Smart Pro</strong>, <strong>PCE EV11.3</strong>, <strong>DaheimLaden</strong>, <strong>Compleo</strong>, <strong>DEFA Power</strong>, <strong>KATHREIN</strong>, <strong>Schneider EVlink Pro AC</strong>, <strong>Siemens VersiCharge Gen 3</strong>, <strong>Victron EVCS</strong>, <strong>VOOL</strong>, <strong>Chargee Sparky / Flint P1</strong>, <strong>Accuenergy AcuRev 2100/4100</strong>, <strong>Fronius Ohmpilot</strong>, <strong>Shelly Pro 2 / Pro 3 &amp; PM</strong>, and 15+ local Modbus heat pump &amp; HVAC drivers (<strong>iDM</strong>, <strong>Alpha Innotec / Novelan</strong>, <strong>Samsung EHS</strong>, <strong>Hoval</strong>, <strong>Kermi</strong>, <strong>OCHSNER</strong>, <strong>M-TEC</strong>, <strong>KNV</strong>, <strong>Gree</strong>, <strong>ThermannPro</strong>, <strong>Lambda</strong>, <strong>Weishaupt</strong>, <strong>Panasonic Aquarea</strong>, <strong>Thermia</strong>, <strong>HMS Intesis</strong>, <strong>Industrial Modbus I/O</strong>) &mdash; plus cable-reported <strong>ISO 15118 EV SoC</strong> and <strong>1-Click Modbus Connect JSON Import</strong>. Browse every profile in the <a href="gems-supported-hardware-manual.html">Interactive 254-Profile Hardware Reference</a>.
+            Beyond the quick-start guides below, GEMS includes native local templates for <strong>GSL Energy All-in-One</strong> (<code>GSL48-5.5K-20KWH</code>), <strong>Hopewind String Inverters</strong> (<code>HSHV385K-G02</code> &amp; HopeComBox), <strong>Octave Energy BESS</strong> (SunSpec port <code>5021</code>), <strong>Atmoce M-Gateway</strong>, <strong>Pixii Home</strong>, <strong>Tesvolt</strong>, <strong>EcoFlow PowerOcean</strong>, <strong>BLUETTI</strong>, <strong>Ferroamp</strong>, <strong>JK / Seplos / PACE / Felicity BMS</strong>, <strong>Ingeteam</strong>, <strong>KOSTAL PIKO CI</strong>, <strong>Luxpower</strong>, <strong>Megarevo</strong>, <strong>Solar-Log</strong>, <strong>Smappee Genius Flex</strong> (EV Line &amp; Local MQTTS Meter), <strong>Spelsberg Wallbox Smart Pro</strong>, <strong>PCE EV11.3</strong>, <strong>DaheimLaden</strong>, <strong>Compleo</strong>, <strong>DEFA Power</strong>, <strong>KATHREIN</strong>, <strong>Schneider EVlink Pro AC</strong>, <strong>Siemens VersiCharge Gen 3</strong>, <strong>Victron EVCS</strong>, <strong>VOOL</strong>, <strong>Chargee Sparky / Flint P1</strong>, <strong>Accuenergy AcuRev 2100/4100</strong>, <strong>Fronius Ohmpilot</strong>, <strong>Shelly Pro 2 / Pro 3 &amp; PM</strong>, and 15+ local Modbus heat pump &amp; HVAC drivers (<strong>iDM</strong>, <strong>Alpha Innotec / Novelan</strong>, <strong>Samsung EHS</strong>, <strong>Hoval</strong>, <strong>Kermi</strong>, <strong>OCHSNER</strong>, <strong>M-TEC</strong>, <strong>KNV</strong>, <strong>Gree</strong>, <strong>ThermannPro</strong>, <strong>Lambda</strong>, <strong>Weishaupt</strong>, <strong>Panasonic Aquarea</strong>, <strong>Thermia</strong>, <strong>HMS Intesis</strong>, <strong>Industrial Modbus I/O</strong>) &mdash; plus cable-reported <strong>ISO 15118 EV SoC</strong> and <strong>1-Click Modbus Connect JSON Import</strong>. Browse every profile in the <a href="gems-supported-hardware-manual.html">Interactive 256-Profile Hardware Reference</a>.
           </p>
         </div>
 
@@ -376,7 +390,7 @@
         </div>
 
         <!-- 1. Solar & Hybrid Inverters -->
-        <h2 id="inverters">1. Solar & Hybrid Inverters (89 Templates)</h2>
+        <h2 id="inverters">1. Solar & Hybrid Inverters (91 Templates)</h2>
         <p>
           Inverter templates communicate directly via Modbus TCP (Ethernet / Wi-Fi dongle), SunSpec standards, or local HTTP APIs. They monitor real-time solar generation (PV), battery State of Charge (SOC %), charge/discharge wattage, and support active power curtailment.
         </p>
@@ -682,8 +696,29 @@
 
         <div class="device-guide-card">
           <div class="guide-header">
-            <h4>SMA Sunny Boy / Sunny Tripower / Sunny Island</h4>
-            <span class="badge-pill badge-blue">Template: sma_inverter</span>
+            <h4>GSL Energy All-in-One Hybrid Inverter &amp; LiFePO4 Storage (<code>GSL48-5.5K-20KWH</code>)</h4>
+            <span class="badge-pill badge-blue">Template: gsl_energy_aio</span>
+          </div>
+          <div class="guide-body">
+            <ol>
+              <li><strong>15S 48V LiFePO4 Guardrail &amp; Wiring:</strong> The <code>GSL48-5.5K-20KWH</code> contains a <strong>15-cell (15S, 48.0 V nominal)</strong> LiFePO4 pack. Always set LCD Battery Type to <code>L15</code> (never 16S <code>L16</code> / 58.4 V). Wire PV strings within <code>120–450 VDC</code> MPPT (500 VDC Voc max), AC Input via a 32 A/40 A Type-A breaker, and EPS AC Output via a dedicated protected sub-panel.</li>
+              <li><strong>RS-485 Modbus RTU Connection:</strong> Connect an isolated USB-to-RS485 adapter (or RS-485-to-Ethernet Modbus TCP gateway on Port <code>502</code>) to the inverter's <strong>external RS-485 / Wi-Fi</strong> port (NOT the internal BMS link) at <code>9600 8N1</code>, Unit ID <code>1</code>. Set LCD Output Priority to <code>SBU</code> and Charger Priority to <code>CSO</code>.</li>
+              <li><strong>Add in GEMS:</strong> Go to <strong>Settings &rarr; Devices &rarr; + Add Device &rarr; Inverters &amp; Solar &rarr; <em>GSL Energy All-in-One Hybrid &amp; LiFePO4 Storage</em></strong>, enter Rated Power <code>5.5 kW</code>, check <strong>Has Connected Battery</strong>, and enter <code>20.0 kWh</code>.</li>
+            </ol>
+            <div style="margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: var(--radius-md); background: rgba(2, 132, 199, 0.08); border-left: 3px solid #0284c7; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+              <span style="font-size: 0.85rem;"><strong>🔋 Dedicated GSL Energy All-in-One Manual:</strong> Full 15S LiFePO4 voltage table, PV/AC/EPS wiring diagram, RS-485 pinout, LCD commissioning, and GEMS optimization recipes.</span>
+              <span style="display: inline-flex; gap: 0.5rem;">
+                <a href="gsl-energy.html" class="tab-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">Open Web Guide</a>
+                <a href="gems-gsl-energy-manual.pdf" target="_blank" class="tab-btn active" style="background: #0284c7; color: #fff; text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-sm);">Download PDF</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-guide-card">
+          <div class="guide-header">
+            <h4>SMA Sunny Boy / Sunny Tripower / Tripower Smart Energy / CORE1 / Sunny Island</h4>
+            <span class="badge-pill badge-blue">Template: sma_inverter / sma_tripower</span>
           </div>
           <div class="guide-body">
             <ol>
@@ -1368,7 +1403,7 @@
     <div class="search-modal">
       <div class="search-input-wrapper">
         <svg width="18" height="18" style="color:var(--text-muted);"><use href="assets/icons.svg#icon-search"></use></svg>
-        <input type="text" class="search-input" id="search-input" placeholder="Search 260 hardware templates, Modbus IDs, OCPP..." autocomplete="off">
+        <input type="text" class="search-input" id="search-input" placeholder="Search 262 hardware templates, Modbus IDs, OCPP..." autocomplete="off">
         <button class="icon-btn" id="search-close-btn" aria-label="Close search">
           <svg width="16" height="16"><use href="assets/icons.svg#icon-close"></use></svg>
         </button>

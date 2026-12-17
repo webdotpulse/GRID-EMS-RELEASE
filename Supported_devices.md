@@ -2,7 +2,7 @@
 
 > 🌐 **Language**: **🇬🇧 English** | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Complete Hardware Compatibility, Register Telemetry, Writable Setpoints, and Practical Automation Capabilities for All 254 Hardware Profiles (260 Registered Templates).
+> **GEMS (Grid Energy Management System)** — Complete Hardware Compatibility, Register Telemetry, Writable Setpoints, and Practical Automation Capabilities for All 256 Hardware Profiles (262 Registered Templates).
 
 ---
 
@@ -11,13 +11,13 @@
 1. [Executive Overview & System Architecture](#executive-overview--system-architecture)
 2. [What GEMS Actually Does With Devices](#what-gems-actually-does-with-devices)
 3. [Summary Matrix by Category](#summary-matrix-by-category)
-   - [Solar & Hybrid Inverters (51 Devices)](#summary-table-solar--hybrid-inverters-51-devices)
+   - [Solar & Hybrid Inverters (53 Devices)](#summary-table-solar--hybrid-inverters-53-devices)
    - [Dedicated Battery Storage Systems (38 Devices)](#summary-table-dedicated-battery-energy-storage-systems-bess-38-devices)
    - [EV Charging Stations & Wallboxes (79 Devices)](#summary-table-electric-vehicle-ev-charging-stations--wallboxes-79-devices)
    - [Grid Smart Meters & Energy Analyzers (52 Devices)](#summary-table-grid-smart-meters--energy-analyzers-52-devices)
    - [Smart Relays & Load Actuators (34 Devices)](#summary-table-smart-relays--load-actuators-34-devices)
 4. [Detailed Per-Device Breakdown](#detailed-per-device-breakdown)
-   - [1. Solar & Hybrid Inverters (51 Devices)](#1-solar--hybrid-inverters-51-devices)
+   - [1. Solar & Hybrid Inverters (53 Devices)](#1-solar--hybrid-inverters-53-devices)
    - [2. Dedicated Battery Storage Systems (38 Devices)](#2-dedicated-battery-energy-storage-systems-bess-38-devices)
    - [3. EV Charging Stations & Wallboxes (79 Devices)](#3-electric-vehicle-ev-charging-stations--wallboxes-79-devices)
    - [4. Grid Smart Meters & Energy Analyzers (52 Devices)](#4-grid-smart-meters--energy-analyzers-52-devices)
@@ -39,7 +39,7 @@ Every native hardware driver in GEMS is classified into an explicit commercial s
 ### Standardized Hardware Capability Profiles
 Every hardware integration in GEMS exposes a standardized set of telemetry and active control capabilities:
 
-- **Universal Telemetry Ingestion**: Supported across all 254 hardware profiles (260 registered templates), standardizing connection health supervision, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).
+- **Universal Telemetry Ingestion**: Supported across all 256 hardware profiles (262 registered templates), standardizing connection health supervision, real-time active power (W), battery power (W), grid flow (W), cumulative energy (kWh), and battery State of Charge (%).
 - **Dynamic EV Current & Phase Control**: Implemented by smart EV chargers for real-time current modulation (6A–32A) and automated 1-phase / 3-phase contactor switching.
 - **Bidirectional Storage Control & Dynamic BMS Limits**: Implemented by hybrid inverters and dedicated BESS platforms for forced charge/discharge dispatch while honoring live BMS cell temperature and top-of-charge power limits.
 - **Active Solar Curtailment**: Implemented by solar inverters for proportional active power derating during negative spot price hours, Flemish DSO telecontrol events, and Dutch zero-export compliance.
@@ -116,7 +116,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 
 ## Summary Matrix by Category
 
-### Summary Table: Solar & Hybrid Inverters (51 Devices)
+### Summary Table: Solar & Hybrid Inverters (53 Devices)
 
 | Device Name | Template ID | Vendor | Protocol | Default Port / Bus | Data Read | Data Written / Controlled | Key GEMS Automation Role |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -171,6 +171,8 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 | **SMA Sunny Tripower / Smart Energy** | `sma_tripower` | SMA | `MODBUS` | Default Port: 502, Unit ID: 3 | Solar PV active power (W), hybrid battery power (W) & SOC (%), grid exchange power (W), 3-phase AC currents & voltages. | Active power curtailment limit (W / %) and Smart Energy battery charge/discharge setpoints. | Three-phase SMA Tripower & Smart Energy hybrid integration for peak shaving, arbitrage, and negative-price curtailment. |
 | **Solis String Solar Inverter** *(Primary Reference)* | `solis_inverter` | Solis | `MODBUS` | Default Port: 502 or 8899, Slave ID: 1 | Solar PV DC & AC active power (W), cumulative energy yield (kWh), AC currents & voltages. | Active power curtailment mode and limit (W / % via holding registers `3051`–`3052`). | Primary reference string PV inverter template: sub-second active curtailment for negative spot prices and zero-export compliance. |
 | **Solis Retrofit Inverter (AC Storage)** *(Primary Reference)* | `solis_retrofit` | Solis | `MODBUS` | Default Port: 502 or 8899, Slave ID: 1 | AC-coupled battery charge/discharge power (W), battery SOC (%), live BMS charge/discharge limits (W), grid meter power (W). | Forced battery charge/discharge power setpoints (W) and dynamic peak-shaving dispatch. | Primary reference AC-coupled storage retrofit inverter for existing solar installations without DC PV strings. |
+| **GSL Energy All-in-One Hybrid Inverter & LiFePO4 Storage (GSL48-5.5K)** | `gsl_energy_aio` | GSL Energy | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1) | Solar PV power (W), 15S 48V LiFePO4 battery power (W) & SoC (%), grid/load active power (W), 1-phase voltage & current, daily PV yield (kWh). | Active battery charge/discharge dispatch via SRNE V1.7 (`0xE204` Output Priority, `0xE20F` Charger Priority, `0xE205` Mains Charge Current) with automatic original-setting restoration. | Local closed-loop monitoring and EPEX/peak-shaving battery dispatch for GSL Energy GSL48-5.5K-20KWH all-in-one storage systems (with automatic GSL-H Deye-1P telemetry fallback). (`experimental`) |
+| **Hopewind Commercial / Utility String Inverter (HSHV / HSNV / hopeSun)** | `hopewind_inverter` | Hopewind | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit ID: 1) | Solar PV & AC active power (W up to 385+ kW), reactive power (var), daily & cumulative yield (kWh), 3-phase line voltages & phase currents. | Active power curtailment (`40011` Mode / `40013` 0.01% Ratio) and reactive power dispatch (`40002` / `40005`), plus SunSpec M123 fallback. | Commercial & utility PV generation monitoring and dynamic active/reactive curtailment for Hopewind HSHV385K-G02 (PLC03 / RS-485), HSNV, hopeSun, and HopeComBox sites. (`experimental`) |
 
 ### Summary Table: Dedicated Battery Energy Storage Systems (BESS) (38 Devices)
 
@@ -401,7 +403,7 @@ GEMS coordinates devices into a unified, intelligent energy ecosystem. Below are
 
 Below is the exhaustive, detailed specification for all 245 hardware integration profiles natively supported in GEMS.
 
-## 1. Solar & Hybrid Inverters (51 Devices)
+## 1. Solar & Hybrid Inverters (53 Devices)
 
 Inverter templates communicate directly via Modbus TCP (Ethernet / Wi-Fi dongles), SunSpec industrial standards, or local HTTP REST APIs. They monitor real-time photovoltaic (PV) solar production, hybrid battery State of Charge (SOC %), battery charge/discharge wattage, and grid flow. Advanced templates support active power curtailment for negative spot price protection and forced battery charging/discharging setpoints for energy arbitrage.
 
@@ -661,7 +663,7 @@ Closed-loop hybrid management for SAJ H1/H2 systems: coordinates 3-phase PV curt
 
 - **Template Identifier**: `sma_inverter`
 - **Manufacturer / Vendor**: SMA
-- **Supported Hardware Models**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage
+- **Supported Hardware Models**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybrid), Sunny Island, Sunny Boy Storage
 - **Communication Interface**: Modbus TCP via Speedwire / SunSpec (Default Port: 502, Slave ID: 126 or 3)
 
 #### Telemetry Data Read by GEMS
@@ -1271,7 +1273,7 @@ Closed-loop PV monitoring and sub-second active solar curtailment for SMA Sunny 
 
 - **Template Identifier**: `sma_tripower`
 - **Manufacturer / Vendor**: SMA
-- **Supported Hardware Models**: SMA Sunny Tripower 3.0–25000TL, STP X, and Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)
+- **Supported Hardware Models**: SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6-MPPT), and Sunny Tripower Smart Energy Hybrid (5.0 / 6.0 / 8.0 / 10.0 SE)
 - **Communication Interface**: Modbus TCP (Default Port: 502, Unit ID: 3)
 
 #### Telemetry Data Read by GEMS
@@ -1318,6 +1320,42 @@ Forced battery charge/discharge power setpoints (W) and dynamic operating mode c
 
 #### What GEMS Actually Does With This Device
 Designated primary reference AC-coupled retrofit inverter profile: adds closed-loop battery peak shaving, solar surplus sinking, and EPEX day-ahead arbitrage to existing PV installations without re-wiring solar strings.
+
+---
+
+### 1.52 GSL Energy All-in-One Hybrid Inverter & LiFePO4 Storage (GSL48-5.5K)
+
+- **Template Identifier**: `gsl_energy_aio`
+- **Manufacturer / Vendor**: GSL Energy
+- **Supported Hardware Models**: GSL Energy GSL48-5.5K-20KWH (5.5 kW / 48 VDC 15S LiFePO4 / 20 kWh Integrated Machine), GSL-ESS, GSL-AIO, and GSL-H LV Hybrid Series
+- **Communication Interface**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit ID: `1`) or Modbus TCP (`Port 502`) via Ethernet/Wi-Fi RS-485 DTU
+
+#### Telemetry Data Read by GEMS
+Solar PV generation power (W, auto-adapting 1-MPPT / 2-MPPT), 15S 48 V LiFePO4 battery voltage (V), charge/discharge power (W) & State of Charge (SoC %), AC grid/inverter voltage (V) & current (A), load active power (W), grid power (W), and daily PV energy yield (kWh) via SRNE V1.7 (`0x0100`–`0x0111`, `0x0212`–`0x021F`, `0xF02F`) with automatic GSL-H Deye-1P telemetry fallback.
+
+#### Controllable Setpoints & Data Written by GEMS
+Active battery charge/discharge dispatch via SRNE V1.7 holding registers (`0xE204` Output Source Priority, `0xE20F` Charger Source Priority, `0xE205` Mains Max Charge Current in `0.1 A`) with write deduplication and automatic restoration of original unit settings on normal-mode return.
+
+#### What GEMS Actually Does With This Device
+Integrates GSL Energy all-in-one hybrid storage cabinets into local GEMS self-consumption, Flemish capacity peak shaving, and Day-Ahead EPEX off-peak force-charging without cloud dependencies. (`experimental`).
+
+---
+
+### 1.53 Hopewind Commercial / Utility String Inverter (HSHV / HSNV / hopeSun)
+
+- **Template Identifier**: `hopewind_inverter`
+- **Manufacturer / Vendor**: Hopewind
+- **Supported Hardware Models**: Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), HSHV / HSNV Commercial & Utility String Inverters, hopeSun Series, and HopeComBox PLC Plant Loggers
+- **Communication Interface**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit ID: `1`) or Modbus TCP (`Port 502`) via HopeComBox / PLC03 or RS-485 Ethernet gateway
+
+#### Telemetry Data Read by GEMS
+Solar PV DC & AC active generation power (W, high-capacity decoding supporting 385+ kW units), AC reactive power (var), daily & total cumulative energy yield (kWh), and 3-phase voltages (V) & phase currents (A) across Hopewind Protocol 0237 (`40532`–`40551`, `40645`–`40647`) with automatic fallback to `40300`, HopeComBox PLC (`2600`–`2617`), and SunSpec Model `101–103`.
+
+#### Controllable Setpoints & Data Written by GEMS
+Dynamic active power curtailment (`40011` Active Power Regulation Mode + `40013` Power Ratio `0.01%`, with clean release to unrestricted) and reactive power ratio dispatch (`40002` / `40005`), plus SunSpec Model `123` fallback.
+
+#### What GEMS Actually Does With This Device
+Provides local closed-loop monitoring, negative-price PV curtailment, zero-export enforcement, and DSO reactive power compliance for commercial and utility-scale Hopewind solar plants. (`experimental`).
 
 ---
 
@@ -4977,7 +5015,7 @@ Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors
 ---
 
 
-*Document maintained automatically by GEMS (Grid Energy Management System). Canonical record of 245 hardware integration profiles (260 total registered device templates including multi-model aliases, EEBUS profiles, and 6 simulation templates).*
+*Document maintained automatically by GEMS (Grid Energy Management System). Canonical record of 245 hardware integration profiles (262 total registered device templates including multi-model aliases, EEBUS profiles, and 6 simulation templates).*
 
 ---
 

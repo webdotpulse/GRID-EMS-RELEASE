@@ -2,7 +2,7 @@
 
 > 🌐 **Taal**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | **🇳🇱 Nederlands** | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | [🇩🇪 Deutsch (`Supported_devices.de.md`)](Supported_devices.de.md)
 
-> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 254 hardwareprofielen (260 geregistreerde templates).
+> **GEMS (Grid Energy Management System)** — Volledig overzicht van hardwarecompatibiliteit, registertelemetrie, stuurbare setpoints en praktische automatiseringsmogelijkheden voor alle 256 hardwareprofielen (262 geregistreerde templates).
 
 ---
 
@@ -11,13 +11,13 @@
 1. [Overzicht & Systeemarchitectuur](#overzicht-systeemarchitectuur)
 2. [Wat GEMS Concreet met Toestellen Doet](#wat-gems-concreet-met-toestellen-doet)
 3. [Overzichtsmatrix per Categorie](#overzichtsmatrix-per-categorie)
-   - [Zonne- & Hybride Omvormers (51 Toestellen)](#overzichtstabel-zonne--hybride-omvormers-51-toestellen)
+   - [Zonne- & Hybride Omvormers (53 Toestellen)](#overzichtstabel-zonne--hybride-omvormers-53-toestellen)
    - [Toegewijde Batterijopslagsystemen (38 Toestellen)](#overzichtstabel-toegewijde-batterij-energieopslagsystemen-bess-38-toestellen)
    - [EV-laadpalen & Wallboxen (79 Toestellen)](#overzichtstabel-elektrische-voertuig-ev-laadpalen-wallboxen-79-toestellen)
    - [Slimme Netmeters & Energie-analyzers (52 Toestellen)](#overzichtstabel-slimme-netmeters-energie-analyzers-52-toestellen)
    - [Slimme Relais & Thermische Actuatoren (34 Toestellen)](#overzichtstabel-slimme-relais-thermische-actuatoren-34-toestellen)
 4. [Gedetailleerde Specificaties per Toestel](#gedetailleerde-specificaties-per-toestel)
-   - [1. Zonne- & Hybride Omvormers (51 Toestellen)](#1-zonne--hybride-omvormers-51-toestellen)
+   - [1. Zonne- & Hybride Omvormers (53 Toestellen)](#1-zonne--hybride-omvormers-53-toestellen)
    - [2. Toegewijde Batterijopslagsystemen (38 Toestellen)](#2-toegewijde-batterij-energieopslagsystemen-bess-38-toestellen)
    - [3. EV-laadpalen & Wallboxen (79 Toestellen)](#3-elektrische-voertuig-ev-laadpalen-wallboxen-79-toestellen)
    - [4. Slimme Netmeters & Energie-analyzers (52 Toestellen)](#4-slimme-netmeters-energie-analyzers-52-toestellen)
@@ -39,7 +39,7 @@ Elke ingebouwde hardwaredriver in GEMS is ingedeeld in een duidelijk commercieel
 ### Gestandaardiseerde Hardware-functieprofielen
 Elke hardware-integratie in GEMS ontsluit een gestandaardiseerde set telemetrie- en sturingsmogelijkheden:
 
-- **Universele Telemetrie-inname**: Ondersteund op alle 254 hardwareprofielen (260 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
+- **Universele Telemetrie-inname**: Ondersteund op alle 256 hardwareprofielen (262 geregistreerde templates), met uniforme verbindingsbewaking, realtime actief vermogen (W), batterijvermogen (W), netuitwisseling (W), cumulatieve energie (kWh) en batterij-SOC (%).
 - **Dynamische EV-stroom- & Fasesturing**: Geïmplementeerd door slimme EV-laadpalen voor realtime stroommodulatie (6A–32A) en geautomatiseerde 1-fase / 3-fasen contactoromschakeling.
 - **Bidirectionele Batterijsturing & Live BMS-limieten**: Geïmplementeerd door hybride omvormers en BESS-platformen voor geforceerd laden/ontladen met strikte inachtneming van live BMS-temperatuur- en stroomlimieten.
 - **Actieve Zonne-curtailment**: Geïmplementeerd door zonne-omvormers voor proportionele terugregeling tijdens uren met negatieve spotprijzen, netbeheerder-telecontrole en Nederlandse zero-export toepassingen.
@@ -116,7 +116,7 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 
 ## Overzichtsmatrix per Categorie
 
-### Overzichtstabel: Zonne- & Hybride Omvormers (51 Toestellen)
+### Overzichtstabel: Zonne- & Hybride Omvormers (53 Toestellen)
 
 | Toestelnaam | Template-ID | Merk | Protocol | Standaardpoort / Bus | Uitgelezen Data | Aangestuurde Setpoints | Praktische GEMS-rol |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -171,6 +171,8 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 | **SMA Sunny Tripower / Smart Energy** | `sma_tripower` | SMA | `MODBUS` | Standaardpoort: 502, Unit-ID: 3 | PV-vermogen (W), hybride batterijvermogen (W) & SOC (%), netvermogen (W), 3-fasen stromen & spanningen. | Actieve vermogensbegrenzing (W / %) en Smart Energy batterij laad-/ontlaadsetpoints. | Driefasige SMA Tripower & Smart Energy hybride-integratie voor piekafvlakking, arbitrage en curtailment. |
 | **Solis String Zonne-omvormer** *(Primaire Referentie)* | `solis_inverter` | Solis | `MODBUS` | Standaardpoort: 502 of 8899, Slave-ID: 1 | PV DC- & AC-vermogen (W), cumulatieve opbrengst (kWh), AC-stromen & spanningen. | Actieve vermogensbegrenzing (W / % via holding-registers `3051`–`3052`). | Primair referentieprofiel voor Solis stringomvormers: sub-seconde curtailment bij negatieve spotprijzen en zero-export. |
 | **Solis Retrofit Omvormer (AC-opslag)** *(Primaire Referentie)* | `solis_retrofit` | Solis | `MODBUS` | Standaardpoort: 502 of 8899, Slave-ID: 1 | AC-gekoppelde batterijstroom (W), batterij-SOC (%), live BMS-limieten (W), netvermogen (W). | Geforceerde batterij laad-/ontlaadsetpoints (W) met dynamische piekafvlakking. | Primair referentieprofiel voor AC-gekoppelde Solis retrofit-omvormers bij bestaande zonnepaneelinstallaties. |
+| **GSL Energy All-in-One Hybride Omvormer & LiFePO4 Opslag (GSL48-5.5K)** | `gsl_energy_aio` | GSL Energy | `MODBUS` | Modbus RTU 9600 8N1 / TCP Poort 502 (Unit-ID: 1) | Zonne-PV vermogen (W), 15S 48V LiFePO4 batterijvermogen (W) & SoC (%), net-/lastvermogen (W), 1-fase spanning & stroom, dagopbrengst (kWh). | Actieve batterij laad-/ontlaadsturing via SRNE V1.7 (`0xE204`, `0xE20F`, `0xE205`) met automatische herstelwaarde. | Lokale closed-loop monitoring en EPEX-/piekafvlakkingssturing voor GSL Energy GSL48-5.5K-20KWH all-in-one opslagsystemen (met automatische GSL-H Deye-1P fallback). (`experimenteel`) |
+| **Hopewind Commerciële / Utility String-omvormer (HSHV / HSNV / hopeSun)** | `hopewind_inverter` | Hopewind | `MODBUS` | Modbus RTU 9600 8N1 / TCP Poort 502 (Unit-ID: 1) | PV- & AC-vermogen (W tot 385+ kW), blindvermogen (var), dag- & totaalopbrengst (kWh), 3-fasen spanningen & stromen. | Actieve vermogensbegrenzing (`40011`/`40013` 0,01%) en blindvermogensregeling (`40002`/`40005`) plus SunSpec M123 fallback. | Commerciële en utility PV-monitoring en dynamische curtailment voor Hopewind HSHV385K-G02 (PLC03 / RS-485), HSNV, hopeSun en HopeComBox-installaties. (`experimenteel`) |
 
 ### Overzichtstabel: Toegewijde Batterij-energieopslagsystemen (BESS) (38 Toestellen)
 
@@ -399,9 +401,9 @@ GEMS brengt alle gekoppelde toestellen samen in één intelligent energie-ecosys
 
 ## Gedetailleerde Specificaties per Toestel
 
-Hieronder volgt de volledige technische specificatie voor alle 254 hardwareprofielen die standaard in GEMS worden ondersteund.
+Hieronder volgt de volledige technische specificatie voor alle 256 hardwareprofielen die standaard in GEMS worden ondersteund.
 
-## 1. Zonne- & Hybride Omvormers (51 Toestellen)
+## 1. Zonne- & Hybride Omvormers (53 Toestellen)
 
 Omvormertemplates communiceren rechtstreeks via Modbus TCP (Ethernet- / Wi-Fi-dongles), industriële SunSpec-standaarden of lokale HTTP REST-API's. Ze bewaken realtime fotovoltaïsche (PV) zonneproductie, de laadtoestand van hybride batterijen (SOC %), laad-/ontlaadvermogen en uitwisseling met het elektriciteitsnet. Geavanceerde templates ondersteunen actieve vermogensbegrenzing (curtailment) bij negatieve dynamische stroomprijzen en geforceerde batterijsetpoints voor energie-arbitrage.
 
@@ -661,7 +663,7 @@ Closed-loop hybride beheer voor SAJ H1/H2-systemen: coördineert driefasige PV-t
 
 - **Template-ID**: `sma_inverter`
 - **Fabrikant / Merk**: SMA
-- **Ondersteunde Hardwaremodellen**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage
+- **Ondersteunde Hardwaremodellen**: SMA Sunny Boy (1.5-6.0), Sunny Tripower (3.0-25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybride), Sunny Island, Sunny Boy Storage
 - **Communicatie-interface**: Modbus TCP via Speedwire / SunSpec (Standaardpoort: 502, Slave-ID: 126 of 3)
 
 #### Uitgelezen Telemetrie door GEMS
@@ -1273,7 +1275,7 @@ Lokale PV-monitoring en sub-seconde actieve zonne-curtailment voor SMA Sunny Boy
 
 - **Template-ID**: `sma_tripower`
 - **Fabrikant / Merk**: SMA
-- **Ondersteunde Hardwaremodellen**: SMA Sunny Tripower 3.0–25000TL, STP X en Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)
+- **Ondersteunde Hardwaremodellen**: SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6-MPPT) en Sunny Tripower Smart Energy Hybride (5.0 / 6.0 / 8.0 / 10.0 SE)
 - **Communicatie-interface**: Modbus TCP (Standaardpoort: 502, Unit-ID: 3)
 
 #### Uitgelezen Telemetrie door GEMS
@@ -1320,6 +1322,42 @@ Geforceerde batterij laad-/ontlaadsetpoints (W) en dynamische bedrijfsmodus met 
 
 #### Wat GEMS Concreet met dit Toestel Doet
 Aangewezen primair referentieprofiel voor AC-gekoppelde retrofit-omvormers: voegt closed-loop piekafvlakking, zonne-overschotopslag en EPEX Day-Ahead arbitrage toe aan bestaande PV-installaties.
+
+---
+
+### 1.52 GSL Energy All-in-One Hybride Omvormer & LiFePO4 Opslag (GSL48-5.5K)
+
+- **Template-ID**: `gsl_energy_aio`
+- **Fabrikant / Merk**: GSL Energy
+- **Ondersteunde Hardwaremodellen**: GSL Energy GSL48-5.5K-20KWH (5,5 kW / 48 VDC 15S LiFePO4 / 20 kWh Geïntegreerde Unit), GSL-ESS, GSL-AIO en GSL-H LV Hybride Serie
+- **Communicatie-interface**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit-ID: `1`) of Modbus TCP (`Poort 502`) via Ethernet/Wi-Fi RS-485 DTU
+
+#### Uitgelezen Telemetrie door GEMS
+Zonne-PV vermogen (W, automatische 1-MPPT / 2-MPPT aanpassing), 15S 48V LiFePO4 batterijspanning (V), laad-/ontlaadvermogen (W) & laadtoestand (SoC %), AC net-/omvormerspanning (V) & stroom (A), belasting (W), netvermogen (W) en dagelijkse PV-opbrengst (kWh) via SRNE V1.7 (`0x0100`–`0x0111`, `0x0212`–`0x021F`, `0xF02F`) met automatische GSL-H Deye-1P telemetrie-fallback.
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Actieve batterij laad-/ontlaadsturing via SRNE V1.7 holding-registers (`0xE204` Uitgangsprioriteit, `0xE20F` Laadbronprioriteit, `0xE205` Max netlaadstroom in `0,1 A`) met schrijf-deduplicatie en automatisch herstel van oorspronkelijke instellingen.
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Integreert GSL Energy all-in-one opslagkasten lokaal in GEMS zelfverbruik, Vlaamse capaciteitspiekafvlakking en dynamisch EPEX-laden zonder cloudafhankelijkheid. (`experimenteel`).
+
+---
+
+### 1.53 Hopewind Commerciële / Utility String-omvormer (HSHV / HSNV / hopeSun)
+
+- **Template-ID**: `hopewind_inverter`
+- **Fabrikant / Merk**: Hopewind
+- **Ondersteunde Hardwaremodellen**: Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), HSHV / HSNV Commerciële & Utility String-omvormers, hopeSun Serie en HopeComBox PLC Parkloggers
+- **Communicatie-interface**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit-ID: `1`) of Modbus TCP (`Poort 502`) via HopeComBox / PLC03 of RS-485 Ethernet-gateway
+
+#### Uitgelezen Telemetrie door GEMS
+PV DC- & AC-opwekkingsvermogen (W, hoge-capaciteit decodering voor 385+ kW units), blindvermogen (var), dag- en cumulatieve totaalopbrengst (kWh) en 3-fasen spanningen (V) & stromen (A) via Hopewind Protocol 0237 (`40532`–`40551`, `40645`–`40647`) met automatische fallback naar `40300`, HopeComBox PLC (`2600`–`2617`) en SunSpec Model `101–103`.
+
+#### Stuurbare Setpoints & Geschreven Data door GEMS
+Dynamische actieve vermogensbegrenzing (`40011` Regelmodus + `40013` Vermogensratio `0,01%` met veilige vrijgave) en blindvermogenssturing (`40002` / `40005`), plus SunSpec Model `123` fallback.
+
+#### Wat GEMS Concreet met dit Toestel Doet
+Biedt lokale closed-loop monitoring, negatieve-prijs PV-curtailment, zero-export en netbeheerder-blindvermogensregeling voor commerciële en utility Hopewind zonneparken. (`experimenteel`).
 
 ---
 
@@ -4979,7 +5017,7 @@ Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors
 ---
 
 
-*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 245 hardware-integratieprofielen (260 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*
+*Document automatisch beheerd door GEMS (Grid Energy Management System). Canoniek referentieoverzicht van 245 hardware-integratieprofielen (262 geregistreerde toesteltemplates inclusief multimodel-aliassen, EEBUS-profielen en 6 simulatietemplates).*
 
 ---
 

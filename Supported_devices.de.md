@@ -2,7 +2,7 @@
 
 > 🌐 **Sprache**: [🇬🇧 English (`Supported_devices.md`)](Supported_devices.md) | [🇳🇱 Nederlands (`Supported_devices.nl.md`)](Supported_devices.nl.md) | [🇫🇷 Français (`Supported_devices.fr.md`)](Supported_devices.fr.md) | **🇩🇪 Deutsch**
 
-> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 254 Hardwareprofile (260 registrierte Templates).
+> **GEMS (Grid Energy Management System)** — Vollständige Referenz für Hardwarekompatibilität, Registertelemetrie, steuerbare Sollwerte und praxisnahe Automatisierungsfunktionen für alle 256 Hardwareprofile (262 registrierte Templates).
 
 ---
 
@@ -11,13 +11,13 @@
 1. [Systemübersicht & Architektur](#systemübersicht--architektur)
 2. [Was GEMS Konkret mit Ihren Geräten Macht](#was-gems-konkret-mit-ihren-geräten-macht)
 3. [Übersichtsmatrix nach Kategorie](#übersichtsmatrix-nach-kategorie)
-   - [Solar- & Hybrid-Wechselrichter (51 Geräte)](#übersichtstabelle-solar---hybrid-wechselrichter-51-geräte)
+   - [Solar- & Hybrid-Wechselrichter (53 Geräte)](#übersichtstabelle-solar---hybrid-wechselrichter-53-geräte)
    - [Dedizierte Batterie-Energiespeichersysteme (38 Geräte)](#übersichtstabelle-dedizierte-batterie-energiespeichersysteme-bess-38-geräte)
    - [Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)](#übersichtstabelle-elektrofahrzeug-ev-ladestationen--wallboxen-79-geräte)
    - [Intelligente Netzzähler & Energieanalysatoren (52 Geräte)](#übersichtstabelle-intelligente-netzzähler--energieanalysatoren-52-geräte)
    - [Intelligente Relais, Heizstäbe & Wärmepumpen (34 Geräte)](#übersichtstabelle-intelligente-relais-heizstäbe--wärmepumpen-34-geräte)
 4. [Detaillierte Gerätespezifikationen nach Kategorie](#detaillierte-gerätespezifikationen-nach-kategorie)
-   - [1. Solar- & Hybrid-Wechselrichter (51 Geräte)](#1-solar---hybrid-wechselrichter-51-geräte)
+   - [1. Solar- & Hybrid-Wechselrichter (53 Geräte)](#1-solar---hybrid-wechselrichter-53-geräte)
    - [2. Dedizierte Batterie-Energiespeichersysteme (38 Geräte)](#2-dedizierte-batterie-energiespeichersysteme-bess-38-geräte)
    - [3. Elektrofahrzeug-(EV)-Ladestationen & Wallboxen (79 Geräte)](#3-elektrofahrzeug-ev-ladestationen--wallboxen-79-geräte)
    - [4. Intelligente Netzzähler & Energieanalysatoren (52 Geräte)](#4-intelligente-netzzähler--energieanalysatoren-52-geräte)
@@ -39,7 +39,7 @@ Jeder native Hardwaretreiber in GEMS ist einer transparenten kommerziellen Suppo
 ### Standardisierte Hardware-Fähigkeitsprofile
 Jede Hardware-Integration in GEMS stellt standardisierte Telemetrie- und Regelungsfunktionen bereit:
 
-- **Universelle Telemetrieerfassung**: Unterstützt über alle 254 Hardwareprofile (260 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
+- **Universelle Telemetrieerfassung**: Unterstützt über alle 256 Hardwareprofile (262 registrierte Templates) mit einheitlicher Verbindungsüberwachung, Echtzeit-Wirkleistung (W), Batterieleistung (W), Netzfluss (W), kumulierter Energie (kWh) und Batterie-Ladezustand (SOC %).
 - **Dynamische EV-Ladestrom- & Phasensteuerung**: Echtzeit-Strommodulation (6 A–32 A) und automatisierte 1-Phasen- / 3-Phasen-Schützumschaltung inklusive Schütz-Schweißschutz.
 - **Bidirektionale Speichersteuerung & Dynamische BMS-Limits**: Gezielte Lade-/Entladesteuerung für Hybrid-Wechselrichter und BESS-Systeme unter strikter Beachtung der aktuellen BMS-Zelltemperatur- und Leistungsgrenzen.
 - **Aktive PV-Wirkleistungsabregelung**: Proportionale Leistungsreduzierung bei negativen Börsenstrompreisen, §9 / §51 EEG Solarspitzengesetz, VNB-Steuerbox-Signalen und Nulleinspeisebetrieb.
@@ -113,7 +113,7 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 
 ## Übersichtsmatrix nach Kategorie
 
-### Übersichtstabelle: Solar- & Hybrid-Wechselrichter (51 Geräte)
+### Übersichtstabelle: Solar- & Hybrid-Wechselrichter (53 Geräte)
 
 | Gerätename | Template-ID | Hersteller | Protokoll | Standardport / Bus | Ausgelesene Daten | Gesteuerte Sollwerte | Praktische GEMS-Automatisierungsrolle |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -168,6 +168,8 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 | **SMA Sunny Tripower / Smart Energy** | `sma_tripower` | SMA | `MODBUS` | Standardport: 502, Unit-ID: 3 | PV-Leistung (W), Hybrid-Batterieleistung (W) & SOC (%), Netzleistung (W), 3-Phasen-Ströme & Spannungen. | Wirkleistungsbegrenzung (W / %) und Smart Energy Batterie-Lade-/Entladesollwerte. | Dreiphasige SMA Tripower & Smart Energy Hybrid-Integration für Spitzenlastkappung, Arbitrage und Abregelung. |
 | **Solis String-Solarwechselrichter** *(Primäre Referenz)* | `solis_inverter` | Solis | `MODBUS` | Standardport: 502 oder 8899, Slave-ID: 1 | PV DC- & AC-Wirkleistung (W), Gesamtertrag (kWh), AC-Ströme & Spannungen. | Wirkleistungsabregelung (W / % über Holding-Register `3051`–`3052`). | Primäres Referenzprofil für Solis String-Wechselrichter: Subsekunden-Abregelung bei negativen Spotpreisen, Nulleinspeisung und §9 EEG. |
 | **Solis Retrofit Wechselrichter (AC-Speicher)** *(Primäre Referenz)* | `solis_retrofit` | Solis | `MODBUS` | Standardport: 502 oder 8899, Slave-ID: 1 | AC-gekoppelte Batterieleistung (W), Batterie-SOC (%), dynamische BMS-Limits (W), Netzzählerleistung (W). | Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Spitzenlastkappung. | Primäres Referenzprofil für AC-gekoppelte Solis Retrofit-Wechselrichter in bestehenden PV-Anlagen. |
+| **GSL Energy All-in-One Hybrid-Wechselrichter & LiFePO4-Speicher (GSL48-5.5K)** | `gsl_energy_aio` | GSL Energy | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit-ID: 1) | PV-Leistung (W), 15S-48V-LiFePO4-Batterieleistung (W) & SoC (%), Netz-/Lastleistung (W), 1-Phasen-Spannung & Strom, PV-Tagesertrag (kWh). | Aktive Batterie-Lade-/Entladesteuerung über SRNE V1.7 (`0xE204`, `0xE20F`, `0xE205`) mit automatischer Wiederherstellung. | Lokale Closed-Loop-Überwachung und EPEX-/Spitzenlaststeuerung für GSL Energy GSL48-5.5K-20KWH All-in-One-Speicher (mit automatischem GSL-H Deye-1P Fallback). (`experimentell`) |
+| **Hopewind Gewerbe- / Utility-String-Wechselrichter (HSHV / HSNV / hopeSun)** | `hopewind_inverter` | Hopewind | `MODBUS` | Modbus RTU 9600 8N1 / TCP Port 502 (Unit-ID: 1) | PV- & AC-Wirkleistung (W bis 385+ kW), Blindleistung (var), Tages- & Gesamtertrag (kWh), 3-Phasen-Spannungen & Ströme. | Aktive Wirkleistungsbegrenzung (`40011`/`40013` 0,01 %) und Blindleistungsregelung (`40002`/`40005`) plus SunSpec-M123-Fallback. | Gewerbe- und Großanlagen-PV-Überwachung sowie dynamische Wirk-/Blindleistungsregelung (§9/§51 EEG) für Hopewind HSHV385K-G02 (PLC03 / RS-485), HSNV, hopeSun und HopeComBox. (`experimentell`) |
 
 ### Übersichtstabelle: Dedizierte Batterie-Energiespeichersysteme (BESS) (38 Geräte)
 
@@ -398,7 +400,7 @@ GEMS vernetzt heterogene Komponenten dutzender Hersteller zu einem intelligenten
 
 Nachfolgend finden Sie die vollständige technische Einzelspezifikation aller 245 nativ in GEMS integrierten Hardwareprofile.
 
-## 1. Solar- & Hybrid-Wechselrichter (51 Geräte)
+## 1. Solar- & Hybrid-Wechselrichter (53 Geräte)
 
 Wechselrichter-Templates kommunizieren direkt über Modbus TCP (Ethernet- / WLAN-Module), industrielle SunSpec-Standards oder lokale HTTP-REST-APIs. Sie erfassen in Echtzeit die Photovoltaik-Erzeugung (PV), den Ladezustand von Hybridbatterien (SOC %), die Lade-/Entladeleistung sowie den Netzaustausch und unterstützen aktive Wirkleistungsabregelung (§9 / §51 EEG, Negativpreise, Nulleinspeisung) sowie gezielte Lade-/Entladesollwerte für Spotmarkt-Arbitrage.
 
@@ -658,7 +660,7 @@ Geschlossene Hybridregelung für SAJ H1/H2 Systeme: koordiniert 3-phasige PV-Abr
 
 - **Template-ID**: `sma_inverter`
 - **Hersteller / Marke**: SMA
-- **Unterstützte Hardwaremodelle**: SMA Sunny Boy (1.5–6.0), Sunny Tripower (3.0–10.0, X, Smart Energy), Sunny Island, Sunny Boy Storage
+- **Unterstützte Hardwaremodelle**: SMA Sunny Boy (1.5–6.0), Sunny Tripower (3.0–25000TL, X, CORE1 STP 50-40/50-41, Smart Energy Hybrid), Sunny Island, Sunny Boy Storage
 - **Kommunikationsschnittstelle**: Modbus TCP über Speedwire / SunSpec (Standardport: 502 / Slave-ID: 126 oder 3)
 
 #### Von GEMS Ausgelesene Telemetriedaten
@@ -1270,7 +1272,7 @@ Lokale PV-Überwachung und Subsekunden-Abregelung für SMA Sunny Boy String-Wech
 
 - **Template-ID**: `sma_tripower`
 - **Hersteller / Marke**: SMA
-- **Unterstützte Hardwaremodelle**: SMA Sunny Tripower 3.0–25000TL, STP X und Sunny Tripower Smart Energy (5.0 / 6.0 / 8.0 / 10.0 SE)
+- **Unterstützte Hardwaremodelle**: SMA Sunny Tripower 3.0–25000TL, STP X, Sunny Tripower CORE1 (STP 50-40 / 50-41, 6-MPPT) und Sunny Tripower Smart Energy Hybrid (5.0 / 6.0 / 8.0 / 10.0 SE)
 - **Kommunikationsschnittstelle**: Modbus TCP (Standardport: 502, Unit-ID: 3)
 
 #### Von GEMS Ausgelesene Telemetriedaten
@@ -1317,6 +1319,42 @@ Erzwungene Batterie-Lade-/Entladesollwerte (W) und dynamische Betriebsmodussteue
 
 #### Praktische Rolle & Automatisierung in GEMS
 Ausgewiesenes primäres Referenzprofil für AC-gekoppelte Retrofit-Wechselrichter: ergänzt bestehende PV-Anlagen um Closed-Loop-Spitzenlastkappung, PV-Überschussspeicherung und EPEX-Arbitrage.
+
+---
+
+### 1.52 GSL Energy All-in-One Hybrid-Wechselrichter & LiFePO4-Speicher (GSL48-5.5K)
+
+- **Template-ID**: `gsl_energy_aio`
+- **Hersteller / Marke**: GSL Energy
+- **Unterstützte Hardwaremodelle**: GSL Energy GSL48-5.5K-20KWH (5,5 kW / 48 VDC 15S LiFePO4 / 20 kWh Integriertes System), GSL-ESS, GSL-AIO und GSL-H LV Hybrid-Serie
+- **Kommunikationsschnittstelle**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit-ID: `1`) oder Modbus TCP (`Port 502`) über Ethernet-/WLAN-RS-485-DTU
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV-Leistung (W, automatische 1-MPPT / 2-MPPT Anpassung), 15S-48V-LiFePO4-Batteriespannung (V), Lade-/Entladeleistung (W) & Ladezustand (SoC %), AC-Netz-/Wechselrichterspannung (V) & Strom (A), Lastleistung (W), Netzleistung (W) sowie PV-Tagesertrag (kWh) über SRNE V1.7 (`0x0100`–`0x0111`, `0x0212`–`0x021F`, `0xF02F`) mit automatischem GSL-H Deye-1P Telemetrie-Fallback.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Aktive Batterie-Lade-/Entladesteuerung über SRNE-V1.7-Holding-Register (`0xE204` Ausgangspriorität, `0xE20F` Ladequellenpriorität, `0xE205` Max. Netzladestrom in `0,1 A`) mit Schreib-Deduplizierung und automatischer Wiederherstellung der Ausgangswerte.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Bindet GSL Energy All-in-One-Speichersysteme lokal und cloud-frei in GEMS-Eigenverbrauch, Spitzenlastkappung und dynamisches EPEX-Laden ein. (`experimentell`).
+
+---
+
+### 1.53 Hopewind Gewerbe- / Utility-String-Wechselrichter (HSHV / HSNV / hopeSun)
+
+- **Template-ID**: `hopewind_inverter`
+- **Hersteller / Marke**: Hopewind
+- **Unterstützte Hardwaremodelle**: Hopewind HSHV385K-G02 (385 kW 1500 V PLC03/RS-485), HSHV / HSNV Gewerbe- & Utility-String-Wechselrichter, hopeSun-Serie und HopeComBox PLC-Anlagenlogger
+- **Kommunikationsschnittstelle**: RS-485 Modbus RTU (`9600 bps, 8N1`, Unit-ID: `1`) oder Modbus TCP (`Port 502`) über HopeComBox / PLC03 oder RS-485-Ethernet-Gateway
+
+#### Von GEMS Ausgelesene Telemetriedaten
+PV-DC- & AC-Wirkleistung (W, Hochleistungs-Dekodierung für 385+ kW Geräte), AC-Blindleistung (var), Tages- & Gesamtertrag (kWh) sowie 3-Phasen-Spannungen (V) & Phasenströme (A) über Hopewind Protokoll 0237 (`40532`–`40551`, `40645`–`40647`) mit automatischem Fallback auf `40300`, HopeComBox PLC (`2600`–`2617`) und SunSpec Modell `101–103`.
+
+#### Steuerbare Sollwerte & Geschriebene Daten durch GEMS
+Dynamische Wirkleistungsbegrenzung (`40011` Regelmodus + `40013` Leistungsverhältnis `0,01 %` mit sauberer Freigabe) und Blindleistungsregelung (`40002` / `40005`) plus SunSpec-Modell-`123`-Fallback.
+
+#### Praktische Rolle & Automatisierung in GEMS
+Ermöglicht lokale Closed-Loop-Überwachung, Negativpreis-Abregelung (§51 EEG), Nulleinspeisung und VNB-Blindleistungsregelung (§9 EEG) für gewerbliche und Utility-Hopewind-PV-Anlagen. (`experimentell`).
 
 ---
 
@@ -4976,7 +5014,7 @@ Industrial DIN-rail relay control for boilers, SG-Ready dry contacts, contactors
 ---
 
 
-*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 245 Hardware-Integrationsprofile (260 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
+*Dokument automatisch gepflegt durch GEMS (Grid Energy Management System). Kanonische Referenz aller 245 Hardware-Integrationsprofile (262 registrierte Gerätetemplates insgesamt einschließlich Modell-Aliassen, EEBUS-Profilen und 6 Simulationsprofilen).*
 
 ---
 
