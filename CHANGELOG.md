@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v9.85.2] - 2026-12-19
+
+### Changed
+- **Unified Material Design 3 Date & Time Picker (`GRID-EMS-SERVER` Lockstep):**
+  - Replaced inconsistent browser-native date, time, and timestamp inputs across the Dashboard, EV Departure scheduling, Strategy Advisor, Smart Relays, Tariff Rules, and Configuration Profiles with a unified Material Design 3 picker featuring a 24-hour continuous-swipe clock dial, Monday-first calendar with Year selection, keyboard text-input mode, and full light/dark/high-contrast theme parity across EN, NL, FR, and DE.
+
+---
+
 ## [v9.85.1] - 2026-12-18
 
 ### Fixed
